@@ -1,0 +1,2198 @@
+
+
+
+ <!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>프로그램 신청 - 프로그램 안내 · 신청 - 참여마당 -    청주시 시립도서관 </title>
+<meta name="naver-site-verification" content="c27221ec37a9aef2ec0e0cd910f954eda11bd9f1" />
+<meta name="subject" content="청주시 시립도서관 홈페이지">
+<meta name="description" content="청주시 시립도서관 홈페이지입니다. 자료검색, 도서대출, 전자도서관, 문화행사, 평생학습 프로그램, 도서관 이용안내 등 다양한 도서관 서비스를 제공합니다.">
+<meta name="keywords" content="청주시 시립도서관, 도서관, 자료검색, 도서검색, 도서대출, 전자도서관, 전자책, 문화행사, 독서문화, 평생학습, 희망도서, 상호대차, 책이음, 청주도서관">
+<meta name="copyright" content="Copyright © 청주시 시립도서관. All Rights Reserved.">
+
+<meta name="apple-mobile-web-app-capable" content="no">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=2">
+
+<link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css">
+<link rel="icon" type="image/png" href="../appicon/favicon-16x16.png" sizes="16x16">
+<link rel="icon" type="image/png" href="../appicon/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="../appicon/favicon-64x64.png" sizes="64x64">
+
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/common.css?v=1794566304">
+<link rel="stylesheet" href="./css/layout.css?v=1794567482">
+<link rel="stylesheet" href="./css/mobile.css?v=1795413155">
+<link rel="stylesheet" href="./css/tablet.css?v=1794567257">
+<link rel="stylesheet" href="./css/desktop.css?v=1794566796">
+<link rel="stylesheet" href="./css/krds.min.css?v=1794564506">
+<link rel="stylesheet" href="./css/jquery-ui.min.css">
+<link rel="stylesheet" href="./css/swiper.css?v=1794564506">
+<link rel="stylesheet" href="./css/slick.css">
+<link rel="stylesheet" href="../font-awesome/css/font-awesome.min.css">
+<link rel="stylesheet" href="./css/jquery.modal.min.css" />
+<link rel="stylesheet" href="./css/search_common.css?v=1782878148">
+<link rel="stylesheet" href="./css/search_content.css?v=1794563527">
+<link rel="stylesheet" href="./css/_add.css?v=1795413152">
+
+<script src="./js/jquery-3.6.0.min.js"></script>
+<script src="./js/jquery-ui.min.js"></script>
+<script src="../js/jquery.cookie.js"></script>
+<script src="../js/jquery.animate.min.js"></script>
+<script src="../js/ajax.js?v=1758869360"></script>
+<script src="js/jquery.bxslider.js"></script>
+<script src="../js/modernizr.min.js"></script>
+<script src="../js/placeholder.js"></script>
+<script src="../js/default.js"></script>
+<script src="./js/default.js?v=1791763261"></script>
+<script src="js/krds.min.js?v=1780026731"></script>
+<script src="js/krds-calendar.js?v=1786430368"></script>
+<script src="./js/slick.min.js"></script>
+<script src="./js/jquery.modal.min.js"></script>
+<script src="../js/default_add.js?v=1784539073"></script>
+<script type="text/javascript" src="./js/jquery.rwdImageMaps.min.js"></script>
+<script src="./js/search_default.js?v=1787222658"></script>
+
+<script>
+console.log(typeof $.fn.datepicker);
+console.log(typeof $.fn.autocomplete);
+	$(document).ready(function(e) {
+		$('img[usemap]').rwdImageMaps();
+	});
+</script>
+<script>
+function setCookie( name, value, expiredays ) {
+	var todayDate = new Date();
+	todayDate.setDate( todayDate.getDate() + expiredays );
+	document.cookie = name + "=" + escape( value ) + "; path=/; expires=" + todayDate.toGMTString() + ";"
+}
+
+function closeWin() {
+	if ( document.notice_form.chkbox.checked ){
+		setCookie( "maindiv", "done" , 1 );
+	}
+	document.all['divpop'].style.visibility = "hidden";
+}
+</script>
+<script>
+//<![CDATA[
+	function wjContentsLink(type,seatCode=''){
+		alert('로그인 후 이용 가능 합니다.');
+		//location.href="./index.php?g_page=etc&m_page=etc01";
+		return false;
+		window.open('../contentsSso.php?type=' + type+'&seatCode='+seatCode);
+	}
+//]]>
+</script>
+
+<script>
+</script>
+<script>
+	(function() {
+		var STORAGE_KEY = 'krds_screen_zoom';
+		var SCALE_KEYS = ['sm', 'md', 'lg', 'xlg', 'xxlg'];
+
+		function readScaleVars() {
+			var root = getComputedStyle(document.documentElement);
+			return {
+				sm: parseFloat(root.getPropertyValue('--krds-zoom-small')) || 0.9,
+				md: parseFloat(root.getPropertyValue('--krds-zoom-medium')) || 1,
+				lg: parseFloat(root.getPropertyValue('--krds-zoom-large')) || 1.1,
+				xlg: parseFloat(root.getPropertyValue('--krds-zoom-xlarge')) || 1.3,
+				xxlg: parseFloat(root.getPropertyValue('--krds-zoom-xxlarge')) || 1.5
+			};
+		}
+
+		function setZoomActive(scale) {
+			document.querySelectorAll('.krds-resize[data-adjust="scale"] .drop-list .item-link[data-adjust-scale]').forEach(function(item) {
+				var isActive = item.getAttribute('data-adjust-scale') === scale;
+				item.classList.toggle('active', isActive);
+				item.setAttribute('aria-selected', isActive ? 'true' : 'false');
+				var sr = item.querySelector('.sr-only');
+				if (sr) sr.textContent = isActive ? '선택됨' : '';
+			});
+		}
+
+		function applyBodyZoom(level) {
+			document.body.style.zoom = level;
+			document.documentElement.setAttribute('data-krds-zoom', String(level));
+		}
+
+		window.krdsApplyScreenZoom = function(scale) {
+			if (SCALE_KEYS.indexOf(scale) === -1) scale = 'md';
+			var values = readScaleVars();
+			var level = values[scale];
+			applyBodyZoom(level);
+			setZoomActive(scale);
+			try { localStorage.setItem(STORAGE_KEY, scale); } catch (err) {}
+		};
+
+		document.addEventListener('click', function(e) {
+			var btn = e.target.closest('.krds-resize[data-adjust="scale"] [data-adjust-scale]');
+			if (!btn) return;
+			window.krdsApplyScreenZoom(btn.getAttribute('data-adjust-scale'));
+		});
+
+		function restoreZoom() {
+			var saved = 'md';
+			try {
+				var stored = localStorage.getItem(STORAGE_KEY);
+				if (stored && SCALE_KEYS.indexOf(stored) !== -1) saved = stored;
+			} catch (err) {}
+			window.krdsApplyScreenZoom(saved);
+		}
+
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', restoreZoom);
+		} else {
+			restoreZoom();
+		}
+	})();
+
+	$(function() {
+		$("#dkleft .depth1").click(function(){
+			$(this).siblings().removeClass("sel");
+			$(".depth2").slideUp();
+			if(!$(this).removeClass("sel").next().is(":visible"))
+			{
+				$(this).addClass("sel");
+				$(this).next().slideDown();
+			}
+		});
+		dkitsnap.start("dkleft","Wrap");
+	});
+</script>
+
+
+<script>
+//컨텐츠 SSO 로그인
+function wjContentsSso(form)
+{
+		alert("로그인필요한 서비스 입니다. 로그인을 해주세요.");
+	return;
+		
+	$form = $("<form/>").attr({action:"../contentsSso.php?part=" + form,target:"_blank", id:"ssoForm", method:'POST'});
+	$(document.body).append($form);
+	$form.submit();
+}
+
+
+function wjUserMod(_url){
+	alert('로그인을 해주세요'); 
+	return false;
+}
+</script>
+<script src="./js/8409_Insight_WebAnalytics.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-21V5H63MSW"></script>
+<script src="./js/gtag-init.js"></script></head>
+<body>
+
+<script>
+try {
+	var _kz = localStorage.getItem('krds_screen_zoom');
+	var _km = { sm: 0.9, md: 1, lg: 1.1, xlg: 1.3, xxlg: 1.5 };
+	if (_kz && _km[_kz] && _kz !== 'md') document.body.style.zoom = _km[_kz];
+} catch (e) {}
+</script>
+
+<form method="get" name="contentsSso" action="../contentsSso.php" target="_blank">
+<input type="hidden" name="CSRFToken" value="fdc2fc83878292d3b20c47177825356f">
+<input type="hidden" name="_target" value="">
+</form>
+
+<!-- 팝업창 -->
+
+<!-- // 팝업창 -->
+
+<div id="skipBtnWrap" style="display:none;">
+	<a href="#design">본문 바로가기</a>
+	</div>
+
+
+
+<!--#Wrap-->
+<div id="Wrap">
+
+<!-- header -->
+<header id="krds-header">
+	<!-- 헤더 컨텐츠 영역  -->
+	<div class="header-in">
+		<!-- 헤더 상단 기타메뉴 -->
+		<div class="header-container">
+			<div class="inner">
+				<div class="header-utility">
+					<ul class="utility-list">
+						<li><a href="https://www.cheongju.go.kr/" class="krds-btn small text" target="_blank" title="새 창 열기">청주시청 <i class="svg-icon ico-go"></i></a></li>
+						<li><a href="https://lll.cheongju.go.kr/main" class="krds-btn small text" target="_blank" title="새 창 열기">평생학습관 <i class="svg-icon ico-go"></i></a></li>
+					</ul>
+					<ul class="utility-list">
+					<li>
+							<div class="krds-drop-wrap krds-resize" data-adjust="scale">
+								<button type="button" class="krds-btn small text drop-btn" aria-expanded="false">
+									화면크기 <i class="svg-icon ico-toggle"></i>
+								</button>
+								<div class="drop-menu" style="display: none;">
+									<div class="drop-in">
+										<ul class="drop-list">
+											<li><button type="button" class="item-link sm" data-adjust-scale="sm" aria-selected="false">작게<span class="sr-only"></span></button></li>
+											<li><button type="button" class="item-link md active" data-adjust-scale="md" aria-selected="true">보통<span class="sr-only">선택됨</span></button></li>
+											<li><button type="button" class="item-link lg" data-adjust-scale="lg" aria-selected="false">조금 크게<span class="sr-only"></span></button></li>
+											<li><button type="button" class="item-link xlg" data-adjust-scale="xlg" aria-selected="false">크게<span class="sr-only"></span></button></li>
+											<li><button type="button" class="item-link xxlg" data-adjust-scale="xxlg" aria-selected="false">가장 크게<span class="sr-only"></span></button></li>
+										</ul>
+										<div class="drop-bottom">
+											<button type="button" class="krds-btn medium text" data-adjust-scale="md">
+												<i class="svg-icon ico-reset"></i> 초기화
+											</button>
+										</div>
+									</div>
+								</div>
+							</div>
+						</li>
+						<li><a href="./index.php?g_page=etc&m_page=etc04" class="krds-btn small text">누리집 안내지도</a></li>
+						<li><a href="https://litt.ly/cheongju_library" target="_blank" title="새 창 열기" class="krds-btn small text">도서관 SNS <i class="svg-icon ico-go"></i></a></li>
+					</ul>
+				</div>
+				<div class="header-branding">
+					<h2 class="logo">
+						<a href="./" alt="청주시 시립도서관">
+							<span class="sr-only">청주시 시립도서관</span>
+						</a>
+					</h2>
+					<div class="header-actions">
+												<a href="./index.php?g_page=etc&amp;m_page=etc01" class="btn-navi login">로그인</a>
+						<a href="../dls_lu/" class="btn-navi join">회원가입</a>
+												<button type="button" class="btn-navi all" aria-controls="mobile-nav">전체메뉴</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- //헤더 상단 기타메뉴 -->
+
+		<!-- 메인메뉴 : 데스크탑 (DB 메뉴) -->
+<nav class="krds-main-menu">
+	<div class="inner">
+		<ul class="gnb-menu">
+						<li>
+								<button type="button" class="gnb-main-trigger" data-trigger="gnb">도서관이용안내</button>
+				<div class="gnb-toggle-wrap">
+					<div class="gnb-main-list">
+						<div class="gnb-sub-list single-list between">
+							<div class="gnb-sub-content">
+								<h2 class="sub-title"><span>도서관이용안내</span></h2>
+								<ul>
+																		<li><a href="./index.php?g_page=guide&amp;m_page=guide14">도서관 연혁</a></li>
+																		<li><a href="./index.php?g_page=guide&amp;m_page=org">도서관 현황</a></li>
+																		<li><a href="./index.php?g_page=guide&amp;m_page=guide01">회원가입안내(모바일 가족회원 신청)</a></li>
+																		<li><a href="./index.php?g_page=guide&amp;m_page=guide02">이용시간 및 휴관일</a></li>
+																		<li><a href="./index.php?g_page=guide&amp;m_page=guide03">대출 / 반납 / 예약 / 연장</a></li>
+																		<li><a href="./index.php?g_page=guide&amp;m_page=guide04">시설이용안내</a></li>
+																		<li><a href="./index.php?g_page=guide&amp;m_page=guide19">분실물 관리 센터</a></li>
+																		<li><a href="./index.php?g_page=guide&amp;m_page=guide05">자료실 좌석예약</a></li>
+																		<li><a href="./index.php?g_page=guide&amp;m_page=guide08">자료기증</a></li>
+																		<li><a href="./index.php?g_page=guide&amp;m_page=guide12">책이음서비스</a></li>
+																		<li><a href="./index.php?g_page=guide&amp;m_page=guide11">책바다서비스</a></li>
+																		<li><a href="./index.php?g_page=guide&amp;m_page=guide10">책나래서비스</a></li>
+																		<li><a href="./index.php?g_page=guide&amp;m_page=guide13">책배달 서비스</a></li>
+																		<li><a href="./index.php?g_page=guide&amp;m_page=guide16">찾아오시는길</a></li>
+																	</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+							</li>
+						<li>
+								<button type="button" class="gnb-main-trigger" data-trigger="gnb">자료검색·이용</button>
+				<div class="gnb-toggle-wrap">
+					<div class="gnb-main-list">
+						<div class="gnb-sub-list single-list between">
+							<div class="gnb-sub-content">
+								<h2 class="sub-title"><span>자료검색·이용</span></h2>
+								<ul>
+																		<li><a href="./index.php?g_page=search&amp;m_page=search01">통합검색</a></li>
+																		<li><a href="./index.php?g_page=search&amp;m_page=search15">DVD검색</a></li>
+																		<li><a href="./index.php?g_page=search&amp;m_page=search02">신착자료</a></li>
+																		<li><a href="./index.php?g_page=search&amp;m_page=search18">AI추천도서</a></li>
+																		<li><a href="./index.php?g_page=search&amp;m_page=search16">연속간행물</a></li>
+																		<li><a href="./index.php?g_page=search&amp;m_page=search03">대출베스트</a></li>
+																		<li><a href="./index.php?g_page=search&amp;m_page=search04">전자도서관</a></li>
+																		<li><a href="./index.php?g_page=search&amp;m_page=search19">원문자료 이용</a></li>
+																		<li><a href="./index.php?g_page=search&amp;m_page=search05">희망도서신청/내역조회</a></li>
+																		<li><a href="./index.php?g_page=search&amp;m_page=search06">상호대차서비스</a></li>
+																		<li><a href="./index.php?g_page=search&amp;m_page=search10">책값반환제신청</a></li>
+																		<li><a href="./index.php?g_page=search&m_page=search11&tn=1&siteCode=ST02">전집신청</a></li>
+																		<li><a href="./index.php?g_page=search&amp;m_page=search13">무인대출예약신청</a></li>
+																		<li><a href="./index.php?g_page=search&amp;m_page=search14">스마트도서관</a></li>
+																	</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+							</li>
+						<li class="active">
+								<button type="button" class="gnb-main-trigger" data-trigger="gnb">참여마당</button>
+				<div class="gnb-toggle-wrap">
+					<div class="gnb-main-list">
+						<div class="gnb-sub-list single-list between">
+							<div class="gnb-sub-content">
+								<h2 class="sub-title"><span>참여마당</span></h2>
+								<ul>
+																		<li><a href="./index.php?g_page=community&amp;m_page=community01">공지사항</a></li>
+																		<li><a href="./index.php?g_page=community&amp;m_page=community02">묻고답하기</a></li>
+																		<li><a href="./index.php?g_page=community&amp;m_page=community03">프로그램 안내 · 신청</a></li>
+																		<li><a href="./index.php?g_page=community&amp;m_page=community04">자주하는질문</a></li>
+																		<li><a href="./index.php?g_page=community&amp;m_page=community08">도서관견학프로그램</a></li>
+																		<li><a href="./index.php?g_page=community&amp;m_page=community05">자원봉사활동</a></li>
+																		<li><a href="./index.php?g_page=community&amp;m_page=community06">설문조사 참여</a></li>
+																		<li><a href="https://www.nl.go.kr/NL/contents/N30502000000.do" target='_blank' rel="noopener noreferrer"  title='새 창 열기' >사서에게물어보세요 <i class="svg-icon ico-go" aria-hidden="true"></i></a></li>
+																		<li><a href="https://library.cheongju.go.kr/lib2/booking/" target='_blank' rel="noopener noreferrer"  title='새 창 열기' >공유공간예약 <i class="svg-icon ico-go" aria-hidden="true"></i></a></li>
+																	</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+							</li>
+						<li>
+								<button type="button" class="gnb-main-trigger" data-trigger="gnb">독서공감</button>
+				<div class="gnb-toggle-wrap">
+					<div class="gnb-main-list">
+						<div class="gnb-sub-list single-list between">
+							<div class="gnb-sub-content">
+								<h2 class="sub-title"><span>독서공감</span></h2>
+								<ul>
+																		<li><a href="./index.php?g_page=symp&amp;m_page=symp01">사서추천도서</a></li>
+																		<li><a href="./index.php?g_page=symp&amp;m_page=symp02">지역자료및출판사</a></li>
+																		<li><a href="./index.php?g_page=symp&amp;m_page=symp03">기관인기도서</a></li>
+																		<li><a href="./index.php?g_page=symp&amp;m_page=symp04">도서관소식지</a></li>
+																		<li><a href="./index.php?g_page=symp&amp;m_page=symp05">인생서가</a></li>
+																	</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+							</li>
+						<li>
+								<button type="button" class="gnb-main-trigger" data-trigger="gnb">책으로 행복한 청주</button>
+				<div class="gnb-toggle-wrap">
+					<div class="gnb-main-list">
+						<div class="gnb-sub-list single-list between">
+							<div class="gnb-sub-content">
+								<h2 class="sub-title"><span>책으로 행복한 청주</span></h2>
+								<ul>
+																		<li><a href="./index.php?g_page=happycj&amp;m_page=happycj01">청주독서대전</a></li>
+																		<li><a href="./index.php?g_page=happycj&amp;m_page=happycj02">책읽는청주</a></li>
+																		<li><a href="./index.php?g_page=happycj&amp;m_page=happycj03">청주아이러북</a></li>
+																		<li><a href="./index.php?g_page=happycj&amp;m_page=happycj06">매일독서</a></li>
+																		<li><a href="./index.php?g_page=happycj&amp;m_page=happycj05">독서동아리</a></li>
+																		<li><a href="./index.php?g_page=happycj&amp;m_page=happycj07">어린이도서단</a></li>
+																		<li><a href="./index.php?g_page=happycj&amp;m_page=happycj09">지역서점활성화사업</a></li>
+																	</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+							</li>
+						<li>
+								<button type="button" class="gnb-main-trigger" data-trigger="gnb">작은도서관</button>
+				<div class="gnb-toggle-wrap">
+					<div class="gnb-main-list">
+						<div class="gnb-sub-list single-list between">
+							<div class="gnb-sub-content">
+								<h2 class="sub-title"><span>작은도서관</span></h2>
+								<ul>
+																		<li><a href="./index.php?g_page=slib&amp;m_page=slib01">작은도서관 현황</a></li>
+																		<li><a href="./index.php?g_page=slib&amp;m_page=slib02">설립 및 등록 안내</a></li>
+																		<li><a href="./index.php?g_page=slib&amp;m_page=slib03">지원안내</a></li>
+																		<li><a href="./index.php?g_page=slib&amp;m_page=slib04">공지사항</a></li>
+																		<li><a href="./index.php?g_page=slib&amp;m_page=slib05">자료실</a></li>
+																		<li><a href="./index.php?g_page=slib&amp;m_page=slib06">작은도서관이야기</a></li>
+																		<li><a href="./index.php?g_page=slib&amp;m_page=slib07">작은도서관 순회문고 신청</a></li>
+																	</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+							</li>
+						<li>
+								<button type="button" class="gnb-main-trigger" data-trigger="gnb">나의도서관</button>
+				<div class="gnb-toggle-wrap">
+					<div class="gnb-main-list">
+						<div class="gnb-sub-list single-list between">
+							<div class="gnb-sub-content">
+								<h2 class="sub-title"><span>나의도서관</span></h2>
+								<ul>
+																		<li><a href="#" class="open-modal" data-target="modal_login_check" role="button">쓴글 · 신청내역</a></li>
+																		<li><a href="#" class="open-modal" data-target="modal_login_check" role="button">내서재</a></li>
+																		<li><a href="#" class="open-modal" data-target="modal_login_check" role="button">AI맞춤도서</a></li>
+																		<li><a href="#" class="open-modal" data-target="modal_login_check" role="button">개인정보수정</a></li>
+																		<li><a href="#" class="open-modal" data-target="modal_login_check" role="button">회원탈퇴</a></li>
+																	</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+							</li>
+					</ul>
+	</div>
+</nav>
+<!-- //메인메뉴 : 데스크탑 -->
+	</div>
+	<!-- //헤더 컨텐츠 영역  -->
+
+	<!-- 메인메뉴 : 모바일 (DB 메뉴) -->
+<div id="mobile-nav" class="krds-main-menu-mobile">
+	<div class="gnb-wrap">
+		<div class="gnb-header">
+			<div class="gnb-utils">
+				<ul class="utility-list">
+					<li><a href="./index.php?g_page=etc&m_page=etc04" class="krds-btn xsmall text">누리집안내지도</a></li>
+				</ul>
+			</div>
+			<div class="gnb-login">
+								<a href="./index.php?g_page=etc&amp;m_page=etc01" class="krds-btn medium text"><i class="svg-icon ico-log" aria-hidden="true"></i> 로그인</a>
+				<a href="../dls_lu/" class="krds-btn medium text">회원가입</a>
+							</div>
+						<div class="gnb-service-menu">
+				<a href="#" class="gnb-sub-trigger open-modal link" data-target="modal_login_check" role="button">나의도서관</a>
+				<a href="#" class="gnb-sub-trigger open-modal link" data-target="modal_login_check" role="button">내서재</a>
+				<a href="#" class="gnb-sub-trigger open-modal link" data-target="modal_login_check" role="button">정보수정</a>
+			</div>
+					</div>
+		<div class="gnb-body">
+			<div class="gnb-menu">
+				<div class="menu-wrap">
+					<ul>
+												<li><a href="#mGnb-anchor1" class="gnb-main-trigger">도서관이용안내</a></li>
+						        						<li><a href="#mGnb-anchor2" class="gnb-main-trigger">자료검색·이용</a></li>
+						        						<li><a href="#mGnb-anchor3" class="gnb-main-trigger active" aria-selected="true">참여마당</a></li>
+						        						<li><a href="#mGnb-anchor4" class="gnb-main-trigger">독서공감</a></li>
+						        						<li><a href="#mGnb-anchor5" class="gnb-main-trigger">책으로 행복한 청주</a></li>
+						        						<li><a href="#mGnb-anchor6" class="gnb-main-trigger">작은도서관</a></li>
+						        						<li><a href="#mGnb-anchor7" class="gnb-main-trigger">나의도서관</a></li>
+						        					</ul>
+				</div>
+				<div class="submenu-wrap">
+										<div class="gnb-sub-list" id="mGnb-anchor1">
+						<h2 class="sub-title">도서관이용안내</h2>
+						<ul>
+														<li>
+																<a href="#" class="gnb-sub-trigger has-depth3" role="button" aria-expanded="false">도서관 연혁</a>
+								<div class="depth3-wrap">
+									<ul>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide14" class="depth3-trigger">2010년 이후</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide14_02" class="depth3-trigger">2000년대</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide14_03" class="depth3-trigger">수상</a>
+																					</li>
+																			</ul>
+								</div>
+															</li>
+														<li>
+																<a href="#" class="gnb-sub-trigger has-depth3" role="button" aria-expanded="false">도서관 현황</a>
+								<div class="depth3-wrap">
+									<ul>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=org" class="depth3-trigger">조직 및 업무</a>
+																					</li>
+																				<li>
+																						<a href="#" class="depth3-trigger has-depth4" role="button">시설현황</a>
+											<div class="depth4-wrap">
+												<div class="depth4-head">
+													<button type="button" class="krds-btn icon trigger-prev">
+														<span class="sr-only">이전화면</span>
+														<i class="svg-icon ico-angle left" aria-hidden="true"></i>
+													</button>
+													<button type="button" class="krds-btn icon trigger-close">
+														<span class="sr-only">전체메뉴 닫기</span>
+														<i class="svg-icon ico-popup-close" aria-hidden="true"></i>
+													</button>
+												</div>
+												<ul class="depth4-body">
+													<h4 class="sub-title">시설현황</h4>
+													<ul class="depth4-ul">
+																												<li><a href="./index.php?g_page=guide&amp;m_page=guide15_02">청주시립</a></li>
+																												<li><a href="./index.php?g_page=guide&amp;m_page=guide15_02_02">오창호수</a></li>
+																												<li><a href="./index.php?g_page=guide&amp;m_page=guide15_02_03">상당</a></li>
+																												<li><a href="./index.php?g_page=guide&amp;m_page=guide15_02_04">청원</a></li>
+																												<li><a href="./index.php?g_page=guide&amp;m_page=guide15_02_05">오창</a></li>
+																												<li><a href="./index.php?g_page=guide&amp;m_page=guide15_02_06">금빛</a></li>
+																												<li><a href="./index.php?g_page=guide&amp;m_page=guide15_02_07">내수</a></li>
+																												<li><a href="./index.php?g_page=guide&amp;m_page=guide15_02_08">오송</a></li>
+																												<li><a href="./index.php?g_page=guide&amp;m_page=guide15_02_09">서원</a></li>
+																												<li><a href="./index.php?g_page=guide&amp;m_page=guide15_02_10">흥덕</a></li>
+																												<li><a href="./index.php?g_page=guide&amp;m_page=guide15_02_11">신율봉어린이</a></li>
+																												<li><a href="./index.php?g_page=guide&amp;m_page=guide15_02_12">강내</a></li>
+																												<li><a href="./index.php?g_page=guide&amp;m_page=guide15_02_13">옥산</a></li>
+																												<li><a href="./index.php?g_page=guide&amp;m_page=guide15_02_14">가로수</a></li>
+																												<li><a href="./index.php?g_page=guide&amp;m_page=guide15_02_15">기적</a></li>
+																											</ul>
+												</ul>
+											</div>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide15_03" class="depth3-trigger">자료현황</a>
+																					</li>
+																			</ul>
+								</div>
+															</li>
+														<li>
+																<a href="./index.php?g_page=guide&amp;m_page=guide01" class="gnb-sub-trigger">회원가입안내(모바일 가족회원 신청)</a>
+															</li>
+														<li>
+																<a href="#" class="gnb-sub-trigger has-depth3" role="button" aria-expanded="false">이용시간 및 휴관일</a>
+								<div class="depth3-wrap">
+									<ul>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide02" class="depth3-trigger">청주시립</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide02_02" class="depth3-trigger">오창호수</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide02_03" class="depth3-trigger">상당</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide02_04" class="depth3-trigger">청원</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide02_05" class="depth3-trigger">오창</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide02_06" class="depth3-trigger">금빛</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide02_15" class="depth3-trigger">내수</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide02_07" class="depth3-trigger">오송</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide02_08" class="depth3-trigger">서원</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide02_09" class="depth3-trigger">흥덕</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide02_10" class="depth3-trigger">신율봉어린이</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide02_11" class="depth3-trigger">강내</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide02_12" class="depth3-trigger">옥산</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide02_13" class="depth3-trigger">가로수</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide02_14" class="depth3-trigger">기적</a>
+																					</li>
+																			</ul>
+								</div>
+															</li>
+														<li>
+																<a href="./index.php?g_page=guide&amp;m_page=guide03" class="gnb-sub-trigger">대출 / 반납 / 예약 / 연장</a>
+															</li>
+														<li>
+																<a href="#" class="gnb-sub-trigger has-depth3" role="button" aria-expanded="false">시설이용안내</a>
+								<div class="depth3-wrap">
+									<ul>
+																				<li>
+																						<a href="#" class="depth3-trigger has-depth4" role="button">부속시설 대관</a>
+											<div class="depth4-wrap">
+												<div class="depth4-head">
+													<button type="button" class="krds-btn icon trigger-prev">
+														<span class="sr-only">이전화면</span>
+														<i class="svg-icon ico-angle left" aria-hidden="true"></i>
+													</button>
+													<button type="button" class="krds-btn icon trigger-close">
+														<span class="sr-only">전체메뉴 닫기</span>
+														<i class="svg-icon ico-popup-close" aria-hidden="true"></i>
+													</button>
+												</div>
+												<ul class="depth4-body">
+													<h4 class="sub-title">부속시설 대관</h4>
+													<ul class="depth4-ul">
+																												<li><a href="./index.php?g_page=guide&amp;m_page=guide04">청주시립</a></li>
+																												<li><a href="./index.php?g_page=guide&amp;m_page=guide04_01_02">오창호수</a></li>
+																												<li><a href="./index.php?g_page=guide&amp;m_page=guide04_01_03">상당</a></li>
+																												<li><a href="./index.php?g_page=guide&amp;m_page=guide04_01_06">금빛</a></li>
+																												<li><a href="./index.php?g_page=guide&amp;m_page=guide04_01_08">서원</a></li>
+																											</ul>
+												</ul>
+											</div>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide04_02" class="depth3-trigger">복사 및 출력 서비스</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide04_03" class="depth3-trigger">VOD 서비스</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide04_04" class="depth3-trigger">태블릿 대여 서비스</a>
+																					</li>
+																			</ul>
+								</div>
+															</li>
+														<li>
+																<a href="./index.php?g_page=guide&amp;m_page=guide19" class="gnb-sub-trigger">분실물 관리 센터</a>
+															</li>
+														<li>
+																<a href="#" class="gnb-sub-trigger has-depth3" role="button" aria-expanded="false">자료실 좌석예약</a>
+								<div class="depth3-wrap">
+									<ul>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide05" class="depth3-trigger">청주시립</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide05_02" class="depth3-trigger">오창호수</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide05_03" class="depth3-trigger">상당</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide05_04" class="depth3-trigger">청원</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide05_05" class="depth3-trigger">오창</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide05_06" class="depth3-trigger">금빛</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide05_15" class="depth3-trigger">내수</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide05_07" class="depth3-trigger">오송</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide05_08" class="depth3-trigger">서원</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide05_09" class="depth3-trigger">흥덕</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide05_11" class="depth3-trigger">강내</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide05_12" class="depth3-trigger">옥산</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=guide&amp;m_page=guide05_13" class="depth3-trigger">가로수</a>
+																					</li>
+																			</ul>
+								</div>
+															</li>
+														<li>
+																<a href="./index.php?g_page=guide&amp;m_page=guide08" class="gnb-sub-trigger">자료기증</a>
+															</li>
+														<li>
+																<a href="./index.php?g_page=guide&amp;m_page=guide12" class="gnb-sub-trigger">책이음서비스</a>
+															</li>
+														<li>
+																<a href="./index.php?g_page=guide&amp;m_page=guide11" class="gnb-sub-trigger">책바다서비스</a>
+															</li>
+														<li>
+																<a href="./index.php?g_page=guide&amp;m_page=guide10" class="gnb-sub-trigger">책나래서비스</a>
+															</li>
+														<li>
+																<a href="./index.php?g_page=guide&amp;m_page=guide13" class="gnb-sub-trigger">책배달 서비스</a>
+															</li>
+														<li>
+																<a href="./index.php?g_page=guide&amp;m_page=guide16" class="gnb-sub-trigger">찾아오시는길</a>
+															</li>
+													</ul>
+					</div>
+										<div class="gnb-sub-list" id="mGnb-anchor2">
+						<h2 class="sub-title">자료검색·이용</h2>
+						<ul>
+														<li>
+																<a href="./index.php?g_page=search&amp;m_page=search01" class="gnb-sub-trigger">통합검색</a>
+															</li>
+														<li>
+																<a href="./index.php?g_page=search&amp;m_page=search15" class="gnb-sub-trigger">DVD검색</a>
+															</li>
+														<li>
+																<a href="./index.php?g_page=search&amp;m_page=search02" class="gnb-sub-trigger">신착자료</a>
+															</li>
+														<li>
+																<a href="./index.php?g_page=search&amp;m_page=search18" class="gnb-sub-trigger">AI추천도서</a>
+															</li>
+														<li>
+																<a href="#" class="gnb-sub-trigger has-depth3" role="button" aria-expanded="false">연속간행물</a>
+								<div class="depth3-wrap">
+									<ul>
+																				<li>
+																						<a href="./index.php?g_page=search&amp;m_page=search16" class="depth3-trigger">청주시립</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=search&amp;m_page=search16_02" class="depth3-trigger">오창호수</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=search&amp;m_page=search16_03" class="depth3-trigger">상당</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=search&amp;m_page=search16_04" class="depth3-trigger">청원</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=search&amp;m_page=search16_05" class="depth3-trigger">오창</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=search&amp;m_page=search16_06" class="depth3-trigger">금빛</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=search&amp;m_page=search16_15" class="depth3-trigger">내수</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=search&amp;m_page=search16_07" class="depth3-trigger">오송</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=search&amp;m_page=search16_08" class="depth3-trigger">서원</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=search&amp;m_page=search16_09" class="depth3-trigger">흥덕</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=search&amp;m_page=search16_10" class="depth3-trigger">신율봉어린이</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=search&amp;m_page=search16_11" class="depth3-trigger">강내</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=search&amp;m_page=search16_12" class="depth3-trigger">옥산</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=search&amp;m_page=search16_13" class="depth3-trigger">가로수</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=search&amp;m_page=search16_14" class="depth3-trigger">기적</a>
+																					</li>
+																			</ul>
+								</div>
+															</li>
+														<li>
+																<a href="./index.php?g_page=search&amp;m_page=search03" class="gnb-sub-trigger">대출베스트</a>
+															</li>
+														<li>
+																<a href="./index.php?g_page=search&amp;m_page=search04" class="gnb-sub-trigger">전자도서관</a>
+															</li>
+														<li>
+																<a href="./index.php?g_page=search&amp;m_page=search19" class="gnb-sub-trigger">원문자료 이용</a>
+															</li>
+														<li>
+																<a href="#" class="gnb-sub-trigger has-depth3" role="button" aria-expanded="false">희망도서신청/내역조회</a>
+								<div class="depth3-wrap">
+									<ul>
+																				<li>
+																						<a href="./index.php?g_page=search&amp;m_page=search05" class="depth3-trigger">희망도서신청안내</a>
+																					</li>
+																				<li>
+																						<a href="#" class="depth3-trigger open-modal" data-target="modal_login_check" role="button">희망도서신청</a>
+																					</li>
+																				<li>
+																						<a href="#" class="depth3-trigger open-modal" data-target="modal_login_check" role="button">희망도서신청내역</a>
+																					</li>
+																			</ul>
+								</div>
+															</li>
+														<li>
+																<a href="./index.php?g_page=search&amp;m_page=search06" class="gnb-sub-trigger">상호대차서비스</a>
+															</li>
+														<li>
+																<a href="./index.php?g_page=search&amp;m_page=search10" class="gnb-sub-trigger">책값반환제신청</a>
+															</li>
+														<li>
+																<a href="#" class="gnb-sub-trigger has-depth3" role="button" aria-expanded="false">전집신청</a>
+								<div class="depth3-wrap">
+									<ul>
+																				<li>
+																						<a href="?g_page=search&m_page=search11&tn=1&siteCode=ST02" class="depth3-trigger">청주시립</a>
+																					</li>
+																				<li>
+																						<a href="?g_page=search&m_page=search11_02&tn=1&siteCode=ST03" class="depth3-trigger">오창호수</a>
+																					</li>
+																				<li>
+																						<a href="?g_page=search&m_page=search11_03&tn=1&siteCode=ST04" class="depth3-trigger">상당</a>
+																					</li>
+																				<li>
+																						<a href="?g_page=search&m_page=search11_04&tn=1&siteCode=ST05" class="depth3-trigger">청원</a>
+																					</li>
+																				<li>
+																						<a href="?g_page=search&m_page=search11_05&tn=1&siteCode=ST06" class="depth3-trigger">오창</a>
+																					</li>
+																				<li>
+																						<a href="?g_page=search&m_page=search11_06&tn=1&siteCode=ST07" class="depth3-trigger">금빛</a>
+																					</li>
+																				<li>
+																						<a href="?g_page=search&m_page=search11_15&tn=1&siteCode=ST15" class="depth3-trigger">내수</a>
+																					</li>
+																				<li>
+																						<a href="?g_page=search&m_page=search11_07&tn=1&siteCode=ST08" class="depth3-trigger">오송</a>
+																					</li>
+																				<li>
+																						<a href="?g_page=search&m_page=search11_08&tn=1&siteCode=ST09" class="depth3-trigger">서원</a>
+																					</li>
+																				<li>
+																						<a href="?g_page=search&m_page=search11_09&tn=1&siteCode=ST10" class="depth3-trigger">흥덕</a>
+																					</li>
+																				<li>
+																						<a href="?g_page=search&m_page=search11_10&tn=1&siteCode=ST11" class="depth3-trigger">신율봉어린이</a>
+																					</li>
+																				<li>
+																						<a href="?g_page=search&m_page=search11_11&tn=1&siteCode=ST12" class="depth3-trigger">강내</a>
+																					</li>
+																				<li>
+																						<a href="?g_page=search&m_page=search11_12&tn=1&siteCode=ST13" class="depth3-trigger">옥산</a>
+																					</li>
+																				<li>
+																						<a href="?g_page=search&m_page=search11_13&tn=1&siteCode=ST01" class="depth3-trigger">가로수</a>
+																					</li>
+																			</ul>
+								</div>
+															</li>
+														<li>
+																<a href="./index.php?g_page=search&amp;m_page=search13" class="gnb-sub-trigger">무인대출예약신청</a>
+															</li>
+														<li>
+																<a href="./index.php?g_page=search&amp;m_page=search14" class="gnb-sub-trigger">스마트도서관</a>
+															</li>
+													</ul>
+					</div>
+										<div class="gnb-sub-list" id="mGnb-anchor3">
+						<h2 class="sub-title">참여마당</h2>
+						<ul>
+														<li>
+																<a href="./index.php?g_page=community&amp;m_page=community01" class="gnb-sub-trigger">공지사항</a>
+															</li>
+														<li>
+																<a href="./index.php?g_page=community&amp;m_page=community02" class="gnb-sub-trigger">묻고답하기</a>
+															</li>
+														<li>
+																<a href="#" class="gnb-sub-trigger has-depth3 active selected" role="button" aria-expanded="true">프로그램 안내 · 신청</a>
+								<div class="depth3-wrap is-open">
+									<ul>
+																				<li>
+																						<a href="./index.php?g_page=community&amp;m_page=community03" class="depth3-trigger selected">프로그램 신청</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=community&amp;m_page=community03_02" class="depth3-trigger">VR체험존</a>
+																					</li>
+																				<li>
+																						<a href="#" class="depth3-trigger has-depth4" role="button">체험형 동화구연(VR)</a>
+											<div class="depth4-wrap">
+												<div class="depth4-head">
+													<button type="button" class="krds-btn icon trigger-prev">
+														<span class="sr-only">이전화면</span>
+														<i class="svg-icon ico-angle left" aria-hidden="true"></i>
+													</button>
+													<button type="button" class="krds-btn icon trigger-close">
+														<span class="sr-only">전체메뉴 닫기</span>
+														<i class="svg-icon ico-popup-close" aria-hidden="true"></i>
+													</button>
+												</div>
+												<ul class="depth4-body">
+													<h4 class="sub-title">체험형 동화구연(VR)</h4>
+													<ul class="depth4-ul">
+																												<li><a href="./index.php?g_page=community&amp;m_page=community03_03">오송</a></li>
+																												<li><a href="./index.php?g_page=community&amp;m_page=community03_03_02">기적</a></li>
+																											</ul>
+												</ul>
+											</div>
+																					</li>
+																			</ul>
+								</div>
+															</li>
+														<li>
+																<a href="./index.php?g_page=community&amp;m_page=community04" class="gnb-sub-trigger">자주하는질문</a>
+															</li>
+														<li>
+																<a href="./index.php?g_page=community&amp;m_page=community08" class="gnb-sub-trigger">도서관견학프로그램</a>
+															</li>
+														<li>
+																<a href="#" class="gnb-sub-trigger has-depth3" role="button" aria-expanded="false">자원봉사활동</a>
+								<div class="depth3-wrap">
+									<ul>
+																				<li>
+																						<a href="./index.php?g_page=community&amp;m_page=community05" class="depth3-trigger">청주시립</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=community&amp;m_page=community05_02" class="depth3-trigger">오창호수</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=community&amp;m_page=community05_03" class="depth3-trigger">상당</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=community&amp;m_page=community05_04" class="depth3-trigger">청원</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=community&amp;m_page=community05_05" class="depth3-trigger">오창</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=community&amp;m_page=community05_06" class="depth3-trigger">금빛</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=community&amp;m_page=community05_15" class="depth3-trigger">내수</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=community&amp;m_page=community05_07" class="depth3-trigger">오송</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=community&amp;m_page=community05_08" class="depth3-trigger">서원</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=community&amp;m_page=community05_09" class="depth3-trigger">흥덕</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=community&amp;m_page=community05_10" class="depth3-trigger">신율봉어린이</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=community&amp;m_page=community05_11" class="depth3-trigger">강내</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=community&amp;m_page=community05_12" class="depth3-trigger">옥산</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=community&amp;m_page=community05_13" class="depth3-trigger">가로수</a>
+																					</li>
+																			</ul>
+								</div>
+															</li>
+														<li>
+																<a href="./index.php?g_page=community&amp;m_page=community06" class="gnb-sub-trigger">설문조사 참여</a>
+															</li>
+														<li>
+																<a href="https://www.nl.go.kr/NL/contents/N30502000000.do" target='_blank' rel="noopener noreferrer"  title='새 창 열기'  class="gnb-sub-trigger">사서에게물어보세요 <i class="svg-icon ico-go" aria-hidden="true"></i></a>
+															</li>
+														<li>
+																<a href="https://library.cheongju.go.kr/lib2/booking/" target='_blank' rel="noopener noreferrer"  title='새 창 열기'  class="gnb-sub-trigger">공유공간예약 <i class="svg-icon ico-go" aria-hidden="true"></i></a>
+															</li>
+													</ul>
+					</div>
+										<div class="gnb-sub-list" id="mGnb-anchor4">
+						<h2 class="sub-title">독서공감</h2>
+						<ul>
+														<li>
+																<a href="#" class="gnb-sub-trigger has-depth3" role="button" aria-expanded="false">사서추천도서</a>
+								<div class="depth3-wrap">
+									<ul>
+																				<li>
+																						<a href="./index.php?g_page=symp&amp;m_page=symp01" class="depth3-trigger">추천도서</a>
+																					</li>
+																			</ul>
+								</div>
+															</li>
+														<li>
+																<a href="./index.php?g_page=symp&amp;m_page=symp02" class="gnb-sub-trigger">지역자료및출판사</a>
+															</li>
+														<li>
+																<a href="./index.php?g_page=symp&amp;m_page=symp03" class="gnb-sub-trigger">기관인기도서</a>
+															</li>
+														<li>
+																<a href="./index.php?g_page=symp&amp;m_page=symp04" class="gnb-sub-trigger">도서관소식지</a>
+															</li>
+														<li>
+																<a href="./index.php?g_page=symp&amp;m_page=symp05" class="gnb-sub-trigger">인생서가</a>
+															</li>
+													</ul>
+					</div>
+										<div class="gnb-sub-list" id="mGnb-anchor5">
+						<h2 class="sub-title">책으로 행복한 청주</h2>
+						<ul>
+														<li>
+																<a href="./index.php?g_page=happycj&amp;m_page=happycj01" class="gnb-sub-trigger">청주독서대전</a>
+															</li>
+														<li>
+																<a href="#" class="gnb-sub-trigger has-depth3" role="button" aria-expanded="false">책읽는청주</a>
+								<div class="depth3-wrap">
+									<ul>
+																				<li>
+																						<a href="#" class="depth3-trigger has-depth4" role="button">사업안내</a>
+											<div class="depth4-wrap">
+												<div class="depth4-head">
+													<button type="button" class="krds-btn icon trigger-prev">
+														<span class="sr-only">이전화면</span>
+														<i class="svg-icon ico-angle left" aria-hidden="true"></i>
+													</button>
+													<button type="button" class="krds-btn icon trigger-close">
+														<span class="sr-only">전체메뉴 닫기</span>
+														<i class="svg-icon ico-popup-close" aria-hidden="true"></i>
+													</button>
+												</div>
+												<ul class="depth4-body">
+													<h4 class="sub-title">사업안내</h4>
+													<ul class="depth4-ul">
+																												<li><a href="./index.php?g_page=happycj&amp;m_page=happycj02">사업안내</a></li>
+																												<li><a href="./index.php?g_page=happycj&amp;m_page=happycj02_01_03">대표도서신청절차</a></li>
+																											</ul>
+												</ul>
+											</div>
+																					</li>
+																				<li>
+																						<a href="#" class="depth3-trigger has-depth4" role="button">대표도서</a>
+											<div class="depth4-wrap">
+												<div class="depth4-head">
+													<button type="button" class="krds-btn icon trigger-prev">
+														<span class="sr-only">이전화면</span>
+														<i class="svg-icon ico-angle left" aria-hidden="true"></i>
+													</button>
+													<button type="button" class="krds-btn icon trigger-close">
+														<span class="sr-only">전체메뉴 닫기</span>
+														<i class="svg-icon ico-popup-close" aria-hidden="true"></i>
+													</button>
+												</div>
+												<ul class="depth4-body">
+													<h4 class="sub-title">대표도서</h4>
+													<ul class="depth4-ul">
+																												<li><a href="./index.php?g_page=happycj&amp;m_page=happycj02_02">대표도서소개</a></li>
+																												<li><a href="./index.php?g_page=happycj&amp;m_page=happycj02_02_02">작가소개</a></li>
+																											</ul>
+												</ul>
+											</div>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=happycj&amp;m_page=happycj02_07" class="depth3-trigger">시민선호도조사</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=happycj&amp;m_page=happycj02_03" class="depth3-trigger">행사일정</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=happycj&amp;m_page=happycj02_05" class="depth3-trigger">공지사항&amp;행사안내</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=happycj&amp;m_page=happycj02_06" class="depth3-trigger">한줄감상평</a>
+																					</li>
+																			</ul>
+								</div>
+															</li>
+														<li>
+																<a href="#" class="gnb-sub-trigger has-depth3" role="button" aria-expanded="false">청주아이러북</a>
+								<div class="depth3-wrap">
+									<ul>
+																				<li>
+																						<a href="./index.php?g_page=happycj&amp;m_page=happycj03" class="depth3-trigger">청주 아이러북이란?</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=happycj&amp;m_page=happycj03_02" class="depth3-trigger">책꾸러미 배부안내</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=happycj&amp;m_page=happycj03_03" class="depth3-trigger">프로그램 안내</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=happycj&amp;m_page=happycj03_06" class="depth3-trigger">선정도서</a>
+																					</li>
+																			</ul>
+								</div>
+															</li>
+														<li>
+																<a href="#" class="gnb-sub-trigger has-depth3" role="button" aria-expanded="false">매일독서</a>
+								<div class="depth3-wrap">
+									<ul>
+																				<li>
+																						<a href="./index.php?g_page=happycj&amp;m_page=happycj06" class="depth3-trigger">사업 안내</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=happycj&amp;m_page=happycj06_02" class="depth3-trigger">독서기록장</a>
+																					</li>
+																			</ul>
+								</div>
+															</li>
+														<li>
+																<a href="#" class="gnb-sub-trigger has-depth3" role="button" aria-expanded="false">독서동아리</a>
+								<div class="depth3-wrap">
+									<ul>
+																				<li>
+																						<a href="./index.php?g_page=happycj&amp;m_page=happycj05" class="depth3-trigger">독서동아리</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=happycj&amp;m_page=happycj05_02" class="depth3-trigger">토론마당</a>
+																					</li>
+																			</ul>
+								</div>
+															</li>
+														<li>
+																<a href="./index.php?g_page=happycj&amp;m_page=happycj07" class="gnb-sub-trigger">어린이도서단</a>
+															</li>
+														<li>
+																<a href="#" class="gnb-sub-trigger has-depth3" role="button" aria-expanded="false">지역서점활성화사업</a>
+								<div class="depth3-wrap">
+									<ul>
+																				<li>
+																						<a href="./index.php?g_page=happycj&amp;m_page=happycj09" class="depth3-trigger">지역서점 지원사업</a>
+																					</li>
+																				<li>
+																						<a href="./index.php?g_page=happycj&amp;m_page=happycj09_02" class="depth3-trigger">지역서점 현황</a>
+																					</li>
+																			</ul>
+								</div>
+															</li>
+													</ul>
+					</div>
+										<div class="gnb-sub-list" id="mGnb-anchor6">
+						<h2 class="sub-title">작은도서관</h2>
+						<ul>
+														<li>
+																<a href="./index.php?g_page=slib&amp;m_page=slib01" class="gnb-sub-trigger">작은도서관 현황</a>
+															</li>
+														<li>
+																<a href="./index.php?g_page=slib&amp;m_page=slib02" class="gnb-sub-trigger">설립 및 등록 안내</a>
+															</li>
+														<li>
+																<a href="./index.php?g_page=slib&amp;m_page=slib03" class="gnb-sub-trigger">지원안내</a>
+															</li>
+														<li>
+																<a href="./index.php?g_page=slib&amp;m_page=slib04" class="gnb-sub-trigger">공지사항</a>
+															</li>
+														<li>
+																<a href="./index.php?g_page=slib&amp;m_page=slib05" class="gnb-sub-trigger">자료실</a>
+															</li>
+														<li>
+																<a href="./index.php?g_page=slib&amp;m_page=slib06" class="gnb-sub-trigger">작은도서관이야기</a>
+															</li>
+														<li>
+																<a href="./index.php?g_page=slib&amp;m_page=slib07" class="gnb-sub-trigger">작은도서관 순회문고 신청</a>
+															</li>
+													</ul>
+					</div>
+										<div class="gnb-sub-list" id="mGnb-anchor7">
+						<h2 class="sub-title">나의도서관</h2>
+						<ul>
+														<li>
+																<a href="#" class="gnb-sub-trigger has-depth3" role="button" aria-expanded="false">쓴글 · 신청내역</a>
+								<div class="depth3-wrap">
+									<ul>
+																				<li>
+																						<a href="#" class="depth3-trigger open-modal" data-target="modal_login_check" role="button">내가쓴글</a>
+																					</li>
+																				<li>
+																						<a href="../front/index.php?g_page=mylib&m_page=mylib01_02&tn=1&appPart=lecture" class="depth3-trigger">프로그램 신청내역</a>
+																					</li>
+																				<li>
+																						<a href="#" class="depth3-trigger open-modal" data-target="modal_login_check" role="button">견학  신청내역</a>
+																					</li>
+																				<li>
+																						<a href="../front/index.php?g_page=mylib&m_page=mylib01_04&tn=1&appPart=vr" class="depth3-trigger">VR신청내역</a>
+																					</li>
+																				<li>
+																						<a href="#" class="depth3-trigger open-modal" data-target="modal_login_check" role="button">오송 체험형동화구연(VR)</a>
+																					</li>
+																				<li>
+																						<a href="../front/index.php?g_page=mylib&m_page=mylib01_07&tn=1&appPart=vrStoryM" class="depth3-trigger">기적 체험형동화구연(VR)</a>
+																					</li>
+																				<li>
+																						<a href="../front/index.php?g_page=mylib&m_page=mylib01_05&tn=1&appPart=setbook&type=history" class="depth3-trigger">전집신청 내역</a>
+																					</li>
+																			</ul>
+								</div>
+															</li>
+														<li>
+																<a href="#" class="gnb-sub-trigger open-modal" data-target="modal_login_check" role="button">내서재</a>
+															</li>
+														<li>
+																<a href="#" class="gnb-sub-trigger open-modal" data-target="modal_login_check" role="button">AI맞춤도서</a>
+															</li>
+														<li>
+																<a href="#" class="gnb-sub-trigger open-modal" data-target="modal_login_check" role="button">개인정보수정</a>
+															</li>
+														<li>
+																<a href="#" class="gnb-sub-trigger open-modal" data-target="modal_login_check" role="button">회원탈퇴</a>
+															</li>
+													</ul>
+					</div>
+									</div>
+			</div>
+		</div>
+		<button type="button" class="krds-btn medium icon" id="close-nav">
+			<span class="sr-only">전체메뉴 닫기</span>
+			<i class="svg-icon ico-popup-close" aria-hidden="true"></i>
+		</button>
+	</div>
+</div>
+<!-- //메인메뉴 : 모바일 -->
+
+
+</header>
+<!-- //header -->
+<div id="allbg"></div>
+<div id="contain" class="">
+
+	<div class="contain">
+		<div id="aside">
+			<div class="community"><h2><span>참여마당</span></h2>
+	<ul class="left_menu">
+		<li class="side2m1  acco-li">
+				<div class=""><a href="./index.php?g_page=community&amp;m_page=community01"  >공지사항</a></div>
+
+				</li>
+			<li class="side2m2  acco-li">
+				<div class=""><a href="./index.php?g_page=community&amp;m_page=community02"  >묻고답하기</a></div>
+
+				</li>
+			<li class="side2m3 sel acco-li">
+				<div class="acco-btn"><a href="./index.php?g_page=community&amp;m_page=community03"  >프로그램 안내 · 신청</a></div>
+
+					<ul class="side3m acco-body sel">
+							<li class="side4m1">
+				<a href="./index.php?g_page=community&amp;m_page=community03"  class="sel">프로그램 신청</a>
+				</li>
+								<li class="side4m2">
+				<a href="./index.php?g_page=community&amp;m_page=community03_02"  >VR체험존</a>
+				</li>
+								<li class="side4m3">
+				<a href="./index.php?g_page=community&amp;m_page=community03_03"  >체험형 동화구연(VR)</a>
+				</li>
+				
+			</ul>
+				</li>
+			<li class="side2m4  acco-li">
+				<div class=""><a href="./index.php?g_page=community&amp;m_page=community04"  >자주하는질문</a></div>
+
+				</li>
+			<li class="side2m5  acco-li">
+				<div class=""><a href="./index.php?g_page=community&amp;m_page=community08"  >도서관견학프로그램</a></div>
+
+				</li>
+			<li class="side2m6  acco-li">
+				<div class=""><a href="./index.php?g_page=community&amp;m_page=community05"  >자원봉사활동</a></div>
+
+		</li>		<li class="side2m7  acco-li">
+				<div class=""><a href="./index.php?g_page=community&amp;m_page=community06"  >설문조사 참여</a></div>
+
+				</li>
+			<li class="side2m8  acco-li">
+				<div class=""><a href="https://www.nl.go.kr/NL/contents/N30502000000.do"  class="krds-btn small text" target='_blank'  title='새 창 열기'  >사서에게물어보세요 <i class="svg-icon ico-go" aria-hidden="true"></i></a></div>
+
+				</li>
+			<li class="side2m9  acco-li">
+				<div class=""><a href="https://library.cheongju.go.kr/lib2/booking/"  class="krds-btn small text" target='_blank'  title='새 창 열기'  >공유공간예약 <i class="svg-icon ico-go" aria-hidden="true"></i></a></div>
+
+				</li>
+			</ul>
+
+
+</div>		</div>
+
+		<div id="design">
+			<div class="content-header">
+			<h2>프로그램 신청</h2>
+			<div class="locator" aria-label="현재 경로">
+				<ol class="path">
+					<li class="home"><a href="./index.php" title="HOME">홈</a></li>
+					<li class="vepth">
+						<span>참여마당</span>
+					</li>
+					<li class="vepth">
+						<span>프로그램 안내 · 신청</span>
+					</li>
+									<li class="vepth">
+						<span>프로그램 신청</span>
+					</li>
+								</ol>
+				<div class="util">
+										<div class="krds-drop-wrap share_wrap"
+						data-share-title="프로그램 신청"
+						data-share-site="청주시 시립도서관"
+						data-share-image="http://library.cheongju.go.kr/lib/front/../appicon/favicon-64x64.png"
+						data-kakao-key="e169de7691a9d80f0cc738958a872504">
+						<button type="button" class="krds-btn medium text drop-btn">
+							<i class="svg-icon ico-share"></i>공유하기
+						</button>
+						<div class="drop-menu sns_wrap">
+							<a href="#" class="sns facebook" title="페이스북 공유하기, 새창열림"><span class="skip">페이스북</span></a>
+							<a href="#" class="sns blog" title="블로그 공유하기, 새창열림"><span class="skip">블로그</span></a>
+							<a href="#" class="sns kakao" title="카카오톡 공유하기, 새창열림"><span class="skip">카카오톡</span></a>
+							<button type="button" class="copy" title="링크 복사"><span class="skip">링크 복사</span></button>
+						</div>
+					</div>
+					<button type="button" onclick="window.print(); return false;" class="krds-btn medium text print_btn" title="본문인쇄">
+						<i class="svg-icon ico-print"></i>프린트
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<div id="program">
+
+		
+		<div class="community">
+
+
+
+<div class="tabmenu tabmenu-scroll all-list-tab2">
+	<ul>
+		<li id="ctab4m1" class="lib0"><a href="./index.php?g_page=community&m_page=community03&siteCode=TOL" class="sel" aria-current="page" title='선택됨'>전체</a></li>
+		<li id="ctab4m2" class="lib1"><a href="./index.php?g_page=community&m_page=community03&siteCode=ST02">청주시립</a></li>
+		<li id="ctab4m3" class="lib2"><a href="./index.php?g_page=community&m_page=community03&siteCode=ST03">오창호수</a></li>
+		<li id="ctab4m4" class="lib2"><a href="./index.php?g_page=community&m_page=community03&siteCode=ST04">상당</a></li>
+		<li id="ctab4m5" class="lib2"><a href="./index.php?g_page=community&m_page=community03&siteCode=ST05">청원</a></li>
+		<li id="ctab4m6" class="lib2"><a href="./index.php?g_page=community&m_page=community03&siteCode=ST06">오창</a></li>
+		<li id="ctab4m7" class="lib2"><a href="./index.php?g_page=community&m_page=community03&siteCode=ST07">금빛</a></li>
+		<li id="ctab4m8" class="lib2"><a href="./index.php?g_page=community&m_page=community03&siteCode=ST15">내수</a></li>
+		<li id="ctab4m9" class="lib3"><a href="./index.php?g_page=community&m_page=community03&siteCode=ST08">오송</a></li>
+		<li id="ctab4m10" class="lib3"><a href="./index.php?g_page=community&m_page=community03&siteCode=ST09">서원</a></li>
+		<li id="ctab4m11" class="lib3"><a href="./index.php?g_page=community&m_page=community03&siteCode=ST10">흥덕</a></li>
+		<li id="ctab4m12" class="lib3"><a href="./index.php?g_page=community&m_page=community03&siteCode=ST11">신율봉어린이</a></li>
+		<li id="ctab4m13" class="lib3"><a href="./index.php?g_page=community&m_page=community03&siteCode=ST12">강내</a></li>
+		<li id="ctab4m14" class="lib3"><a href="./index.php?g_page=community&m_page=community03&siteCode=ST13">옥산</a></li>
+		<li id="ctab4m15" class="lib3"><a href="./index.php?g_page=community&m_page=community03&siteCode=ST01">가로수</a></li>
+		<li id="ctab4m16" class="lib4"><a href="./index.php?g_page=community&m_page=community03&siteCode=ST14">기적</a></li>
+	</ul>
+</div>
+
+<div class="sub_con_top_lecture">
+	<p>신청접수 시 주의사항</p>
+	<ul class="con_list">
+	<!--	<li><strong>접수시간은 서버 시간을 기준</strong>으로 합니다. 현재 접속한 시간은 <span class="time">2026.12.02 16:26:41</span> 입니다.</li> -->
+		<li>회원님의 PC 시간과 서버 시간은 오차가 있을 수 있습니다.</li>
+		<li>새로 고침을 반복적으로 하시면 접속이 느려질 수 있습니다.</li>
+	</ul>
+</div>
+
+<div class="dk_search sett2 lec-krds-search">
+	<form method="get" name="SearchForm" id="SearchForm" action="./index.php" autocomplete="off" role="search" aria-label="강좌 검색">
+		<input type="hidden" name="g_page" value="community">
+		<input type="hidden" name="m_page" value="community03">
+		<input type="hidden" name="cate" value="">
+		<input type="hidden" name="siteCode" value="TOL" />
+		<input type="hidden" name="allLec" value="" />
+		<input type="hidden" name="bstart" value="" />
+				<fieldset>
+			<legend class="sr-only">강좌 검색</legend>
+						<div class="item sb-lec-status-chips">
+				<div class="krds-check-area" role="radiogroup" aria-label="접수상태">
+										<div class="krds-form-chip medium">
+						<input type="radio" class="radio" name="lecStatus" id="lecStatus_all" value="all" checked>
+						<label class="krds-form-chip-outline" for="lecStatus_all">전체</label>
+					</div>
+										<div class="krds-form-chip medium">
+						<input type="radio" class="radio" name="lecStatus" id="lecStatus_open" value="open">
+						<label class="krds-form-chip-outline" for="lecStatus_open">접수중</label>
+					</div>
+										<div class="krds-form-chip medium">
+						<input type="radio" class="radio" name="lecStatus" id="lecStatus_closed" value="closed">
+						<label class="krds-form-chip-outline" for="lecStatus_closed">마감</label>
+					</div>
+										<div class="krds-form-chip medium">
+						<input type="radio" class="radio" name="lecStatus" id="lecStatus_wait" value="wait">
+						<label class="krds-form-chip-outline" for="lecStatus_wait">대기신청</label>
+					</div>
+									</div>
+			</div>
+						<div class="item">
+				<label for="intgClsfCd" class="sr-only">대상분류</label>
+				<select class="krds-form-select medium" name="intgClsfCd" id="intgClsfCd">
+					<option value="">대상 전체</option>
+					<option value="01">영유아</option><option value="02">아동</option><option value="03">청소년</option><option value="04">성인</option><option value="05">어르신</option><option value="06">기타</option>				</select>
+			</div>
+			<div class="item">
+						</div>
+			<div class="schForm">
+				<label for="sValue" class="sr-only">검색어 입력</label>
+				<input name="sValue" id="sValue" type="search" class="krds-input medium" placeholder="강좌명으로 검색하세요." value="">
+				<button type="submit" class="krds-btn medium primary">검색</button>
+			</div>
+		</fieldset>
+	</form>
+</div>
+<div class="dk_title comm">
+	<div class="count">전체 <strong>67</strong>건, 페이지 <strong class="red">2</strong>/7</div>
+</div>
+
+<div class="use_lecture_list_wp lec-skin-info">
+	<ul class="use_lecture_list2 krds-structured-list type-full">
+		<li>
+			<div class="ull_num">57</div>
+			<div class="ull_info">
+				<div class="ui_con">
+					<div class="ui_con_sub">
+						<div class="ui_title">
+							<a href="./index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3183&leCode=119912&cate=&siteCode=ST03&allLec=&bstart=&lecStatus=all">
+								<strong>[특강] 아빠랑 생화 미니트리 만들기(아빠+6세이상 자녀)</strong>
+							</a>
+						</div>
+						<div class="ui_cate">
+							<span class="ui_libnm">오창호수</span>
+														<span>[테마축제]</span>
+													</div>
+					</div>
+					<div class="ull_state">
+						<span class="krds-btn wait medium">대기중</span>											</div>
+				</div>
+				<ul class="lit">
+					<li><strong>대 상</strong>아동 (15가족(아빠+자녀, 1가족당 2인))</li>
+					<li class="bold"><strong>모집정원</strong>15 ( 접수 : 0 / 15, 대기자수 : 0/10 )</li>
+					<li><strong>접수기간</strong><div class="ui_take_date">2026.12.08 / 10:00 ~ 2026.12.18 / 18:00 </div></li>
+					<li><strong>수강기간</strong><div class="ui_teac_date">2026.12.19</div></li>
+					<li><strong>수강일시</strong><div class="teac_time">토( 10:00~12:00 )</div></li>
+					<li><strong>수강장소</strong><div class="teac_time">문화교실6</div></li>
+				</ul>
+			</div>
+		</li>
+		<li>
+			<div class="ull_num">56</div>
+			<div class="ull_info">
+				<div class="ui_con">
+					<div class="ui_con_sub">
+						<div class="ui_title">
+							<a href="./index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3183&leCode=119911&cate=&siteCode=ST03&allLec=&bstart=&lecStatus=all">
+								<strong>[특강] 나(가족)에게 쓰는 편지 - 향기주머니(사쉐) 만들기(부모+초등자녀)</strong>
+							</a>
+						</div>
+						<div class="ui_cate">
+							<span class="ui_libnm">오창호수</span>
+														<span>[테마축제]</span>
+													</div>
+					</div>
+					<div class="ull_state">
+						<span class="krds-btn wait medium">대기중</span>											</div>
+				</div>
+				<ul class="lit">
+					<li><strong>대 상</strong>아동 (부모+초등자녀, 1가족당 2인)</li>
+					<li class="bold"><strong>모집정원</strong>15 ( 접수 : 0 / 15, 대기자수 : 0/10 )</li>
+					<li><strong>접수기간</strong><div class="ui_take_date">2026.12.08 / 10:00 ~ 2026.12.18 / 18:00 </div></li>
+					<li><strong>수강기간</strong><div class="ui_teac_date">2026.12.19</div></li>
+					<li><strong>수강일시</strong><div class="teac_time">토( 10:00~12:00 )</div></li>
+					<li><strong>수강장소</strong><div class="teac_time">문화교실 5</div></li>
+				</ul>
+			</div>
+		</li>
+		<li>
+			<div class="ull_num">55</div>
+			<div class="ull_info">
+				<div class="ui_con">
+					<div class="ui_con_sub">
+						<div class="ui_title">
+							<a href="./index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=630&leCode=119890&cate=&siteCode=ST07&allLec=&bstart=&lecStatus=all">
+								<strong>[메리 북스마스] 패트와 매트: 우당탕탕 크리스마스(우리말 더빙)</strong>
+							</a>
+						</div>
+						<div class="ui_cate">
+							<span class="ui_libnm">금빛</span>
+														<span>[금빛 영화 상영]</span>
+													</div>
+					</div>
+					<div class="ull_state">
+						<span class="krds-btn wait medium">대기중</span>											</div>
+				</div>
+				<ul class="lit">
+					<li><strong>대 상</strong>기타</li>
+					<li class="bold"><strong>모집정원</strong>80 ( 접수 : 0 / 80, 대기자수 : 0/0 )</li>
+					<li><strong>접수기간</strong><div class="ui_take_date">2026.12.07 / 10:00 ~ 2026.12.26 / 10:00 </div></li>
+					<li><strong>수강기간</strong><div class="ui_teac_date">2026.12.26</div></li>
+					<li><strong>수강일시</strong><div class="teac_time">14:00~15:20</div></li>
+					<li><strong>수강장소</strong><div class="teac_time">금빛도서관 1층 공연장</div></li>
+				</ul>
+			</div>
+		</li>
+		<li>
+			<div class="ull_num">54</div>
+			<div class="ull_info">
+				<div class="ui_con">
+					<div class="ui_con_sub">
+						<div class="ui_title">
+							<a href="./index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3183&leCode=119908&cate=&siteCode=ST03&allLec=&bstart=&lecStatus=all">
+								<strong>나만의 크리스마스 벨벳 리스 만들기</strong>
+							</a>
+						</div>
+						<div class="ui_cate">
+							<span class="ui_libnm">오창호수</span>
+														<span>[테마축제]</span>
+													</div>
+					</div>
+					<div class="ull_state">
+						<span class="krds-btn wait medium">대기중</span>											</div>
+				</div>
+				<ul class="lit">
+					<li><strong>대 상</strong>성인 (성인)</li>
+					<li class="bold"><strong>모집정원</strong>12 ( 접수 : 0 / 12, 대기자수 : 0/6 )</li>
+					<li><strong>접수기간</strong><div class="ui_take_date">2026.12.03 / 10:00 ~ 2026.12.18 / 17:00 </div></li>
+					<li><strong>수강기간</strong><div class="ui_teac_date">2026.12.19</div></li>
+					<li><strong>수강일시</strong><div class="teac_time">토( 10:00~12:00 )</div></li>
+					<li><strong>수강장소</strong><div class="teac_time">오창호수도서관 3층 문화교실 2</div></li>
+				</ul>
+			</div>
+		</li>
+		<li>
+			<div class="ull_num">53</div>
+			<div class="ull_info">
+				<div class="ui_con">
+					<div class="ui_con_sub">
+						<div class="ui_title">
+							<a href="./index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=325&leCode=119903&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all">
+								<strong>[강연] 한유진 작가강연  (초등1~3학년)</strong>
+							</a>
+						</div>
+						<div class="ui_cate">
+							<span class="ui_libnm">오송</span>
+														<span>[크리스마스 특별프로그램]</span>
+													</div>
+					</div>
+					<div class="ull_state">
+						<a href="./index.php?g_page=community&m_page=community03&act=lecture_receive_form&lgCode=325&leCode=119903&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all" class="krds-btn secondary medium">대기자신청</a>												<a href="./index.php?g_page=community&m_page=community03&act=lecture_result_view&lgCode=325&leCode=119903&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all" class="krds-btn tertiary medium">접수확인</a>
+											</div>
+				</div>
+				<ul class="lit">
+					<li><strong>대 상</strong>아동</li>
+					<li class="bold"><strong>모집정원</strong>20 ( 접수 : 20 / 20, 대기자수 : 2/5 )</li>
+					<li><strong>접수기간</strong><div class="ui_take_date">2026.12.02 / 10:00 ~ 2026.12.11 / 18:00 </div></li>
+					<li><strong>수강기간</strong><div class="ui_teac_date">2026.12.12</div></li>
+					<li><strong>수강일시</strong><div class="teac_time">토( 14:00~16:00 )</div></li>
+					<li><strong>수강장소</strong><div class="teac_time">오송도서관 3층 문화강좌실A</div></li>
+				</ul>
+			</div>
+		</li>
+		<li>
+			<div class="ull_num">52</div>
+			<div class="ull_info">
+				<div class="ui_con">
+					<div class="ui_con_sub">
+						<div class="ui_title">
+							<a href="./index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=325&leCode=119904&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all">
+								<strong>[공연] 어린이 뮤지컬  루돌프의 크리스마스</strong>
+							</a>
+						</div>
+						<div class="ui_cate">
+							<span class="ui_libnm">오송</span>
+														<span>[크리스마스 특별프로그램]</span>
+													</div>
+					</div>
+					<div class="ull_state">
+						<span class="krds-btn closed medium">접수마감</span>												<a href="./index.php?g_page=community&m_page=community03&act=lecture_result_view&lgCode=325&leCode=119904&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all" class="krds-btn tertiary medium">접수확인</a>
+											</div>
+				</div>
+				<ul class="lit">
+					<li><strong>대 상</strong>기타</li>
+					<li class="bold"><strong>모집정원</strong>60 ( 접수 : 60 / 60, 대기자수 : 10/10 )</li>
+					<li><strong>접수기간</strong><div class="ui_take_date">2026.12.02 / 10:00 ~ 2026.12.12 / 18:00 </div></li>
+					<li><strong>수강기간</strong><div class="ui_teac_date">2026.12.13</div></li>
+					<li><strong>수강일시</strong><div class="teac_time">일( 14:00~15:00 )</div></li>
+					<li><strong>수강장소</strong><div class="teac_time">1층 아뜨리움</div></li>
+				</ul>
+			</div>
+		</li>
+		<li>
+			<div class="ull_num">51</div>
+			<div class="ull_info">
+				<div class="ui_con">
+					<div class="ui_con_sub">
+						<div class="ui_title">
+							<a href="./index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=325&leCode=119906&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all">
+								<strong>[체험] 디오라마 석고방향제 (초등1~3학년)</strong>
+							</a>
+						</div>
+						<div class="ui_cate">
+							<span class="ui_libnm">오송</span>
+														<span>[크리스마스 특별프로그램]</span>
+													</div>
+					</div>
+					<div class="ull_state">
+						<span class="krds-btn closed medium">접수마감</span>												<a href="./index.php?g_page=community&m_page=community03&act=lecture_result_view&lgCode=325&leCode=119906&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all" class="krds-btn tertiary medium">접수확인</a>
+											</div>
+				</div>
+				<ul class="lit">
+					<li><strong>대 상</strong>아동</li>
+					<li class="bold"><strong>모집정원</strong>15 ( 접수 : 15 / 15, 대기자수 : 5/5 )</li>
+					<li><strong>접수기간</strong><div class="ui_take_date">2026.12.02 / 10:00 ~ 2026.12.18 / 18:00 </div></li>
+					<li><strong>수강기간</strong><div class="ui_teac_date">2026.12.19</div></li>
+					<li><strong>수강일시</strong><div class="teac_time">토( 14:00~15:00 )</div></li>
+					<li><strong>수강장소</strong><div class="teac_time">3층 문화강좌실A</div></li>
+				</ul>
+			</div>
+		</li>
+		<li>
+			<div class="ull_num">50</div>
+			<div class="ull_info">
+				<div class="ui_con">
+					<div class="ui_con_sub">
+						<div class="ui_title">
+							<a href="./index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=325&leCode=119905&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all">
+								<strong>[체험] 슬랑이 비누  만들기 (6~7세)</strong>
+							</a>
+						</div>
+						<div class="ui_cate">
+							<span class="ui_libnm">오송</span>
+														<span>[크리스마스 특별프로그램]</span>
+													</div>
+					</div>
+					<div class="ull_state">
+						<span class="krds-btn closed medium">접수마감</span>												<a href="./index.php?g_page=community&m_page=community03&act=lecture_result_view&lgCode=325&leCode=119905&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all" class="krds-btn tertiary medium">접수확인</a>
+											</div>
+				</div>
+				<ul class="lit">
+					<li><strong>대 상</strong>아동</li>
+					<li class="bold"><strong>모집정원</strong>15 ( 접수 : 15 / 15, 대기자수 : 5/5 )</li>
+					<li><strong>접수기간</strong><div class="ui_take_date">2026.12.02 / 10:00 ~ 2026.12.18 / 18:00 </div></li>
+					<li><strong>수강기간</strong><div class="ui_teac_date">2026.12.19</div></li>
+					<li><strong>수강일시</strong><div class="teac_time">토( 11:00~12:00 )</div></li>
+					<li><strong>수강장소</strong><div class="teac_time">3층 문화강좌실A</div></li>
+				</ul>
+			</div>
+		</li>
+		<li>
+			<div class="ull_num">49</div>
+			<div class="ull_info">
+				<div class="ui_con">
+					<div class="ui_con_sub">
+						<div class="ui_title">
+							<a href="./index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=625&leCode=119902&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all">
+								<strong>[공연] 크리스마스 가족 인형극 「크리스마스 선물」</strong>
+							</a>
+						</div>
+						<div class="ui_cate">
+							<span class="ui_libnm">기적</span>
+														<span>[특별프로그램]</span>
+													</div>
+					</div>
+					<div class="ull_state">
+						<span class="krds-btn closed medium">접수마감</span>												<a href="./index.php?g_page=community&m_page=community03&act=lecture_result_view&lgCode=625&leCode=119902&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all" class="krds-btn tertiary medium">접수확인</a>
+											</div>
+				</div>
+				<ul class="lit">
+					<li><strong>대 상</strong>기타 (미취학~초등가족)</li>
+					<li class="bold"><strong>모집정원</strong>30 ( 접수 : 30 / 30, 대기자수 : 15/15 )</li>
+					<li><strong>접수기간</strong><div class="ui_take_date">2026.12.01 / 10:00 ~ 2026.12.18 / 10:00 </div></li>
+					<li><strong>수강기간</strong><div class="ui_teac_date">2026.12.19</div></li>
+					<li><strong>수강일시</strong><div class="teac_time">토( 14:00~15:00 )</div></li>
+					<li><strong>수강장소</strong><div class="teac_time">1층 다목적홀</div></li>
+				</ul>
+			</div>
+		</li>
+		<li>
+			<div class="ull_num">48</div>
+			<div class="ull_info">
+				<div class="ui_con">
+					<div class="ui_con_sub">
+						<div class="ui_title">
+							<a href="./index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=625&leCode=119901&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all">
+								<strong>[체험] 기적과 함께 만들고 즐기는 크리스마스 (크리스마스 머그컵 만들기, 산타비누 만들기)</strong>
+							</a>
+						</div>
+						<div class="ui_cate">
+							<span class="ui_libnm">기적</span>
+														<span>[특별프로그램]</span>
+													</div>
+					</div>
+					<div class="ull_state">
+						<span class="krds-btn closed medium">접수마감</span>												<a href="./index.php?g_page=community&m_page=community03&act=lecture_result_view&lgCode=625&leCode=119901&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all" class="krds-btn tertiary medium">접수확인</a>
+											</div>
+				</div>
+				<ul class="lit">
+					<li><strong>대 상</strong>기타 (6세~초등3학년가족)</li>
+					<li class="bold"><strong>모집정원</strong>15 ( 접수 : 15 / 15, 대기자수 : 10/10 )</li>
+					<li><strong>접수기간</strong><div class="ui_take_date">2026.12.01 / 10:00 ~ 2026.12.18 / 10:00 </div></li>
+					<li><strong>수강기간</strong><div class="ui_teac_date">2026.12.19</div></li>
+					<li><strong>수강일시</strong><div class="teac_time">토( 10:00 ~ 12:00 )</div></li>
+					<li><strong>수강장소</strong><div class="teac_time">1층 다목적홀</div></li>
+				</ul>
+			</div>
+		</li>
+	</ul>
+</div>
+
+
+<div class="dk_paging">
+	<div class="paging"><a href='./?page=1&amp;g_page=community&amp;m_page=community03' class='num'>1</a> <strong>2</strong> <a href='./?page=3&amp;g_page=community&amp;m_page=community03' class='num'>3</a> <a href='./?page=4&amp;g_page=community&amp;m_page=community03' class='num'>4</a> <a href='./?page=5&amp;g_page=community&amp;m_page=community03' class='num'>5</a> <a href='./?page=6&amp;g_page=community&amp;m_page=community03' class='num'>6</a> <a href='./?page=7&amp;g_page=community&amp;m_page=community03' class='num'>7</a> </div></div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- footer -->
+<footer id="krds-footer">
+	<div class="foot-quick">
+		<div class="inner f_link">
+			
+<button type="button" class="link" aria-expanded="false" aria-controls="flink-sub1" title="청주시부서/사업소 레이어">청주시부서/사업소</button>
+<div class="sub_link" id="flink-sub1" hidden>
+	<p class="title">청주시부서/사업소</p>
+	<ul>
+		<li><a href="https://www.cheongju.go.kr/jiksok/index.do" target="_blank" title="새창">직속부서</a></li>
+		<li><a href="https://www.cheongju.go.kr/anjeon/index.do" target="_blank" title="새창">기획행정실</a></li>
+		<li><a href="https://www.cheongju.go.kr/safe/index.do" target="_blank" title="새창">재난안전실</a></li>
+		<li><a href="https://www.cheongju.go.kr/gihoek/index.do" target="_blank" title="새창">경제투자국</a></li>
+		<li><a href="https://www.cheongju.go.kr/bokji/index.do" target="_blank" title="새창">복지국</a></li>
+		<li><a href="https://www.cheongju.go.kr/munwhayesul/index.do" target="_blank" title="새창">문화체육관광국</a></li>
+		<li><a href="https://www.cheongju.go.kr/nongjeong/index.do" target="_blank" title="새창">농업정책국</a></li>
+		<li><a href="https://www.cheongju.go.kr/newgrowth/index.do" target="_blank" title="새창">도시국</a></li>
+		<li><a href="https://www.cheongju.go.kr/citydevelop/index.do" target="_blank" title="새창">건설교통국</a></li>
+		<li><a href="https://www.cheongju.go.kr/dosi/index.do" target="_blank" title="새창">주택국</a></li>
+		<li><a href="https://www.cheongju.go.kr/sdhealth/index.do" target="_blank" title="새창">상당보건소</a></li>
+		<li><a href="https://www.cheongju.go.kr/swhealth/index.do" target="_blank" title="새창">서원보건소</a></li>
+		<li><a href="https://www.cheongju.go.kr/hdhealth/index.do" target="_blank" title="새창">흥덕보건소</a></li>
+		<li><a href="https://www.cheongju.go.kr/cwhealth/index.do" target="_blank" title="새창">청원보건소</a></li>
+		<li><a href="https://www.cheongju.go.kr/nongup/index.do" target="_blank" title="새창">농업기술센터</a></li>
+		<li><a href="https://www.cheongju.go.kr/environment/index.do" target="_blank" title="새창">환경관리본부</a></li>
+		<li><a href="https://www.cheongju.go.kr/sangsudo/index.do" target="_blank" title="새창">상수도사업본부</a></li>
+		<li><a href="https://library.cheongju.go.kr/lib/intro/" target="_blank" title="새창">도서관평생학습본부</a></li>
+		<li><a href="https://www.cheongju.go.kr/jikjiworld/index.do" target="_blank" title="새창">고인쇄박물관</a></li>
+		<li><a href="https://www.cheongju.go.kr/bluecity/index.do" target="_blank" title="새창">공원산림본부</a></li>
+		<li><a href="https://cmoa.cheongju.go.kr" target="_blank" title="새창">청주시립미술관</a></li>
+		<li><a href="https://www.cheongju.go.kr/land/index.do" target="_blank" title="새창">청주랜드관리사업소</a></li>
+		<li><a href="https://www.cheongju.go.kr/car/index.do" target="_blank" title="새창">차량등록사업소</a></li>
+		<li><a href="https://www.cheongju.go.kr/archives/index.do" target="_blank" title="새창">청주기록원</a></li>
+		<li><a href="https://www.cheongju.go.kr/ac/index.do" target="_blank" title="새창">청주예술의전당</a></li>
+		<li><a href="https://library.cheongju.go.kr/lib/front/" target="_blank" title="새창">청주시립도서관</a></li>
+		<li><a href="https://lll.cheongju.go.kr" target="_blank" title="새창">청주시평생학습관</a></li>
+	</ul>
+	<button type="button" class="close_btn krds-btn medium icon">
+		<span class="sr-only">관련사이트 닫기</span>
+		<i class="svg-icon ico-popup-close"></i>
+	</button>
+</div>
+
+<button type="button" class="link" aria-expanded="false" aria-controls="flink-sub2" title="상당구청/동 레이어">상당구청/동</button>
+<div class="sub_link" id="flink-sub2" hidden>
+	<p class="title">상당구청/동</p>
+	<ul>
+		<li><a href="https://www.cheongju.go.kr/sangdang/index.do" target="_blank" title="새창">상당구청</a></li>
+		<li><a href="https://www.cheongju.go.kr/nangseong/index.do" target="_blank" title="새창">낭성면</a></li>
+		<li><a href="https://www.cheongju.go.kr/miwon/index.do" target="_blank" title="새창">미원면</a></li>
+		<li><a href="https://www.cheongju.go.kr/gadeok/index.do" target="_blank" title="새창">가덕면</a></li>
+		<li><a href="https://www.cheongju.go.kr/namil/index.do" target="_blank" title="새창">남일면</a></li>
+		<li><a href="https://www.cheongju.go.kr/munui/index.do" target="_blank" title="새창">문의면</a></li>
+		<li><a href="https://www.cheongju.go.kr/jungang/index.do" target="_blank" title="새창">중앙동</a></li>
+		<li><a href="https://www.cheongju.go.kr/seong-an/index.do" target="_blank" title="새창">성안동</a></li>
+		<li><a href="https://www.cheongju.go.kr/tap-daeseong/index.do" target="_blank" title="새창">탑/대성동</a></li>
+		<li><a href="https://www.cheongju.go.kr/yeongun/index.do" target="_blank" title="새창">영운동</a></li>
+		<li><a href="https://www.cheongju.go.kr/geumcheon/index.do" target="_blank" title="새창">금천동</a></li>
+		<li><a href="https://www.cheongju.go.kr/yongdam/index.do" target="_blank" title="새창">용담/명암/산성동</a></li>
+		<li><a href="https://www.cheongju.go.kr/yongam1/index.do" target="_blank" title="새창">용암1동</a></li>
+		<li><a href="https://www.cheongju.go.kr/yongam2/index.do" target="_blank" title="새창">용암2동</a></li>
+	</ul>
+	<button type="button" class="close_btn krds-btn medium icon">
+		<span class="sr-only">관련사이트 닫기</span>
+		<i class="svg-icon ico-popup-close"></i>
+	</button>
+</div>
+
+<button type="button" class="link" aria-expanded="false" aria-controls="flink-sub3" title="서원구청/동 레이어">서원구청/동</button>
+<div class="sub_link" id="flink-sub3" hidden>
+	<p class="title">서원구청/동</p>
+	<ul>
+		<li><a href="https://www.cheongju.go.kr/seowon/index.do" target="_blank" title="새창">서원구청</a></li>
+		<li><a href="https://www.cheongju.go.kr/nami/index.do" target="_blank" title="새창">남이면</a></li>
+		<li><a href="https://www.cheongju.go.kr/hyeondo/index.do" target="_blank" title="새창">현도면</a></li>
+		<li><a href="https://www.cheongju.go.kr/sajik1/index.do" target="_blank" title="새창">사직1동</a></li>
+		<li><a href="https://www.cheongju.go.kr/sajik2/index.do" target="_blank" title="새창">사직2동</a></li>
+		<li><a href="https://www.cheongju.go.kr/sachang/index.do" target="_blank" title="새창">사창동</a></li>
+		<li><a href="https://www.cheongju.go.kr/mochung/index.do" target="_blank" title="새창">모충동</a></li>
+		<li><a href="https://www.cheongju.go.kr/sugok1/index.do" target="_blank" title="새창">수곡1동</a></li>
+		<li><a href="https://www.cheongju.go.kr/sugok2/index.do" target="_blank" title="새창">수곡2동</a></li>
+		<li><a href="https://www.cheongju.go.kr/sannam/index.do" target="_blank" title="새창">산남동</a></li>
+		<li><a href="https://www.cheongju.go.kr/bunpyeong/index.do" target="_blank" title="새창">분평동</a></li>
+		<li><a href="https://www.cheongju.go.kr/seonghwa/index.do" target="_blank" title="새창">성화/개신/죽림동</a></li>
+	</ul>
+	<button type="button" class="close_btn krds-btn medium icon">
+		<span class="sr-only">관련사이트 닫기</span>
+		<i class="svg-icon ico-popup-close"></i>
+	</button>
+</div>
+
+<button type="button" class="link" aria-expanded="false" aria-controls="flink-sub4" title="흥덕구청/동 레이어">흥덕구청/동</button>
+<div class="sub_link" id="flink-sub4" hidden>
+	<p class="title">흥덕구청/동</p>
+	<ul>
+		<li><a href="https://www.cheongju.go.kr/heungdeok/index.do" target="_blank" title="새창">흥덕구청</a></li>
+		<li><a href="https://www.cheongju.go.kr/osong/index.do" target="_blank" title="새창">오송읍</a></li>
+		<li><a href="https://www.cheongju.go.kr/gangnae/index.do" target="_blank" title="새창">강내면</a></li>
+		<li><a href="https://www.cheongju.go.kr/oksan/index.do" target="_blank" title="새창">옥산면</a></li>
+		<li><a href="https://www.cheongju.go.kr/uncheon/index.do" target="_blank" title="새창">운천/신봉동</a></li>
+		<li><a href="https://www.cheongju.go.kr/bokdae1/index.do" target="_blank" title="새창">복대1동</a></li>
+		<li><a href="https://www.cheongju.go.kr/bokdae2/index.do" target="_blank" title="새창">복대2동</a></li>
+		<li><a href="https://www.cheongju.go.kr/gagyeong/index.do" target="_blank" title="새창">가경동</a></li>
+		<li><a href="https://www.cheongju.go.kr/bongmyeong1/index.do" target="_blank" title="새창">봉명1동</a></li>
+		<li><a href="https://www.cheongju.go.kr/bongmyeong2/index.do" target="_blank" title="새창">봉명2동/송정동</a></li>
+		<li><a href="https://www.cheongju.go.kr/gangseo1/index.do" target="_blank" title="새창">강서1동</a></li>
+		<li><a href="https://www.cheongju.go.kr/gangseo2/index.do" target="_blank" title="새창">강서2동</a></li>
+	</ul>
+	<button type="button" class="close_btn krds-btn medium icon">
+		<span class="sr-only">관련사이트 닫기</span>
+		<i class="svg-icon ico-popup-close"></i>
+	</button>
+</div>
+
+<button type="button" class="link" aria-expanded="false" aria-controls="flink-sub5" title="청원구청/동 레이어">청원구청/동</button>
+<div class="sub_link" id="flink-sub5" hidden>
+	<p class="title">청원구청/동</p>
+	<ul>
+		<li><a href="https://www.cheongju.go.kr/cheongwon/index.do" target="_blank" title="새창">청원구청</a></li>
+		<li><a href="https://www.cheongju.go.kr/naesu/index.do" target="_blank" title="새창">내수읍</a></li>
+		<li><a href="https://www.cheongju.go.kr/ochang/index.do" target="_blank" title="새창">오창읍</a></li>
+		<li><a href="https://www.cheongju.go.kr/bugi/index.do" target="_blank" title="새창">북이면</a></li>
+		<li><a href="https://www.cheongju.go.kr/uam/index.do" target="_blank" title="새창">우암동</a></li>
+		<li><a href="https://www.cheongju.go.kr/naedeok1/index.do" target="_blank" title="새창">내덕1동</a></li>
+		<li><a href="https://www.cheongju.go.kr/naedeok2/index.do" target="_blank" title="새창">내덕2동</a></li>
+		<li><a href="https://www.cheongju.go.kr/yulyang/index.do" target="_blank" title="새창">율량/사천동</a></li>
+		<li><a href="https://www.cheongju.go.kr/ogeunjang/index.do" target="_blank" title="새창">오근장동</a></li>
+	</ul>
+	<button type="button" class="close_btn krds-btn medium icon">
+		<span class="sr-only">관련사이트 닫기</span>
+		<i class="svg-icon ico-popup-close"></i>
+	</button>
+</div>
+
+<button type="button" class="link" aria-expanded="false" aria-controls="flink-sub6" title="패밀리사이트 레이어">패밀리사이트</button>
+<div class="sub_link" id="flink-sub6" hidden>
+	<p class="title">패밀리사이트</p>
+	<ul>
+		<li><a href="https://www.cheongju.go.kr/market/index.do" target="_blank" title="새창">농수산물도매시장</a></li>
+		<li><a href="https://www.cheongju.go.kr/stat/index.do" target="_blank" title="새창">통계정보</a></li>
+		<li><a href="https://musimi.cheongju.go.kr" target="_blank" title="새창">무심워터월드</a></li>
+		<li><a href="https://www.cheongju.go.kr/child/index.do" target="_blank" title="새창">청주시어린이누리집</a></li>
+		<li><a href="https://www.cjwf.net/home/main.php" target="_blank" title="새창">청주복지재단</a></li>
+		<li><a href="https://www.cheongju.go.kr/wonheungi/index.do" target="_blank" title="새창">원흥이두꺼비생태공원</a></li>
+		<li><a href="https://photo.cheongju.go.kr" target="_blank" title="새창">청주시포토갤러리</a></li>
+		<li><a href="https://www.cheongju.go.kr/readygo/index.do" target="_blank" title="새창">레디고청주액터스</a></li>
+		<li><a href="https://cheongju.grandculture.net/?local=cheongju" target="_blank" title="새창">디지털청주문화대전</a></li>
+		<li><a href="https://cjsisul.or.kr/" target="_blank" title="새창">청주시시설관리공단</a></li>
+		<li><a href="https://cw-life-festival.co.kr/" target="_blank" title="새창">청원생명축제</a></li>
+		<li><a href="https://edu.cheongju.go.kr" target="_blank" title="새창">정보화교육</a></li>
+		<li><a href="https://smmall.cheongju.go.kr/" target="_blank" title="새창">청원생명쇼핑몰</a></li>
+		<li><a href="https://museum.cheongju.go.kr" target="_blank" title="새창">대청호미술관</a></li>
+		<li><a href="https://race.cjsports.or.kr/" target="_blank" title="새창">대청호마라톤</a></li>
+		<li><a href="http://www.cj1388.or.kr/" target="_blank" title="새창">청주시청소년상담복지센터</a></li>
+		<li><a href="https://www.foresttrip.go.kr/indvz/main.do?hmpgId=ID02030054" target="_blank" title="새창">옥화자연휴양림</a></li>
+		<li><a href="https://www.ochangcmc.or.kr/" target="_blank" title="새창">오창과학산업단지</a></li>
+		<li><a href="https://osong.mohw.go.kr/user/index.do" target="_blank" title="새창">오송생명과학단지</a></li>
+		<li><a href="https://cheongwon.kccf.or.kr/" target="_blank" title="새창">청원문화원</a></li>
+		<li><a href="https://chnam.chungbuk.go.kr/index.do" target="_blank" title="새창">청남대</a></li>
+		<li><a href="https://www.cjkids.or.kr/toy/main.php" target="_blank" title="새창">장난감대여</a></li>
+		<li><a href="https://malmi.cheongju.go.kr" target="_blank" title="새창">말미장터마을</a></li>
+		<li><a href="https://bulat.cheongju.go.kr" target="_blank" title="새창">문의벌랏한지마을</a></li>
+		<li><a href="https://lotus.cheongju.go.kr" target="_blank" title="새창">강내연꽃마을</a></li>
+		<li><a href="https://junhaul.cheongju.go.kr" target="_blank" title="새창">전하울산촌생태마을</a></li>
+		<li><a href="https://eoam.cheongju.go.kr" target="_blank" title="새창">어암리산촌생태마을</a></li>
+		<li><a href="https://www.dcbis.go.kr/" target="_blank" title="새창">청주시버스정보시스템</a></li>
+		<li><a href="https://map.cheongju.go.kr/" target="_blank" title="새창">청주시지도모아</a></li>
+		<li><a href="http://www.cjits.go.kr/main.view" target="_blank" title="새창">청주시통합교통정보센터</a></li>
+	</ul>
+		<button type="button" class="close_btn krds-btn medium icon">
+		<span class="sr-only">패밀리사이트 닫기</span>
+		<i class="svg-icon ico-popup-close"></i>
+	</button>
+</div>		</div>
+	</div>
+	<div class="inner">
+		<div class="cjlib-footer-top">
+			<div class="f-logo">
+				<span class="sr-only">청주시 시립도서관</span>
+			</div>
+			<div class="cjlib-footer-wa">
+				<a href="https://www.webwatch.or.kr/" target="_blank" rel="noopener noreferrer" title="새 창 열림 - 웹와치 웹접근성 품질인증">
+					<img src="./img/WA_Mark.png" alt="과학기술정보통신부 WEB 접근성 품질인증 마크 (웹와치 2025.12.19~2026.12.18)">
+				</a>
+			</div>
+		</div>
+		<div class="f-cnt cjlib-footer-cnt">
+			<div class="f-info cjlib-footer-lib">
+								<div class="cjlib-footer-lib-grid" role="list">
+					<div class="cjlib-footer-lib-item" role="listitem">
+						<strong class="cjlib-footer-lib-name">청주시립도서관</strong>
+						<p class="cjlib-footer-lib-addr">28774 충청북도 청주시 상당구 용암로 55(용암동)</p>
+						<p class="cjlib-footer-lib-contact">
+							<span class="cjlib-footer-lib-tel">전화 : 043-201-4074, 4077</span>
+							<span class="cjlib-footer-lib-sep" aria-hidden="true">|</span>
+							<span class="cjlib-footer-lib-fax">팩스 : 043-201-0680</span>
+						</p>
+					</div>
+					<div class="cjlib-footer-lib-item" role="listitem">
+						<strong class="cjlib-footer-lib-name">청주가로수도서관</strong>
+						<p class="cjlib-footer-lib-addr">28383 충청북도 청주시 흥덕구 서현서로5(가경동)</p>
+						<p class="cjlib-footer-lib-contact">
+							<span class="cjlib-footer-lib-tel">전화 : 043-201-4235, 4237</span>
+						</p>
+					</div>
+					<div class="cjlib-footer-lib-item" role="listitem">
+						<strong class="cjlib-footer-lib-name">청주강내도서관</strong>
+						<p class="cjlib-footer-lib-addr">28172 충북 청주시 흥덕구 강내면 가로수로 568</p>
+						<p class="cjlib-footer-lib-contact">
+							<span class="cjlib-footer-lib-tel">전화 : 043-201-4196</span>
+							<span class="cjlib-footer-lib-sep" aria-hidden="true">|</span>
+							<span class="cjlib-footer-lib-fax">팩스 : 043-201-0691</span>
+						</p>
+					</div>
+					<div class="cjlib-footer-lib-item" role="listitem">
+						<strong class="cjlib-footer-lib-name">청주금빛도서관</strong>
+						<p class="cjlib-footer-lib-addr">28747 충북 청주시 상당구 호미로 272(금천동)</p>
+						<p class="cjlib-footer-lib-contact">
+							<span class="cjlib-footer-lib-tel">전화 : 043-201-4136</span>
+							<span class="cjlib-footer-lib-sep" aria-hidden="true">|</span>
+							<span class="cjlib-footer-lib-fax">팩스 : 043-201-0686</span>
+						</p>
+					</div>
+					<div class="cjlib-footer-lib-item" role="listitem">
+						<strong class="cjlib-footer-lib-name">청주기적의도서관</strong>
+						<p class="cjlib-footer-lib-addr">28690 충북 청주시 서원구 구룡산로 356(수곡동)</p>
+						<p class="cjlib-footer-lib-contact">
+							<span class="cjlib-footer-lib-tel">전화 : 043-283-1845 ~ 6</span>
+						</p>
+					</div>
+					<div class="cjlib-footer-lib-item" role="listitem">
+						<strong class="cjlib-footer-lib-name">청주내수도서관</strong>
+						<p class="cjlib-footer-lib-addr">28145 충북 청주시 청원구 내수읍 마산3길 49</p>
+						<p class="cjlib-footer-lib-contact">
+							<span class="cjlib-footer-lib-tel">전화 : 043-201-4736~7</span>
+						</p>
+					</div>
+					<div class="cjlib-footer-lib-item" role="listitem">
+						<strong class="cjlib-footer-lib-name">청주상당도서관</strong>
+						<p class="cjlib-footer-lib-addr">28509 충북 청주시 상당구 대성로 195(수동)</p>
+						<p class="cjlib-footer-lib-contact">
+							<span class="cjlib-footer-lib-tel">전화 : 043-201-4103</span>
+							<span class="cjlib-footer-lib-sep" aria-hidden="true">|</span>
+							<span class="cjlib-footer-lib-fax">팩스 : 043-201-0683</span>
+						</p>
+					</div>
+					<div class="cjlib-footer-lib-item" role="listitem">
+						<strong class="cjlib-footer-lib-name">청주서원도서관</strong>
+						<p class="cjlib-footer-lib-addr">28799 충북 청주시 서원구 분평로 35(분평동)</p>
+						<p class="cjlib-footer-lib-contact">
+							<span class="cjlib-footer-lib-tel">전화 : 043-201-4186~7</span>
+							<span class="cjlib-footer-lib-sep" aria-hidden="true">|</span>
+							<span class="cjlib-footer-lib-fax">팩스 : 043-201-0688</span>
+						</p>
+					</div>
+					<div class="cjlib-footer-lib-item" role="listitem">
+						<strong class="cjlib-footer-lib-name">청주신율봉어린이도서관</strong>
+						<p class="cjlib-footer-lib-addr">28596 충북 청주시 흥덕구 신율로153번길 16(복대동)</p>
+						<p class="cjlib-footer-lib-contact">
+							<span class="cjlib-footer-lib-tel">전화 : 043-201-4225</span>
+							<span class="cjlib-footer-lib-sep" aria-hidden="true">|</span>
+							<span class="cjlib-footer-lib-fax">팩스 : 043-201-0690</span>
+						</p>
+					</div>
+					<div class="cjlib-footer-lib-item" role="listitem">
+						<strong class="cjlib-footer-lib-name">청주오송도서관</strong>
+						<p class="cjlib-footer-lib-addr">28160 충북 청주시 흥덕구 오송읍 오송생명1로 180</p>
+						<p class="cjlib-footer-lib-contact">
+							<span class="cjlib-footer-lib-tel">전화 : 043-201-4167</span>
+							<span class="cjlib-footer-lib-sep" aria-hidden="true">|</span>
+							<span class="cjlib-footer-lib-fax">팩스 : 043-201-0687</span>
+						</p>
+					</div>
+					<div class="cjlib-footer-lib-item" role="listitem">
+						<strong class="cjlib-footer-lib-name">청주오창도서관</strong>
+						<p class="cjlib-footer-lib-addr">28129 충북 청주시 청원구 오창읍 두릉유리로 1141-10</p>
+						<p class="cjlib-footer-lib-contact">
+							<span class="cjlib-footer-lib-tel">전화 : 043-201-4144, 4147</span>
+							<span class="cjlib-footer-lib-sep" aria-hidden="true">|</span>
+							<span class="cjlib-footer-lib-fax">팩스 : 043-201-0685</span>
+						</p>
+					</div>
+					<div class="cjlib-footer-lib-item" role="listitem">
+						<strong class="cjlib-footer-lib-name">청주오창호수도서관</strong>
+						<p class="cjlib-footer-lib-addr">28120 충북 청주시 청원구 오창공원로 102</p>
+						<p class="cjlib-footer-lib-contact">
+							<span class="cjlib-footer-lib-tel">전화 : 043-201-4096</span>
+							<span class="cjlib-footer-lib-sep" aria-hidden="true">|</span>
+							<span class="cjlib-footer-lib-fax">팩스 : 043-201-0682</span>
+						</p>
+					</div>
+					<div class="cjlib-footer-lib-item" role="listitem">
+						<strong class="cjlib-footer-lib-name">청주옥산도서관</strong>
+						<p class="cjlib-footer-lib-addr">28110 충북 청주시 흥덕구 오산5길 10 (오산리 250-3)</p>
+						<p class="cjlib-footer-lib-contact">
+							<span class="cjlib-footer-lib-tel">전화 : 043-201-4216</span>
+							<span class="cjlib-footer-lib-sep" aria-hidden="true">|</span>
+							<span class="cjlib-footer-lib-fax">팩스 : 043-201-0692</span>
+						</p>
+					</div>
+					<div class="cjlib-footer-lib-item" role="listitem">
+						<strong class="cjlib-footer-lib-name">청주청원도서관</strong>
+						<p class="cjlib-footer-lib-addr">28341 충북 청주시 청원구 사뜸로 61번길 88-14(사천동)</p>
+						<p class="cjlib-footer-lib-contact">
+							<span class="cjlib-footer-lib-tel">전화 : 043-201-4129</span>
+							<span class="cjlib-footer-lib-sep" aria-hidden="true">|</span>
+							<span class="cjlib-footer-lib-fax">팩스 : 043-201-0684</span>
+						</p>
+					</div>
+					<div class="cjlib-footer-lib-item" role="listitem">
+						<strong class="cjlib-footer-lib-name">청주흥덕도서관</strong>
+						<p class="cjlib-footer-lib-addr">28420 충북 청주시 흥덕구 증안로90번길 34 (복대동)</p>
+						<p class="cjlib-footer-lib-contact">
+							<span class="cjlib-footer-lib-tel">전화 : 043-201-4208</span>
+							<span class="cjlib-footer-lib-sep" aria-hidden="true">|</span>
+							<span class="cjlib-footer-lib-fax">팩스 : 043-201-0689</span>
+						</p>
+					</div>
+					<div class="cjlib-footer-lib-item" role="listitem">
+						<strong class="cjlib-footer-lib-name">청주열린도서관</strong>
+						<p class="cjlib-footer-lib-addr">28501 충북 청주시 청원구 상당로 314 문화제조창 본관 5층(내덕동)</p>
+						<p class="cjlib-footer-lib-contact">
+							<span class="cjlib-footer-lib-tel">전화 : 043-241-0651</span>
+							<span class="cjlib-footer-lib-sep" aria-hidden="true">|</span>
+							<span class="cjlib-footer-lib-fax">팩스 : 043-241-0653</span>
+						</p>
+					</div>
+				</div>
+			</div>
+			
+			<div class="f-link">
+				<div class="link-go">
+					<a href="./index.php?g_page=guide&m_page=guide16" class="krds-btn medium text">찾아오시는 길 <i class="svg-icon ico-angle right"></i></a>
+					<a href="./index.php?g_page=guide&m_page=guide02" class="krds-btn medium text">이용시간 및 휴관일 <i class="svg-icon ico-angle right"></i></a>
+					<a href="./index.php?g_page=guide&m_page=org" class="krds-btn medium text">직원검색 <i class="svg-icon ico-angle right"></i></a>
+				</div>
+				<div class="link-sns">
+					<a href="https://www.instagram.com/cheongju_library?igsh=MXU4ejFwdTE2NXBzMA%3D%3D" class="krds-btn xlarge icon border" target="_blank" title="새 창 열기">
+						<span class="sr-only">인스타그램</span>
+						<i class="svg-icon ico-instagram"></i>
+					</a>
+					<a href="https://www.youtube.com/channel/UCrX0arfLKv2neIrJiAUphBw?app=desktop&feature=shared" class="krds-btn xlarge icon border" target="_blank" title="새 창 열기">
+						<span class="sr-only">유튜브</span>
+						<i class="svg-icon ico-youtube"></i>
+					</a>
+					<a href="https://pf.kakao.com/_fwxasxb" class="krds-btn xlarge icon border" target="_blank" title="새 창 열기">
+						<span class="sr-only">카카오톡채널</span>
+						<i class="svg-icon ico-kakao"></i>
+					</a>
+					<a href="https://m.blog.naver.com/cheongjulib?tab=1" class="krds-btn xlarge icon border" target="_blank" title="새 창 열기">
+						<span class="sr-only">블로그</span>
+						<i class="svg-icon ico-blog"></i>
+					</a>
+					<a href="https://www.facebook.com/cjlibrary" class="krds-btn xlarge icon border" target="_blank" title="새 창 열기">
+						<span class="sr-only">페이스북</span>
+						<i class="svg-icon ico-facebook"></i>
+					</a>
+				</div>
+			</div>
+		</div>
+		
+		<div class="f-btm">
+			<div class="f-btm-text">
+				<div class="f-menu krds-btn medium text">
+					<a href="https://www.cheongju.go.kr/www/contents.do?key=587" class="point" target="_blank" title="새 창 열기">개인정보처리방침 <i class="svg-icon ico-go"></i></a>
+					<a href="https://www.cheongju.go.kr/www/contents.do?key=586" class="krds-btn medium text" target="_blank" title="새 창 열기">저작권 정책 <i class="svg-icon ico-go"></i></a>
+					<!--a href="#">웹 접근성 품질인증 마크 획득</a-->
+				</div>
+				<p class="f-copy">Copyright ⓒ Cheongju City. All rights Reserved.</p>
+			</div>
+			<div class="krds-identifier">
+				<span class="logo">
+					<span class="sr-only">KRDS - Korea Design System</span>
+				</span>
+				<span class="ban-txt">이 누리집은 청주시청 산하기관 공식 누리집입니다.</span>
+			</div>
+		</div>
+	</div>
+</footer>
+<!-- //footer -->
+	
+<div class="gnb-backdrop"></div>
+<div id="gotop"><button class="page-top-button krds-tooltip active" type="button" data-tooltip="페이지 상단으로 이동" aria-labelledby="tooltip-popover-0l3i42ng"><i class="svg-icon ico-go-top"></i></button></div>
+<!-- 로그인 안내 모달 (공통) -->
+<section id="modal_login_check" class="krds-modal fade" role="dialog" aria-modal="true" aria-labelledby="tit_modal_login_check">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h2 id="tit_modal_login_check" class="modal-title">로그인 안내</h2>
+			</div>
+			<div class="modal-conts">
+				<div class="conts-area">
+					로그인이 필요한 서비스입니다.<br>
+					로그인을 원하지 않을 경우 [닫기]버튼을 눌러주세요.<br>
+					로그인을 원하면 [로그인하러 가기]버튼을 클릭하여 로그인 페이지로 이동하세요.
+				</div>
+			</div>
+			<div class="modal-btn btn-wrap">
+				<button type="button" class="krds-btn medium tertiary close-modal">닫기</button>
+				<a href="./index.php?g_page=etc&amp;m_page=etc01" class="krds-btn medium primary">로그인하러 가기</a>
+			</div>
+			<button type="button" class="krds-btn medium icon btn-close close-modal">
+				<span class="sr-only">닫기</span>
+				<i class="svg-icon ico-popup-close"></i>
+			</button>
+		</div>
+	</div>
+	<div class="modal-back"></div>
+</section>
+<!-- //로그인 안내 모달 -->
+
+<!-- 공통 알림 모달 (제목·내용은 트리거 data 속성으로 설정) -->
+<section id="modal_common_alert" class="krds-modal fade" role="dialog" aria-modal="true" aria-labelledby="tit_modal_common_alert">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h2 id="tit_modal_common_alert" class="modal-title">알림</h2>
+			</div>
+			<div class="modal-conts">
+				<div class="conts-area wd-modal-alert-body"></div>
+			</div>
+			<div class="modal-btn btn-wrap">
+				<button type="button" class="krds-btn medium primary close-modal">닫기</button>
+			</div>
+			<button type="button" class="krds-btn medium icon btn-close close-modal">
+				<span class="sr-only">닫기</span>
+				<i class="svg-icon ico-popup-close"></i>
+			</button>
+		</div>
+	</div>
+	<div class="modal-back"></div>
+</section>
+<!-- //공통 알림 모달 -->
+
+<!-- 공통 확인 모달 (제목·내용·확인 동작은 트리거 data 속성으로 설정) -->
+<section id="modal_common_confirm" class="krds-modal fade" role="dialog" aria-modal="true" aria-labelledby="tit_modal_common_confirm">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h2 id="tit_modal_common_confirm" class="modal-title">확인</h2>
+			</div>
+			<div class="modal-conts">
+				<div class="conts-area wd-modal-confirm-body"></div>
+			</div>
+			<div class="modal-btn btn-wrap">
+				<button type="button" class="krds-btn medium tertiary close-modal wd-modal-cancel-btn">닫기</button>
+				<button type="button" class="krds-btn medium primary wd-modal-confirm">확인</button>
+			</div>
+			<button type="button" class="krds-btn medium icon btn-close close-modal">
+				<span class="sr-only">닫기</span>
+				<i class="svg-icon ico-popup-close"></i>
+			</button>
+		</div>
+	</div>
+	<div class="modal-back"></div>
+</section>
+<!-- //공통 확인 모달 -->
+
+<!-- 로그인 유지시간 만료 안내 -->
+<section id="modal_session_expired" class="krds-modal fade" role="dialog" aria-modal="true" aria-labelledby="tit_modal_session_expired">
+	<div class="modal-dialog modal-md">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h2 id="tit_modal_session_expired" class="modal-title">로그인 유지 시간이 만료되어<br>자동으로 로그아웃되었습니다.</h2>
+			</div>
+			<div class="modal-conts">
+				<div class="conts-area wd-session-expired-body">
+					<p>청주시 시립도서관를 이용해 주셔서 감사합니다.</p>
+					<p>로그인이 필요한 경우 ‘다시 로그인하기’ 버튼을 눌러주세요.</p>
+				</div>
+			</div>
+			<div class="modal-btn btn-wrap">
+				<a href="./index.php" class="krds-btn medium tertiary">홈으로</a>
+				<a href="./index.php?g_page=etc&amp;m_page=etc01" class="krds-btn medium primary">다시 로그인하기</a>
+			</div>
+		</div>
+	</div>
+	<div class="modal-back"></div>
+</section>
+<!-- //로그인 유지시간 만료 안내 -->
+
+<script src="./js/krds-modal.common.js?v=2026120216"></script>
+</div><!-- // #wrap -->
+
+
+
+
+</body>
+</html>
