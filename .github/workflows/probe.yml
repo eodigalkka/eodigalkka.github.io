@@ -1,0 +1,27 @@
+name: probe-ticket
+on:
+  push:
+    paths: ['.github/workflows/probe.yml']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch samples
+        run: |
+          mkdir -p _probe
+          UA="Mozilla/5.0 (compatible; eodigalkka.github.io daily program calendar)"
+          f(){ curl -sS -L --max-time 30 -A "$UA" -o "_probe/$1" -w "$1 %{http_code} %{size_download}\n" "$2" >> _probe/status.txt || echo "$1 fail" >> _probe/status.txt; }
+          f robots.txt https://ticket.cheongju.go.kr/robots.txt
+          f main.html https://ticket.cheongju.go.kr/www/index.do
+          f exprn62.html "https://ticket.cheongju.go.kr/www/selectExprnWebList.do?key=62"
+          cat _probe/status.txt
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add _probe
+          git commit -m "probe: 통합예약 샘플" || exit 0
+          git pull --rebase -q && git push
