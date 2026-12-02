@@ -42,6 +42,8 @@ jobs:
         run: PYTHONPATH=scripts python scripts/collect_clinic.py
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          DATA_GO_KR_KEY2: ${{ secrets.DATA_GO_KR_KEY2 }}
+          DATA_GO_KR_KEY3: ${{ secrets.DATA_GO_KR_KEY3 }}
         continue-on-error: true
       - name: 바뀐 내용 저장
         run: |

@@ -2,20 +2,23 @@
 - 건강보험심사평가원 병원정보서비스: 소아청소년과(진료과목 코드 11)를 신고한 충북 의료기관 목록
 - 국립중앙의료원 전국 병·의원 찾기 서비스: 청주시 병·의원의 요일별 진료시간
 두 출처를 전화번호(우선) 또는 기관명+구로 맞춘 곳만 data/clinic.json 에 저장합니다.
-인증키는 GitHub Secrets 의 DATA_GO_KR_KEY 에서 읽습니다."""
+인증키: 국립중앙의료원=DATA_GO_KR_KEY2, 심평원=DATA_GO_KR_KEY3 (없으면 DATA_GO_KR_KEY)."""
 import json, os, re, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
 from collect_library import KST
 
-KEY = os.environ.get("DATA_GO_KR_KEY", "").strip()
+BASE = os.environ.get("DATA_GO_KR_KEY", "").strip()
+KEY_NMC = os.environ.get("DATA_GO_KR_KEY2", "").strip() or BASE
+KEY_HIRA = os.environ.get("DATA_GO_KR_KEY3", "").strip() or BASE
+KEY = KEY_NMC or KEY_HIRA
 NMC = "https://apis.data.go.kr/B552657/HsptlAsembySearchService/getHsptlMdcncListInfoInqire"
 HIRA = "https://apis.data.go.kr/B551182/hospInfoServicev2/getHospBasisList"
 GUS = ("상당구", "서원구", "흥덕구", "청원구")
 
 
 def call(url, **p):
-    p["serviceKey"] = KEY
+    p["serviceKey"] = KEY_NMC if "B552657" in url else KEY_HIRA
     req = urllib.request.Request(url + "?" + urllib.parse.urlencode(p), headers={"User-Agent": "eodigalkka.github.io"})
     with urllib.request.urlopen(req, timeout=60) as r:
         raw = r.read()
