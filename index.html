@@ -93,17 +93,17 @@ details[open] .chev{transform:rotate(180deg)}
 p,.m,.sp,.src,.alert span{text-wrap:pretty}h1,h2,.sh,.t{text-wrap:balance}
 .n{white-space:nowrap}
 #sickView .filters{flex-wrap:wrap;overflow:visible}
-.srcl{list-style:none;margin:8px 0 0;padding:0;font-size:12.5px;color:var(--sub);display:grid;gap:3px}.srcl li::before{content:"· "}
+.srcl{list-style:none;margin:10px 0 0;padding:0;font-size:13px;line-height:1.6;color:var(--sub);display:grid;gap:6px}.srcl li::before{content:"· "}
 .sess{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .sess li{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:var(--soft);border-radius:10px;padding:8px 10px}
 .sess .sl{font-weight:700;font-size:14px}.sess .ss{font-size:12px;color:var(--sub)}.sess .ss.on{color:var(--green)}
 .sess a{min-height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:9px;background:var(--red);color:#fff;font-weight:700;font-size:13px;text-decoration:none}
 .sess .full{font-size:12px;color:var(--sub);font-weight:700}
 .empty{padding:22px;text-align:center;color:var(--sub);background:var(--card);border-radius:14px;border:1px dashed var(--line);font-size:15px}
-.tip{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:18px;display:grid;gap:8px;margin:18px 0}
-.tip h2{margin:0;font-size:18px}.tip p{margin:0;font-size:15px}
+.tip{background:var(--card);border-radius:18px;border:1px solid var(--line);padding:24px 20px;display:grid;gap:14px;margin:28px 0 20px}
+.tip h2{margin:0;font-size:19px;line-height:1.45}.tip p{margin:0;font-size:15px;line-height:1.75;color:var(--sub)}.tip .cta{margin-top:6px}
 .cta{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:24px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
-footer{color:var(--sub);font-size:12px;padding-bottom:28px}
+footer{color:var(--sub);font-size:13px;line-height:1.7;padding:8px 0 40px}footer .srcl{font-size:13px;gap:10px;margin:0 0 16px;padding-top:18px;border-top:1px solid var(--line)}footer #upd{margin:0;padding-top:14px;border-top:1px solid var(--line)}
 
 .bar-sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 2px;margin:0 -2px}
 .search input{width:100%;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:16px "Noto Sans KR",sans-serif;padding:0 14px;margin-top:8px}
@@ -175,6 +175,7 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
   <button class="tab" data-scope="reg" aria-pressed="false">접수 일정</button>
   <button class="tab" data-scope="all" aria-pressed="false">전체</button>
  </div>
+ </div>
  <div class="search"><input id="q" type="search" placeholder="프로그램·도서관 이름으로 찾기" aria-label="검색" autocomplete="off"></div>
  <div class="filters" aria-label="조건">
   <select class="sel-chip" id="region" aria-label="지역"><option value="all">지역 전체</option><option value="cj">청주</option><option value="cb">충북 (청주 외)</option><option value="djsj">대전·세종</option></select>
@@ -182,7 +183,6 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
   <button class="chip tg" data-t="free" aria-pressed="false">무료</button>
   <button class="chip tg" data-t="indoor" aria-pressed="false">실내</button>
   <button class="chip tg" data-t="noresv" aria-pressed="false">예약 없이 이용</button>
- </div>
  </div>
  <p class="fnote"><span id="fcount"></span><button class="linkbtn" id="reset" hidden>조건 모두 풀기</button></p>
  <p class="stale" id="stale" hidden></p>
