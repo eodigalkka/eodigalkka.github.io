@@ -1,0 +1,1482 @@
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<script
+		src="https://wait.cheongju.go.kr/content/netfunnel-statics/agents/client/javascript/netfunnel-javascript-agent.js"
+		data-nf-server-url="https://wait.cheongju.go.kr"
+		data-nf-setting-url="https://wait.cheongju.go.kr/assets/nf-setting/1/nf-setting.json"
+		data-nf-vwr-page-url="https://wait.cheongju.go.kr/content/netfunnel-statics/assets/vwr-page/1/index.html"
+		data-nf-error-page-url="https://wait.cheongju.go.kr/content/netfunnel-statics/assets/vwr-page/error/errorPage.html"
+		data-nf-retry-count="0"
+		data-nf-network-timeout="3000"
+	></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=5.0">
+    <title>청주시 통합예약</title>
+    <meta name="robots" content="index,follow">
+    <meta name="description" content="청주시 통합예약 서비스에서 시설예약, 체험&middot;관광, 교육&middot;강좌, 공연 정보를 한 번에 확인하고 예약하세요.">
+    <meta name="keywords" content="청주시, 청주 예약, 시설예약, 체험예약, 체험&middot;관광예약, 교육강좌, 교육&middot;강좌예약, 공연, 통합예약">
+    <link rel="canonical" href="https://ticket.cheongju.go.kr/www/index.do">
+    <link rel="preload" href="/common/font/EDB-R.woff2?260105" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/common/font/EDB-R.woff?260105" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/site/www/css/font.css?260105">
+    <link rel="stylesheet" href="/common/css/style-reset.css">
+    <link rel="stylesheet" href="/site/www/css/common.css?260209">
+    <link rel="stylesheet" href="/site/www/css/main.css?260204">
+    <meta property="og:site_name" content="청주시 통합예약">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="청주시 통합예약">
+    <meta property="og:description" content="청주시 시설·체험·교육 통합예약 서비스">
+    <meta property="og:url" content="https://ticket.cheongju.go.kr/www/index.do">
+    <meta property="og:image" content="https://ticket.cheongju.go.kr/site/www/images/og-image.png">
+    <script type="text/javascript" src="/common/js/layerpopup.js"></script>
+
+</head>
+
+<!--레이어팝업-->
+<style type="text/css">
+#divpopup1 {position:absolute; left:0px; top:170px; z-index:1000;}
+#divpopup1 .divpopup_form {padding-top:3px; padding-bottom:3px; background:#000; height: 40px;}
+#divpopup1 .divpopup_form input {vertical-align:middle; margin-left:5px; width: 15px; height: 15px; margin-top: 2px;}
+#divpopup1 .divpopup_form label {vertical-align:middle; margin-left:5px;}
+#divpopup1 .divpopup_chk {color:#fff; float:left; vertical-align:middle; margin-top: 4px; margin-left: 6px;}
+#divpopup1 .divpopup_close {float:right; margin-right:12px; margin-top: 7px;}
+#divpopup1 .divpopup_close span {color:#fff333; font-weight:bold;}
+
+#divpopup2 {position:absolute; left:400px; top:170px; z-index:1000;}
+#divpopup2 .divpopup_form {padding-top:3px; padding-bottom:3px; background:#000; height: 40px;}
+#divpopup2 .divpopup_form input {vertical-align:middle; margin-left:5px; width: 15px; height: 15px; margin-top: 2px;}
+#divpopup2 .divpopup_form label {vertical-align:middle; margin-left:5px;}
+#divpopup2 .divpopup_chk {color:#fff; float:left; vertical-align:middle; margin-top: 4px; margin-left: 6px;}
+#divpopup2 .divpopup_close {float:right; margin-right:12px; margin-top: 7px;}
+#divpopup2 .divpopup_close span {color:#fff333; font-weight:bold;}
+
+#divpopup3 {position:absolute; left:850px; top:170px; z-index:1004;}
+#divpopup3 .divpopup_form {padding-top:3px; padding-bottom:3px; background:#000;}
+#divpopup3 .divpopup_form input {vertical-align:middle; margin-left:5px;}
+#divpopup3 .divpopup_form label {vertical-align:middle; margin-left:5px;}
+#divpopup3 .divpopup_chk {color:#fff; float:left; vertical-align:middle;}
+#divpopup3 .divpopup_close {float:right; margin-right:5px;}
+#divpopup3 .divpopup_close span {color:#fff333; font-weight:bold;}
+
+#divpopup4 {position:absolute; left:400px; top:476px; z-index:1005;}
+#divpopup4 .divpopup_form {padding-top:3px; padding-bottom:3px; background:#000;}
+#divpopup4 .divpopup_form input {vertical-align:middle; margin-left:5px;}
+#divpopup4 .divpopup_form label {vertical-align:middle; margin-left:5px;}
+#divpopup4 .divpopup_chk {color:#fff; float:left; vertical-align:middle;}
+#divpopup4 .divpopup_close {float:right; margin-right:5px;}
+#divpopup4 .divpopup_close span {color:#fff333; font-weight:bold;}
+
+#divpopup5 {position:absolute; left: 0px; top:477px; z-index:1005;}
+#divpopup5 .divpopup_form {padding-top:3px; padding-bottom:3px; background:#000;}
+#divpopup5 .divpopup_form input {vertical-align:middle; margin-left:5px;}
+#divpopup5 .divpopup_form label {vertical-align:middle; margin-left:5px;}
+#divpopup5 .divpopup_chk {color:#fff; float:left; vertical-align:middle;}
+#divpopup5 .divpopup_close {float:right; margin-right:5px;}
+#divpopup5 .divpopup_close span {color:#fff333; font-weight:bold;}
+
+#divpopup6 {position:absolute; left:0px; top:390px; z-index:999;}
+#divpopup6 .divpopup_form {padding-top:3px; padding-bottom:3px; background:#000;}
+#divpopup6 .divpopup_form input {vertical-align:middle; margin-left:5px;}
+#divpopup6 .divpopup_form label {vertical-align:middle; margin-left:5px;}
+#divpopup6 .divpopup_chk {color:#fff; float:left; vertical-align:middle;}
+#divpopup6 .divpopup_close {float:right; margin-right:5px;}
+#divpopup6 .divpopup_close span {color:#fff333; font-weight:bold;}
+
+#divpopup7 {position:absolute; left:658px; top:170px; z-index:1004;}
+#divpopup7 .divpopup_form {padding-top:3px; padding-bottom:3px; background:#000;}
+#divpopup7 .divpopup_form input {vertical-align:middle; margin-left:5px;}
+#divpopup7 .divpopup_form label {vertical-align:middle; margin-left:5px;}
+#divpopup7 .divpopup_chk {color:#fff; float:left; vertical-align:middle;}
+#divpopup7 .divpopup_close {float:right; margin-right:5px;}
+#divpopup7 .divpopup_close span {color:#fff333; font-weight:bold;}
+
+#divpopup8 {position:absolute; left:0px; top:170px; z-index:1002;}
+#divpopup8 .divpopup_form {padding-top:3px; padding-bottom:3px; background:#000;}
+#divpopup8 .divpopup_form input {vertical-align:middle; margin-left:5px;}
+#divpopup8 .divpopup_form label {vertical-align:middle; margin-left:5px;}
+#divpopup8 .divpopup_chk {color:#fff; float:left; vertical-align:middle;}
+#divpopup8 .divpopup_close {float:right; margin-right:5px;}
+#divpopup8 .divpopup_close span {color:#fff333; font-weight:bold;}
+
+#divpopup9 {position:absolute; left:0px; top:170px; z-index:1003;}
+#divpopup9 .divpopup_form {padding-top:3px; padding-bottom:3px; background:#000;}
+#divpopup9 .divpopup_form input {vertical-align:middle; margin-left:5px;}
+#divpopup9 .divpopup_form label {vertical-align:middle; margin-left:5px;}
+#divpopup9 .divpopup_chk {color:#fff; float:left; vertical-align:middle;}
+#divpopup9 .divpopup_close {float:right; margin-right:5px;}
+#divpopup9 .divpopup_close span {color:#fff333; font-weight:bold;}
+
+@media screen and (max-width:1000px){
+	#divpopup1 {top:1%; left:3%;}
+	#divpopup2 {top:4%; left:3%;}
+	#divpopup3 {top:1%; left:3%;}
+	#divpopup4 {top:1%; left:3%;}
+	#divpopup5 {top:1%; left:3%;}
+	#divpopup6 {top:1%; left:3%;}
+	#divpopup7 {top:1%; left:3%;}
+	#divpopup8 {top:1%; left:3%;}
+	#divpopup9 {top:1%; left:3%;}
+
+}
+</style>
+
+<script src="https://ssl.daumcdn.net/dmaps/map_js_init/roughmapLoader.js"></script>
+<title>청주랜드관리사업소</title>
+</head>
+
+
+
+<body>
+<a href="#contents" class="skip-link">본문 바로가기</a>
+<!--
+<body id="main">
+<div class="accessibility">
+	<a href="#container">본문 바로가기</a>
+</div> -->
+<!--임시레이어팝업--->
+
+<div id="divpopup1" data-expired="2026-11-11 23:59">
+    <form name="notice_form1" action="javascript:main_closeWind()">
+        <div class="divpopup_form clearfix">
+            <div class="divpopup_chk"><input type="checkbox" name="chkbox" id="chkbox1" value="checkbox"><label
+                    for="chkbox1">오늘 하루 동안 안 보기</label></div>
+            <div class="divpopup_close"><a href="#n"
+                    onclick="main_closeWind('divpopup1', 'notice_form1');"><span>[닫기]</span></a></div>
+        </div>
+    </form>
+    <img src="/site/www/images/pop261110.jpg" alt="홈페이지 일시중단" width="100%">
+</div>
+
+<!-- <div id="divpopup1" data-expired="2026-07-28 23:59">
+    <form name="notice_form1" action="javascript:main_closeWind()">
+        <div class="divpopup_form clearfix">
+            <div class="divpopup_chk"><input type="checkbox" name="chkbox" id="chkbox1" value="checkbox"><label
+                    for="chkbox1">오늘 하루 동안 안 보기</label></div>
+            <div class="divpopup_close"><a href="#n"
+                    onclick="main_closeWind('divpopup1', 'notice_form1');"><span>[닫기]</span></a></div>
+        </div>
+    </form>
+    <img src="/site/www/images/popup260727.jpg" alt=" 예약 불가" width="100%">
+</div>
+
+<div id="divpopup2" data-expired="2026-08-05 17:00">
+    <form name="notice_form2" action="javascript:main_closeWind()">
+        <div class="divpopup_form clearfix">
+            <div class="divpopup_chk"><input type="checkbox" name="chkbox" id="chkbox2" value="checkbox"><label
+                    for="chkbox2">오늘 하루 동안 안 보기</label></div>
+            <div class="divpopup_close"><a href="#n"
+                    onclick="main_closeWind('divpopup2', 'notice_form2');"><span>[닫기]</span></a></div>
+        </div>
+    </form>
+    <img src="/downloadContentsFile.do?key=2&amp;fileNo=1726" alt="각리 물놀이장 임시폐장안내" width="100%">
+</div> -->
+
+
+<!--<div id="divpopup1" >
+    <form name="notice_form1" action="javascript:main_closeWind()">
+        <div class="divpopup_form clearfix">
+            <div class="divpopup_chk"><input type="checkbox" name="chkbox" id="chkbox1" value="checkbox"><label
+                    for="chkbox1">오늘 하루 동안 안 보기</label></div>
+            <div class="divpopup_close"><a href="#n"
+                    onclick="main_closeWind('divpopup1', 'notice_form1');"><span>[닫기]</span></a></div>
+        </div>
+    </form>
+    <img src="/downloadContentsFile.do?key=2&amp;fileNo=1748" alt=" 예약 불가" width="100%">
+</div>-->
+<div id="divpopup2" data-expired="2026-09-30 23:00">
+    <form name="notice_form2" action="javascript:main_closeWind()">
+        <div class="divpopup_form clearfix">
+            <div class="divpopup_chk"><input type="checkbox" name="chkbox" id="chkbox2" value="checkbox"><label
+                    for="chkbox2">오늘 하루 동안 안 보기</label></div>
+            <div class="divpopup_close"><a href="#n"
+                    onclick="main_closeWind('divpopup2', 'notice_form2');"><span>[닫기]</span></a></div>
+        </div>
+    </form>
+    <img src="/downloadContentsFile.do?key=2&amp;fileNo=2049" alt="하수처리장 예약불가 안내" width="100%">
+</div>
+
+
+<!--
+<div id="divpopup1" data-expired="2026-08-11 23:00">
+    <form name="notice_form1" action="javascript:main_closeWind()">
+        <div class="divpopup_form clearfix">
+            <div class="divpopup_chk"><input type="checkbox" name="chkbox" id="chkbox1" value="checkbox"><label
+                    for="chkbox1">오늘 하루 동안 안 보기</label></div>
+            <div class="divpopup_close"><a href="#n"
+                    onclick="main_closeWind('divpopup1', 'notice_form1');"><span>[닫기]</span></a></div>
+        </div>
+    </form>
+    <img src="/downloadContentsFile.do?key=2&amp;fileNo=1551" alt="예약" width="100%">
+ <img src="/DATA/popup/20260610032427023_YO68.jpg" alt="청주시 통합예약 누리집(홈페이지) 서비스 점검 안내" width="100%"> 
+</div>
+-->
+<!--
+<div id="divpopup1">
+    <form name="notice_form1" action="javascript:main_closeWind()">
+        <div class="divpopup_form clearfix">
+            <div class="divpopup_chk"><input type="checkbox" name="chkbox" id="chkbox1" value="checkbox"><label
+                    for="chkbox1">오늘 하루 동안 안 보기</label></div>
+            <div class="divpopup_close"><a href="#n"
+                    onclick="main_closeWind('divpopup1', 'notice_form1');"><span>[닫기]</span></a></div>
+        </div>
+    </form>
+<img src="/downloadContentsFile.do?key=2&amp;fileNo=1175" alt="접속자가 몰리면 SNS로그인(네이버,카카오)이 되지 않을 수 있습니다. 가급적 휴대폰 본인인증을 통해 로그인하여 주시기 바랍니다." width="100%">
+</div>
+-->
+
+<!--
+<div id="divpopup2" data-expired="2026-04-21 18:00">
+    <form name="notice_form2" action="javascript:main_closeWind()">
+        <div class="divpopup_form clearfix">
+            <div class="divpopup_chk"><input type="checkbox" name="chkbox" id="chkbox2" value="checkbox"><label
+                    for="chkbox2">오늘 하루 동안 안 보기</label></div>
+            <div class="divpopup_close"><a href="#n"
+                    onclick="main_closeWind('divpopup2', 'notice_form2');"><span>[닫기]</span></a></div>
+        </div>
+    </form>
+    <img src="/downloadContentsFile.do?key=2&amp;fileNo=1080" alt="통합예약시스템 서버 작업에 따른 일시중단 안내" width="100%">
+</div>
+-->
+
+
+<!--레이어팝업스크립트-->
+
+<script>
+    var today = new Date();
+
+    // html 에서 data-expired 가 설정된 팝업 div 들 찾기
+    var popup = document.querySelectorAll('[data-expired]');
+    for (var i = 0, size = popup.length; i < size; i++) {
+        // 문자열을 공백, -, : 으로 나눠서 배열로 저장
+        var d = popup[i].getAttribute('data-expired').split(/[\s,\-:]+/);
+        var expired_date = new Date(d[0], d[1] - 1, d[2], d[3] || 24, d[4] || 0);
+
+        // 설정한 expired date 전이면 팝업창 보임
+        if (today < expired_date) {
+            popup[i].style.display = 'block';
+        }
+        // 아니면 html 에서 삭제 시킴
+        else {
+            popup[i].parentElement.removeChild(popup[i]);
+        }
+    }
+</script>
+
+<script type="text/JavaScript">
+	//<![CDATA[
+	cookiedata = document.cookie;
+
+	if (cookiedata.indexOf("divpopup1=done") >= 0) {
+			document.all['divpopup1'].style.visibility = "hidden";
+	}
+
+    if (cookiedata.indexOf("divpopup2=done") >= 0) {
+			document.all['divpopup2'].style.visibility = "hidden";
+	}
+
+	if (cookiedata.indexOf("divpopup3=done") >= 0) {
+			document.all['divpopup3'].style.visibility = "hidden";
+	}
+
+	if (cookiedata.indexOf("divpopup4=done") >= 0) {
+			document.all['divpopup4'].style.visibility = "hidden";
+	}
+	
+	if (cookiedata.indexOf("divpopup5=done") >= 0) {
+			document.all['divpopup5'].style.visibility = "hidden";
+	}
+	
+	if (cookiedata.indexOf("divpopup6=done") >= 0) {
+			document.all['divpopup6'].style.visibility = "hidden";
+	}
+	
+	if (cookiedata.indexOf("divpopup7=done") >= 0) {
+			document.all['divpopup7'].style.visibility = "hidden";
+	}
+	
+	if (cookiedata.indexOf("divpopup8=done") >= 0) {
+			document.all['divpopup8'].style.visibility = "hidden";
+	}
+	
+	if (cookiedata.indexOf("divpopup9=done") >= 0) {
+			document.all['divpopup9'].style.visibility = "hidden";
+	}
+	//]]>
+</script>
+
+
+<h1>청주시 통합예약 서비스</h1>
+<header class="userLogin">
+    <h2>통합예약 메뉴 및 보조기능</h2>
+    <div class="headerWrapper">
+        <a href="./index.do" class="headerLogo"><span class="cj-logo"><i>청주시 CHEONGJU CITY</i></span><span class="site-name"><i>통합예약</i></span></a>
+        <button type="button" class="mobile-navigation" aria-controls="global-navigation" aria-expanded="false"><svg class="icon-menuBar"><use href="/site/www/images/common/sprite-common-side.svg#icon-menuBar"></use></svg><svg class="icon-close"><use href="/site/www/images/common/sprite-common-side.svg#icon-close"></use></svg><span>메뉴 열기</span></button>
+
+        
+
+<nav id="global-navigation" class="navigation">
+    <div class="mobile-navigation-head">
+        <a href="./index.do" class="mobileHeaderLogo"><span class="cj-logo"><i>청주시 CHEONGJU CITY</i></span><span class="site-name"><i>통합예약</i></span></a>
+        
+            
+            
+               <a href="/loginView.do?rurl=/www/index.do" class="navi_account"><svg><use href="/site/www/images/common/sprite-common-side.svg#icon-account-off"></use></svg><span>로그인</span></a>
+            
+        
+        <form method="post" action="./search.do">
+            <fieldset>
+                <legend>통합예약 검색</legend>
+                <div class="mobile-search">
+                    <input type="text" title="검색어 입력" placeholder="어떤 예약을 도와드릴까요?" name="searchKrwd" />
+                    <button type="submit"><svg><use href="/site/www/images/common/sprite-common-side.svg#icon-view"></use></svg><span>검색</span></button>
+                </div>
+            </fieldset>
+        </form>
+    </div>
+    <ul data-navigation="depth1Wrap" class="navDepth1Wrap">
+                    <li class="current">
+                <a href="/www/selectExprnWebList.do?key=8" target="_self" data-navigation-depth="1" class="navDepth1">
+                    관광·체험
+                    <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                    <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                </a>
+                    <div class="navDepth2Wrapper" data-navigation="depth2Wrap">
+                        <div class="innerWrapper">
+                            <div class="navigationTitle">
+                                <strong>관광·체험</strong>
+                            </div>
+                            <ul class="navDepth2Wrap">
+                                        <li >
+                                            <a href="/www/selectExprnWebList.do?key=8" target="_self" data-navigation-depth="2" class="navDepth2">
+                                                관광·체험(전체)
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                
+
+                                            </a>
+                                        </li>
+                                        <li >
+                                            <a href="/www/selectExprnWebList.do?key=9&amp;searchSvcTyCd=EXPSVC01" target="_self" data-navigation-depth="2" class="navDepth2">
+                                                관람
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                
+
+                                            </a>
+                                        </li>
+                                        <li >
+                                            <a href="/www/selectExprnWebList.do?key=10&amp;searchSvcTyCd=EXPSVC02" target="_self" data-navigation-depth="2" class="navDepth2">
+                                                체험·레포츠
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                
+
+                                            </a>
+                                        </li>
+                                        <li >
+                                            <a href="/www/selectExprnWebList.do?key=13&amp;searchSvcTyCd=EXPSVC03" target="_self" data-navigation-depth="2" class="navDepth2">
+                                                관광·견학
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                
+
+                                            </a>
+                                        </li>
+                                        <li >
+                                            <a href="/www/selectExprnWebList.do?key=61&amp;searchSvcTyCd=EXPSVC04" target="_self" data-navigation-depth="2" class="navDepth2">
+                                                캠핑장
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                
+
+                                            </a>
+                                        </li>
+                                        <li >
+                                            <a href="/www/selectExprnWebList.do?key=112&amp;searchSvcTyCd=EXPSVC06" target="_self" data-navigation-depth="2" class="navDepth2">
+                                                시티투어
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                
+
+                                            </a>
+                                        </li>
+                                        <li >
+                                            <a href="/www/selectExprnWebList.do?key=62&amp;searchSvcTyCd=EXPSVC05" target="_self" data-navigation-depth="2" class="navDepth2">
+                                                기타
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                
+
+                                            </a>
+                                        </li>
+                            </ul>
+                        </div>
+                    </div>
+            </li>
+            <li class="current">
+                <a href="/www/selectFcltyWebList.do?key=14" target="_self" data-navigation-depth="1" class="navDepth1">
+                    시설예약
+                    <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                    <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                </a>
+                    <div class="navDepth2Wrapper" data-navigation="depth2Wrap">
+                        <div class="innerWrapper">
+                            <div class="navigationTitle">
+                                <strong>시설예약</strong>
+                            </div>
+                            <ul class="navDepth2Wrap">
+                                        <li >
+                                            <a href="/www/selectFcltyWebList.do?key=14" target="_self" data-navigation-depth="2" class="navDepth2">
+                                                시설예약(전체)
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                
+
+                                            </a>
+                                        </li>
+                                        <li >
+                                            <a href="/www/selectFcltyWebList.do?key=107&amp;searchInsttNo=15" target="_self" data-navigation-depth="2" class="navDepth2">
+                                                공원조성과
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                
+
+                                            </a>
+                                        </li>
+                                        <li >
+                                            <a href="/www/selectFcltyWebList.do?key=16&amp;searchInsttNo=95" target="_self" data-navigation-depth="2" class="navDepth2">
+                                                청주도시공사
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                
+
+                                            </a>
+                                        </li>
+                                        <li >
+                                            <a href="/www/selectFcltyWebList.do?key=15&amp;searchInsttNo=ptf" target="_self" data-navigation-depth="2" class="navDepth2">
+                                                체육시설과
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                
+
+                                            </a>
+                                        </li>
+                                        <li >
+                                            <a href="/www/selectFcltyWebList.do?key=17&amp;searchInsttNo=2" target="_self" data-navigation-depth="2" class="navDepth2">
+                                                하수처리과
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                
+
+                                            </a>
+                                        </li>
+                                        <li >
+                                            <a href="/www/selectFcltyWebList.do?key=18&amp;searchInsttNo=3" target="_self" data-navigation-depth="2" class="navDepth2">
+                                                성무생활체육공원
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                
+
+                                            </a>
+                                        </li>
+                                        <li >
+                                            <a href="https://library.cheongju.go.kr/lib/booking/front/" target="_blank" data-navigation-depth="2" class="navDepth2" title="새창">
+                                                도서관 공유공간
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                <svg class="icon-blank"><use href="/site/www/images/common/sprite-common-side.svg#icon-blank"></use></svg>
+
+                                            </a>
+                                        </li>
+                            </ul>
+                        </div>
+                    </div>
+            </li>
+            <li class="current">
+                <a href="/www/selectEduLctreWebList.do?key=19" target="_self" data-navigation-depth="1" class="navDepth1">
+                    교육·강좌
+                    <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                    <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                </a>
+                    <div class="navDepth2Wrapper" data-navigation="depth2Wrap">
+                        <div class="innerWrapper">
+                            <div class="navigationTitle">
+                                <strong>교육·강좌</strong>
+                            </div>
+                            <ul class="navDepth2Wrap">
+                                        <li >
+                                            <a href="/www/selectEduLctreWebList.do?key=19" target="_self" data-navigation-depth="2" class="navDepth2">
+                                                교육·강좌(전체)
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                
+
+                                            </a>
+                                        </li>
+                                        <li >
+                                            <a href="/www/selectEduLctreWebList.do?key=20&amp;searchInsttNmEmd=Y" target="_self" data-navigation-depth="2" class="navDepth2">
+                                                주민자치프로그램
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                
+
+                                            </a>
+                                        </li>
+                                        <li >
+                                            <a href="/www/selectEduLctreWebList.do?key=21&amp;searchInsttNoList=8" target="_self" data-navigation-depth="2" class="navDepth2">
+                                                시민문화교실
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                
+
+                                            </a>
+                                        </li>
+                                        <li >
+                                            <a href="https://cjjb.kr/digital-village" target="_blank" data-navigation-depth="2" class="navDepth2" title="새창">
+                                                장애인디지털빌리지
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                <svg class="icon-blank"><use href="/site/www/images/common/sprite-common-side.svg#icon-blank"></use></svg>
+
+                                            </a>
+                                        </li>
+                            </ul>
+                        </div>
+                    </div>
+            </li>
+            <li class="current">
+                <a href="/www/selectPblprfrApiList.do?key=27" target="_self" data-navigation-depth="1" class="navDepth1">
+                    공연·영화
+                    <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                    <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                </a>
+                    <div class="navDepth2Wrapper" data-navigation="depth2Wrap">
+                        <div class="innerWrapper">
+                            <div class="navigationTitle">
+                                <strong>공연·영화</strong>
+                            </div>
+                            <ul class="navDepth2Wrap">
+                                        <li >
+                                            <a href="/www/selectPblprfrApiList.do?key=27" target="_self" data-navigation-depth="2" class="navDepth2">
+                                                공연·영화
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                
+
+                                            </a>
+                                        </li>
+                            </ul>
+                        </div>
+                    </div>
+            </li>
+            <li class="current">
+                <a href="/www/contents.do?key=60" target="_self" data-navigation-depth="1" class="navDepth1">
+                    행정서비스
+                    <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                    <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                </a>
+                    <div class="navDepth2Wrapper" data-navigation="depth2Wrap">
+                        <div class="innerWrapper">
+                            <div class="navigationTitle">
+                                <strong>행정서비스</strong>
+                            </div>
+                            <ul class="navDepth2Wrap">
+                                        <li >
+                                            <a href="https://clean.cheongju.go.kr/a/a/viewMain.do" target="_blank" data-navigation-depth="2" class="navDepth2" title="새창">
+                                                대형폐기물 배출신청
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                <svg class="icon-blank"><use href="/site/www/images/common/sprite-common-side.svg#icon-blank"></use></svg>
+
+                                            </a>
+                                        </li>
+                                        <li >
+                                            <a href="http://garo.cheongju.go.kr/slamp/user/map.do" target="_blank" data-navigation-depth="2" class="navDepth2" title="새창">
+                                                가로등보안등 고장접수
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                <svg class="icon-blank"><use href="/site/www/images/common/sprite-common-side.svg#icon-blank"></use></svg>
+
+                                            </a>
+                                        </li>
+                                        <li >
+                                            <a href="https://www.cheongju.go.kr/www/contents.do?key=20410" target="_blank" data-navigation-depth="2" class="navDepth2" title="새창">
+                                                면접용 정장대여신청
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                <svg class="icon-blank"><use href="/site/www/images/common/sprite-common-side.svg#icon-blank"></use></svg>
+
+                                            </a>
+                                        </li>
+                                        <li >
+                                            <a href="https://parking.cheongju.go.kr/lost/main.do" target="_blank" data-navigation-depth="2" class="navDepth2" title="새창">
+                                                교통분실물신고센터
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                <svg class="icon-blank"><use href="/site/www/images/common/sprite-common-side.svg#icon-blank"></use></svg>
+
+                                            </a>
+                                        </li>
+                                        <li >
+                                            <a href="https://toktalk.cheongju.go.kr/home/sub.do?menukey=7201" target="_blank" data-navigation-depth="2" class="navDepth2" title="새창">
+                                                생활불편신고
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                <svg class="icon-blank"><use href="/site/www/images/common/sprite-common-side.svg#icon-blank"></use></svg>
+
+                                            </a>
+                                        </li>
+                            </ul>
+                        </div>
+                    </div>
+            </li>
+            <li class="current">
+                <a href="/www/contents.do?key=105" target="_self" data-navigation-depth="1" class="navDepth1">
+                    이용안내
+                    <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                    <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                </a>
+                    <div class="navDepth2Wrapper" data-navigation="depth2Wrap">
+                        <div class="innerWrapper">
+                            <div class="navigationTitle">
+                                <strong>이용안내</strong>
+                            </div>
+                            <ul class="navDepth2Wrap">
+                                        <li  class="current">
+                                            <a href="/www/contents.do?key=105" target="_self" data-navigation-depth="2" class="navDepth2">
+                                                이용안내
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                
+
+                                            </a>
+                                                <ul data-navigation="depth3Wrap" class="navDepth3Wrap">
+                                                            <li><a href="/www/contents.do?key=105" target="_self" data-navigation-depth="3" class="navDepth3">
+                                                                    로그인 방법
+                                                                    <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                                    
+                                                                </a>
+                                                            </li>
+                                                            <li><a href="/www/contents.do?key=106" target="_self" data-navigation-depth="3" class="navDepth3">
+                                                                    접수 검색 방법
+                                                                    <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                                    
+                                                                </a>
+                                                            </li>
+                                                </ul>
+                                        </li>
+                                        <li >
+                                            <a href="/www/myPageList.do?key=59" target="_self" data-navigation-depth="2" class="navDepth2">
+                                                예약확인
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                
+
+                                            </a>
+                                        </li>
+                                        <li >
+                                            <a href="/www/selectBbsNttList.do?bbsNo=1&amp;key=70" target="_self" data-navigation-depth="2" class="navDepth2">
+                                                공지사항
+                                                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                                                
+                                                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+                                                <!-- a target=_blank 일 경우 넣어주세요. -->
+                                                
+
+                                            </a>
+                                        </li>
+                            </ul>
+                        </div>
+                    </div>
+            </li>
+        <li data-visible-on="mobile"><!-- 홈페이지가이드 메뉴도 함께 표출해주세요~ data-visible-on="mobile" 이 속성을 꼭 넣어주셔야 합니다! 부탁드립니다! -->
+            <a href="#" data-navigation-depth="1" class="navDepth1">
+                홈페이지가이드
+                <!-- 하위메뉴가 존재할 때만 넣어주세요 -->
+                <svg class="mobile-icon"><use href="/site/www/images/common/sprite-common-side.svg#icon-menu-arr"></use></svg>
+            </a>
+            <div class="navDepth2Wrapper" data-navigation="depth2Wrap">
+                <div class="innerWrapper">
+                    <div class="navigationTitle">
+                        <strong>홈페이지가이드</strong>
+                    </div>
+                    <ul class="navDepth2Wrap">
+                        <li><a href="#" data-navigation-depth="2" class="navDepth2">개인정보처리방침</a></li>
+                        <li><a href="#" data-navigation-depth="2" class="navDepth2">저작권 정책</a></li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+    </ul>
+</nav>
+
+
+        <aside class="aside-links">
+            <ul>
+                
+                    
+                    
+                        <li><a href="/loginView.do?rurl=/www/index.do" class="account"><svg><use href="/site/www/images/common/sprite-common-side.svg#icon-account-off"></use></svg><span>로그인</span></a></li>
+                    
+                
+
+                <li class="feature">
+                    <span>화면조정</span>
+                    <button type="button" class="viewZoom in"><span>확대</span></button>
+                    <button type="button" class="viewZoom out"><span>축소</span></button>
+                    <button type="button" class="contrast">
+                        <svg class="off"><use href="/site/www/images/common/sprite-common-side.svg#icon-contrast-off"></use></svg>
+                        <svg class="on"><use href="/site/www/images/common/sprite-common-side.svg#icon-contrast-on"></use></svg>
+                        <span>고대비 모드 켜기</span>
+                    </button>
+                </li>
+            </ul>
+        </aside>
+    </div>
+</header>
+<div class="mainBg"></div>
+<main id="contents">
+    <h2>main content</h2>
+    <div class="mainContentGroup group1">
+        <div class="colgroup1">
+            <section class="reservationSearchWeather">
+                <h3>예약 검색</h3>
+                <strong><span>모든 예약,</span> 쉽고 빠르게!</strong>
+                <!--<div class="weather-wrap">
+                    <span class="wtIcon WEATHER_TYPE01"><i>맑음</i></span>
+                    <p>
+                        <span class="wtText">28.5°<em>맑음</em></span>
+                        <span class="dsText">😉 미세 <em>좋음</em></span>
+                    </p>
+                </div>-->
+                <div class="search-wrap">
+                    <form name="totSearchForm" method="post" action="./search.do">
+                        <fieldset>
+                            <legend>예약 검색</legend>
+                            <div class="form-wrap">
+                                <div class="inner-wrap">
+                                    <svg class="srcIcon"><use href="/site/www/images/main/sprite-main.svg#icon-searchImg"></use></svg>
+                                    <input type="text" title="검색어 입력" placeholder="어떤 예약을 도와드릴까요?" name="searchKrwd"/>
+                                    <button type="submit"><svg><use href="/site/www/images/main/sprite-main.svg#icon-search-visual"></use></svg><span>검색</span></button>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </form>
+                </div>
+            </section>
+            <section class="event">
+                <h3>이벤트 팝업</h3>
+                <div class="event-slide">
+                    <div class="slide-list">
+                        
+                        <div class="slide-item">
+                            <a href=""><img src="/DATA/popup/20260528100435771_xRDH.jpg" alt="SNS 로그인 안내
+접속자가 몰리면 SNS로그인 (네이버, 카카오)이 되지 않을 수 있습니다.
+가급적 휴대폰 본인인증을 통해 로그인하여 주시기 바랍니다."></a>
+                        </div>
+                        
+                        <div class="slide-item">
+                            <a href="https://www.cjparkgolf.co.kr/theme/home/page_html/sub5_1.html"><img src="/DATA/popup/20260422104039996_IGtz.jpg" alt="오송·미호강파크골프장 예약신청"></a>
+                        </div>
+                        
+                        <div class="slide-item">
+                            <a href=""><img src="/DATA/popup/20260202051901202_3jkD.jpg" alt="청주시 통합예약 누리집 오픈! 모든예약을 한곳에서 편리하고 쉽게 누리세요"></a>
+                        </div>
+                        
+                        <div class="slide-item">
+                            <a href="https://ticket.cheongju.go.kr/www/contents.do?key=105"><img src="/DATA/popup/20260102072903957_TIht.jpg" alt="누리집 사용법 알아볼까요? 신규 오픈에 따른 업그레이된 사용법 알려드려요"></a>
+                        </div>
+                        
+                    </div>
+                    <div class="controller">
+                        <button type="button" class="prev"><svg><use href="/site/www/images/main/sprite-main.svg#icon-arr-simple"></use></svg><em>이전 슬라이드</em></button>
+                        <button type="button" class="next"><svg><use href="/site/www/images/main/sprite-main.svg#icon-arr-simple"></use></svg><em>다음 슬라이드</em></button>
+                        <div class="controller-wrap">
+                            <div class="count">
+                                <span class="current">00</span>
+                                <i>-</i>
+                                <span class="total">00</span>
+                            </div>
+                            <button type="button" class="slideControl ctrlStop">
+                                <span class="stop">
+                                    <svg><use href="/site/www/images/main/sprite-main.svg#icon-pause"></use></svg>
+                                    <em>슬라이드 정지</em>
+                                </span>
+                                <span class="play">
+                                    <svg><use href="/site/www/images/main/sprite-main.svg#icon-arr-fill"></use></svg>
+                                    <em>슬라이드 재생</em>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    <section class="reservationFind">
+        <h3>예약 조회</h3>
+        <form name="searchMainForm" id="searchMainForm" method="post" action="./selectExprnWebList.do" onsubmit="return fn_searchMainSubmit(this)">
+            <fieldset>
+                <legend>예약조회</legend>
+				<input type="hidden" name="key" id="searchKey" />
+                <ol class="reserveStep">
+                    <li class="map">
+                        <div class="mapInnerWrap">
+                            <div class="title-area">
+                                <strong class="title">지역선택<span>Step1</span></strong>
+                                <div class="mapSelect">
+                                    <button type="button" class="initialSelect"><svg><use href="/site/www/images/main/sprite-main.svg#icon-initial"></use></svg><span>Select 초기화</span></button>
+                                    <div class="main-customSelect">
+                                        <select name="searchAreaGu" id="searchAreaGu" title="구 선택" data-select="all-area">
+                                            <option value="">구 선택</option>
+                                            <option value="CWGU">청원구</option>
+                                            <option value="HDGU">흥덕구</option>
+                                            <option value="SDGU">상당구</option>
+                                            <option value="SWGU">서원구</option>
+                                        </select>
+                                        <i><svg><use href="/site/www/images/main/sprite-main.svg#icon-arr-simple"></use></svg></i>
+                                    </div>
+                                    <div class="main-customSelect">
+                                        <select name="searchAreaEmd" id="searchAreaEmd" title="읍/면/동 선택" data-select="detail-area">
+                                            <option value="">읍/면/동 선택</option>
+                                        </select>
+                                        <i><svg><use href="/site/www/images/main/sprite-main.svg#icon-arr-simple"></use></svg></i>
+                                    </div>
+                                </div>
+                            </div>
+
+							<div class="mapArea">
+                                <div class="areaInnerWrap">
+                                    <svg aria-hidden="true" width="0" height="0" style="position:absolute;left:-9999px">
+                                        <defs>
+                                            <filter id="map-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                                                <feDropShadow dx="3" dy="3" stdDeviation="0" flood-color="rgba(207,214,213,.5)"/>
+                                            </filter>
+                                        </defs>
+                                        <defs>
+                                            <symbol id="icon-check" viewBox="0 0 29 29">
+                                                <circle fill="#118c87" cx="14.5" cy="14.5" r="14.5"/>
+                                                <path fill="#f4e227" d="M14.5,3c-6.35,0-11.5,5.15-11.5,11.5s5.15,11.5,11.5,11.5,11.5-5.15,11.5-11.5S20.85,3,14.5,3ZM19.8,12.38l-5.66,5.66c-.39.39-1.02.39-1.41,0l-3.54-3.54c-.39-.39-.39-1.02,0-1.41.39-.39,1.02-.39,1.41,0l2.83,2.83,4.95-4.95c.39-.39,1.02-.39,1.41,0,.39.39.39,1.02,0,1.41Z"/>
+                                            </symbol>
+                                        </defs>
+                                    </svg>
+                                    <svg viewBox="0 0 129.16 72.57" aria-labelledby="cwgTitle" class="cwg" data-map-value="CWGU">
+                                        <title id="cwgTitle">청원구</title>
+                                        <a href="#n" aria-label="청원구">
+                                            <path class="area" d="M128.66,35.99v-1.93l-1.31-.83s-.21-1.17-.28-2.9c-.07-1.73-1.45-1.86-1.45-1.86v-.55l-.53-.69-.3-.62c.97-1.79-.69-3.38-1.38-5.66s-1.38-2.35-2.42-1.59c-1.04.76-2.07,0-2.07,0l-.83-.35-1.31-1.38c0-2.07-.35-2.9-.35-2.9-1.31-.69-.62-2.14-.62-2.14v-1.59l-2-.83c-.97-2.62-3.73-2.59-3.73-2.59l-1.35-2.17-.93.1-.52-.72-.72-1.14v-1.55l-.83-1.35-1.04.83-2.49.52-3.11,1.35-2.69.52-2.38.72-2.28,1.14-2.17.52h-2.8l-3.11,1.24h-2.17c2.74-3.05-.83-6.47-.83-6.47l-3.62.1-2.23,1.76s.47,1.97-1.66.57c-2.12-1.4-2.85.26-2.85.26l-1.04.67s-1.81,1.04-2.85,1.86-1.55-.05-1.55-.05h-2.23s-1.09-.83-1.29.31c-.21,1.14-2.85,3.42-2.85,3.42l-1.45,1.66s.16,1.45.1,1.61-.52,1.35-.52,1.35c1.35,2.33.47,2.54.47,2.54-4.61.36-2.38-.67-3.57-1.71-1.19-1.04-2.28.16-2.28.16,0,0-.57.31-2.43.52s-2.95-2.07-2.12-2.49c.83-.41.78-.57.1-1.19-.67-.62-1.76.05-1.76.05l-1.14.16s-.41,1.5-1.5.41-1.86.52-1.86.52l-.05,1.66c-3.78,2.02-1.45,2.38-2.59,3.37-1.14.98-1.55.16-1.55.16l-1.4-.62-.83-.78c-1.09-2.64-.98-1.81-2.43-2.07-1.45-.26-.52-2.38-1.35-3.37-.83-.98-1.66-.05-1.66-.05,0,0-.78.83-1.35.1-.57-.72-1.45-.05-1.45-.05-2.02,1.14-2.59-1.24-2.59-1.24,0,0-2.12-.26-2.95.26-.83.52-1.61.67-1.66.36s-.67-1.04-1.04.57c-.36,1.61-2.38,2.64-2.38,2.64,0,0-1.61,1.04-2.33.52-.72-.52-2.43,0-2.43,0l-1.55.1-.67.72c-.93,3.47,1.24,3.68,1.24,3.68l.36,2.38c2.8,1.4,2.12,2.28.78,4.45-1.35,2.17-4.04-.1-4.04-.1l.05-1.14c-.47-.72-2.49.05-2.49.05v1.09l-.83.31-1.76,3.31-.41.05.88.72h2.38l2.59,1.14,1.97.83h.52l5.49.31s2.28,1.1,3.73.83c1.45-.28,2.42.55,2.42.55,0,0,2.28,3.38,6.83.9s5.18-2.62,8.15,1.38l2.35,1.31s4.14-1.52,1.1,2.14c0,0,6.9,6.07,7.39,8.08v.41h2.49v2.76s1.93,1.1,3.73,0c.87-.54,1.85-.58,2.52-.38.72.21,1.08.71.58,1.21l-.21,3.66.44.62h2.81l3.17,2.4.21.16.9,1.79,1.31,1.93,1.59.97.27.48,1.52,2.76,2.67,4.83c1.48.7,1.89.13,2.51-.14l1.66-.34s.28-.62,2.21-.48,1.79-.55,1.79-.55l1.79-.76,1.59-1.86h1.86l.76-.76h.97l1.16-1.04,1.05-.35.76-1.38s1.17-1.59,2.55-1.66c1.38-.07.76-1.38.76-1.38,0,0,.9-2.83,3.87-1.52l.97-.35,1.73-1.86h2.42l.48-.62h1.45s.76-1.04,1.38,0l2.35-.46,1.38-1.47,1.04-.28.35-.83,2-2.07s1.31-.9,2.14,0c.83.9,1.24-.83,1.24-.83l1.45-.9s1.45-.35,0-2l.97-.97h.83l2-2.83h2.21l.48-.48h1.93s1.52-.69,1.93-2.83l1.44-1.58s-.06-.08-.06-.08v-2.49l.28-.62Z"/>
+                                            <text class="area-label" x="64.5" y="36">청원구</text>
+                                        </a>
+                                    </svg>
+                                    <div class="detail-map dmCwg">
+                                        <!--<img src="/site/www/images/main/map/cwg-detail.svg" alt="청원구" usemap="#cwgMapDetail">
+                                        <map name="cwgMapDetail">
+                                            <area href="#n" alt="" title="" data-area-value="">
+                                        </map>-->
+                                        <div class="detail-map-inner">
+                                            <svg viewBox="0 0 204.1 127.15" aria-labelledby="cwg-oc" class="cwg-oc" data-detailmap-value="CWGU02">
+                                                <title id="cwg-oc"></title>
+                                                <a href="#n" aria-label="오창읍">
+                                                    <path class="area" d="M198.96.51l-9.02.26-5.54,4.38s1.16,4.9-4.12,1.42c-5.28-3.48-7.09.64-7.09.64l-2.58,1.67s-4.51,2.58-7.09,4.64c-2.58,2.06-3.86-.13-3.86-.13h-5.54s-2.71-2.06-3.22.77-7.09,8.5-7.09,8.5l-3.61,4.12s.39,3.61.26,3.99-1.29,3.35-1.29,3.35c3.35,5.8,1.16,6.31,1.16,6.31-11.47.9-5.93-1.67-8.89-4.25-2.96-2.58-5.67.39-5.67.39,0,0-1.42.77-6.06,1.29-4.64.52-7.34-5.15-5.28-6.18,2.06-1.03,1.93-1.42.26-2.96-1.67-1.55-4.38.13-4.38.13l-2.83.39s-1.03,3.74-3.74,1.03c-2.71-2.71-4.64,1.29-4.64,1.29l-.13,4.12c-9.4,5.02-3.61,5.93-6.44,8.37-2.83,2.45-3.86.39-3.86.39l-3.48-1.55-2.06-1.93c-2.71-6.57-2.45-4.51-6.06-5.15-3.61-.64-1.29-5.93-3.35-8.37-2.06-2.45-4.12-.13-4.12-.13,0,0-1.93,2.06-3.35.26-1.42-1.8-3.61-.13-3.61-.13-5.02,2.83-6.44-3.09-6.44-3.09,0,0-5.28-.64-7.34.64-2.06,1.29-3.99,1.67-4.12.9s-1.67-2.58-2.58,1.42c-.9,3.99-5.93,6.57-5.93,6.57,0,0-3.99,2.58-5.8,1.29s-6.06,0-6.06,0l-3.86.26-1.67,1.8c-2.32,8.63,3.09,9.15,3.09,9.15l.9,5.93c6.96,3.48,5.28,5.67,1.93,11.08s-10.05-.26-10.05-.26l.13-2.83c-1.16-1.8-6.18.13-6.18.13v2.71l-2.06.77-4.38,8.25-1.03.14,2.19,1.8h5.93l6.44,2.83,4.9,2.06h1.29l13.66.77s5.67,2.75,9.28,2.06c3.61-.69,6.01,1.37,6.01,1.37,0,0,5.67,8.42,17.01,2.23,11.34-6.18,12.88-6.53,20.27,3.44l5.84,3.26s10.31-3.78,2.75,5.33c0,0,17.18,15.12,18.38,20.1v1.03h6.18v6.87s4.81,2.75,9.28,0c2.16-1.33,4.61-1.45,6.28-.95l2.14-4.89.86-5.5h1.55l3.26-2.4c11.17.17,10.65-4.64,10.65-4.64,0,0-2.58-16.83,7.21-19.75,9.79-2.92,8.59-11.34,8.59-11.34l-.86-6.18,1.72-3.78v-3.95l3.95-4.64,1.72-5.84,3.09-8.42,12.71-15.29c1.55-11.51,7.56-11.25,7.56-11.25,6.83-7.6-2.06-16.1-2.06-16.1Z"/>
+                                                    <text class="area-label" x="102" y="67">오창읍</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 140.29 87.28" aria-labelledby="cwg-bi" class="cwg-bi" data-detailmap-value="CWGU03">
+                                                <title id="cwg-bi"></title>
+                                                <a href="#n" aria-label="북이면">
+                                                    <path class="area" d="M138.97,65.07c2.4-4.47-1.72-8.42-3.44-14.09-1.72-5.67-3.44-5.84-6.01-3.95s-5.15,0-5.15,0l-2.06-.86-3.26-3.44c0-5.15-.86-7.21-.86-7.21-3.26-1.72-1.55-5.33-1.55-5.33v-3.95l-4.98-2.06c-2.4-6.53-9.28-6.44-9.28-6.44l-3.35-5.41-2.32.26-1.29-1.8-1.8-2.83v-3.86l-2.06-3.35-2.58,2.06-6.18,1.29-7.73,3.35-6.7,1.29-5.93,1.8-5.67,2.83-5.41,1.29h-6.96l-7.73,3.09h-5.41s-6.01-.26-7.56,11.25l-12.71,15.29-3.09,8.42-1.72,5.84-3.95,4.64v3.95l-1.72,3.78.86,6.18h7.9s1.03-10.48,8.07-12.71h5.5s1.89-3.44,5.33-1.55c3.44,1.89,4.29-4.47,11.68.52,7.39,4.98,11.51-8.07,20.61.34l5.33,1.03,2.92,4.22,2.58.34s1.72,1.29,3.09,5.75c1.37,4.47,9.28-.52,11.17,4.98l3.09,3.44,1.89.86s1.37,4.12,6.36,1.72c4.98-2.4,6.87.69,11.85-6.87,0,0,1.89-3.44,7.21-2.75l4.29-1.89s7.04.42,9.1-.73c2.06-1.16,5.67-1.16,5.67-1.16l4.69-6.01-.73-1.55Z"/>
+                                                    <text class="area-label" x="62" y="43">북이면</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 141.65 91.07" aria-labelledby="cwg-ns" class="cwg-ns" data-detailmap-value="CWGU01">
+                                                <title id="cwg-ns"></title>
+                                                <a href="#n" aria-label="내수읍">
+                                                    <path class="area" d="M141.15,28.14v-4.81l-3.26-2.06s-.52-2.92-.69-7.21c-.17-4.29-3.61-4.64-3.61-4.64v-1.37l-1.33-1.72-4.69,6.01s-3.61,0-5.67,1.16c-2.06,1.16-9.1.73-9.1.73l-4.29,1.89c-5.33-.69-7.21,2.75-7.21,2.75-4.98,7.56-6.87,4.47-11.85,6.87-4.98,2.4-6.36-1.72-6.36-1.72l-1.89-.86-3.09-3.44c-1.89-5.5-9.79-.52-11.17-4.98-1.37-4.47-3.09-5.75-3.09-5.75l-2.58-.34-2.92-4.22-5.33-1.03c-9.1-8.42-13.23,4.64-20.61-.34-7.39-4.98-8.25,1.37-11.68-.52-3.44-1.89-5.33,1.55-5.33,1.55h-5.5C2.87,6.33,1.84,16.8,1.84,16.8c0,0-3.78,6.36,1.37,6.7,5.15.34,2.51,4.12,9.93,0,7.42-4.12.03,4.29,2.87,6.36,2.84,2.06.43,7.9-2.66,7.9,0,0-2.06,1.89,1.37,3.78,0,0,.86,1.89-1.37,2.58l-.21,5.5-1.17,1.89v5.67h4.04l1.26.69-1.86,3.26s-2.12,4.81,1.86,6.1c3.98,1.29,5.18,4.21,5.18,4.21l3.78,3.61,1.55,4.29h3.45s1.71,4.29,3.94,4.12h2.14s4.56,2.78,4.56,2.78l4.29,3.39,4.81.87s2.23-7.04,9.62-3.78l2.4-.86,4.29-4.63h6.01l1.2-1.55h3.61s1.89-2.58,3.44,0l5.84-1.15,3.44-3.66,2.58-.69.86-2.06,4.98-5.15s3.26-2.23,5.33,0c2.06,2.23,3.09-2.06,3.09-2.06l3.61-2.23s3.61-.86,0-4.98l2.4-2.4h2.06l4.98-7.04h5.5l1.2-1.2h4.81s3.78-1.72,4.81-7.04l3.59-3.92c-.1-.12-.15-.2-.15-.2v-6.18l.69-1.55Z"/>
+                                                    <text class="area-label" x="55" y="50">내수읍</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 69.36 69.96" aria-labelledby="cwg-ogj" class="cwg-ogj" data-detailmap-value="CWGU08">
+                                                <title id="cwg-ogj"></title>
+                                                <a href="#n" aria-label="오근장동">
+                                                    <path class="area" d="M68.78,63.03l-1.55-4.29-3.78-3.61s-1.2-2.92-5.18-4.21c-3.98-1.29-1.86-6.1-1.86-6.1l1.86-3.26-1.26-.69h-4.04v-5.67l1.17-1.89.21-5.5c2.23-.69,1.37-2.58,1.37-2.58-3.44-1.89-1.37-3.78-1.37-3.78,3.09,0,5.5-5.84,2.66-7.9-2.84-2.06,4.55-10.48-2.87-6.36-7.42,4.12-4.77.34-9.93,0-5.15-.34-1.37-6.7-1.37-6.7h-7.9s1.2,8.42-8.59,11.34c-9.79,2.92-7.21,19.75-7.21,19.75,0,0,.52,4.81-10.65,4.64l-3.26,2.4h-1.55l-.86,5.5-2.14,4.89c1.78.53,2.69,1.77,1.45,3.01l-.52,9.1,1.09,1.55h6.99l7.9,5.96s2.56.74,3.77-2.53c1.21-3.26-2.85-5.84,3.13-6.53,5.98-.69,7.01-4.29,7.01-4.29,0,0,2.23-3.09,4.64,0l1.88,1.55,1.55.17v9.1l6.18.34,2,1.37h6.38s4.16,2.96,5.36.88c1.2-2.08,2.23-.54,5.33-2.77,0,0,4.66-.96,3.95-2.92Z"/>
+                                                    <text class="area-label" x="17" y="47">오근장동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 77.68 42.73" aria-labelledby="cwg-ys" class="cwg-ys" data-detailmap-value="CWGU07">
+                                                <title id="cwg-ys"></title>
+                                                <a href="#n" aria-label="율량,사천동">
+                                                    <path class="area" d="M76.84,20.77l-4.81-.87-4.29-3.39-4.56-2.78h-2.14c-2.23.17-3.94-4.13-3.94-4.13h-3.45c.71,1.96-3.95,2.92-3.95,2.92-3.09,2.23-4.12.69-5.33,2.77-1.2,2.08-5.36-.88-5.36-.88h-6.38l-2-1.37-6.18-.34V3.59l-1.55-.17-1.88-1.55c-2.4-3.09-4.64,0-4.64,0,0,0-1.03,3.61-7.01,4.29-5.98.69-1.92,3.26-3.13,6.53-1.21,3.26-3.77,2.53-3.77,2.53l.52.39,2.23,4.47,3.26,4.81,3.95,2.4.66,1.2h2.6l1.89-3.61,5.32-.83s2.2-1.54,5.2-1.97c1.39-.2,2.95-.16,4.55.39,5.04,1.72,13.46-.34,10.54,7.56l3.53,3.26v3.44l1.63,4.98,3.95-4.64h4.64l1.89-1.89h2.4l2.89-2.58,2.61-.86,1.89-3.44s2.92-3.95,6.36-4.12c3.44-.17,1.89-3.44,1.89-3.44Z"/>
+                                                    <text class="area-label" x="80" y="29">율량,사천동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 18.18 16.91" aria-labelledby="cwg-nd1" class="cwg-nd1" data-detailmap-value="CWGU05">
+                                                <title id="cwg-nd1"></title>
+                                                <a href="#n" aria-label="내덕1동">
+                                                    <path class="area" d="M17.36,12.06v-3.02l-1.51-4.98V.58c-3,.43-5.2,1.97-5.2,1.97l-5.32.83-1.89,3.61H.85l3.79,6.86,6.01-1.19s2.15-1.91,4.26,1.19c.75,1.11,1.58,1.8,2.72,2.29l-.27-4.07Z"/>
+                                                    <text class="area-label" x="-37" y="11">내덕1동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 19.61 18.55" aria-labelledby="cwg-nd2" class="cwg-nd2" data-detailmap-value="CWGU06">
+                                                <title id="cwg-nd2"></title>
+                                                <a href="#n" aria-label="내덕2동">
+                                                    <path class="area" d="M15.58,8.55C18.5.65,10.09,2.71,5.05,1,3.45.45,1.89.41.5.61v3.48l1.51,4.98v3.02l.27,4.07c2.06.88,5.16,1.1,10.72,1.84l.69-1.84,5.42-.9v-3.44l-3.53-3.26Z"/>
+                                                    <text class="area-label" x="54" y="20">내덕2동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 32.83 15.63" aria-labelledby="cwg-ua" class="cwg-ua" data-detailmap-value="CWGU04">
+                                                <title id="cwg-ua"></title>
+                                                <a href="#n" aria-label="우암동">
+                                                    <path class="area" d="M32.21,8.64l-1.63-4.98-5.42.9-.69,1.84c-5.56-.74-8.66-.96-10.72-1.84-1.14-.49-1.97-1.19-2.72-2.29-2.11-3.1-4.26-1.19-4.26-1.19L.77,2.27l6.64,12.02c3.67,1.74,4.7.33,6.25-.34l4.12-.84s.69-1.55,5.5-1.2c4.81.34,4.47-1.37,4.47-1.37l4.47-1.89Z"/>
+                                                    <text class="area-label" x="-28" y="11">우암동</text>
+                                                </a>
+                                            </svg>
+                                        </div>
+                                    </div>
+
+                                    <svg viewBox="0 0 89.6 86.61" aria-labelledby="hdgTitle" class="hdg" data-map-value="HDGU">
+                                        <title id="hdgTitle">흥덕구</title>
+                                        <a href="#n" aria-label="흥덕구">
+                                            <path class="area" d="M83.95,34.24l-1.59-.97-.9-1.33-.41-.6-.9-1.79-3.38-2.55h-2.81l-.44-.62.21-3.66c.97-.97-1.31-1.93-3.11-.83-.52.32-1.05.45-1.54.48-1.21.07-2.19-.48-2.19-.48v-2.76h-2.49v-.41c-.48-2-7.39-8.08-7.39-8.08,3.04-3.66-1.1-2.14-1.1-2.14l-2.35-1.31c-2.97-4-3.59-3.87-8.15-1.38s-6.83-.9-6.83-.9c0,0-.97-.83-2.42-.55-1.45.28-3.73-.83-3.73-.83l-5.49-.31h-.52l-1.97-.83-2.59-1.14h-2.38l-.88-.72-3.11.41-1.09,1.97c.26,5.07-1.76,4.5-.57,6.52,1.19,2.02.1,2.07.1,2.07l-2.64,1.97-1.35.36-.36.67s-1.04-.52-3.73,1.97,3.16,4.35,3.16,4.35l2.9.21c2.54,1.04,2.28,4.5,1.86,5.13s-1.14,1.35-.36,2.28.21,2.33.21,2.33c-1.97-.31-2.17,2.38-2.17,2.38-1.5.41-2.33,1.5-2.33,1.5l-3,.16-.05,1.66-.62.21-.41,2.69-.72.41c-2.64,3.21.52,5.7-1.76,4.76s-2.07.52-2.07.52l1.55,3,2.12.31c1.61-3,4.3-1.09,3.11,0-1.19,1.09,0,4.71,0,4.71l1.97,3,1.86.88.05,1.4.21,1.97.21,1.92,1.29,1.81c1.55.47.52,1.39.52,1.39v1.72l-.83,1.66.16,2.38-2.23,1.4v.78l.78.36,1.5,1.24,4.4.31v-.36l2.74-.26.26,1.61,1.14.21.57,1.55c1.09,1.71,2.28,1.35,2.28,1.35l.78,1.04,1.26,1.55c-.91,1.04.09,2.28.09,2.28,0,0-.67,2.43,1.76,1.19,2.43-1.24,4.25.62,4.25.62l6.89.05.36-1.29.41-.78,1.55-.41.89.64,2.06-2.97,3.31-3.11.72-3.73,4.35-3.62,1.24-3,1.85-.83.43-1.56,1.76-1.33s1.14-2.8,2.07-.52c.93,2.28.83,5.28,3.21,4.35,0,0,.93-2.21,2.86-1.17,1.93,1.04,2-.78,1.59-1.32-.41-.54,0-2.26.83-2.75.64-.37-.19-1.16.39-2.16.18-.3.48-.62.99-.95,2.21-1.45,2.9-2.21,2.28-4.49l-.62-1.31s.9-.48,2.55-.48v-1.31l2.49-1.86.41-1.93.2-1.09.15-.84h.9l1.24-.55s1.04,1.52,2.14,0l.76-.55v-1.31h1.93s2.43-2.23,3.91-1.53l-4.46-8.07Z"/>
+                                            <text class="area-label" x="30" y="45">흥덕구</text>
+                                        </a>
+                                    </svg>
+                                    <div class="detail-map dmHdg">
+                                        <div class="detail-map-inner">
+                                            <svg viewBox="0 0 160.58 114.41" aria-labelledby="hdg-osm" class="hdg-osm" data-detailmap-value="HDGU03">
+                                                <title id="hdg-osm">옥산면</title>
+                                                <a href="#n" aria-label="옥산면">
+                                                    <path class="area" d="M159.51,54.88s-2.52,3.26-11.8,2.58c0,0-3.26,2.42-9.45.09-6.18-2.33-14.26,2.83-15.97,3.86-1.72,1.03-8.25,6.01-6.87,10.65.68,2.31,1.04,4.6,1.23,6.3.19,1.71.21,2.83.21,2.83-.41.84-.93,1.7-1.79,2.49-2.92,2.69-8.24,1.86-11.08.57-2.83-1.29-5.67,0-5.67,0l-2.4,2.41-.26,8.93s1.15,2.38,1.71,5.18c-2.45.54-5.18,1.62-7.39,3.83-.5.5-.88.97-1.22,1.44-1.32,1.82-1.75,3.45-3.57,5.07-1.68,1.49-4.52,2.94-9.63,2.79.07-.37.09-.75.09-1.11-.06-2.34-1.66-4.28-5.37-3.8-8.02,1.03-.21-10.19-.21-10.19,0,0,1.54-13.86-3.61-13.86s-4.29,5.67-4.29,5.67h-7.39l-1.89-2.41-1.37,1.03-1.04-1.37c-1.2-6.18-5.15-7.73-5.15-7.73h-3.95l-.86-4.38c-3.95-3.69-5.5,1.76-5.5,1.76l-3.93.39c-2.05,3.43-3.8-.69-3.8-.69h-4.98l-.73-1.46s1.42-3.48-.51-5.8-.13-4.12.9-5.67c1.03-1.54,1.67-10.17-4.64-12.75l-7.21-.52s-14.56-4.63-7.86-10.82c6.7-6.18,9.27-4.89,9.27-4.89l.91-1.68,3.35-.9,6.57-4.9s2.7-.13-.26-5.15c-2.96-5.02,2.06-3.61,1.42-16.23l2.7-4.9,7.73-1.02,2.19,1.79h5.93l6.44,2.84,4.89,2.06h1.29l13.66.77s5.67,2.75,9.28,2.06c3.6-.68,6.01,1.38,6.01,1.38,0,0,5.67,8.42,17,2.23,11.34-6.18,12.89-6.53,20.27,3.44l5.84,3.26s10.31-3.78,2.75,5.33c0,0,17.18,15.11,18.38,20.09v1.03h6.19v6.88s2.14,1.22,4.89,1.22c.18,0,.37-.01.55-.02Z"/>
+                                                    <text class="area-label" x="64" y="52">옥산면</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 76.12 52.48" aria-labelledby="hdg-gs2" class="hdg-gs2" data-detailmap-value="HDGU11">
+                                                <title id="hdg-gs2">강서2동</title>
+                                                <a href="#n" aria-label="강서2동">
+                                                    <path class="area" d="M74.55,25.26l-2.23-4.47-8.42-6.36h-6.99l-1.09-1.55.52-9.1c2.4-2.4-3.26-4.81-7.73-2.06-1.29.79-2.61,1.13-3.83,1.2h0s-2.52,3.26-11.8,2.58c0,0-3.26,2.42-9.45.1-6.18-2.33-14.26,2.83-15.98,3.86-1.72,1.03-8.25,6.01-6.87,10.65,1.37,4.64,1.44,9.14,1.44,9.14h0c.99-2.01,1.37-3.85,4.4-4.16,0,0,2.4-.34,2.92,3.52l2.62.09v1.46s1.93,2.83.64,5.84l1.46,2.83,2.49,1.89,1.29,2.66s1.29,2.06,4.04.6l1.89.52,1.12,2.58,2.75-.09.6,2.06s1.04,1.61,1.37,2.79h0c2.74.24,5.2.12,6.97-.06,1.78-.18,2.87-.42,2.87-.42l5.23-5.75c3.42,1.85,4.18-1.08,4.18-1.08.64-3.22,3.22-2.19,3.22-2.19,0,0,3.48,3.48,3.09-.9-.39-4.38,1.8-1.29,2.96-4.12,1.16-2.83,5.67-1.67,5.67-1.67h7.86l1.59-1.98,2.22-6.91h0s-1.02-1.5-1.02-1.5Z"/>
+                                                    <text class="area-label" x="24" y="30">강서2동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 42.77 31.96" aria-labelledby="hdg-bmsj" class="hdg-bmsj" data-detailmap-value="HDGU09">
+                                                <title id="hdg-bmsj">봉명2/송절동</title>
+                                                <a href="#n" aria-label="봉명2/송절동">
+                                                    <path class="area" d="M40.04,19.62c-.99,0-.57-3.09-.57-3.09,0,0,.01-6.18-3.08-8.59-3.09-2.4,1.97-2.92,1.97-2.92l-1.11-3.95-1.59,1.98h-7.86s-4.51-1.16-5.67,1.67c-1.16,2.83-3.35-.26-2.96,4.12.39,4.38-3.09.9-3.09.9,0,0-2.58-1.03-3.22,2.19,0,0-.75,2.93-4.18,1.08l-5.23,5.75s-1.09.24-2.87.42l.03.19s-.77,2.1,2.96,2.48h2.83v2.19h3.48v2.19l4.25.77s2.45,3.98,6.96,1.99c0,0,3.99-.9,3.74,1.58,0,0-.41,1.02,2.08.87h0c-1.3-.81-1.01-2.45-1.01-2.45l1.01-5.94s4.66.17,11.53,0c6.87-.17,2.58-3.44,1.59-3.44Z"/>
+                                                    <text class="area-label" x="70" y="-9">봉명2/송절동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 23.06 31.22" aria-labelledby="hdg-ucsb" class="hdg-ucsb" data-detailmap-value="HDGU04">
+                                                <title id="hdg-ucsb">운천/신봉동</title>
+                                                <a href="#n" aria-label="운천/신봉동">
+                                                    <path class="area" d="M10.78,6.84l-3.95-2.4-2.24-3.31h0l-2.22,6.91,1.11,3.95s-5.06.52-1.97,2.92c3.09,2.4,3.08,8.59,3.08,8.59,0,0-.42,3.09.57,3.09.55,0,2.12,1.01,2.22,1.94.81.66,1.47,1.51,2.2,2.19h2.58s6.05-5.54,9.72-3.8L10.78,6.84Z"/>
+                                                    <text class="area-label" x="31" y="14">운천/신봉동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 20.35 11.98" aria-labelledby="hdg-bm1" class="hdg-bm1" data-detailmap-value="HDGU08">
+                                                <title id="hdg-bm1">봉명1동</title>
+                                                <a href="#n" aria-label="봉명1동">
+                                                    <path class="area" d="M16.88,1.16c.08.74-.76,1.43-3.81,1.5-6.87.17-11.53,0-11.53,0l-1.01,5.94s-.29,1.65,1.01,2.45c.51.32,1.27.5,2.39.4l.37-2.09h2.23l3.09-1.37s2.58,3.78,5.33,0l1.89-1.37v-3.26h2.23c-.73-.68-1.39-1.53-2.2-2.19Z"/>
+                                                    <text class="area-label" x="34" y="14">봉명1동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 87.8 113.12" aria-labelledby="hdg-ose" class="hdg-ose" data-detailmap-value="HDGU01">
+                                                <title id="hdg-ose">오송읍</title>
+                                                <a href="#n" aria-label="오송읍">
+                                                    <path class="area" d="M81.94,35.02c-8.03,1.03-.22-10.19-.22-10.19,0,0,1.55-13.86-3.61-13.86s-4.29,5.67-4.29,5.67h-7.39l-1.89-2.4-1.37,1.03-1.03-1.37c-1.2-6.18-5.15-7.73-5.15-7.73h-3.95l-.86-4.38c-3.95-3.69-5.5,1.76-5.5,1.76l-3.94.39c-2.05,3.44-3.79-.69-3.79-.69h-4.98l-.73-1.46c-4.9-.77-5.41,5.93-5.41,5.93-3.74,1.03-5.8,3.74-5.8,3.74l-7.47.39-.13,4.12-1.55.52-1.03,6.7-1.8,1.03c-6.57,7.99,1.29,14.17-4.38,11.85s-5.15,1.29-5.15,1.29l3.86,7.47,5.28.77c3.99-7.47,10.69-2.71,7.73,0-2.96,2.71,0,11.72,0,11.72l4.9,7.47,4.64,2.19.13,3.48.52,4.9.52,4.77,3.22,4.51c3.86,1.16,1.29,3.45,1.29,3.45v4.28l-2.06,4.12.39,5.93-5.54,3.48v1.93l1.93.9,3.74,3.09,10.95.77v-.9l6.83-.64c8.16-.09,9.88-10.05,9.88-10.05,6.53.69,6.87-11.81,6.87-11.81h5.67s5.15-1.25,2.23-9.66c-2.92-8.42,1.89-12.02,3.26-12.85s5.33-5.36,3.26-11.2c-2.06-5.84,1.94-9.96,1.94-9.96,6.23-1.2,8.03-11.51,0-10.48Z"/>
+                                                    <text class="area-label" x="36" y="50">오송읍</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 91.99 113.8" aria-labelledby="hdg-gn" class="hdg-gn" data-detailmap-value="HDGU02">
+                                                <title id="hdg-gn">강내면</title>
+                                                <a href="#n" aria-label="강내면">
+                                                    <path class="area" d="M90.22,26.33l-1.85-.17-1.2.94-.78,1.46-1.2.99-3.26-.39h-1.72l-3.44.39s-2.06,1.16-4.03,2.1c-1.98.95-3.87-.08-5.84-.85-1.98-.78-2.41-1.12-2.32-3.78.08-2.67-4.55.17-5.21-.86-.67-1.03-3.55,0-3.55,0-2.15,2.83-.17,5.49-.17,5.49l1.54.61,1.72,3.69,1.55.51c1.89,4.64.17,4.9.17,4.9l-.17,3.95c-3.01,1.89-1.09,5.75-1.09,5.75l.48,1.71.86,2.16c-4.03,3.61-3-1.8-6.95-2.15-3.95-.34-3.27,4.55-3.27,4.55,0,0,1.46,3.53.17,5.16-1.28,1.63-2.14,3-2.4,4.38-.26,1.37-3.69,2.83,2.15,6.1,5.84,3.26,1.29,6.01,5.24,7.55,3.95,1.55,4.03-1.2,4.03-1.2h2.84s.43,2.66,2.57.26c2.15-2.41,2.24,1.2,2.24,1.2l2.4,1.03,1.98,2.49-1.81,9.28-8.24,7.73-5.12,7.38-2.23-1.58-3.86,1.03-1.03,1.93-.9,3.22-17.14-.13s-4.51-4.64-10.56-1.54c-6.06,3.09-4.38-2.97-4.38-2.97,0,0-2.49-3.09-.21-5.67l-3.14-3.86-1.93-2.58s-2.97.9-5.67-3.35l-1.42-3.86-2.83-.52-.65-3.99c8.16-.09,9.88-10.05,9.88-10.05,6.53.69,6.87-11.81,6.87-11.81h5.67s5.15-1.25,2.23-9.66c-2.92-8.42,1.89-12.03,3.27-12.85,1.37-.83,5.32-5.36,3.26-11.2-2.06-5.84,1.93-9.96,1.93-9.96,2.92-.57,4.86-3.11,5.28-5.57,5.11.15,7.95-1.3,9.63-2.79,1.82-1.62,2.25-3.25,3.57-5.07.34-.47.72-.94,1.22-1.44,2.21-2.21,4.94-3.29,7.39-3.83.04.16.07.32.1.49,0,.09.03.18.05.27.56,2.93,2.01,6.08,2.01,6.08l3.55.34c-.37-.1-2.59-.71.66.01,3.52.77,3,3.69,3,3.69l3.26,3.26-.25,3.95v3.35l-.6.69.94,1.12h4.21c7.99,3.35,9.62-4.3,12.5-2.41,2.87,1.89,0,4.9,0,4.9Z"/>
+                                                    <text class="area-label" x="24" y="88">강내면</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 77.13 108.67" aria-labelledby="hdg-gs1" class="hdg-gs1" data-detailmap-value="HDGU10">
+                                                <title id="hdg-gs1">강서1동</title>
+                                                <a href="#n" aria-label="강서1동">
+                                                    <path class="area" d="M76.41,73.31s-2.01-.83-3.41.89c-1.4,1.72-3.75.64-3.75.64l-1.63-.56-2.92-.86c-3.01-4.47-2.83-10.13-2.83-10.13,0,0,2.15-6.01,5.5-6.36s2.49-2.06,2.49-2.06l-2.75-3.26v-1.73l-1.8-2.55s-5.84-8.6-3.95-9.89c1.89-1.29,2.06-3.09.86-4.29-1.2-1.2-1.37-4.04-.86-4.9.13-.22.1-.58,0-.99-.32-1.18-1.37-2.79-1.37-2.79l-.6-2.06-2.75.09-1.12-2.58-1.89-.52c-2.75,1.46-4.04-.6-4.04-.6l-1.29-2.66-2.49-1.89-1.46-2.83c1.29-3.01-.64-5.84-.64-5.84v-1.46l-2.62-.09c-.52-3.86-2.92-3.52-2.92-3.52-3.03.3-3.41,2.15-4.4,4.16-.41.83-.93,1.7-1.78,2.49-2.92,2.69-8.25,1.86-11.08.57-2.83-1.29-5.67,0-5.67,0l-2.4,2.4-.26,8.93s1.29,2.66,1.8,5.67c.52,3.01,2.06,6.36,2.06,6.36l3.61.34s-2.92-.77.6,0c3.52.77,3.01,3.69,3.01,3.69l3.26,3.26-.26,3.95v3.35l-.6.69.94,1.12h4.21c7.99,3.35,9.62-4.29,12.5-2.4,2.88,1.89,0,4.9,0,4.9l-1.85-.17-1.2.94-.77,1.46-1.2.99-3.26-.39h-1.72l-3.44.39s-2.06,1.16-4.04,2.1-3.86-.09-5.84-.86c-1.98-.77-2.4-1.12-2.32-3.78.09-2.66-4.55.17-5.21-.86-.66-1.03-3.55,0-3.55,0-2.15,2.83-.17,5.5-.17,5.5l1.55.6,1.72,3.69,1.55.52c1.89,4.64.17,4.9.17,4.9l-.17,3.95c-3.01,1.89-1.09,5.75-1.09,5.75l.49,1.7.86,2.16c-4.04,3.61-3.01-1.8-6.96-2.15-3.95-.34-3.26,4.55-3.26,4.55,0,0,1.46,3.52.17,5.15-1.29,1.63-2.15,3.01-2.4,4.38-.26,1.37-3.69,2.83,2.15,6.1,5.84,3.26,1.29,6.01,5.24,7.56,3.95,1.55,4.04-1.2,4.04-1.2h2.83s.43,2.66,2.58.26c2.15-2.4,2.23,1.2,2.23,1.2l2.4,1.03,1.98,2.49,10.82-9.02,3.09-7.47,4.6-2.06,1.07-3.89,4.38-3.32s2.83-6.96,5.15-1.29c2.32,5.67,2.06,13.14,7.99,10.82,0,0,2.32-5.5,7.13-2.92,4.81,2.58,4.98-1.95,3.95-3.29-1.03-1.35,0-5.62,2.06-6.83,1.59-.93-.48-2.88.98-5.37Z"/>
+                                                    <text class="area-label" x="25" y="70">강서1동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 37.18 24.22" aria-labelledby="hdg-bd1" class="hdg-bd1" data-detailmap-value="HDGU05">
+                                                <title id="hdg-bd1">복대1동</title>
+                                                <a href="#n" aria-label="복대1동">
+                                                    <path class="area" d="M34.18,12.81h0c-2.5.16-2.08-.86-2.08-.86.26-2.48-3.74-1.58-3.74-1.58-4.51,1.99-6.96-1.99-6.96-1.99l-4.25-.77v-2.19h-3.48v-2.19h-2.83c-3.74-.39-2.96-2.48-2.96-2.48l-.03-.19c-1.77.18-4.23.3-6.97.06h0c.11.41.14.77,0,.99-.52.86-.34,3.69.86,4.9,1.2,1.2,1.03,3.01-.86,4.29-1.89,1.29,3.95,9.89,3.95,9.89l1.8,2.55s3.56-7.76,8.07-5.05c.86.52,1.76.67,2.73.59,4.08-.33,9.39-4.73,18.66-2.82l.49-2.72c-1.13.1-1.88-.08-2.39-.4Z"/>
+                                                    <text class="area-label" x="43" y="31">복대1동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 19.75 15.57" aria-labelledby="hdg-bd2" class="hdg-bd2" data-detailmap-value="HDGU06">
+                                                <title id="hdg-bd2">복대2동</title>
+                                                <a href="#n" aria-label="복대2동">
+                                                    <path class="area" d="M.5,3.8s-.15,3.24,2.81,5.19l1.12,3.62,1.16,2.28s2.23-1.2,6.36-1.2v-3.26l6.18-4.64,1.03-4.81C9.89-.93,4.58,3.47.5,3.8Z"/>
+                                                    <text class="area-label" x="22" y="27">복대2동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 24.22 31.92" aria-labelledby="hdg-gg" class="hdg-gg" data-detailmap-value="HDGU07">
+                                                <title id="hdg-gg">가경동</title>
+                                                <a href="#n" aria-label="가경동">
+                                                    <path class="area" d="M23.18,16.02l-1.55-3.26-1.16-2.28-1.12-3.62c-2.96-1.95-2.81-5.19-2.81-5.19-.97.08-1.86-.07-2.73-.59C9.31-1.63,5.74,6.13,5.74,6.13v1.73l2.75,3.26s.86,1.71-2.49,2.06S.5,19.54.5,19.54c0,0-.17,5.67,2.83,10.13l2.92.86,1.63.56s2.35,1.08,3.75-.64c1.4-1.72,3.41-.89,3.41-.89.44-.75,1.19-1.54,2.46-2.37,5.5-3.61,7.21-5.5,5.67-11.17Z"/>
+                                                    <text class="area-label" x="28" y="42">가경동</text>
+                                                </a>
+                                            </svg>
+                                        </div>
+                                    </div>
+
+                                    <svg viewBox="0 0 54.35 104.33" aria-labelledby="swgTitle" class="swg" data-map-value="SWGU">
+                                        <title id="swgTitle">서원구</title>
+                                        <a href="#n" aria-label="서원구">
+                                            <path class="area" d="M52.53,26.67l.76-1.38v-8.56l-1.17-.55v-3.59l-2.9-1.86s-1.75-1.2-2.49-2.27c-.36-.53-.48-1.02,0-1.32,1.04-.65,1.34-1.51,1.42-1.94.03-.17.03-.27.03-.27l-.48-1.17-.48-2.69-.23-.42c-1.48-.7-3.91,1.53-3.91,1.53h-1.93v1.31l-.76.55c-1.1,1.52-2.14,0-2.14,0l-1.24.55h-.9l-.35,1.93-.41,1.93-2.49,1.86v1.31c-1.66,0-2.55.48-2.55.48l.62,1.31c.62,2.28-.07,3.04-2.28,4.49-2.21,1.45-.55,2.62-1.38,3.11-.67.4-1.07,1.6-.98,2.33.02.17.07.31.15.41.41.54.35,2.36-1.59,1.32-1.93-1.04-2.86,1.17-2.86,1.17-2.38.93-2.28-2.07-3.21-4.35-.93-2.28-2.07.52-2.07.52l-1.76,1.33-.43,1.56-1.85.83-1.24,3-4.35,3.62-.72,3.73-3.31,3.11-2.06,2.97.19.14.47.67c1.19,1.04-.05,1.97-.05,1.97l-1.09.1v.98l.98.36,1.29,1.97v2.38c2.02-.36,2.02,1.97,2.02,1.97v2.33l1.81.16c.62.72,2.02.5,2.02.5l2.31-.07c1.52-1.69,2.11.14,2.11.14v1l.9.14.21,1.59s.14,1.62.1,1.83.72,1,.72,1c.07.4.13.74.18,1.04.59,3.31.34,1.23-2.7,2.34-3.31,1.21,1.28,3.18,1.28,3.18l.07,2.28c1.73.35,1.73,1.59,1.66,3.59-.07,2-.55,1.86.62,3.31,1.17,1.45-.35,2.35-.35,2.35l-1.1.14s-.55.9-1.73.83c-1.17-.07-4.14-.14-.86,2.83s.87,8.08.87,8.08c0,0-1.97,7.04,0,8.75,1.97,1.71,6.63.31,6.63.31,6.16-1.71,7.46-.67,7.46-.67,7.56,8.59,11.75-.31,11.75-.31v-1.45l.36-.36v-2.54c.47-2.28,1.45-3.47,4.45-5.49.87-.59,1.75-.87,2.48-.86l-1.46-1.87-.41-4.76-3.38-.48-.28-.41-2.35-1.24-1.24-.41-.62-.9c-.41-2.69-2.21-2.21-2.21-2.21h-1.31l.14-2.07-.55-1.38-1.31-2.9.07-.97c2.49-.62,4.42-2.69,3.73-3.45-.69-.76.48-1.79.48-1.79l.21-1.52-.41-.97.14-1.93-.9-1.17c.55-1.59-.69-3.38-.69-3.38h-1.59v-.34s-.07-1.31-.07-1.31l.14-2.28,1.17.9,1.31-.21c2.28-1.93,5.25,2.9,5.25,2.9h1.31l1.73-1.04c2.9-.9,2.83-2.9,4.28-1.17,1.45,1.73,1.04-.28,1.04-.28l-.55-1.1c.83-2.97-3.66-2.55-1.79-4.97,1.86-2.42-1.38-1.59-1.38-1.59-.55-1.24-1.24-.07-1.24-.07-1.52,1.59-2.28,0-2.28,0-1.52-.07-.07-1.86-.07-1.86l-.07-3.04.07-1.04.9-.83.35-1.79h1.04l-.14-1.59h2.42l.76-.54,2-.7c2.49,1.93,2.62-.76,2.62-.76l2.97-1.93v-2.49l-1.31-1.45Z"/>
+                                            <text class="area-label" x="11" y="45">서원구</text>
+                                        </a>
+                                    </svg>
+                                    <div class="detail-map dmSwg">
+                                        <div class="detail-map-inner">
+                                            <svg viewBox="0 0 18.52 14.59" aria-labelledby="swg-sj1" class="swg-sj1" data-detailmap-value="SWGU03">
+                                                <title id="swg-sj1">사직1동</title>
+                                                <a href="#n" aria-label="사직1동">
+                                                    <path class="area" d="M16.82,8.59l-1.2-6.7-.58-1.05c-3.67-1.74-9.72,3.8-9.72,3.8H.5v9.45h9.02l.77-1.03h2.58l1.42-.32h2.06l1.59-.55c.08-.42.08-.68.08-.68l-1.2-2.92Z"/>
+                                                    <text class="area-label" x="38" y="10">사직1동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 15.62 16.33" aria-labelledby="swg-sc" class="swg-sc" data-detailmap-value="SWGU05">
+                                                <title id="swg-sc">사창동</title>
+                                                <a href="#n" aria-label="사창동">
+                                                    <path class="area" d="M13.23,2.36c-2.75,3.78-5.33,0-5.33,0l-3.09,1.37h-2.23l-.86,4.81-1.03,4.81s4.38-1.8,7.34,1.42c1.71,1.86,3.29.93,4.33-.19.75-.82,1.21-1.73,1.21-1.73l1.55-5.68V.98l-1.89,1.37Z"/>
+                                                    <text class="area-label" x="-40" y="2">사창동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 21.49 12.54" aria-labelledby="swg-sj2" class="swg-sj2" data-detailmap-value="SWGU04">
+                                                <title id="swg-sj2">사직2동</title>
+                                                <a href="#n" aria-label="사직2동">
+                                                    <path class="area" d="M19.24,1.3h-2.06l-1.42.32h-2.58l-.77,1.03H3.4l-1.55,5.68s-.46.92-1.21,1.73c0,0,1.35,1.98,3.28,1.97.96,0,2.06-.5,3.22-1.97,3.48-4.45,5.52,4.37,10.17-1.2h0c-.91-1.32-1.19-2.55,0-3.29,2.6-1.61,3.32-3.75,3.53-4.82l-1.59.55Z"/>
+                                                    <text class="area-label" x="36" y="9">사직2동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 27.94 17.26" aria-labelledby="swg-mc" class="swg-mc" data-detailmap-value="SWGU06">
+                                                <title id="swg-mc">모충동</title>
+                                                <a href="#n" aria-label="모충동">
+                                                    <path class="area" d="M20.23,6.47S15.86,3.48,14.03.83h0c-4.65,5.57-6.69-3.25-10.17,1.2-1.16,1.48-2.26,1.97-3.22,1.97,0,0-.9,2.71,1.8,6.33l.02.02c.28-.02.57-.02.88-.01,4.25.13,7.73,3.29,7.73,3.29h2.71c2.06-1.99,3.79,0,3.79,0h2.01l4.19.96,1.09,2.17h2.58v-5.65l-7.21-4.64Z"/>
+                                                    <text class="area-label" x="39" y="10">모충동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 40.93 48.28" aria-labelledby="swg-sgj" class="swg-sgj" data-detailmap-value="SWGU11">
+                                                <title id="swg-sgj">성화/개신/죽림동</title>
+                                                <a href="#n" aria-label="성화/개신/죽림동">
+                                                    <path class="area" d="M39.81,10.53c-2.71-3.61-1.8-6.33-1.8-6.33-1.93,0-3.28-1.97-3.28-1.97-1.03,1.12-2.61,2.05-4.33.19-2.96-3.22-7.34-1.42-7.34-1.42l-6.18,4.64v3.26c-4.12,0-6.36,1.2-6.36,1.2l1.55,3.26c1.55,5.67-.17,7.56-5.67,11.17-5.5,3.61-1.37,6.53-3.44,7.74-1.68.98-2.67,3.99-2.43,5.81h5.35l1.03-3.62s2.58-3.29,3.44,1.81c.86,5.1-1.89,6.3,3.09,9.91,4.98,3.61,5.84,0,5.84,0,0,0,.52-2.75,3.26-3.26,0,0-.76-2.08-.05-3.21h0c-1.85-6.39,5.07-9.46,5.07-9.46v-5.28l.9-1.93,3.99-5.41v-3.09c1.14-1.14,2.08-1.63,2.82-1.77v-.04s1.01-1.98,4.54-2.17l-.02-.02Z"/>
+                                                    <text class="area-label" x="-72" y="14">성화/개신/죽림동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 15.1 14.56" aria-labelledby="swg-sg2" class="swg-sg2" data-detailmap-value="SWGU10">
+                                                <title id="swg-sg2">수곡2동</title>
+                                                <a href="#n" aria-label="수곡2동">
+                                                    <path class="area" d="M12.65,7.46c-2.06-1.8.64-3.66.64-3.66h.52S10.33.63,6.08.5c-.31,0-.6,0-.88.01C1.67.71.67,2.69.67,2.69v.04c1.6-.29,2.32,1.07,2.32,1.07l1.29,5.34c4.15,8.08,3.12,3.95,7.88,3.28h0c-.23-5.35,2.55-3.15.49-4.96Z"/>
+                                                    <text class="area-label" x="-62" y="-9">수곡2동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 19.3 12.72" aria-labelledby="swg-sg1" class="swg-sg1" data-detailmap-value="SWGU09">
+                                                <title id="swg-sg1">수곡1동</title>
+                                                <a href="#n" aria-label="수곡1동">
+                                                    <path class="area" d="M16.22,4.51l-1.09-2.17-4.19-.96h-2.01s-1.72-1.99-3.79,0H1.92s-2.71,1.86-.64,3.66c2.06,1.8-.72-.4-.49,4.96h0c.86-.12,1.9-.13,3.2.07,2.76.42,4.08,1.23,4.6,2.14,7.57-.18,10.21-4.41,10.21-4.41v-3.28h-2.58Z"/>
+                                                    <text class="area-label" x="33" y="14">수곡1동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 33.7 33.28" aria-labelledby="swg-sn" class="swg-sn" data-detailmap-value="SWGU07">
+                                                <title id="swg-sn">산남동</title>
+                                                <a href="#n" aria-label="산남동">
+                                                    <path class="area" d="M32.91,12.43c-.53-.91-1.84-1.72-4.6-2.14-1.3-.2-2.34-.19-3.2-.07-4.76.66-3.73,4.8-7.88-3.28l-1.29-5.34s-.72-1.36-2.33-1.07c-.75.13-1.68.62-2.82,1.77v3.09l-3.99,5.41-.9,1.93v5.28S-1.04,21.09.82,27.48h0c.36-.57,1.08-.89,2.45-.6l1.37,1.1h2.23s3.61-3.76,6.01,1.19h7.56v2.76l5.8-6.7v-2.45l5.41-6.18s2.34-2.29,1.25-4.17Z"/>
+                                                    <text class="area-label" x="67" y="28">산남동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 27.97 46.83" aria-labelledby="swg-bp" class="swg-bp" data-detailmap-value="SWGU08">
+                                                <title id="swg-bp">분평동</title>
+                                                <a href="#n" aria-label="분평동">
+                                                    <path class="area" d="M24.21,26.75l1.89-3.44V2.02l-2.92-1.37s-2.65,4.23-10.21,4.41c1.09,1.88-1.25,4.17-1.25,4.17l-5.41,6.18v2.45L.5,24.56v1.85l2.06,1.78s3.26.46,1.2,3.72c-2.06,3.26,1.37,4.98-1.72,9.62l-.34,4.81h4.98l1.89-1.35,4.98-1.74c6.18,4.81,6.53-1.89,6.53-1.89l7.39-4.81v-6.18l-3.26-3.61Z"/>
+                                                    <text class="area-label" x="44" y="44">분평동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 119.96 106.92" aria-labelledby="swg-ni" class="swg-ni" data-detailmap-value="SWGU01">
+                                                <title id="swg-ni">남이면</title>
+                                                <a href="#n" aria-label="남이면">
+                                                    <path class="area" d="M119.33,78.65l-1.37-2.75c2.06-7.39-9.1-6.36-4.47-12.37,4.64-6.01-3.44-3.95-3.44-3.95-1.37-3.09-3.09-.17-3.09-.17-3.78,3.95-5.67,0-5.67,0-3.78-.17-.17-4.64-.17-4.64l-.17-7.56.17-2.58,2.23-2.06.86-4.47h2.58l-.34-3.95h1.03l.34-4.81c3.09-4.64-.34-6.36,1.72-9.62,2.06-3.26-1.2-3.72-1.2-3.72l-2.06-1.78v-4.6h-7.56c-2.4-4.95-6.01-1.19-6.01-1.19h-2.23l-1.37-1.1c-1.38-.3-2.1.03-2.45.6-.71,1.13.05,3.21.05,3.21-2.75.52-3.26,3.26-3.26,3.26,0,0-.86,3.61-5.84,0-4.98-3.61-2.23-4.81-3.09-9.91-.86-5.1-3.44-1.81-3.44-1.81l-1.03,3.62h-5.35c.06.42.18.77.37,1.03,1.03,1.35.86,5.87-3.95,3.29-4.81-2.58-7.13,2.92-7.13,2.92-5.93,2.32-5.67-5.15-7.99-10.82-2.32-5.67-5.15,1.29-5.15,1.29l-4.38,3.32-1.07,3.89-4.6,2.06-3.09,7.47-10.82,9.02-1.8,9.28-8.25,7.73-5.12,7.38.49.35,1.16,1.67c2.96,2.58-.13,4.9-.13,4.9l-2.71.26v2.45l2.45.9,3.22,4.9v5.93c5.02-.9,5.02,4.9,5.02,4.9v5.8l4.51.39c1.55,1.8,5.02,1.25,5.02,1.25l5.75-.17c3.78-4.21,5.24.34,5.24.34v2.49l2.23.34.52,3.95s.34,4.04.26,4.55c-.09.52,1.8,2.49,1.8,2.49.16.99.31,1.84.45,2.59,0,0,3.33-.53,6.42,1.19,3.09,1.72,6.53.17,7.21,0,.69-.17,1.72-2.35,4.81-.23,3.09,2.12,4.64-5.74,9.45-1.03,0,0,1.89,1,3.78-1.53s2.58-4.08,2.58-4.08l4.47-4.72,1.03-3.01v-3.61l2.37-2.58-.14-3.27.34-5.67,2.92,2.23,3.26-.52c5.67-4.81,13.05,7.21,13.05,7.21h3.26l4.29-2.58c7.21-2.23,7.04-7.21,10.65-2.92,3.61,4.29,2.58-.69,2.58-.69Z"/>
+                                                    <text class="area-label" x="44" y="56">남이면</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 89.88 123.46" aria-labelledby="swg-hd" class="swg-hd" data-detailmap-value="SWGU02">
+                                                <title id="swg-hd">현도면</title>
+                                                <a href="#n" aria-label="현도면">
+                                                    <path class="area" d="M85.21,81.62l-1.03-11.85-8.42-1.2-.69-1.03-5.84-3.09-3.09-1.03-1.55-2.23c-1.03-6.7-5.5-5.5-5.5-5.5h-3.26l.34-5.15-1.37-3.44-3.26-7.21.17-2.4c6.18-1.55,10.99-6.7,9.28-8.59-1.72-1.89,1.2-4.47,1.2-4.47l.52-3.78-1.03-2.4.34-4.81-2.23-2.92c1.37-3.95-1.72-8.42-1.72-8.42h-3.95l-.04-.86-2.37,2.58v3.61l-1.03,3.01-4.47,4.72s-.69,1.55-2.58,4.08-3.78,1.53-3.78,1.53c-4.81-4.7-6.36,3.16-9.45,1.03-3.09-2.12-4.12.06-4.81.23-.69.17-4.12,1.72-7.21,0-3.09-1.72-6.42-1.19-6.42-1.19,1.47,8.24.84,3.07-6.72,5.83-8.25,3.01,3.18,7.9,3.18,7.9l.17,5.67c4.29.86,4.29,3.95,4.12,8.93-.17,4.98-1.37,4.64,1.55,8.25,2.92,3.61-.86,5.84-.86,5.84l-2.75.34s-1.37,2.23-4.29,2.06c-2.92-.17-10.31-.34-2.13,7.04,8.17,7.39,2.18,20.1,2.18,20.1,0,0-4.9,17.52,0,21.77,4.9,4.25,16.49.77,16.49.77,15.33-4.25,18.55-1.67,18.55-1.67,18.81,21.39,29.24-.77,29.24-.77v-3.61l.9-.9v-6.31c1.16-5.67,3.61-8.63,11.08-13.66,2.17-1.46,4.35-2.16,6.17-2.13l-3.63-4.66Z"/>
+                                                    <text class="area-label" x="28" y="75">현도면</text>
+                                                </a>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <svg viewBox="0 0 138.97 170.54" aria-labelledby="sdgTitle" class="sdg" data-map-value="SDGU">
+                                        <title id="sdgTitle">상당구</title>
+                                        <a href="#n" aria-label="상당구">
+                                            <path class="area" d="M138.06,65.66l-1.71-2.54c-.52-3-6.16-6.06-6.16-6.06v-.72h-.52v-1.35l-1.92-1.45v-1.92h-1.97v-.36l-.26-1.4c-1.14-.31-.47-1.71-.47-1.71,0,0,.83-1.55-.57-.83-1.4.72-1.61,0-1.61,0l-.93-.93-.78-.31-.93-.57-.88-.93-.26-1.45-.52-1.24c-1.14-.88-3.68-.36-3.68-.36l-.88.36-1.55-1.66,1.29-1.45-.05-2.12c-1.14-1.61-.21-2.07-.21-2.07l1.04-.41-.47-1.24,2.23-1.19,3.16-3.52.38-1.29v-1.76l-.38.31-.67.26h-.57v-1.5l-2.33-2.23-1.71-.62-.05-1.76h.31v-1.35h-1.19v-.78c-.16-1.76-2.28-1.92-2.28-1.92-1.19-.21-1.24-1.76-1.24-1.76v-2.59l-.57-.78h-2.12l-.52-.16-1.97-1.4-1.04-1.29v-1.92c-1.24-1.66-1.81,1.14-1.81,1.14l-1.81.26v-.41l-.57-.62-.78-.47-2.23-1.55-.26-.83-1.4-1.61c-.47-2.28-1.29-.36-1.29-.36l-1.09,1.5.1,3.57c.57,1.81,0,2.23,0,2.23l-1.09,1.55v.98l-1.86,1.92v.93l-.71.29c-4.49,3.24-5.25-1.73-6.7-2.49-1.45-.76-2.28,0-2.28,0l-1.93.41c-1.86,2.41-3.6.5-3.94.08l-1.44,1.58c-.41,2.14-1.93,2.83-1.93,2.83h-1.93l-.48.48h-2.21l-2,2.83h-.83l-.97.97c1.45,1.66,0,2,0,2l-1.45.9s-.15.63-.46.93c-.2.2-.46.25-.79-.1-.83-.9-2.14,0-2.14,0l-2,2.07-.35.83-1.04.28-1.38,1.47-2.35.46c-.62-1.04-1.38,0-1.38,0h-1.45l-.48.62h-2.42l-1.73,1.86-.43.15-.54.19c-2.97-1.31-3.87,1.52-3.87,1.52,0,0,.62,1.31-.76,1.38-1.38.07-2.55,1.66-2.55,1.66l-.76,1.38-1.05.35-1.16,1.04h-.97l-.76.76h-1.86l-1.59,1.86-1.79.76s.14.69-1.79.55-2.21.48-2.21.48l-1.66.34c-.62.27-1.04.83-2.51.14l.23.42.48,2.69.48,1.17s0,.1-.03.27c-.08.43-.37,1.29-1.42,1.94-1.45.9,2.49,3.59,2.49,3.59l1.43.92,1.47.95v3.59l.83.39.35.16v8.56l-.76,1.38,1.31,1.45v2.49l-.45.29-2.52,1.64s-.14,2.69-2.62.76l-2,.7-.76.54h-2.42l.14,1.59h-1.04l-.35,1.79-.9.83-.07,1.04.07,3.04s-1.45,1.79.07,1.86c0,0,.76,1.59,2.28,0,0,0,.69-1.17,1.24.07,0,0,3.24-.83,1.38,1.59-1.86,2.42,2.62,2,1.79,4.97l.55,1.1s.07.34.05.61c-.03.4-.23.68-1.09-.34-1.45-1.73-1.38.28-4.28,1.17l-1.73,1.04h-1.31s-2.97-4.83-5.25-2.9l-1.31.21-1.17-.9-.14,2.28.07,1.66h1.59s1.24,1.79.69,3.38l.9,1.17-.14,1.93.41.97-.21,1.52s-1.17,1.04-.48,1.79c.69.76-1.24,2.83-3.73,3.45l-.07.97,1.31,2.9.55,1.38-.14,2.07h1.31s1.79-.48,2.21,2.21l.62.9,1.24.41,2.35,1.24.28.41,3.38.48.41,4.76,1.46,1.87c1.78.03,2.68,1.85.47,5.41-3.11,5.02-1.04,5.85-1.04,5.85,4.61,4.97,8.8-1.92,10.1.47,1.29,2.38.83,2.38-3.62,7.04-4.45,4.66.78,10.25.78,10.25v1.09l.41.36v2.43l1.35,2.49c3.83,3.52,5.23.26,6.42-8.39,1.19-8.65,12.84-10.36,12.84-10.36l.1-2.07.93-1.09.47-1.29h.72l.1-.52.83-1.45.16-1.14.36-1.19c-.72-1.5.98-2.59.98-2.59v-2.49h.83l.47-.67.1-.93,1.04-1.66.36-.72,1.55-.98c-.67-1.81,2.64-2.74,2.64-2.74l1.24-1.5c1.66-.05.05-.88.05-.88l-1.4-1.09-.26-1.5c-2.02-2.9.47-6.16.47-6.16l.16-4.66-1.4-1.81-.36-1.71-.57-1.97c-1.17-.76-1.18-1.51-.86-2.08.38-.68,1.22-1.13,1.22-1.13.88-1.92,3.52-2.02,3.52-2.02l1.4-.36.05-2.28h1.45l.72-.64.93-.08c2.33.47,2.59-1.24,2.59-1.24,0,0,1.09-.1,1.29-.57s1.5-1.29,2.02-.72,1.35,0,1.35,0l3.47-2.23.36-1.97c1.66-1.45,1.55-2.23-.52-4.5-1.84-2.02.32-4.17.83-4.62.06-.06.1-.09.1-.09.88-2.9,3-2.38,3-2.38v-1.45l.67-.36,2.28-2.43,1.04-1.45c-1.61-1.71.31-3.83.31-3.83l.26-.72.93-1.06,1.5-.34c2.33-3.85,3.56-3.12,3.75-2.97.02.01.03.02.03.02,1.45-.26,2.28,1.71,2.28,1.71,0,0,.21,2.54,2.54.66,2.33-1.88,2.95.68,2.95.68l.93.24.41,1.21-.36.93c0,1.24.93.26.93.26l1.55.05v-.36c1.14-1.09,1.92.05,1.92.05l.88,1.97,2.74.05s.88.52,1.76,1.35c.88.83,2.64.21,2.64.21l2.28-1.4c.41-2.02,1.19-1.81,1.19-1.81,2.17,0,3.47-3.43,3.47-3.43l2.02-.3c.72-.57,2.59.3,2.59.3.72,1.08.78.68,1.19,0,.41-.68,1.66,0,1.66,0l.57.58,1.5.34.26.85c-.67,1.09,0,2.49,0,2.49l.67.67.93.1s.16.98,1.24,2.49c1.09,1.5,1.92.57,1.92.57l2.95-2.02,1.19-.31,2.33-.26.62-.62,1.81-1.04c.93-2.54,0-6.11,0-6.11Z"/>
+                                            <text class="area-label" x="40" y="71">상당구</text>
+                                        </a>
+                                    </svg>
+                                    <div class="detail-map dmSdg">
+                                        <div class="detail-map-inner">
+                                            <svg viewBox="0 0 196.01 189.62" aria-labelledby="sdg-mw" class="sdg-mw" data-detailmap-value="SDGU02">
+                                                <title id="sdg-mw">미원면</title>
+                                                <a href="#n" aria-label="미원면">
+                                                    <path class="area" d="M194.48,162.64l-4.25-6.31c-1.29-7.47-15.33-15.07-15.33-15.07v-1.8h-1.29v-3.35l-4.77-3.61v-4.77h-4.9v-.9l-.64-3.48c-2.83-.77-1.16-4.25-1.16-4.25,0,0,2.06-3.86-1.42-2.06-3.48,1.8-3.99,0-3.99,0l-2.32-2.32-1.93-.77-2.32-1.42-2.19-2.32-.64-3.61-1.29-3.09c-2.83-2.19-9.15-.9-9.15-.9l-2.19.9-3.86-4.12,3.22-3.61-.13-5.28c-2.83-3.99-.52-5.15-.52-5.15l2.58-1.03-1.16-3.09,5.54-2.96,7.86-8.76.95-3.22v-4.38l-.95.77-1.67.64h-1.42v-3.74l-5.8-5.54-4.25-1.55-.13-4.38h.77v-3.35h-2.96v-1.93c-.39-4.38-5.67-4.77-5.67-4.77-2.96-.52-3.09-4.38-3.09-4.38v-6.44l-1.42-1.93h-5.28l-1.29-.39-4.9-3.48-2.58-3.22v-4.77c-3.09-4.12-4.51,2.83-4.51,2.83l-4.51.64v-1.03l-1.42-1.55-1.93-1.16-5.54-3.86-.64-2.06-3.48-3.99c-1.16-5.67-3.22-.9-3.22-.9l-2.71,3.74.26,8.89c1.42,4.51,0,5.54,0,5.54l-2.71,3.86v2.45l-4.64,4.77v2.32l-1.76.73c-11.17,8.07-13.05-4.29-16.66-6.18-3.61-1.89-5.67,0-5.67,0l-4.81,1.03c-4.62,6-8.95,1.25-9.81.2l-3.59,3.92c-1.03,5.33-4.81,7.04-4.81,7.04h-4.81l-1.2,1.2h-5.5l-4.98,7.04h-2.06l-2.4,2.4c3.61,4.12,0,4.98,0,4.98l-3.61,2.23s-.38,1.57-1.14,2.32c0,0,4.57,4.89,7.83,6.78,3.26,1.89,4.98,2.75,3.78,8.42s3.61,5.33,4.64,16.66c0,0,.52,4.64,3.61,6.87,3.09,2.23,2.23,8.42,11.08,7.9l5.93.03v2.89h5.33v3.44h6.53l2.58,4.12h4.47v7.39s5.33-.69,5.33,6.01c0,0,3.44,2.06,2.58,7.21-.86,5.15-3.44,8.42,1.37,9.96,4.79,1.54-5.15,9.51.36,13.77.04.03.07.06.07.06,3.61-.64,5.67,4.25,5.67,4.25,0,0,.52,6.31,6.31,1.65,5.8-4.67,7.34,1.7,7.34,1.7l2.32.59,1.03,3.02-.9,2.32c0,3.09,2.32.64,2.32.64l3.86.13v-.9c2.83-2.71,4.77.13,4.77.13l2.19,4.9,6.83.13s2.19,1.29,4.38,3.35,6.57.52,6.57.52l5.67-3.48c1.03-5.02,2.96-4.51,2.96-4.51,5.41,0,8.63-8.53,8.63-8.53l5.02-.74c1.8-1.42,6.44.74,6.44.74,1.8,2.68,1.93,1.7,2.96,0s4.12,0,4.12,0l1.42,1.45,3.74.85.64,2.11c-1.67,2.71,0,6.18,0,6.18l1.67,1.67,2.32.26s.39,2.45,3.09,6.18c2.71,3.74,4.77,1.42,4.77,1.42l7.34-5.02,2.96-.77,5.8-.64,1.55-1.55,4.51-2.58c2.32-6.31,0-15.2,0-15.2Z"/>
+                                                    <text class="area-label" x="60" y="100">미원면</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 112.09 146.35" aria-labelledby="sdg-ns" class="sdg-ns" data-detailmap-value="SDGU01">
+                                                <title id="sdg-ns">낭성면</title>
+                                                <a href="#n" aria-label="낭성면">
+                                                    <path class="area" d="M110.24,89.44c-4.81-1.55-2.23-4.81-1.37-9.96.86-5.15-2.58-7.21-2.58-7.21,0-6.7-5.33-6.01-5.33-6.01v-7.39h-4.47l-2.58-4.12h-6.53v-3.44h-5.33v-2.89l-5.93-.03c-8.85.52-7.99-5.67-11.08-7.9-3.09-2.23-3.61-6.87-3.61-6.87-1.03-11.34-5.84-10.99-4.64-16.66s-.52-6.53-3.78-8.42c-3.26-1.89-7.83-6.78-7.83-6.78-.49.49-1.14.62-1.96-.26-2.06-2.23-5.33,0-5.33,0l-4.98,5.15-.86,2.06-2.58.69-3.44,3.66-5.84,1.15c-1.55-2.58-3.44,0-3.44,0h-3.61l-1.2,1.55h-6.01l-4.29,4.63-1.07.38s.72,2.54,4.5,2.54,9.96,6.7,2.23,10.82c0,0-1.83,2.92-1.52,6.53.31,3.61-2.95,3.26-2.95,3.26l-.34,4.98s1.55.86,4.47-1.2c2.92-2.06,6.03,2.06,4.05,4.81l1.97,2.23v2.06l1.55,1.89v7.73s3.78,2.46,0,4.67v2.55l.52,3.26c2.23,0,7.21,5.84,7.21,5.84,0,0,10.99-2.46,12.37,8.39l1.37,2.09,3.61,2.4v2.92l3.95,3.44s-.69,2.75.86,6.01c1.55,3.26,0,8.76,0,8.76v7.39s-8.42,9.62.69,8.93c0,0,4.98-5.67,7.73-1.37,2.75,4.29,7.73-6.36,14.6,3.44l.86,3.26s-1.2,2.68,7.82,7.35h0c.16-.14.26-.22.26-.22,2.19-7.21,7.47-5.93,7.47-5.93v-3.61l1.67-.9,5.67-6.06,2.58-3.61c-3.99-4.25.77-9.53.77-9.53l.64-1.8,2.32-2.63,3.74-.85c5.79-9.57,8.87-7.77,9.34-7.4-5.51-4.27,4.43-12.23-.36-13.77Z"/>
+                                                    <text class="area-label" x="40" y="80">낭성면</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 57.98 51.71" aria-labelledby="sdg-yms" class="sdg-yms" data-detailmap-value="SDGU11">
+                                                <title id="sdg-yms">용담명암산성동</title>
+                                                <a href="#n" aria-label="용담명암산성동">
+                                                    <path class="area" d="M51.55,3.42c-3.78,0-4.5-2.54-4.5-2.54l-1.34.48c-7.39-3.26-9.62,3.78-9.62,3.78,0,0,1.55,3.26-1.89,3.44-3.44.17-6.36,4.12-6.36,4.12l-1.89,3.44-2.61.86-2.89,2.58h-2.4l-1.89,1.89h-4.64l-3.95,4.64.69,1.37-1.37,1.2-1.55,3.95-2.75.86-.17,5.5-1.2,1.37-.09.63-.6,4.35,2.92,2.75s.5.81,1.19,1.61c1.07,1.24,2.61,2.44,3.45.45,1.37-3.26,4.64-2.23,4.64-2.23h3.44v-3.95l2.4-1.2v-1.37l4.62-4.47,1.22-2.06.83-3.14,4.32-4.59.96,1.03,5.06.34c0,2.75,3.95,2.58,3.95,2.58.29.14.57.25.86.34,4.35,1.38,8.59-2.4,8.59-2.4l.34-4.98s3.26.34,2.95-3.26c-.31-3.61,1.52-6.53,1.52-6.53,7.73-4.12,1.55-10.82-2.23-10.82Z"/>
+                                                    <text class="area-label" x="-220" y="-19">용담/명암/산성동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 27.3 19.01" aria-labelledby="sdg-ja" class="sdg-ja" data-detailmap-value="SDGU06">
+                                                <title id="sdg-ja">중앙동</title>
+                                                <a href="#n" aria-label="중앙동">
+                                                    <path class="area" d="M25.99.64l-4.47,1.89s.34,1.72-4.47,1.37c-4.81-.34-5.5,1.2-5.5,1.2l-4.12.84c-1.55.67-2.58,2.08-6.25.34l.58,1.05,1.2,6.7,1.2,2.92s0,.26-.08.68h0s4.59.87,4.59.87l3.88-.32,1.4-.12s2.66-3.58,5.58-2.54l.09-.63,1.2-1.37.17-5.5,2.75-.86,1.55-3.95,1.37-1.2-.69-1.37Z"/>
+                                                    <text class="area-label" x="-128" y="-8">중앙동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 11.71 18.99" aria-labelledby="sdg-td" class="sdg-td" data-detailmap-value="SDGU08">
+                                                <title id="sdg-td">탑/대성동</title>
+                                                <a href="#n" aria-label="탑/대성동">
+                                                    <path class="area" d="M9.89,7.79l-2.92-2.75.6-4.35C4.65-.35,1.99,3.23,1.99,3.23l-1.4.12.76,4.27-.76,1.78,1.4,2.25.9,3.35v3.45c3.52-.3,4.08-2.79,4.08-2.79l4.11-6.26c-.69-.8-1.19-1.61-1.19-1.61Z"/>
+                                                    <text class="area-label" x="-154" y="14">탑/대성동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 16.1 17.13" aria-labelledby="sdg-sa" class="sdg-sa" data-detailmap-value="SDGU07">
+                                                <title id="sdg-sa">성안동</title>
+                                                <a href="#n" aria-label="성안동">
+                                                    <path class="area" d="M14.7,9.44l-1.4-2.25.76-1.78-.76-4.27-3.88.32-4.59-.87h0c-.2,1.07-.93,3.21-3.53,4.82-3.61,2.23,6.18,8.93,6.18,8.93l3.55,2.28,3.67-.35c.32,0,.62,0,.9-.03v-3.45l-.9-3.35Z"/>
+                                                    <text class="area-label" x="-120" y="44">성안동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 26.45 17.24" aria-labelledby="sdg-gc" class="sdg-gc" data-detailmap-value="SDGU10">
+                                                <title id="sdg-gc">금천동</title>
+                                                <a href="#n" aria-label="금천동">
+                                                    <path class="area" d="M24.35,4.82l-.64-4.17h-1.37s-3.26-1.03-4.64,2.23c-.84,1.99-2.37.79-3.45-.45l-4.11,6.26s-.56,2.48-4.08,2.79c-.28.02-.58.04-.9.03l-3.67.35,3.67,2.36v1.16c3.48-2.83,7.09.39,7.09.39,0,0,2.02,2.46,8.23-.44.45-.21.93-.45,1.43-.72,7.34-3.99,2.45-9.79,2.45-9.79Z"/>
+                                                    <text class="area-label" x="-141" y="83">금천동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 16.92 11.15" aria-labelledby="sdg-yu" class="sdg-yu" data-detailmap-value="SDGU09">
+                                                <title id="sdg-yu">영운동</title>
+                                                <a href="#n" aria-label="영운동">
+                                                    <path class="area" d="M15.82,1.62h0c-6.22,2.9-8.23.44-8.23.44,0,0-3.61-3.22-7.09-.39v7.77l2.06.97c1.42.35,3.86.59,5.67-1.14,2.71-2.58.9.52,6.57-4.25,0,0,2.81-1.13,1.02-3.4Z"/>
+                                                    <text class="area-label" x="-138" y="101">영운동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 53.98 57.81" aria-labelledby="sdg-ya1" class="sdg-ya1" data-detailmap-value="SDGU12">
+                                                <title id="sdg-ya1">용암1동</title>
+                                                <a href="#n" aria-label="용암1동">
+                                                    <path class="area" d="M52.64,26.84l-1.2-4.64-2.06-3.78v-3.61l-2.58-3.78.69-6.01c-.29-.09-.57-.2-.86-.34,0,0-3.95.17-3.95-2.58l-5.06-.34-.96-1.03-4.32,4.59-.83,3.14-1.22,2.06-4.62,4.47v1.37l-2.4,1.2v3.95h-2.06l.64,4.17s4.9,5.8-2.45,9.79c-.5.27-.98.51-1.43.72h0c1.79,2.27-1.02,3.4-1.02,3.4-5.67,4.77-3.86,1.67-6.57,4.25-1.81,1.73-4.25,1.49-5.67,1.14l.86.41v11.6c5.17,1.03,6.53-.77,6.53-.77l8.59-11.17,5.15,5.67c3.44,3.61,3.61-1.89,3.61-1.89h1l3.64-2.58h3.53c4.05-1.03,2.99-5.84,2.99-5.84l2.92-1.89h3.26s3.95-2.92,5.84-5.33c1.89-2.4,0-6.36,0-6.36Z"/>
+                                                    <text class="area-label" x="-30" y="-75">용암1동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 67.21 81.95" aria-labelledby="sdg-ya2" class="sdg-ya2" data-detailmap-value="SDGU13">
+                                                <title id="sdg-ya2">용암2동</title>
+                                                <a href="#n" aria-label="용암2동">
+                                                    <path class="area" d="M65.03,19.78v-7.73l-1.55-1.89v-2.06l-1.97-2.23c1.98-2.75-1.13-6.87-4.05-4.81-2.92,2.06-4.47,1.2-4.47,1.2,0,0-4.23,3.78-8.59,2.4l-.69,6.01,2.58,3.78v3.61l2.06,3.78,1.2,4.64s1.89,3.95,0,6.36c-1.89,2.4-5.84,5.33-5.84,5.33h-3.26l-2.92,1.89s1.05,4.81-2.99,5.84h-3.53l-3.64,2.58h-1s-.17,5.5-3.61,1.89l-5.15-5.67-8.59,11.17s-1.36,1.81-6.53.77v9.7l-1.89,3.44,3.26,3.61v6.18l-1.12.73,2.5,1.16h3.78v-3.78c3.09,1.2,9.62-3.78,9.62-3.78,9.62,1.37,10.62-10.26,10.62-10.26,0,0,6.73-4.34,13.08,0,6.36,4.34,8.42,0,8.42,0l.52-3.99c.26-.37.53-.67.81-.91,0,0-.98-2.18,2.11-4.41,3.09-2.23.34-8.42,7.39-12.54l.86-7.21s.86-4.29,3.09-4.29l-.52-3.26v-2.55c3.78-2.21,0-4.67,0-4.67Z"/>
+                                                    <text class="area-label" x="37" y="-76">용암2동</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 109.81 80.28" aria-labelledby="sdg-ni" class="sdg-ni" data-detailmap-value="SDGU04">
+                                                <title id="sdg-ni">남일면</title>
+                                                <a href="#n" aria-label="남일면">
+                                                    <path class="area" d="M106.32,30.43s-.86-1.2,1.55-5.15l-4.64-3.78-2.06-.86v-4.47h-2.23l-.69-5.15s-1.03-4.47-5.5-7.73l-3.95-1.03s-3.67-3.25-6.4-.91c-.28.24-.55.54-.81.91l-.52,3.99s-2.06,4.34-8.42,0c-6.36-4.34-13.08,0-13.08,0,0,0-1,11.64-10.62,10.26,0,0-6.53,4.98-9.62,3.78v3.78h-3.78l-2.5-1.16-6.26,4.08s-.34,6.7-6.53,1.89l-4.98,1.74-1.89,1.35h-6.01l.34,3.95h-2.58l-.86,4.47-2.23,2.06-.17,2.58.17,7.56s-3.61,4.47.17,4.64c0,0,1.89,3.95,5.67,0,0,0,1.72-2.92,3.09.17,0,0,8.07-2.06,3.44,3.95-4.64,6.01,6.53,4.98,4.47,12.37l1.37,2.75s.17.84.13,1.53c1.46.81,5.45,2.74,7.94,1.22,3.09-1.89,5.84-5.67,5.84-5.67v-1.55h5.15l.19-1.01.67-3.46s1.03-3.95,2.75-1.03h13.74l1.72-3.78h2.4s.52-7.21,3.78-3.44c3.26,3.78,3.09,5.5,3.09,5.5l.86,1.72h3.26s-.52,2.92,4.81-.34l3.78-.34s5.15.52,5.67-2.58c.52-3.09-.69-6.7-.69-6.7,0,0,2.23-6.53,8.25-2.4,6.01,4.12,7.9-5.5,7.9-5.5v-2.92s7.04-3.95,5.67-9.79c0,0,5.33-3.09-.86-5.5Z"/>
+                                                    <text class="area-label" x="30" y="46">남일면</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 120.7 141.07" aria-labelledby="sdg-gd" class="sdg-gd" data-detailmap-value="SDGU03">
+                                                <title id="sdg-gd">가덕면</title>
+                                                <a href="#n" aria-label="가덕면">
+                                                    <path class="area" d="M116.06,80.85c-4.58-5.03.8-10.37,2.06-11.5h0c-9.02-4.67-7.82-7.35-7.82-7.35l-.86-3.26c-6.87-9.79-11.85.86-14.6-3.44-2.75-4.29-7.73,1.37-7.73,1.37-9.1.69-.69-8.93-.69-8.93v-7.39s1.55-5.5,0-8.76c-1.55-3.26-.86-6.01-.86-6.01l-3.95-3.44v-2.92l-3.61-2.4-1.37-2.09c-1.37-10.85-12.37-8.39-12.37-8.39,0,0-4.98-5.84-7.21-5.84s-3.09,4.29-3.09,4.29l-.86,7.21c-7.04,4.12-4.29,10.31-7.39,12.54-3.09,2.23-2.11,4.41-2.11,4.41,2.73-2.34,6.4.91,6.4.91l3.95,1.03c4.47,3.26,5.5,7.73,5.5,7.73l.69,5.15h2.23v4.47l2.06.86,4.64,3.78c-2.4,3.95-1.55,5.15-1.55,5.15,6.18,2.4.86,5.5.86,5.5,1.37,5.84-5.67,9.79-5.67,9.79v2.92s-1.89,9.62-7.9,5.5c-6.01-4.12-8.25,2.4-8.25,2.4,0,0,1.2,3.61.69,6.7-.52,3.09-5.67,2.58-5.67,2.58l-3.78.34c-5.33,3.26-4.81.34-4.81.34h-3.26l-.86-1.72s.17-1.72-3.09-5.5c-3.26-3.78-3.78,3.44-3.78,3.44h-2.4l-1.72,3.78H4.14c-1.72-2.92-2.75,1.03-2.75,1.03l-.67,3.46c3.59,3.53,3.93,6.85,3.93,6.85-.34,5.84-2.92,4.98-2.92,4.98l.34,5.33-.69,1.37-.86,10.13,2.06.34,1.03,3.26,3.09,3.95s-1.89,5.67,3.61,3.61c5.5-2.06,5.84,1.2,5.84,1.2l6.01.86v-1.2l2.58-1.55,1.03-1.58,2.75-2.71c3.78-2.06,6.7-.17,6.7-.17v1.72l1.89,1.16c2.58-3.47,4.98,0,4.98,0,0,0,1.8-4.94,7.47-1.08,5.67,3.86,9.28-3.61,11.59-7.47,1.15-1.92,3.45-2.5,5.47-2.61.94-1.68,3.04-2.8,3.04-2.8,2.19-4.77,8.76-5.02,8.76-5.02l3.48-.9.13-5.67h3.61l1.8-1.6,2.32-.2c5.8,1.16,6.44-3.09,6.44-3.09,0,0,2.71-.26,3.22-1.42.52-1.16,3.74-3.22,5.02-1.8,1.29,1.42,3.35,0,3.35,0l8.63-5.54.9-4.9c4.12-3.61,3.86-5.54-1.29-11.21Z"/>
+                                                    <text class="area-label" x="40" y="107">가덕면</text>
+                                                </a>
+                                            </svg>
+                                            <svg viewBox="0 0 141.2 189.75" aria-labelledby="sdg-mu" class="sdg-mu" data-detailmap-value="SDGU05">
+                                                <title id="sdg-mu">문의면</title>
+                                                <a href="#n" aria-label="문의면">
+                                                    <path class="area" d="M138.96,79.62l-3.48-2.71-.64-3.74c-5.02-7.21,1.16-15.33,1.16-15.33l.39-11.59-3.48-4.51-.9-4.25-1.42-4.9c-2.91-1.9-2.94-3.75-2.14-5.18-2.02.1-4.31.69-5.47,2.61-2.32,3.86-5.93,11.34-11.59,7.47-5.67-3.86-7.47,1.08-7.47,1.08,0,0-2.4-3.47-4.98,0l-1.89-1.16v-1.72s-2.92-1.89-6.7.17l-2.75,2.71-1.03,1.58-2.58,1.55v1.2l-6.01-.86s-.34-3.26-5.84-1.2c-5.5,2.06-3.61-3.61-3.61-3.61l-3.09-3.95-1.03-3.26-2.06-.34.86-10.13.69-1.37-.34-5.33s2.58.86,2.92-4.98c0,0-.34-3.31-3.93-6.85l-.19,1.01h-5.15v1.55s-2.75,3.78-5.84,5.67c-2.49,1.52-6.49-.41-7.94-1.22-.06,1-.58,1.69-2.71-.84-3.61-4.29-3.44.69-10.65,2.92l-4.29,2.58h-3.26S15.11.64,9.44,5.45l-3.26.52-2.92-2.23-.34,5.67.17,4.12h3.95s3.09,4.47,1.72,8.42l2.23,2.92-.34,4.81,1.03,2.4-.52,3.78s-2.92,2.58-1.2,4.47c1.72,1.89-3.09,7.04-9.28,8.59l-.17,2.4,3.26,7.21,1.37,3.44-.34,5.15h3.26s4.47-1.2,5.5,5.5l1.55,2.23,3.09,1.03,5.84,3.09.69,1.03,8.42,1.2,1.03,11.85,3.63,4.66c4.43.09,6.66,4.6,1.18,13.47-7.73,12.5-2.58,14.56-2.58,14.56,11.47,12.37,21.9-4.77,25.12,1.16,3.22,5.93,2.06,5.93-9.02,17.52-11.08,11.59,1.93,25.51,1.93,25.51v2.71l1.03.9v6.06l3.35,6.18c9.53,8.76,13.01.64,15.98-20.87,2.96-21.51,31.95-25.77,31.95-25.77l.26-5.15,2.32-2.71,1.16-3.22h1.8l.26-1.29,2.06-3.61.39-2.83.9-2.96c-1.8-3.74,2.45-6.44,2.45-6.44v-6.18h2.06l1.16-1.67.26-2.32,2.58-4.12.9-1.8,3.86-2.45c-1.67-4.51,6.57-6.83,6.57-6.83l3.09-3.74c4.12-.13.13-2.19.13-2.19Z"/>
+                                                    <text class="area-label" x="54" y="80">문의면</text>
+                                                </a>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+							
+                        </div>
+                    </li>
+                    <li class="category">
+                        <strong class="title">분류 선택<span>Step2</span></strong>
+                        <div class="categoryWrap">
+                            <label for="CATEGORY_KEY1" class="category1">
+                                <input type="radio" id="CATEGORY_KEY1" name="CATEGORY_KEY" value="EXPRN">
+                                <span>
+                                    관광&middot;체험
+                                    <em class="count"><i>...</i><svg><use href="/site/www/images/main/sprite-main.svg#icon-comment-arr"></use></svg></em>
+                                </span>
+                            </label>
+                            <label for="CATEGORY_KEY2" class="category2">
+                                <input type="radio" id="CATEGORY_KEY2" name="CATEGORY_KEY" value="FCLTY">
+                                <span>
+                                    시설예약
+                                    <em class="count"><i>...</i><svg><use href="/site/www/images/main/sprite-main.svg#icon-comment-arr"></use></svg></em>
+                                </span>
+                            </label>
+                            <label for="CATEGORY_KEY3" class="category3">
+                                <input type="radio" id="CATEGORY_KEY3" name="CATEGORY_KEY" value="EDU">
+                                <span>
+                                    교육&middot;강좌
+                                    <em class="count"><i>...</i><svg><use href="/site/www/images/main/sprite-main.svg#icon-comment-arr"></use></svg></em>
+                                </span>
+                            </label>
+                            <button type="submit">
+                                <svg><use href="/site/www/images/main/sprite-main.svg#icon-search-normal"></use></svg>
+                                검색
+                            </button>
+                        </div>
+                    </li>
+                    <li class="state">
+                        <strong class="title">바로가기</strong>
+                        <a href="./selectPblprfrApiList.do?key=27" class="label category4">
+                            <span>공연&middot;영화</span>
+                            <p>각종 공연&middot;영화 정보를 확인하세요.</p>
+                        </a>
+                        <a href="./sub.do?key=60" class="label category5">
+                            <span>행정서비스</span>
+                            <p>다양한 행정서비스를 확인하세요.</p>
+                        </a>
+                        <!--<div class="stateWrap">
+                            <div class="radioWrap">
+                                <label for="STATE_KEY1">
+                                    <input type="radio" id="STATE_KEY1" name="searchOperSttus" value="">
+                                    <span>전체</span>
+                                </label>
+                                <label for="STATE_KEY2">
+                                    <input type="radio" id="STATE_KEY2" name="searchOperSttus" value="RCPT_ING">
+                                    <span>접수중</span>
+                                </label>
+                                <label for="STATE_KEY3">
+                                    <input type="radio" id="STATE_KEY3" name="searchOperSttus" value="RCPT_WAIT">
+                                    <span>접수대기</span>
+                                </label>
+                            </div>
+                            <p>
+                                <svg><use href="/site/www/images/main/sprite-main.svg#icon-comment"></use></svg>
+                                <span id="searchTxt">지역과 분류를 선택해주세요.<span>
+                            </p>
+
+                        </div>-->
+                    </li>
+                </ol>
+            </fieldset>
+        </form>
+    </section>
+    <section class="reservationList">
+        <div class="reservationInnerWrap">
+            <h3><span>청주시의 다양한</span>프로그램을 만나보세요.</h3>
+            <div class="category">
+                <div class="cateDiv">
+                    <strong>
+                        <svg><use href="/site/www/images/main/sprite-main.svg#icon-people"></use></svg>
+                        생애주기별
+                    </strong>
+                    <button type="button" data-filter-keyword="CATE1_TYPE1" data-target-value="TARGET01"><svg><use href="/site/www/images/main/sprite-main.svg#icon-check"></use></svg><span>영유아</span></button>
+                    <button type="button" data-filter-keyword="CATE1_TYPE2" data-target-value="TARGET02"><svg><use href="/site/www/images/main/sprite-main.svg#icon-check"></use></svg><span>아동</span></button>
+                    <button type="button" data-filter-keyword="CATE1_TYPE3" data-target-value="TARGET03"><svg><use href="/site/www/images/main/sprite-main.svg#icon-check"></use></svg><span>초등학생</span></button>
+                    <button type="button" data-filter-keyword="CATE1_TYPE4" data-target-value="TARGET04"><svg><use href="/site/www/images/main/sprite-main.svg#icon-check"></use></svg><span>청소년</span></button>
+                    <button type="button" data-filter-keyword="CATE1_TYPE5" data-target-value="TARGET05"><svg><use href="/site/www/images/main/sprite-main.svg#icon-check"></use></svg><span>성인</span></button>
+                    <button type="button" data-filter-keyword="CATE1_TYPE6" data-target-value="TARGET06"><svg><use href="/site/www/images/main/sprite-main.svg#icon-check"></use></svg><span>어르신</span></button>
+                    <button type="button" data-filter-keyword="CATE1_TYPE7" data-target-value="TARGET07"><svg><use href="/site/www/images/main/sprite-main.svg#icon-check"></use></svg><span>장애인</span></button>
+                    <button type="button" data-filter-keyword="CATE1_TYPE8" data-target-value="TARGET08"><svg><use href="/site/www/images/main/sprite-main.svg#icon-check"></use></svg><span>기타</span></button>
+                </div>
+                <div class="cateDiv">
+                    <strong>
+                        <svg><use href="/site/www/images/main/sprite-main.svg#icon-folder"></use></svg>
+                        분류별
+                    </strong>
+                    <button type="button" data-filter-keyword="CATE2_TYPE1" data-resve-value="EXPRN"><svg><use href="/site/www/images/main/sprite-main.svg#icon-check"></use></svg><span>체험견학</span></button>
+                    <button type="button" data-filter-keyword="CATE2_TYPE2" data-resve-value="FCLTY"><svg><use href="/site/www/images/main/sprite-main.svg#icon-check"></use></svg><span>시설예약</span></button>
+                    <button type="button" data-filter-keyword="CATE2_TYPE3" data-resve-value="EDU"><svg><use href="/site/www/images/main/sprite-main.svg#icon-check"></use></svg><span>교육강좌</span></button>
+                    
+                </div>
+            </div>
+            <div class="reserve-item-list"></div>
+            <div class="controller">
+                <button type="button" class="prev">
+                    <svg><use href="/site/www/images/main/sprite-main.svg#icon-arr-simple"></use></svg>
+                    <span>이전 슬라이드</span>
+                </button>
+                <button type="button" class="next">
+                    <svg><use href="/site/www/images/main/sprite-main.svg#icon-arr-simple"></use></svg>
+                    <span>다음 슬라이드</span>
+                </button>
+            </div>
+        </div>
+    </section>
+    <div class="mainContentGroup group3">
+        <div class="groupInnerWrap">
+            <section class="boardGroup">
+                <h3>알립니다.</h3>
+                <div class="board-tab">
+                    <div class="tab-element">
+                        
+                        <div class="tab-content">
+                            <a href="./sub.do?key=70" class="more"><svg><use href="/site/www/images/main/sprite-main.svg#icon-grid"></use></svg><span>공지사항 더보기</span></a>
+						
+							<ul>
+							
+                                <li>
+                                    <a href="./selectBbsNttView.do?key=70&amp;bbsNo=1&amp;nttNo=80">
+                                        <span>가덕·내수생활체육공원 12월 선 대관 현황</span>
+                                        <em>2026.11.17</em>
+                                    </a>
+                                </li>
+							
+                                <li>
+                                    <a href="./selectBbsNttView.do?key=70&amp;bbsNo=1&amp;nttNo=79">
+                                        <span>용정축구공원 및 흥덕축구공원 12월 선대관 현황</span>
+                                        <em>2026.11.13</em>
+                                    </a>
+                                </li>
+							
+                                <li>
+                                    <a href="./selectBbsNttView.do?key=70&amp;bbsNo=1&amp;nttNo=78">
+                                        <span>내수생활체육공원 야구장 11월 대관현황</span>
+                                        <em>2026.11.05</em>
+                                    </a>
+                                </li>
+							
+                                <li>
+                                    <a href="./selectBbsNttView.do?key=70&amp;bbsNo=1&amp;nttNo=77">
+                                        <span>체육시설 사용제한 안내</span>
+                                        <em>2026.10.30</em>
+                                    </a>
+                                </li>
+							
+                                <li>
+                                    <a href="./selectBbsNttView.do?key=70&amp;bbsNo=1&amp;nttNo=76">
+                                        <span>용정축구공원· 흥덕축구공원 사용허가 양도 및 전대금지</span>
+                                        <em>2026.10.21</em>
+                                    </a>
+                                </li>
+							
+                            </ul>
+						
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+            <section class="facilitiesGroup">
+                <h3>관련시설 바로가기</h3>
+                <ul>
+                    <li><a href="https://crs.cjuc.or.kr/com/pubPortal.do" target="_blank" title="새창">청주도시공사 통합예약<svg><use href="/site/www/images/main/sprite-main.svg#icon-blank"></use></svg></a></li>
+                    <li><a href="https://lll.cheongju.go.kr/main" target="_blank" title="새창">청주시 평생학습관<svg><use href="/site/www/images/main/sprite-main.svg#icon-blank"></use></svg></a></li>
+                    <li><a href="https://edu.cheongju.go.kr/edu/index.do" target="_blank" title="새창">정보화교육<svg><use href="/site/www/images/main/sprite-main.svg#icon-blank"></use></svg></a></li>
+                    <li><a href="https://library.cheongju.go.kr/lib/front/" target="_blank" title="새창">청주 시립도서관<svg><use href="/site/www/images/main/sprite-main.svg#icon-blank"></use></svg></a></li>
+                    <li><a href="https://www.cheongju.go.kr/ac/index.do" target="_blank" title="새창">청주 예술의 전당<svg><use href="/site/www/images/main/sprite-main.svg#icon-blank"></use></svg></a></li>
+                </ul>
+            </section>
+        </div>
+    </div>
+</main>
+<footer>
+    <div class="footer-wrapper">
+        <nav class="footer-nav">
+            <ul>
+                <li><a href="https://www.cheongju.go.kr/www/contents.do?key=587" target="_blank" title="새창" class="privacyPolicy">개인정보처리방침</a></li>
+                <li><a href="https://www.cheongju.go.kr/www/contents.do?key=586" target="_blank" title="새창">저작권보호정책</a></li>
+            </ul>
+        </nav>
+        <address>[28527] 충청북도 청주시 상당구 상당로69번길 38 (청주시청 임시청사)</address>
+        <ul class="site-info">
+            <li>대표전화 : <em>043－201－0001</em></li>
+            <li>상호명 : <em>청주시 통합예약</em></li>
+            <li>대표자명 : <em>이장섭</em></li>
+            <li>사업자등록번호 : <em>301－83－00793</em></li>
+        </ul>
+        <p class="copyright">COPYRIGHT CHEONGJU CITY. ALL RIGHTS RESERVED.</p>
+        <div class="wa-mark"><span>과학기술정보통신부 WA WEB 접근성-웹와치(WebWatch) 2026.02.05 ~ 2027.02.05</span></a></div>
+    </div>
+</footer>
+<script src="/lib/jquery-3.7.1.min.js"></script>
+<script src="/lib/slick/slick.min.js"></script>
+<script src="/site/www/js/commonFunction.js?260105"></script>
+<script src="/site/www/js/mainFunction.js?260105"></script>
+<script src="/site/www/js/mainSearch.js?260107"></script>
+
+<script type="text/javascript" src="/site/www/js/8388_ticket.js"></script>
+<script type="text/javascript" src="https://www.cheongju.go.kr/www/js/ric.js"></script>
+
+</body>
+</html>
