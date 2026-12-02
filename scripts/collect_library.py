@@ -45,6 +45,10 @@ def ages(target):
     for a, b in re.findall(r"(\d+)\s*~\s*(\d+)\s*세", target):
         for n in range(int(a), int(b) + 1):
             out.add("0" if n <= 3 else "4" if n <= 7 else "8")
+    for n in re.findall(r"(\d+)\s*세\s*이상", target):
+        n = int(n)
+        if n <= 7:
+            out.update({"4", "8"} if n >= 4 else {"0", "4", "8"})
     if "미취학" in target:
         out.update({"0", "4"})
     if not out and target.startswith("영유아"):
@@ -54,10 +58,15 @@ def ages(target):
     return sorted(out) or None
 
 
+KIDWORDS = ("가족", "초등", "미취학", "유아", "어린이", "자녀", "부모")
+
+
 def is_kid(target):
+    if any(k in target for k in ("성인", "시니어", "어르신")) and not any(k in target for k in KIDWORDS):
+        return False
     if target.startswith(("영유아", "아동")):
         return True
-    return target.startswith("기타") and any(k in target for k in ("가족", "초등", "세", "미취학", "유아", "자녀"))
+    return target.startswith("기타") and (any(k in target for k in KIDWORDS) or re.search(r"\d+\s*세", target) is not None)
 
 
 def parse(page):
