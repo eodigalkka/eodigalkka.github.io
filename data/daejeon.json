@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-02 21:46",
+ "updated": "2026-12-02 21:49",
  "source": "대전광역시 OK예약서비스",
  "sourceUrl": "https://www.daejeon.go.kr/okr2019/index.do",
- "count": 5,
+ "count": 4,
  "log": {
   "edu-001": 256,
   "edu-002": 1,
@@ -10,7 +10,7 @@
   "exp-001": 0,
   "exp-002": 10,
   "exp-005": 0,
-  "kids": 5
+  "kids": 4
  },
  "items": [
   {
@@ -95,27 +95,6 @@
    "method": "선착순",
    "kind": "exp",
    "link": "https://www.daejeon.go.kr/okr2019/expRsvtList.do?menuSeq=8201&searchType=02&keyword=%EB%8C%80%EC%A0%84%EC%8B%9C%EB%A6%BD%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%9A%B0%EB%A6%AC%EB%86%80%EC%9D%B4%ED%84%B0%2012%EC%9B%94%20%EC%98%88%EC%95%BD",
-   "firstSeen": "2026-12-02"
-  },
-  {
-   "id": "dj17445-38755",
-   "title": "아동복",
-   "lib": "여성가족원(본원)",
-   "state": "접수대기",
-   "target": "",
-   "ages": [],
-   "seats": "2 / 20",
-   "regStart": "2026-12-03 00:00",
-   "regEnd": "2026-12-10 23:59",
-   "regTimeKnown": false,
-   "start": "2027-01-04",
-   "end": "2027-03-24",
-   "time": "월,수",
-   "place": "여성가족원(본원)",
-   "fee": "30,000원",
-   "method": "추첨식",
-   "kind": "edu",
-   "link": "https://www.daejeon.go.kr/okr2019/eduRsvtList.do?menuSeq=8101&searchType=02&keyword=%EC%95%84%EB%8F%99%EB%B3%B5",
    "firstSeen": "2026-12-02"
   }
  ]
