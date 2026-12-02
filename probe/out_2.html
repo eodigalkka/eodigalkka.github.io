@@ -1,0 +1,2692 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE HTML>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" /><!-- IE에서만 -->
+<meta name="format-detection" content="telephone=no,email=no,address=no" />
+<meta name="author" content="세종특별자치시 통합예약시스템" />
+<meta name="Keywords" content="세종특별자치시 통합예약시스템,세종시 통합예약시스템,세종 통합예약시스템" />
+<meta name="description" content="세종시 통합예약시스템에서는 세종시 공공시설을 이용하는 분들에게 공평한 이용 기회(선착순 예약)를 제공하며 시설 조회 및 예약, 사용료 결제까지 모든 서비스를 한번에 이용하실 수 있습니다." />
+<meta name="copyright" content="세종특별자치시 한누리대로 2130 (보람동) (우)30151 / 대표전화 (044)120" /><!-- footer랑 동일하게 사용할 수 있도록 처리 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="세종특별자치시 통합예약시스템">
+<meta property="og:url" content="https://onestop.sejong.go.kr">
+<meta property="og:title" content="세종특별자치시 통합예약시스템">
+<meta property="og:image" content="https://onestop.sejong.go.kr/v1/images/usr/new/new_common/logo_hd_48x48.png">
+<meta property="og:description" content="세종시 통합예약시스템에서는 세종시 공공시설을 이용하는 분들에게 공평한 이용 기회(선착순 예약)를 제공하며 시설 조회 및 예약, 사용료 결제까지 모든 서비스를 한번에 이용하실 수 있습니다.">
+<meta name="viewport" content="user-scalable=no,initial-scale=1.0,maximum-scale=1.0,minimum-scale=1.0,width=device-width" />
+	<title>통합예약시스템</title>
+	<link rel="shortcut icon" type="image/png" href="/v1/images/usr/new/new_common/logo_hd_48x48.png" sizes="48x48" />
+	<link rel="shortcut icon" type="image/x-icon" href="/v1/images/common/favicon.ico" sizes="16x16" />
+
+
+	<!-- style css start -->
+    <link rel="stylesheet" type="text/css" href="/v1/css/usr/main/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="/v1/css/usr/layout.css?v=20261202214716" />
+    <link rel="stylesheet" type="text/css" href="/v1/css/usr/font/font_nanum_gothic.css" />
+    <link rel="stylesheet" type="text/css" href="/v1/css/usr/common/component.css" />
+    <link rel="stylesheet" type="text/css" href="/v1/css/usr/common/common.css" />
+    <link rel="stylesheet" type="text/css" href="/v1/css/usr/common/prog.css" />
+    <link rel="stylesheet" type="text/css" href="/v1/css/usr/common/quick.css" />
+    <link rel="stylesheet" type="text/css" href="/v1/css/usr/common/layout.css" />
+    <link rel="stylesheet" type="text/css" href="/v1/css/usr/main/layout.css" />
+    <link rel="stylesheet" type="text/css" href="/v1/css/usr/main/main.css" />
+    <link rel="stylesheet" type="text/css" href="/v1/css/usr/main/content.css" />
+    <link rel="stylesheet" type="text/css" href="/v1/css/usr/main/btn.css" />
+    <link rel="stylesheet" type="text/css" href="/v1/css/usr/narae/fnC_NARAE.1.0.0.css"/>
+    <link rel="stylesheet" type="text/css" href="/v1/css/usr/common/jquery-ui/jquery-ui.css" />
+
+	<!-- style css end-->
+
+	<!-- javascript js start -->
+    <script src="/v1/js/usr/common/jquery-1.11.3.min.js"></script>
+    <script src="/v1/js/usr/common/jquery-ui.min.js"></script>
+    <script src="/v1/js/usr/common/ui.datepicker-ko.js"></script>
+    <script src="/v1/js/usr/common/topmenu.js"></script>
+    <script src="/v1/js/usr/common/lnb.js"></script>
+    <script src="/v1/js/usr/common/script.js"></script>
+    <script src="/v1/js/usr/common/common-scroll.js"></script>
+    <script src="/v1/js/usr/common/common-popup.js"></script>
+    <script src="/v1/js/usr/common/gnb_other.js"></script>
+    <script src="/v1/js/usr/common/unitySearch.js"></script>
+    <script src="/v1/js/usr/common/bxslider/jquery.bxslider.min.js"></script>
+    <script src="/v1/js/usr/common/content.js"></script>
+    <script src="/v1/js/usr/common/common.js" ></script>
+    <script src="/v1/js/usr/main/main.js"></script>
+    <script src="/v1/js/usr/common/narae/fnC_NARAE.1.0.0.js"></script>
+   
+
+    
+
+
+
+<script type="text/javascript" >
+$(document).ready(function(){
+    document.onmousedown=disableclick;
+    function disableclick(event){
+        if (event.button==2) {
+            return false;
+        };
+    };
+    $(document).bind('contextmenu',function(e){
+        e.preventDefault();
+        e.returnValue = false;
+        return false;
+    });
+    $(document).bind('keydown',function(e){
+        if ( e.keyCode == 123 /* F12 */) {
+            e.preventDefault();
+            e.returnValue = false;
+        };
+    });
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	<script type="text/javascript" >
+		function ie9(){
+			var device = navigator.userAgent.toLowerCase();
+			var device1 = /\bmsie\b/i;
+			var device2 = /trident\/\d\.\d/;
+
+			if (device1.test(device)) {
+				var ieVer = device.match ( /\bmsie (\d+)/i )[1];
+				if (parseInt(ieVer)<9) {
+					return true;
+				}
+			} else if (device2.test(device)) {
+				var tridentVer = device.match(device2).join('').replace( /trident\//g,'');
+				if (parseInt(tridentVer)<5){
+					return true;
+				}
+			}
+			return false;
+		}
+		function sjCombineLogout() {
+			alert("로그아웃 합니다.");
+			document.logoutFrm.submit();
+		}
+	</script>
+    <script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "Organization",
+"url": "https://onestop.sejong.go.kr",
+"logo": "https://onestop.sejong.go.kr/v1/images/usr/new/new_common/logo_hd_48x48.png",
+"name": "통합예약시스템",
+"description": "세종시 통합예약시스템에서는 세종시 공공시설을 이용하는 분들에게 공평한 이용 기회(선착순 예약)를 제공하며 시설 조회 및 예약, 사용료 결제까지 모든 서비스를 한번에 이용하실 수 있습니다.",
+"keywords":"통합예약시스템,세종시 통합예약시스템,세종통합예약시스템",
+"parentOrganization": {
+    "name": "세종특별자치시청",
+    "url": "https://www.sejong.go.kr"
+}
+}
+    </script>
+</head>
+<body >
+
+<form id="logoutFrm" name="logoutFrm" method="post" action="/exsignon/sso/logout.jsp">
+
+</form>
+<form name="sjLoginForm" action ="https://www.sejong.go.kr/kor/login.do" method="post">
+
+	<input type="hidden" id="siteId" name="siteId" value="https://onestop.sejong.go.kr" />
+
+	<input type="hidden" id="sjTargetUrl" name="sjTargetUrl" value="/" />
+	<input type="hidden" id="sjReturnUrl" name="sjReturnUrl" value="/" />
+</form>
+
+	<div id="shadow_device"></div>
+    <div id="touchArea"></div>
+	<div id="skipToContent">
+		<a href="#content">본문 바로가기</a>
+		<a href="#tm">대메뉴 바로가기</a>
+	</div>
+	<div id="swrap">
+		<header id="header_group_mainlayout">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="/v1/js/usr/new/new_common/jquery-3.3.1.min.js"></script>
+<script src="/v1/js/usr/new/new_common/pluigs/bootstrap/bootstrap.min.js"></script>
+<script src="/v1/js/usr/new/new_main/jquery-migrate-1.2.1.min.js"></script>
+<script src="/v1/js/usr/new/new_common/jquery-ui.min.js"></script>
+<script src="/v1/js/usr/new/new_common/acego.common.js"></script>
+<script src="/v1/js/usr/new/new_common/acego.gnb.js"></script>
+<script src="/v1/js/usr/new/new_common/layout.js"></script>
+<script src="/v1/js/usr/new/new_main/slick.min.js"></script>
+<script src="/v1/js/usr/new/new_main/main.js"></script>
+
+<link rel="stylesheet" type="text/css" href="/v1/css/usr/new/common/component.css" />
+<link rel="stylesheet" type="text/css" href="/v1/css/usr/new/common/common.css" />
+<link rel="stylesheet" type="text/css" href="/v1/css/usr/new/common/porg.css" />
+<link rel="stylesheet" type="text/css" href="/v1/css/usr/new/common/jquery-ui/jquery-ui.css" />
+
+<link rel="stylesheet" type="text/css" href="/v1/css/usr/new/new_font/font.css" />
+<link rel="stylesheet" type="text/css" href="/v1/js/usr/new/new_common/pluigs/scrollbar/jquery.scrollbar.css" />
+<link rel="stylesheet" type="text/css" href="/v1/js/usr/new/new_common/pluigs/bootstrap/bootstrap.min.css" />
+<link rel="stylesheet" type="text/css" href="/v1/css/usr/new/new_common/layout.css?v=20261202214716" />
+<link rel="stylesheet" type="text/css" href="/v1/css/usr/new/new_content/content.css" />
+<link rel="stylesheet" type="text/css" href="/v1/css/usr/new/new_main/slick-theme.css" />
+<link rel="stylesheet" type="text/css" href="/v1/css/usr/new/new_main/slick.css" />
+<link rel="stylesheet" type="text/css" href="/v1/css/usr/new/new_main/main.css" />
+<header id="header_group">
+
+    
+    
+    
+
+
+
+
+
+
+
+
+
+<div class="innerwrap head_wrap">
+    <h1 id="logo">
+        <a href="http://www.sejong.go.kr" title="세종특별자치시 홈으로 이동합니다." ><img src="/v1/images/usr/new/new_common/logo.png" alt="세종특별자치시" /></a>
+        <a href="/Usr/main/main.do" title="통합예약관리 홈으로 이동합니다." ><img src="/v1/images/usr/new/new_common/site_logo.png" alt="통합예약시스템"/></a>
+    </h1>
+
+    <div class="top_util">
+        <ul>
+            
+            <li><a href="/Usr/main/main.do">홈</a></li>
+            <li><a href="javascript:sjCombineLogin();" title="세종특별자치시 통합로그인 페이지로 이동">로그인</a></li>
+            <li><a href="/Usr/etc/Sitemap.do">사이트맵</a></li>
+        </ul>
+        <button type="button" class="btn-allmenu " data-toggle="modal" data-target="#mobile-menu"><span class="sr-only">전체메뉴</span><i class="ir ir-tmpl allmenu"></i></button>
+    </div>
+
+
+</div>
+
+
+
+
+<nav id="gnb_layout">
+<div id="gnb">
+<div class="gnb_wrap layout">
+<ul class="depth1_ul n4">
+
+
+
+    
+    <li class="n1">
+    
+
+
+    <a class="th_1st"  id="tm" href="javascript:fn_headerMainMenu('SM_000000000065','[체육시설]','javascript:;');"  ><span>[체육시설]</span></a>
+
+
+
+    <div class="item" >
+    <div class="gnb-title">
+        <strong>[체육시설]</strong>
+        
+    </div>
+    
+    
+    
+    
+    <ul class="depth2_ul depth2_1">
+        
+        <li class="n1_1"><a title="탁구장 페이지 이동" href="javascript:fn_goMenuPage('SM_000000000068', '탁구장', '/Usr/resve/instList.do?fcltClCode=FC_PINGPONG', 'SPT');" ><span>탁구장</span></a></li>
+        
+        <li class="n1_2"><a title="야구장 페이지 이동" href="javascript:fn_goMenuPage('SM_000000000069', '야구장', '/Usr/resve/instList.do?fcltClCode=FC_BASEBALL', 'SPT');" ><span>야구장</span></a></li>
+        
+        <li class="n1_3"><a title="족구장 페이지 이동" href="javascript:fn_goMenuPage('M5634354132400', '족구장', '/Usr/resve/instList.do?fcltClCode=FC_JOKGU', 'SPT');" ><span>족구장</span></a></li>
+        
+        <li class="n1_4"><a title="축구장 페이지 이동" href="javascript:fn_goMenuPage('M5665696028300', '축구장', '/Usr/resve/instList.do?fcltClCode=FC_FOOTBALL', 'SPT');" ><span>축구장</span></a></li>
+        
+        <li class="n1_5"><a title="풋살장 페이지 이동" href="javascript:fn_goMenuPage('M5204226669200', '풋살장', '/Usr/resve/instList.do?fcltClCode=FC_FUTSAL', 'SPT');" ><span>풋살장</span></a></li>
+        
+        <li class="n1_6"><a title="테니스장 페이지 이동" href="javascript:fn_goMenuPage('M5696912410800', '테니스장', '/Usr/resve/instList.do?fcltClCode=FC_TENNIS', 'SPT');" ><span>테니스장</span></a></li>
+        
+        <li class="n1_7"><a title="배드민턴장 페이지 이동" href="javascript:fn_goMenuPage('M6263061744500', '배드민턴장', '/Usr/resve/instList.do?fcltClCode=FC_BDMT', 'SPT');" ><span>배드민턴장</span></a></li>
+        
+        <li class="n1_8"><a title="농구장 페이지 이동" href="javascript:fn_goMenuPage('M5722939930300', '농구장', '/Usr/resve/instList.do?fcltClCode=FC_BASKETBALL', 'SPT');" ><span>농구장</span></a></li>
+        
+        <li class="n1_9"><a title="파크골프장 페이지 이동" href="javascript:fn_goMenuPage('M7262429500332529', '파크골프장', '/Usr/resve/instList.do?fcltClCode=MT_GOLF', 'SPT');" ><span>파크골프장</span></a></li>
+        
+        <li class="n1_10"><a title="기타체육 페이지 이동" href="javascript:fn_goMenuPage('M86550959348800', '기타체육', '/Usr/resve/instList.do?fcltClCode=FC_SPTETC', 'SPT');" ><span>기타체육</span></a></li>
+        
+    </ul>
+    
+    
+    
+    
+     
+    
+    
+    
+    
+    
+    
+    </div>
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <li class="n2">
+    
+
+
+    <a class="th_1st"  id="tm" href="javascript:fn_headerMainMenu('SM_000000000066','[시설대관]','javascript:;');"  ><span>[시설대관]</span></a>
+
+
+
+    <div class="item" >
+    <div class="gnb-title">
+        <strong>[시설대관]</strong>
+        
+    </div>
+    
+    
+    
+    
+    
+    <ul class="depth2_ul depth2_2">
+        
+        <li class="n2_1"><a title="미술실 페이지 이동" href="javascript:fn_goMenuPage('M6057337084200', '미술실', '/Usr/resve/instList.do?fcltClCode=LC_ARTROOM', 'FCLT');"><span>미술실</span></a></li>
+        
+        <li class="n2_2"><a title="다목적강당 페이지 이동" href="javascript:fn_goMenuPage('M5947877422500', '다목적강당', '/Usr/resve/instList.do?fcltClCode=LC_AUDITORIUM', 'FCLT');"><span>다목적강당</span></a></li>
+        
+        <li class="n2_3"><a title="시청각실 페이지 이동" href="javascript:fn_goMenuPage('M6095456774000', '시청각실', '/Usr/resve/instList.do?fcltClCode=LC_AVROOM', 'FCLT');"><span>시청각실</span></a></li>
+        
+        <li class="n2_4"><a title="문화교실 페이지 이동" href="javascript:fn_goMenuPage('M6023529575700', '문화교실', '/Usr/resve/instList.do?fcltClCode=LC_CULTURECLASS', 'FCLT');"><span>문화교실</span></a></li>
+        
+        <li class="n2_5"><a title="G.X룸 페이지 이동" href="javascript:fn_goMenuPage('M6005742611600', 'G.X룸', '/Usr/resve/instList.do?fcltClCode=LC_GX', 'FCLT');"><span>G.X룸</span></a></li>
+        
+        <li class="n2_6"><a title="음악실 페이지 이동" href="javascript:fn_goMenuPage('M6119576364700', '음악실', '/Usr/resve/instList.do?fcltClCode=LC_MUSICROOM', 'FCLT');"><span>음악실</span></a></li>
+        
+        <li class="n2_7"><a title="회의실 페이지 이동" href="javascript:fn_goMenuPage('M6706395719100', '회의실', '/Usr/resve/instList.do?fcltClCode=LC_MEETINGROOM', 'FCLT');"><span>회의실</span></a></li>
+        
+        <li class="n2_8"><a title="바비큐장 페이지 이동" href="javascript:fn_goMenuPage('M80532820327202', '바비큐장', '/Usr/resve/instList.do?fcltClCode=LC_BBQ', 'FCLT');"><span>바비큐장</span></a></li>
+        
+        <li class="n2_9"><a title="피크닉장 페이지 이동" href="javascript:fn_goMenuPage('M80560879811143', '피크닉장', '/Usr/resve/instList.do?fcltClCode=LC_PICNIC', 'FCLT');"><span>피크닉장</span></a></li>
+        
+        <li class="n2_10"><a title="기타시설 페이지 이동" href="javascript:fn_goMenuPage('M1516806585393600', '기타시설', '/Usr/resve/instList.do?fcltClCode=LC_ETC', 'FCLT');"><span>기타시설</span></a></li>
+        
+    </ul>
+    
+    
+    
+     
+    
+    
+    
+    
+    
+    
+    </div>
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <li class="n3">
+    
+
+
+    <a class="th_1st"  id="tm" href="javascript:fn_headerMainMenu('M22290028793787250','[다중이용시설]','javascript:;');"  ><span>[다중이용시설]</span></a>
+
+
+
+    <div class="item" >
+    <div class="gnb-title">
+        <strong>[다중이용시설]</strong>
+        
+    </div>
+    
+    
+    
+    
+    
+    
+    <ul class="depth2_ul depth2_3">
+        
+        <li class="n3_1"><a title="실내놀이터 페이지 이동" href="javascript:fn_goMenuPage('M29706011329288949', '실내놀이터', '/Usr/resve/instList.do?fcltClCode=MT_PLAYGROUND', 'MULTI');"><span>실내놀이터</span></a></li>
+        
+    </ul>
+    
+    
+     
+    
+    
+    
+    
+    
+    
+    </div>
+    </li>
+
+
+
+
+
+    
+    <li class="n4">
+    
+
+
+    <a class="th_1st"  id="tm" href="javascript:fn_headerMainMenu('M2436599449679100','[종합복지시설]','javascript:;');"  ><span>[종합복지시설]</span></a>
+
+
+
+    <div class="item" >
+    <div class="gnb-title">
+        <strong>[종합복지시설]</strong>
+        
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <ul class="depth2_ul depth2_4">
+        
+        <li class="n4_1"><a title="탁구장 페이지 이동" href="javascript:fn_goMenuPage('M2436711201331600', '탁구장', '/Usr/resve/instList.do?fcltClCode=WF_PINGPONG', 'WELFARE');"><span>탁구장</span></a></li>
+        
+        <li class="n4_2"><a title="기타체육 페이지 이동" href="javascript:fn_goMenuPage('M2436758320803400', '기타체육', '/Usr/resve/instList.do?fcltClCode=WF_SPTETC', 'WELFARE');"><span>기타체육</span></a></li>
+        
+        <li class="n4_3"><a title="다목적강당 페이지 이동" href="javascript:fn_goMenuPage('M2436809191089900', '다목적강당', '/Usr/resve/instList.do?fcltClCode=WF_AUDITORIUM', 'WELFARE');"><span>다목적강당</span></a></li>
+        
+        <li class="n4_4"><a title="G.X룸 페이지 이동" href="javascript:fn_goMenuPage('M2436822117870600', 'G.X룸', '/Usr/resve/instList.do?fcltClCode=WF_GX', 'WELFARE');"><span>G.X룸</span></a></li>
+        
+        <li class="n4_5"><a title="회의실 페이지 이동" href="javascript:fn_goMenuPage('M2436831650838500', '회의실', '/Usr/resve/instList.do?fcltClCode=WF_MEETINGROOM', 'WELFARE');"><span>회의실</span></a></li>
+        
+        <li class="n4_6"><a title="기타시설 페이지 이동" href="javascript:fn_goMenuPage('M2436843540690600', '기타시설', '/Usr/resve/instList.do?fcltClCode=WF_ETC', 'WELFARE');"><span>기타시설</span></a></li>
+        
+    </ul>
+    
+     
+    
+    
+    
+    
+    
+    
+    </div>
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <li class="n5">
+    
+
+
+    <a class="th_1st"  id="tm" href="javascript:fn_headerMainMenu('M5537814755419019','[수영장 등 타기관 시설]','javascript:;');"  ><span>[수영장 등 타기관 시설]</span></a>
+
+
+
+    <div class="item" >
+    <div class="gnb-title">
+        <strong>[수영장 등 타기관 시설]</strong>
+        
+            <p style="color: red; font-weight: bold;padding-left: 10px">해당 시설 누리집으로 이동합니다.</p>
+        
+    </div>
+    
+    
+    
+    
+    
+    
+    
+     
+    <ul class="depth2_ul depth2_5">
+        
+        <li class="n5_1"><a title="보람수영장 누리집  새창열림" target="_blank" href="https://www.sjfmc.or.kr/boram.do"><span>보람수영장</span></a></li>
+        
+        <li class="n5_2"><a title="아름스포츠센터&한솔복컴수영장 누리집  새창열림" target="_blank" href="https://www.sj-sporex.co.kr/"><span>아름스포츠센터&amp;한솔복컴수영장</span></a></li>
+        
+        <li class="n5_3"><a title="조치원 수영장 누리집  새창열림" target="_blank" href="https://sjfmc.or.kr/jcw.do"><span>조치원 수영장</span></a></li>
+        
+        <li class="n5_4"><a title="정부세종청사 체육관 누리집  새창열림" target="_blank" href="https://www.sjcs-sporex.co.kr/"><span>정부세종청사 체육관</span></a></li>
+        
+        <li class="n5_5"><a title="장애인형 국민체육센터 누리집  새창열림" target="_blank" href="https://www2.sejong.go.kr/sports/disorder/center"><span>장애인형 국민체육센터</span></a></li>
+        
+        <li class="n5_6"><a title="학교시설 예약 누리집  새창열림" target="_blank" href="https://rsv.sje.go.kr/rsv/main.do;jsessionid=C707D81489277D55BA49C8EBE8CBDD8B.bc38a1e662e800041"><span>학교시설 예약</span></a></li>
+        
+        <li class="n5_7"><a title="공유누리 예약 누리집  새창열림" target="_blank" href="https://www.eshare.go.kr/UserPortal/Upm/Main/index.do"><span>공유누리 예약</span></a></li>
+        
+        <li class="n5_8"><a title="합강캠핑장 바비큐장 누리집  새창열림" target="_blank" href="https://sjfmc.moonhwain.net:451/rsvc/rsv_srm.html?b_id=hapgang"><span>합강캠핑장 바비큐장</span></a></li>
+        
+        <li class="n5_9"><a title="전월산국민여가캠핑장 누리집  새창열림" target="_blank" href="https://sjfmc.moonhwain.net:451/rsvc/rsv_srm.html?b_id=jeonwolsan"><span>전월산국민여가캠핑장</span></a></li>
+        
+        <li class="n5_10"><a title="세종시 반다비 빙상장 누리집  새창열림" target="_blank" href="https://sejong-bandabi.com/25"><span>세종시 반다비 빙상장</span></a></li>
+        
+        <li class="n5_11"><a title="한글놀이터 세종관 누리집  새창열림" target="_blank" href="https://www.sjcf.or.kr/clturEvent/view.do?clturEventSn=2512090001&key=2111020006&historyBackSw2=Y"><span>한글놀이터 세종관</span></a></li>
+        
+    </ul>
+    
+    
+    
+    
+    
+    
+    
+    </div>
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <li class="n6">
+    
+
+
+    <a class="th_1st"  id="tm" href="javascript:fn_headerMainMenu('M14424811301149304','시설검색','javascript:;');"  ><span>시설검색</span></a>
+
+
+
+    <div class="item" >
+    <div class="gnb-title">
+        <strong>시설검색</strong>
+        
+    </div>
+    
+    
+    
+    
+    
+    
+    
+     
+    
+    <ul class="depth2_ul depth2_6">
+        
+        <li class="n6_1"><a title="내 주위 검색 페이지 이동" href="javascript:fn_goMenuPage('M14424832360494953', '내 주위 검색', '/Usr/etc/AdvenceLocalSearch.do', 'SEARCH');"><span>내 주위 검색</span></a></li>
+        
+        <li class="n6_2"><a title="일자별 검색 페이지 이동" href="javascript:fn_goMenuPage('M14424851113054439', '일자별 검색', '/Usr/etc/AdvenceDateSearch.do', 'SEARCH');"><span>일자별 검색</span></a></li>
+        
+        <li class="n6_3"><a title="시설별 검색 페이지 이동" href="javascript:fn_goMenuPage('M14424870823352010', '시설별 검색', '/Usr/etc/AdvenceSearch.do', 'SEARCH');"><span>시설별 검색</span></a></li>
+        
+        <li class="n6_4"><a title="시설물 검색 페이지 이동" href="javascript:fn_goMenuPage('M22545904409734398', '시설물 검색', '/Usr/etc/AdvenceOptrnNmSearch.do', 'SEARCH');"><span>시설물 검색</span></a></li>
+        
+    </ul>
+    
+    
+    
+    
+    
+    
+    </div>
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <li class="n7">
+    
+
+
+    <a class="th_1st"  id="tm" href="javascript:fn_headerMainMenu('SM_000000000073','예약안내','javascript:;');" target="_self" ><span>예약안내</span></a>
+
+
+
+    <div class="item" >
+    <div class="gnb-title">
+        <strong>예약안내</strong>
+        
+    </div>
+    
+    
+    
+    
+    
+    
+    
+     
+    
+    
+    <ul class="depth2_ul depth2_7">
+        
+        <li class="n7_1"><a title="이용안내 페이지 이동" href="javascript:fn_goMenuPage('SM_000000000074', '이용안내', '/Usr/etc/revInfo.do?infoType=use', 'INFO');"><span>이용안내</span></a></li>
+        
+        <li class="n7_2"><a title="시설안내 페이지 이동" href="javascript:fn_goMenuPage('SM_00000000177', '시설안내', '/Usr/etc/revFcltInfo.do', 'INFO');"><span>시설안내</span></a></li>
+        
+        <li class="n7_3"><a title="[체육시설] 이용요금 및 감면안내 페이지 이동" href="javascript:fn_goMenuPage('M6747427260687738', '[체육시설] 이용요금 및 감면안내', '/Usr/etc/revInfo.do?infoType=sptFeeAndDscInfo', 'INFO');"><span>[체육시설] 이용요금 및 감면안내</span></a></li>
+        
+        <li class="n7_4"><a title="[시설대관] 이용요금 안내 페이지 이동" href="javascript:fn_goMenuPage('M6747478502092624', '[시설대관] 이용요금 안내', '/Usr/etc/revInfo.do?infoType=ffee', 'INFO');"><span>[시설대관] 이용요금 안내</span></a></li>
+        
+        <li class="n7_5"><a title="[바비큐·피크닉장] 이용요금 및 감면안내 페이지 이동" href="javascript:fn_goMenuPage('M4046170287537', '[바비큐·피크닉장] 이용요금 및 감면안내', '/Usr/etc/revInfo.do?infoType=bbqPicnicFeeAndDscInfo', 'INFO');"><span>[바비큐·피크닉장] 이용요금 및 감면안내</span></a></li>
+        
+        <li class="n7_6"><a title=" [종합복지시설] 이용요금 및 감면안내 페이지 이동" href="javascript:fn_goMenuPage('M2436858120554800', ' [종합복지시설] 이용요금 및 감면안내', '/Usr/etc/revInfo.do?infoType=wfee', 'INFO');"><span> [종합복지시설] 이용요금 및 감면안내</span></a></li>
+        
+        <li class="n7_7"><a title="환불안내 페이지 이동" href="javascript:fn_goMenuPage('M6747520263052568', '환불안내', '/Usr/etc/revInfo.do?infoType=refundInfo', 'INFO');"><span>환불안내</span></a></li>
+        
+        <li class="n7_8"><a title="예약 절차 안내 페이지 이동" href="javascript:fn_goMenuPage('M6747549027599940', '예약 절차 안내', '/Usr/etc/revInfo.do?infoType=resveStepInfo', 'INFO');"><span>예약 절차 안내</span></a></li>
+        
+    </ul>
+    
+    
+    
+    
+    
+    </div>
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <li class="n8">
+    
+
+
+    <a class="th_1st"  id="tm" href="javascript:fn_headerMainMenu('SM_000000000075','공지사항','javascript:;');"  ><span>공지사항</span></a>
+
+
+
+    <div class="item" >
+    <div class="gnb-title">
+        <strong>공지사항</strong>
+        
+    </div>
+    
+    
+    
+    
+    
+    
+    
+     
+    
+    
+    
+    <ul class="depth2_ul depth2_8">
+        
+        <li class="n8_1"><a title="공지사항 페이지 이동" href="javascript:fn_goMenuPage('SM_000000000076', '공지사항', '/Usr/bbs/boardList.do?bbsSeCode=BS_NOTICE', 'BBS');"><span>공지사항</span></a></li>
+        
+        <li class="n8_2"><a title="묻고답하기 페이지 이동" href="javascript:fn_goMenuPage('SM_100000000075', '묻고답하기', '/Usr/bbs/boardList.do?bbsSeCode=BS_QNA', 'BBS');"><span>묻고답하기</span></a></li>
+        
+        <li class="n8_3"><a title="문의처 페이지 이동" href="javascript:fn_goMenuPage('M29116003898159252', '문의처', '/Usr/bbs/boardList.do?bbsSeCode=BS_TEL', 'BBS');"><span>문의처</span></a></li>
+        
+        <li class="n8_4"><a title="웹접근성품질인증 페이지 이동" href="javascript:fn_goMenuPage('M7232565497350047', '웹접근성품질인증', '/Usr/bbs/boardList.do?bbsSeCode=BS_WA', 'BBS');"><span>웹접근성품질인증</span></a></li>
+        
+    </ul>
+    
+    
+    
+    
+    </div>
+    </li>
+
+
+
+
+
+
+
+
+
+
+</ul>
+</div>
+<span class="line"></span>
+</div>
+</nav>
+
+
+<div class="modal fade" id="mobile-menu" role="dialog" aria-hidden="true">
+<div class="modal-dialog" role="document">
+<div class="modal-content">
+    <div class="topUtile">
+        <h1 class="logo">
+            <a href="http://www.sejong.go.kr" title="세종특별자치시 홈으로 이동합니다." ><img src="/v1/images/usr/new/new_common/logo.png" alt="세종특별자치시" /></a>
+            <a href="/Usr/main/main.do" title="통합예약관리 홈으로 이동합니다." ><img src="/v1/images/usr/new/new_common/site_logo.png" alt="통합예약시스템"/></a>
+        </h1>
+    <div class="m_member">
+        <ul>
+
+        <li class="login"><a href="javascript:sjCombineLogin();" title="세종특별자치시 통합로그인 페이지로 이동" >로그인</a></li>
+
+
+        </ul>
+    </div>
+    </div>
+    <div class="modal-body accordion">
+        <ul class="depth1_ul n4">
+
+
+
+    
+    <li class="n9">
+    
+    <a href="javascript:void(0);" data-target="#mMenu_modal9" ><span>[체육시설]</span>
+    </a>
+    
+    
+    
+    
+        <ul class="depth2_ul" id="mMenu_modal9" data-parent="#mobile-menu">
+            
+            <li><a href="javascript:void(0);" title="탁구장 페이지 이동" onclick="javascript:fn_goMenuPage('SM_000000000068', '탁구장', '/Usr/resve/instList.do?fcltClCode=FC_PINGPONG', 'SPT');"><span>탁구장</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="야구장 페이지 이동" onclick="javascript:fn_goMenuPage('SM_000000000069', '야구장', '/Usr/resve/instList.do?fcltClCode=FC_BASEBALL', 'SPT');"><span>야구장</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="족구장 페이지 이동" onclick="javascript:fn_goMenuPage('M5634354132400', '족구장', '/Usr/resve/instList.do?fcltClCode=FC_JOKGU', 'SPT');"><span>족구장</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="축구장 페이지 이동" onclick="javascript:fn_goMenuPage('M5665696028300', '축구장', '/Usr/resve/instList.do?fcltClCode=FC_FOOTBALL', 'SPT');"><span>축구장</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="풋살장 페이지 이동" onclick="javascript:fn_goMenuPage('M5204226669200', '풋살장', '/Usr/resve/instList.do?fcltClCode=FC_FUTSAL', 'SPT');"><span>풋살장</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="테니스장 페이지 이동" onclick="javascript:fn_goMenuPage('M5696912410800', '테니스장', '/Usr/resve/instList.do?fcltClCode=FC_TENNIS', 'SPT');"><span>테니스장</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="배드민턴장 페이지 이동" onclick="javascript:fn_goMenuPage('M6263061744500', '배드민턴장', '/Usr/resve/instList.do?fcltClCode=FC_BDMT', 'SPT');"><span>배드민턴장</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="농구장 페이지 이동" onclick="javascript:fn_goMenuPage('M5722939930300', '농구장', '/Usr/resve/instList.do?fcltClCode=FC_BASKETBALL', 'SPT');"><span>농구장</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="파크골프장 페이지 이동" onclick="javascript:fn_goMenuPage('M7262429500332529', '파크골프장', '/Usr/resve/instList.do?fcltClCode=MT_GOLF', 'SPT');"><span>파크골프장</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="기타체육 페이지 이동" onclick="javascript:fn_goMenuPage('M86550959348800', '기타체육', '/Usr/resve/instList.do?fcltClCode=FC_SPTETC', 'SPT');"><span>기타체육</span></a></li>
+            
+        </ul>
+    
+    
+     
+     
+     
+    
+    
+    
+    
+    
+    
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <li class="n10">
+    
+    <a href="javascript:void(0);" data-target="#mMenu_modal10" ><span>[시설대관]</span>
+    </a>
+    
+    
+    
+    
+    
+        <ul class="depth2_ul" id="mMenu_modal10" data-parent="#mobile-menu">
+            
+            <li><a href="javascript:void(0);" title="미술실 페이지 이동" onclick="javascript:fn_goMenuPage('M6057337084200', '미술실', '/Usr/resve/instList.do?fcltClCode=LC_ARTROOM', 'FCLT');"><span>미술실</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="다목적강당 페이지 이동" onclick="javascript:fn_goMenuPage('M5947877422500', '다목적강당', '/Usr/resve/instList.do?fcltClCode=LC_AUDITORIUM', 'FCLT');"><span>다목적강당</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="시청각실 페이지 이동" onclick="javascript:fn_goMenuPage('M6095456774000', '시청각실', '/Usr/resve/instList.do?fcltClCode=LC_AVROOM', 'FCLT');"><span>시청각실</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="문화교실 페이지 이동" onclick="javascript:fn_goMenuPage('M6023529575700', '문화교실', '/Usr/resve/instList.do?fcltClCode=LC_CULTURECLASS', 'FCLT');"><span>문화교실</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="G.X룸 페이지 이동" onclick="javascript:fn_goMenuPage('M6005742611600', 'G.X룸', '/Usr/resve/instList.do?fcltClCode=LC_GX', 'FCLT');"><span>G.X룸</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="음악실 페이지 이동" onclick="javascript:fn_goMenuPage('M6119576364700', '음악실', '/Usr/resve/instList.do?fcltClCode=LC_MUSICROOM', 'FCLT');"><span>음악실</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="회의실 페이지 이동" onclick="javascript:fn_goMenuPage('M6706395719100', '회의실', '/Usr/resve/instList.do?fcltClCode=LC_MEETINGROOM', 'FCLT');"><span>회의실</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="바비큐장 페이지 이동" onclick="javascript:fn_goMenuPage('M80532820327202', '바비큐장', '/Usr/resve/instList.do?fcltClCode=LC_BBQ', 'FCLT');"><span>바비큐장</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="피크닉장 페이지 이동" onclick="javascript:fn_goMenuPage('M80560879811143', '피크닉장', '/Usr/resve/instList.do?fcltClCode=LC_PICNIC', 'FCLT');"><span>피크닉장</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="기타시설 페이지 이동" onclick="javascript:fn_goMenuPage('M1516806585393600', '기타시설', '/Usr/resve/instList.do?fcltClCode=LC_ETC', 'FCLT');"><span>기타시설</span></a></li>
+            
+        </ul>
+    
+     
+     
+     
+    
+    
+    
+    
+    
+    
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <li class="n11">
+    
+    <a href="javascript:void(0);" data-target="#mMenu_modal11" ><span>[다중이용시설]</span>
+    </a>
+    
+    
+    
+    
+    
+     
+        <ul class="depth2_ul" id="mMenu_modal11" data-parent="#mobile-menu">
+            
+            <li><a href="javascript:void(0);" title="실내놀이터 페이지 이동" onclick="javascript:fn_goMenuPage('M29706011329288949', '실내놀이터', '/Usr/resve/instList.do?fcltClCode=MT_PLAYGROUND', 'MULTI');"><span>실내놀이터</span></a></li>
+            
+        </ul>
+    
+     
+     
+    
+    
+    
+    
+    
+    
+    </li>
+
+
+
+
+
+    
+    <li class="n12">
+    
+    <a href="javascript:void(0);" data-target="#mMenu_modal12" ><span>[종합복지시설]</span>
+    </a>
+    
+    
+    
+    
+    
+     
+     
+        <ul class="depth2_ul" id="mMenu_modal12" data-parent="#mobile-menu">
+            
+            <li><a href="javascript:void(0);" title="탁구장 페이지 이동" onclick="javascript:fn_goMenuPage('M2436711201331600', '탁구장', '/Usr/resve/instList.do?fcltClCode=WF_PINGPONG', 'WELFARE');"><span>탁구장</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="기타체육 페이지 이동" onclick="javascript:fn_goMenuPage('M2436758320803400', '기타체육', '/Usr/resve/instList.do?fcltClCode=WF_SPTETC', 'WELFARE');"><span>기타체육</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="다목적강당 페이지 이동" onclick="javascript:fn_goMenuPage('M2436809191089900', '다목적강당', '/Usr/resve/instList.do?fcltClCode=WF_AUDITORIUM', 'WELFARE');"><span>다목적강당</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="G.X룸 페이지 이동" onclick="javascript:fn_goMenuPage('M2436822117870600', 'G.X룸', '/Usr/resve/instList.do?fcltClCode=WF_GX', 'WELFARE');"><span>G.X룸</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="회의실 페이지 이동" onclick="javascript:fn_goMenuPage('M2436831650838500', '회의실', '/Usr/resve/instList.do?fcltClCode=WF_MEETINGROOM', 'WELFARE');"><span>회의실</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="기타시설 페이지 이동" onclick="javascript:fn_goMenuPage('M2436843540690600', '기타시설', '/Usr/resve/instList.do?fcltClCode=WF_ETC', 'WELFARE');"><span>기타시설</span></a></li>
+            
+        </ul>
+    
+     
+    
+    
+    
+    
+    
+    
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <li class="n13">
+    
+    <a href="javascript:void(0);" data-target="#mMenu_modal13" ><span>[수영장 등 타기관 시설]</span>
+    </a>
+    
+    
+    
+    
+    
+     
+     
+     
+    <ul class="depth2_ul depth2_13">
+        
+        <li><a href="https://www.sjfmc.or.kr/boram.do" title="보람수영장 누리집 새창이동" target="_blank" ><span>보람수영장</span></a></li>
+        
+        <li><a href="https://www.sj-sporex.co.kr/" title="아름스포츠센터&한솔복컴수영장 누리집 새창이동" target="_blank" ><span>아름스포츠센터&amp;한솔복컴수영장</span></a></li>
+        
+        <li><a href="https://sjfmc.or.kr/jcw.do" title="조치원 수영장 누리집 새창이동" target="_blank" ><span>조치원 수영장</span></a></li>
+        
+        <li><a href="https://www.sjcs-sporex.co.kr/" title="정부세종청사 체육관 누리집 새창이동" target="_blank" ><span>정부세종청사 체육관</span></a></li>
+        
+        <li><a href="https://www2.sejong.go.kr/sports/disorder/center" title="장애인형 국민체육센터 누리집 새창이동" target="_blank" ><span>장애인형 국민체육센터</span></a></li>
+        
+        <li><a href="https://rsv.sje.go.kr/rsv/main.do;jsessionid=C707D81489277D55BA49C8EBE8CBDD8B.bc38a1e662e800041" title="학교시설 예약 누리집 새창이동" target="_blank" ><span>학교시설 예약</span></a></li>
+        
+        <li><a href="https://www.eshare.go.kr/UserPortal/Upm/Main/index.do" title="공유누리 예약 누리집 새창이동" target="_blank" ><span>공유누리 예약</span></a></li>
+        
+        <li><a href="https://sjfmc.moonhwain.net:451/rsvc/rsv_srm.html?b_id=hapgang" title="합강캠핑장 바비큐장 누리집 새창이동" target="_blank" ><span>합강캠핑장 바비큐장</span></a></li>
+        
+        <li><a href="https://sjfmc.moonhwain.net:451/rsvc/rsv_srm.html?b_id=jeonwolsan" title="전월산국민여가캠핑장 누리집 새창이동" target="_blank" ><span>전월산국민여가캠핑장</span></a></li>
+        
+        <li><a href="https://sejong-bandabi.com/25" title="세종시 반다비 빙상장 누리집 새창이동" target="_blank" ><span>세종시 반다비 빙상장</span></a></li>
+        
+        <li><a href="https://www.sjcf.or.kr/clturEvent/view.do?clturEventSn=2512090001&key=2111020006&historyBackSw2=Y" title="한글놀이터 세종관 누리집 새창이동" target="_blank" ><span>한글놀이터 세종관</span></a></li>
+        
+    </ul>
+    
+    
+    
+    
+    
+    
+    
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <li class="n14">
+    
+    <a href="javascript:void(0);" data-target="#mMenu_modal14" ><span>시설검색</span>
+    </a>
+    
+    
+    
+    
+    
+     
+     
+     
+    
+        <ul class="depth2_ul" id="mMenu_modal14" data-parent="#mobile-menu">
+            
+            <li><a href="javascript:void(0);" title="내 주위 검색 페이지 이동" onclick="javascript:fn_goMenuPage('M14424832360494953', '내 주위 검색', '/Usr/etc/AdvenceLocalSearch.do', 'SEARCH');"><span>내 주위 검색</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="일자별 검색 페이지 이동" onclick="javascript:fn_goMenuPage('M14424851113054439', '일자별 검색', '/Usr/etc/AdvenceDateSearch.do', 'SEARCH');"><span>일자별 검색</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="시설별 검색 페이지 이동" onclick="javascript:fn_goMenuPage('M14424870823352010', '시설별 검색', '/Usr/etc/AdvenceSearch.do', 'SEARCH');"><span>시설별 검색</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="시설물 검색 페이지 이동" onclick="javascript:fn_goMenuPage('M22545904409734398', '시설물 검색', '/Usr/etc/AdvenceOptrnNmSearch.do', 'SEARCH');"><span>시설물 검색</span></a></li>
+            
+        </ul>
+    
+    
+    
+    
+    
+    
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <li class="n15">
+    
+    <a href="javascript:void(0);" data-target="#mMenu_modal15" ><span>예약안내</span>
+    </a>
+    
+    
+    
+    
+    
+     
+     
+     
+    
+    
+        <ul class="depth2_ul" id="mMenu_modal15" data-parent="#mobile-menu">
+            
+            <li><a href="javascript:void(0);" title="이용안내 페이지 이동" onclick="javascript:fn_goMenuPage('SM_000000000074', '이용안내', '/Usr/etc/revInfo.do?infoType=use', 'INFO');"><span>이용안내</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="시설안내 페이지 이동" onclick="javascript:fn_goMenuPage('SM_00000000177', '시설안내', '/Usr/etc/revFcltInfo.do', 'INFO');"><span>시설안내</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="[체육시설] 이용요금 및 감면안내 페이지 이동" onclick="javascript:fn_goMenuPage('M6747427260687738', '[체육시설] 이용요금 및 감면안내', '/Usr/etc/revInfo.do?infoType=sptFeeAndDscInfo', 'INFO');"><span>[체육시설] 이용요금 및 감면안내</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="[시설대관] 이용요금 안내 페이지 이동" onclick="javascript:fn_goMenuPage('M6747478502092624', '[시설대관] 이용요금 안내', '/Usr/etc/revInfo.do?infoType=ffee', 'INFO');"><span>[시설대관] 이용요금 안내</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="[바비큐·피크닉장] 이용요금 및 감면안내 페이지 이동" onclick="javascript:fn_goMenuPage('M4046170287537', '[바비큐·피크닉장] 이용요금 및 감면안내', '/Usr/etc/revInfo.do?infoType=bbqPicnicFeeAndDscInfo', 'INFO');"><span>[바비큐·피크닉장] 이용요금 및 감면안내</span></a></li>
+            
+            <li><a href="javascript:void(0);" title=" [종합복지시설] 이용요금 및 감면안내 페이지 이동" onclick="javascript:fn_goMenuPage('M2436858120554800', ' [종합복지시설] 이용요금 및 감면안내', '/Usr/etc/revInfo.do?infoType=wfee', 'INFO');"><span> [종합복지시설] 이용요금 및 감면안내</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="환불안내 페이지 이동" onclick="javascript:fn_goMenuPage('M6747520263052568', '환불안내', '/Usr/etc/revInfo.do?infoType=refundInfo', 'INFO');"><span>환불안내</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="예약 절차 안내 페이지 이동" onclick="javascript:fn_goMenuPage('M6747549027599940', '예약 절차 안내', '/Usr/etc/revInfo.do?infoType=resveStepInfo', 'INFO');"><span>예약 절차 안내</span></a></li>
+            
+        </ul>
+    
+    
+    
+    
+    
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <li class="n16">
+    
+    <a href="javascript:void(0);" data-target="#mMenu_modal16" ><span>공지사항</span>
+    </a>
+    
+    
+    
+    
+    
+     
+     
+     
+    
+    
+    
+        <ul class="depth2_ul" id="mMenu_modal16" data-parent="#mobile-menu">
+            
+            <li><a href="javascript:void(0);" title="공지사항 페이지 이동" onclick="javascript:fn_goMenuPage('SM_000000000076', '공지사항', '/Usr/bbs/boardList.do?bbsSeCode=BS_NOTICE', 'BBS');"><span>공지사항</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="묻고답하기 페이지 이동" onclick="javascript:fn_goMenuPage('SM_100000000075', '묻고답하기', '/Usr/bbs/boardList.do?bbsSeCode=BS_QNA', 'BBS');"><span>묻고답하기</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="문의처 페이지 이동" onclick="javascript:fn_goMenuPage('M29116003898159252', '문의처', '/Usr/bbs/boardList.do?bbsSeCode=BS_TEL', 'BBS');"><span>문의처</span></a></li>
+            
+            <li><a href="javascript:void(0);" title="웹접근성품질인증 페이지 이동" onclick="javascript:fn_goMenuPage('M7232565497350047', '웹접근성품질인증', '/Usr/bbs/boardList.do?bbsSeCode=BS_WA', 'BBS');"><span>웹접근성품질인증</span></a></li>
+            
+        </ul>
+    
+    
+    
+    
+    </li>
+
+
+
+
+
+
+
+
+
+
+        </ul>
+    <button type="button" class="mobile-close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">닫기</span></button>
+    </div>
+</div>
+</div>
+</div>
+
+<form name="menuListForm" action ="/Usr/resve/instList.do" method="post">
+    <input type="hidden" id="menuSeq" name="menuSeq" value="" />
+    <input type="hidden" id="menuName" name="menuName" value="" />
+    <input type="hidden" id="menuUrl" name="menuUrl" value="" />
+    <input type="hidden" id="fcltType" name="fcltType" value="" />
+    <input type="hidden" id="link" name="link" value="" />
+</form>
+
+
+
+
+<script type="text/javascript">
+$(function(){
+    var param = "#gnb_layout",
+        obj = ".item",
+        btn = ".th_1st",
+        wrap = "#header_group",
+        dur = 300,
+        meth = "easeOutCubic";
+    gnb(param,obj,btn,wrap,dur,meth);
+    gnb_open();
+    });
+</script>
+<script type="text/javascript">
+
+function sjCombineLogin() {
+    alert("세종 통합예약 시스템은 세종시청과 통합 로그인을 사용합니다.\n세종시청 통합 로그인 화면으로 이동합니다.");
+    document.sjLoginForm.submit();
+}
+
+
+function fn_goMyPage(url) {
+    location.href = url;
+}
+
+function fn_headerMainMenu(menuSeq, menuName, link) {
+    document.getElementById("menuSeq").value = menuSeq;
+    document.getElementById("menuName").value = menuName;
+    if(menuName == '체육시설') {
+        link = "/Usr/resve/instList.do?fcltClCode=FC_PINGPONG";
+        document.getElementById("fcltType").value = "SPT";
+    } else if (menuName == '시설대관') {
+        link = "/Usr/resve/instList.do?fcltClCode=LC_ARTROOM";
+        document.getElementById("fcltType").value = "FCLT";
+    }  else if (menuName == '다중이용시설') {
+        link = "/Usr/resve/instList.do?fcltClCode=MT_SWIM";
+        document.getElementById("fcltType").value = "MULTI";
+    } else if (menuName == '강좌') {
+        return;
+    } else if (menuName == '예약안내') {
+        link = "/Usr/etc/revInfo.do?infoType=use"
+            document.getElementById("fcltType").value = "INFO";
+    } else if (menuName == '공지사항') {
+        link = "/Usr/bbs/boardList.do?bbsSeCode=BS_NOTICE"
+        document.getElementById("fcltType").value = "BBS";
+    }else if (menuName == '시설검색') {
+        link = "/Usr/etc/AdvenceLocalSearch.do"
+            document.getElementById("fcltType").value = "INFO";
+    }
+    document.menuListForm.action = link;
+    document.menuListForm.submit();
+};
+
+function goMenuWebPage(menuSeq, menuName, link){
+
+    if(link.indexOf("/fast/fastRsrv.do") > -1 || link.indexOf('/rsrv/sprtDetail.do') > -1 || link.indexOf('/etc/lctrRsrv.do') > -1){
+        NetFunnel_Action({action_id : "gnb"},function(ev, ret){
+            document.getElementById("menuNo").value=menuNo;
+            document.getElementById("link").value="forward:"+link;
+            document.menuListForm.action = "/Usr/PageWebLink.do";
+            document.menuListForm.submit();
+        });
+    } else {
+        document.getElementById("menuSeq").value=menuSeq;
+        document.getElementById("menuName").value=menuName;
+        document.getElementById("menuUrl").value=link;
+        document.getElementById("link").value="forward:"+link;
+//        alert("menuSeq :: " + menuSeq + ", menuName :: " + menuName + ", link :: " + link);
+        document.menuListForm.action = "/" + link ;
+        document.menuListForm.submit();
+    }
+}
+
+function fn_goMenuPage(menuSeq, menuName, menuUrl, fcltType) { // FC_**** , 클라이밍/탁구.....
+    document.getElementById("menuSeq").value=menuSeq;
+    document.getElementById("menuName").value=menuName;
+    document.getElementById("menuUrl").value=menuUrl;
+    document.getElementById("fcltType").value=fcltType;
+    document.menuListForm.action = menuUrl;
+    document.menuListForm.submit();
+
+}
+
+function fn_goMenuPage_dong(fcltDong, fcltDongNm) {
+    document.getElementById("fcltDong").value=fcltDong;
+    document.getElementById("fcltDongNm").value=fcltDongNm;
+    document.menuListForm.submit();
+}
+
+function fn_goMenuPage_bbs(menuSeq, menuName, menuUrl, bbs) {
+    document.getElementById("menuSeq").value=menuSeq;
+    document.getElementById("menuName").value=menuName;
+    document.getElementById("fcltType").value=bbs;
+    document.menuListForm.action = menuUrl;
+    document.menuListForm.submit();
+}
+
+function fn_goMenuPage_info(menuSeq, menuName, menuUrl, info) {
+
+    document.getElementById("menuSeq").value=menuSeq;
+    document.getElementById("menuName").value=menuName;
+    document.getElementById("fcltType").value=info;
+    document.getElementById("menuUrl").value=menuUrl;
+    document.menuListForm.action = menuUrl;
+    document.menuListForm.submit();
+}
+
+function fn_goMenuPage_lctre(menuSeq, menuName, menuUrl, lctre) {
+
+    document.getElementById("menuSeq").value=menuSeq;
+    document.getElementById("menuName").value=menuName;
+    document.getElementById("fcltType").value=info;
+    document.getElementById("menuUrl").value=menuUrl;
+    document.menuListForm.action = menuUrl;
+    document.menuListForm.submit();
+}
+
+
+function fn_goMenuPage_etc(menuSeq, menuName, menuUrl, fcltType) {
+    document.getElementById("menuSeq").value=menuSeq;
+    document.getElementById("menuName").value=menuName;
+    document.getElementById("menuUrl").value=menuUrl;
+//     document.getElementById("link").value="forward:"+link;
+    document.getElementById("fcltType").value=fcltType;
+    document.menuListForm.action = menuUrl;
+    document.menuListForm.submit();
+}
+</script>
+</header>
+
+
+</header>
+	</div>
+	
+
+
+
+
+
+
+
+
+
+
+<!-- <script src="/static/js/usr/netfunnel/netfunnel.js" charset="utf-8"></script> -->
+
+
+
+
+<script>
+var loginCheckAnd = "Y";
+(function($){
+	$.msgbox = function(options){
+		var $msgbox = $('.msgbox-settings');
+		var defaults = {
+			link:null,
+			type : "alert",
+			title:null,
+			message:null,
+			confirm:null,
+			cancle:null,
+			cancleFocus:true,
+			confirmBtnTxt:null,
+			cancleBtnTxt:null
+		};
+		var options = $.extend(defaults, options || {});
+		var isConfirm = jQuery.isFunction(options.confirm);
+		var isCancle = jQuery.isFunction(options.cancle);
+		var sound = "alert";
+
+		switch(options.type){
+			case 'alert' :
+				options.title = (options.title) ? options.title : "확인";
+				options.message = (options.message) ? options.message : "";
+				options.cancleBtnTxt = (options.cancleBtnTxt) ? options.cancleBtnTxt : "확인";
+				options.focus = (options.focus) ? options.focus : "";
+				sound = "fail";
+				break;
+			case 'warning' :
+				options.title = (options.title) ? options.title : "확인";
+				options.message = (options.message) ? options.message : "";
+				options.cancleBtnTxt = (options.cancleBtnTxt) ? options.cancleBtnTxt : "확인";
+				options.focus = (options.focus) ? options.focus : "";
+				sound = "fail";
+				break;
+			case 'remove' :
+				options.title = (options.title) ? options.title : " 데이터 삭제 <strong>확인</strong> ?";
+				options.message = (options.message) ? options.message : "<p>삭제 하시겠습니까?</p><p>확실한 경우 \"예\" 를 클릭하세요.</p>";
+				options.confirmBtnTxt = (options.confirmBtnTxt) ? options.confirmBtnTxt : "예";
+				options.cancleBtnTxt = (options.cancleBtnTxt) ? options.cancleBtnTxt : "아니오";
+				options.focus = (options.focus) ? options.focus : "";
+				break;
+			case 'save' :
+				options.title = (options.title) ? options.title : "등록 <strong>확인</strong> ?";
+				options.message = (options.message) ? options.message : "<p>등록하시겠습니까?</p><p>확실한 경우 \"예\" 를 클릭하세요.</p>";
+				options.confirmBtnTxt = (options.confirmBtnTxt) ? options.confirmBtnTxt : "예";
+				options.cancleBtnTxt = (options.cancleBtnTxt) ? options.cancleBtnTxt : "아니오";
+				options.focus = (options.focus) ? options.focus : "";
+				break;
+			default :
+				break;
+		}
+
+		$msgbox.remove();
+		$('body').append('<div class="msgbox-settings" tabindex="-1"></div>');
+		var viewHtml = setMsgboxDefaultView(options.type);
+		$('body').find('.msgbox-settings').html(viewHtml);
+		var box = $("#mb-row");
+		box.find('.mb-title').empty().append(options.title);
+		box.find('.mb-content').empty().append(options.message);
+		if(options.type == 'remove' || options.type == 'save'){
+			box.find('.mb-control-yes').empty().append(options.confirmBtnTxt);
+		}
+		box.find('.mb-control-close').empty().append(options.cancleBtnTxt);
+		box.addClass("open");
+
+		box.find(".mb-control-yes").on("click",function(){
+			if(isConfirm == true) {
+				box.removeClass("open");
+				options.confirm();
+			} else {
+				location.href=options.link;
+			}
+			if(options.focus != ""){
+				$('#'+options.focus).focus();
+			}
+		});
+		box.find(".mb-control-close").on("click",function(){
+			box.removeClass("open");
+			if(options.cancleFocus !=null){
+				$(options.cancleFocus).focus();
+			}
+			if(isCancle == true) {
+				options.cancle();
+			}
+			if(options.focus != ""){
+				$('#'+options.focus).focus();
+			}
+// 			loginCheckAnd = "Y";
+// 		 	ctznAtCheck();
+		});
+		$("#mb-row").focus();
+	};
+})(jQuery);
+
+function setMsgboxDefaultView(type){
+	var html = '';
+	switch(type){
+		case 'alert' :
+			html +='<div class="message-box message-box-warning" id="mb-row" >';
+			html +='	<div class="mb-container">';
+			html +='		<div class="mb-middle">';
+			html +='			<p class="mb-title" ></p>';
+			html +='			<p class="mb-content" ></p>';
+			html +='			<div class="mb-footer">';
+			html +='				<div class="pull-right">';
+			html +='					<button class="btn btn-default btn-lg mb-control-close">확인</button>';
+			html +='				</div>';
+			html +='			</div>';
+			html +='		</div>';
+			html +='	</div>';
+			html +='</div>';
+			break;
+		case 'warning' :
+			html +='<div class="message-box message-box-warning" id="mb-row" >';
+			html +='	<div class="mb-container mb-warning">';
+			html +='		<div class="mb-middle">';
+			html +='			<p class="mb-title" ></p>';
+			html +='			<p class="mb-content" ></p>';
+			html +='			<div class="mb-footer">';
+			html +='				<div class="pull-right">';
+			html +='					<button class="btn btn-default btn-lg mb-control-close">확인</button>';
+			html +='				</div>';
+			html +='			</div>';
+			html +='		</div>';
+			html +='	</div>';
+			html +='</div>';
+			break;
+		case 'remove' :
+			html +='<div class="message-box message-box-danger" id="mb-row" >';
+			html +='	<div class="mb-container">';
+			html +='		<div class="mb-middle">';
+			html +='			<p class="mb-title" ></p>';
+			html +='			<p class="mb-content" ></p>';
+			html +='			<div class="mb-footer">';
+			html +='				<div class="pull-right">';
+			html +='					<button class="btn btn-success btn-lg mb-control-yes">예</button>';
+			html +='					<button class="btn btn-default btn-lg mb-control-close">아니오</button>';
+			html +='				</div>';
+			html +='			</div>';
+			html +='		</div>';
+			html +='	</div>';
+			html +='</div>';
+			break;
+		case 'save' :
+			html +='<div class="message-box message-box-warning" id="mb-row" >';
+			html +='	<div class="mb-container">';
+			html +='		<div class="mb-middle">';
+			
+			html +='			<p class="mb-content" ></p>';
+			html +='			<div class="mb-footer">';
+			html +='				<div class="pull-right">';
+			html +='					<button class="btn btn-success btn-lg mb-control-yes" tabindex="1" >예</button>';
+			html +='					<button class="btn btn-default btn-lg mb-control-close" tabindex="1">아니오</button>';
+			html +='				</div>';
+			html +='			</div>';
+			html +='		</div>';
+			html +='	</div>';
+			html +='</div>';
+			break;
+		default :
+			break;
+	}
+	return html;
+}
+
+
+
+
+$(document).ready(function(){
+	   var toDate = new Date();
+	   var nowtime = "" + toDate.getFullYear() + lpad(toDate.getMonth() + 1, 2, 0) +
+	   lpad(toDate.getDate(), 2, 0);
+	   var nowtime2 = "" + toDate.getFullYear() + lpad(toDate.getMonth() + 1, 2, 0) + lpad(toDate.getDate(), 2, 0) + toDate.getHours() + toDate.getMinutes() + toDate.getSeconds() ;
+
+	  if(Number(nowtime) >= '20200224' && Number(nowtime) <= '20301231'){
+	      if(getCookie("main_layerPopOneDayCk") == null || getCookie("main_layerPopOneDayCk") == '' || getCookie("main_layerPopOneDayCk") == undefined || getCookie("main_layerPopOneDayCk") == 'N'){
+	    	 var messageStr = '<img src="/v1/images/banner/popup_20260805.png?ver='+nowtime2+'" tabindex="1" style="cursor: pointer;" alt="매크로 이용  암표매매 OUT, 올바른 문화의 시작, 비싼 값의 중고티켓은 의심해주세요. 공식 예매처를 통해 구매해주세요. 암표의심시 암표의심센터, 112신고 해주세요. 세종경찰청|무엇을 도와드릴까요? 인공지능 챗봇 AI충녕 시범운영 단순민원, 공공시설 예약현황, 도서관 도서정보, 상가 입지점검 등 다양한 시정정보를 알려드립니다.">';
+	         $.msgbox({
+	            type : 'save',
+	            title : ' ',
+	            message : messageStr,
+	            confirmBtnTxt : '24시간 열지 않기',
+	            cancleBtnTxt : '닫기',
+	            confirm : function(){
+	               //오늘 하루 띄우지 않기 클릭 시
+	               setCookie("main_layerPopOneDayCk", "Y", 1);
+	            }
+	         });
+	         $('.message-box .mb-container .mb-middle').css('background-color', 'rgba(0, 0, 0, 1)');
+// 	         $('.message-box .mb-container .mb-middle').css('width', '500px');
+	      }
+	   }
+
+	   $("#totalSearchTxt").keydown(function(key) {
+		  if(key.keyCode == 13) {
+			  $("button[name='totalSearchBtn']").click();
+		  }
+	   });
+
+	   $(".favorit_inst_btn").on("focus", function(){
+            $(this).children('span').css({
+                "outline":"2px dotted #ff009c",
+                "outline-offset":"0"
+            });
+       });
+
+	   $(".favorit_inst_btn").on("focusout",function(){
+	       $(this).children('span').css({
+                "outline":"0px"
+           });
+       });
+
+
+
+
+});
+
+function favoritDelete( oprtnPlanNo ) {
+  //즐겨찾기 해제
+        $.ajax({
+            url : "/Usr/WidgetManage/favorit/unstar.do"
+            , method : "post"
+            , data : {"plan_no" : oprtnPlanNo}
+            , dataType : "json"
+            , async : false
+            , success : function (data) {
+                alert("예약 즐겨찾기가 해제 되었습니다.")
+                location.href = "/Usr/main/main.do";
+
+            }, error : function(request, status, error) {
+                
+            }
+        });
+}
+
+function setCookie( name, value, expiredays ) {
+	 var todayDate = new Date();
+	 todayDate.setDate( todayDate.getDate() + expiredays );
+	 document.cookie = name + "=" + escape( value ) + "; path=/; expires=" + todayDate.toGMTString() + ";"
+}
+
+
+$(function(){
+		//코로나19 관련 체육시설 및 시설대관 예약 불가 배너
+	   //현재 날짜정보 가져오기
+
+	/** 현재 주석처리된 부분은 코로나로 인해 체육시설 예약대기로 막아놈 */
+	//최초 체육시설
+	$('input[name="category"]:eq(0)').prop('checked',true);
+// 	$('input[name="category"]:eq(1)').prop('checked',true);
+	fcltList('SPT');
+// 	fcltList('FCLT');
+// 	categoryList('SPT');
+	$('.selectBoxs_FCLT').hide();
+	$('.selectBoxs_SPT').show();
+// 	$('.selectBoxs_FCLT').show();
+// 	$('.selectBoxs_SPT').hide();
+
+	$('input[name="category"]').change(function(){
+		var category = $(this).val();
+		if (category == 'LCTR') { // 교육/강좌 선택 시
+			alert("현재 예약할 수 없습니다.");
+			$('input[name="category"]:eq(1)').prop('checked',true);
+		}
+		else {	// 체육시설/시설대관 선택 시
+			if(category == 'FCLT') {
+				$('.selectBoxs_FCLT').show();
+				$('.selectBoxs_SPT').hide();
+			} else if (category == 'SPT') {
+				$('.selectBoxs_FCLT').hide();
+				$('.selectBoxs_SPT').show();
+				/** $('.selectBoxs_FCLT').show(); 2021-02-22 박준철 예약가능서비스 체육시설 보이도록 주석 추가
+ 				$('.selectBoxs_SPT').hide();
+				아래 3줄 코로나 체육시설 예약열리면 주석 해제 (alert ~ return)
+ 				alert("현재 예약가능한 시설이 없습니다.");
+ 				$('input[name="category"]:eq(1)').prop('checked', true);
+ 				return; */
+			}
+			fcltList(category);
+// 			categoryList(category);
+		}
+	});
+
+	$('.selectBoxs_FCLT').change(function(){
+ 		var category = $('input[name="category"]:checked').val();
+		var fcltCode = $(this).val();
+		oprtnPlanList(category, fcltCode);
+	});
+
+	$('.selectBoxs_SPT').change(function(){
+		var category = $('input[name="category"]:checked').val();
+		var fcltCode = $(this).val();
+		oprtnPlanList(category, fcltCode);
+	});
+
+
+
+	function fcltList(category) {
+		let fcltCode = $('.selectBoxs_' + category).val();
+		oprtnPlanList(category, fcltCode);
+	}
+
+ 	function oprtnPlanList(category, fcltCode) {
+//  		alert(category + "의 " + fcltCode + " 운영계획을 조회합니다.");
+		var s = '';
+		$.ajax({
+			url : "/Usr/main/selectCategoryToRsrvListAjax.do"
+			, type : "post"
+			, data : {
+				"fcltType" : category , "fcltClCode" : fcltCode
+			}
+			, async : false
+			, success : function(data) {
+				//console.log(data);
+				//console.log(data.length);
+				if(data.length <= 0) {
+					s += '<option value="">없음</option>';
+				} else {
+					$.each(data, function(i, d) {
+						s += '<option value="' + d.oprtnPlanNo + '">' + d.oprtnPlanNm + '</option>';
+					});
+				}
+			}
+			, error:function(request,status,error){
+		        alert("code:"+request.status+"\n"+"error:"+error);
+		    }
+		});
+		$("#rsrvSelectBox").html(s);
+ 	}
+
+	$('button[name="totalSearchBtn"]').click(function(){
+		var searchKeyword = $('input[name="totalSearchInput"]').val();
+		searchKeyword = XSSCheck(searchKeyword);
+		if(searchKeyword == null || searchKeyword == "") {
+			alert("검색어를 입력하세요"); return false;
+		}
+		var frm = document.getElementById('totalSearchForm');
+		frm.searchKey.value = searchKeyword;
+		frm.action = "/Usr/main/resveTotalSearch.do";
+ 		frm.submit();
+	});
+
+});
+
+function ctznAtCheck(){
+	var crtfcEndDt = "";
+	var ctznAt = "";
+	if(crtfcEndDt != null && crtfcEndDt != ''){ //세종시민인증 만료일자가 null값이 아닐때 확인
+		var today = new Date();
+		var endDt = new Date();
+		var yy = crtfcEndDt.substr(0,4);
+		var mm = crtfcEndDt.substr(5,2);
+		var dd = crtfcEndDt.substr(8,2);
+		mm = mm -1;
+		endDt.setFullYear(yy, mm, dd);
+		if(today.getTime() > endDt.getTime()) { //세종시민인증 만료 확인
+			var checkResult = confirm("현재 세종시민 인증이 만료되었습니다. \n세종시민 재인증을 하시겠습니까?");
+			if(checkResult) {
+				location.href="/Usr/resve/sjCtznCheck.do"
+				return;
+			} else {
+				return;
+			}
+		}
+	}else {
+		if(ctznAt != null && ctznAt != '' && ctznAt == 'N') { // 세종시민 확인
+			var checkResult = confirm("현재 세종시민 인증이 되어있지 않습니다. \n세종시민 인증을 하시겠습니까?");
+			if(checkResult) {
+				location.href="/Usr/resve/sjCtznCheck.do"
+				return;
+			} else {
+				return;
+			}
+		}
+	}
+	return;
+}
+
+function quickSubmit(){
+	var menuCode = $('input[name="category"]:checked').val();
+	var categoryCode = $('.selectBoxs_'+menuCode).val();
+	var optionVal = $('#rsrvSelectBox > option:selected').val();
+
+	let menuName = "";
+	if(menuCode == 'SPT') {
+		switch (categoryCode){
+		case 'FC_BDMT' :
+			menuName = '배드민턴장';
+			break;
+		case 'FC_PINGPONG' :
+			menuName = '탁구장';
+			break;
+		case 'FC_BASEBALL' :
+			menuName = '야구장';
+			break;
+		case 'FC_FOOTBALL' :
+			menuName = '축구장';
+			break;
+		case 'FC_FUTSAL' :
+			menuName = '풋살장';
+			break;
+		case 'FC_JOKGU' :
+			menuName = '족구장';
+			break;
+		case 'FC_BASKETBALL' :
+			menuName = '농구장';
+			break;
+		case 'FC_TENNIS' :
+			menuName = '테니스장';
+			break;
+// 		case 'FC_GUKGUNG' : 2021-02-19 기타체육 으로 변경
+// 			menuName = '국궁장';
+// 			break;
+// 		case 'FC_CLIMBING' : 2021-02-19 기타체육 으로 변경
+// 			menuName = '클라이밍';
+// 			break;
+		case 'FC_GOLF' :
+			menuName = '파크골프장';
+			break;
+		case 'FC_SPTETC' :
+			menuName = '기타체육';
+			break;
+		}
+	} else if (menuCode == 'FCLT') {
+		switch (categoryCode) {
+		case 'LC_MEETINGROOM' :
+			menuName = '회의실';
+			break;
+		case 'LC_ARTROOM' :
+			menuName = '미술실';
+			break;
+		case 'LC_AUDITORIUM' :
+			menuName = '다목정강당';
+			break;
+		case 'LC_AVROOM' :
+			menuName = '시청각실';
+			break;
+		case 'LC_CULTURECLASS' :
+			menuName = '문화교실';
+			break;
+		case 'LC_GX' :
+			menuName = 'G.X룸';
+			break;
+		case 'LC_MUSICROOM' :
+			menuName = '음악실';
+			break;
+		}
+	}
+
+	if(optionVal == null || optionVal == "") {
+		alert("가능한 예약이 없습니다.");
+		return false;
+	}
+	if(menuCode == 'SPT' || menuCode == 'FCLT') {
+		var frm = document.detailfrm;
+		frm.fcltClCode.value = categoryCode;
+		frm.oprtnPlanNo.value = optionVal;
+		frm.fcltType.value = menuCode;
+		frm.menuName.value = menuName;
+		frm.action = "/Usr/resve/instDetail.do"
+		frm.submit();
+	}
+}
+
+//카테고리별 리스트 페이지로 이동
+function categoryPageGo(fcltType, fcltClCode){
+	var menuName = "";
+	/* 체육시설 */
+	if (fcltClCode == 'FC_JOKGU') {
+		menuName = "족구장";
+	} else if (fcltClCode == 'FC_BASEBALL') {
+		menuName = "야구장";
+	} else if (fcltClCode == 'FC_TENNIS') {
+		menuName = "테니스장";
+	} else if (fcltClCode == 'FC_FUTSAL') {
+		menuName = "풋살장";
+	} else if (fcltClCode == 'FC_FOOTBALL') {
+		menuName = "축구장";
+	} else if (fcltClCode == 'FC_PINGPONG') {
+		menuName = "탁구장";
+	} else if (fcltClCode == 'FC_BASKETBALL') {
+		menuName = "농구장";
+	} else if (fcltClCode == 'FC_BDMT') {
+		menuName = "배드민턴장";
+// 	} else if (fcltClCode == 'FC_GUKGUNG') { 2021-02-19 기타체육 으로 변경
+// 		menuName = "국궁장";
+	} else if (fcltClCode == 'FC_GOLF') {
+		menuName = "파크골프장";
+// 	} else if (fcltClCode == 'FC_CLIMBING') { 2021-02-19 기타체육 으로 변경
+// 		menuName = "클라이밍";
+	} else if (fcltClCode == 'FC_SPTETC') {
+		menuName = "기타체육";
+	/* 시설대관 */
+	} else if (fcltClCode == 'LC_ARTROOM') {
+		menuName = "미술실";
+	} else if (fcltClCode == 'LC_AUDITORIUM') {
+		menuName = "다목적강당";
+	} else if (fcltClCode == 'LC_AVROOM') {
+		menuName = "시청각실";
+	} else if (fcltClCode == 'LC_CULTURECLASS') {
+		menuName = "문화교실";
+	} else if (fcltClCode == 'LC_ETC') {
+		menuName = "기타시설";
+	} else if (fcltClCode == 'LC_GX') {
+		menuName = "G.X룸";
+	} else if (fcltClCode == 'LC_MEETINGROOM') {
+		menuName = "회의실";
+	} else if (fcltClCode == 'LC_MUSICROOM') {
+		menuName = "음악실";
+	}
+	var codeForm = document.getElementById('codeMapForm');
+	codeForm.menuName.value = menuName;
+	codeForm.fcltType.value = fcltType;
+	codeForm.action = "/Usr/resve/instList.do"+ '?fcltClCode=' + fcltClCode;
+	codeForm.submit();
+}
+
+function fn_myResveHist(){
+	
+		alert("세종 통합예약 시스템은 세종시청과 통합 로그인을 사용합니다.\n세종시청 통합 로그인 화면으로 이동합니다.");
+		document.sjLoginForm.submit();
+	
+}
+
+
+function fn_useInfo(){
+	var frm = document.getElementById('fcltInfoFrm');
+	frm.fcltType.value = "INFO";
+
+	frm.action = "/Usr/etc/revInfo.do?infoType=use";
+	frm.submit();
+}
+function openBbs(bbsNo){
+	$("#bbsForm input[name=bbscttNo]").val(bbsNo);
+	document.bbsForm.action = "/Usr/bbs/boardDetail.do";
+	document.bbsForm.submit();
+}
+function openBbsList(){
+	document.bbsForm.action = "/Usr/bbs/boardList.do?bbsSeCode=BS_NOTICE";
+	document.bbsForm.submit();
+}
+
+window.onload=function(){
+	
+}
+
+function XSSCheck(str) {
+    str = str.replace(/\&/g, "&amp;");
+    str = str.replace(/\'/g, "&#39;");
+    str = str.replace(/\"/g, '&#34;');
+    str = str.replace(/\</g, "&lt;");
+    str = str.replace(/\>/g, "&gt;");
+    str = str.replace(/\\/g, "&quot;");
+    return str;
+}
+
+
+</script>
+
+
+<script type="text/javascript">
+function toggleGoEdge(){
+    if(getCookie("toggle_go_edge") == "Y"){
+        return false;
+    } else {
+        setCookie("toggle_go_edge",'Y', 1);
+        return true;
+    }
+}
+
+function goEdge(){
+    if (toggleGoEdge() == false){
+        return;
+    }
+    var CURL_CHANGE="https://onestop.sejong.go.kr";
+    var MSG_CHANGE_BROWSER="2022년 6월부터 브라우저 Microsoft Internet Explorer 공식지원이 종료됨에 따라, 안정적인 서비스를 위해 브라우저 Microsoft Edge, Chrome을 권장합니다. 확인버튼을 누르면 Edge 브라우저로 자동 이동됩니다.  ";
+    var checkRet=confirm(MSG_CHANGE_BROWSER);
+    if (checkRet==true){
+      window.location = 'microsoft-edge:'+CURL_CHANGE;
+      setTimeout(function() {
+          window.close();
+      }, 1000);
+
+    } else {
+        var MSG_NO_CHANGE = "로그인, 회원가입, 신청접수 등의 서비스가 정상적으로 작동하지 않을 수 있습니다.";
+        alert(MSG_NO_CHANGE);
+    }
+}
+
+if (navigator.userAgent.indexOf("Trident") > 0 ) {
+    goEdge();
+
+} else if(/MSIE \d |Trident.*rv:/.test(navigator.userAgent)  ) {
+    goEdge();
+
+}
+
+
+function fn_goInstDetail2022(oprtnPlanNo, fcltClCode, fcltType) {
+
+    let menuName = "";
+    if(fcltType == 'SPT') {
+        switch (fcltClCode){
+        case 'FC_BDMT' :
+            menuName = '배드민턴장';
+            break;
+        case 'FC_PINGPONG' :
+            menuName = '탁구장';
+            break;
+        case 'FC_BASEBALL' :
+            menuName = '야구장';
+            break;
+        case 'FC_FOOTBALL' :
+            menuName = '축구장';
+            break;
+        case 'FC_FUTSAL' :
+            menuName = '풋살장';
+            break;
+        case 'FC_JOKGU' :
+            menuName = '족구장';
+            break;
+        case 'FC_BASKETBALL' :
+            menuName = '농구장';
+            break;
+        case 'FC_TENNIS' :
+            menuName = '테니스장';
+            break;
+        case 'FC_GUKGUNG' :
+            menuName = '국궁장';
+            break;
+        case 'FC_GOLF' :
+            menuName = '파크골프장';
+            break;
+        case 'FC_CLIMBING' :
+            menuName = '클라이밍';
+            break;
+        }
+    } else if (fcltType == 'FCLT') {
+        switch (fcltClCode) {
+        case 'LC_MEETINGROOM' :
+            menuName = '회의실';
+            break;
+        case 'LC_ARTROOM' :
+            menuName = '미술실';
+            break;
+        case 'LC_AUDITORIUM' :
+            menuName = '다목정강당';
+            break;
+        case 'LC_AVROOM' :
+            menuName = '시청각실';
+            break;
+        case 'LC_CULTURECLASS' :
+            menuName = '문화교실';
+            break;
+        case 'LC_GX' :
+            menuName = 'G.X룸';
+            break;
+        case 'LC_MUSICROOM' :
+            menuName = '음악실';
+            break;
+        case 'LC_ETC' :
+            menuName = '기타시설';
+            break;
+        }
+    }
+
+    var frm = document.detailfrm;
+    frm.fcltClCode.value = fcltClCode;
+    frm.oprtnPlanNo.value = oprtnPlanNo;
+    frm.fcltType.value = fcltType;
+    frm.menuName.value = menuName;
+    frm.action = "/Usr/resve/instDetail.do";
+    frm.submit();
+}
+</script>
+
+
+
+
+<form id="totalSearchForm" name="totalSearchForm" method="post">
+	<input type="hidden" name="searchKey" value="">
+</form>
+<form id="fcltInfoFrm" name="fcltInfoFrm" method="post">
+	<input type="hidden" name="fcltType" value="" />
+</form>
+<form id="resveHistForm" name="resveHistForm" method="post" action="/Usr/resve/myPage.do" >
+	<input type="hidden" id="mberId" name="mberId" value="" />
+</form>
+
+<form id="frm" name="frm" method="post" style="display: none;">
+	<input type="hidden" class="pageNo" name="pageNo" value="1"/>
+</form>
+<form id="detailfrm" name="detailfrm" method="post">
+	<input type="hidden" name="fcltClCode" value=""/>
+	<input type="hidden" name="oprtnPlanNo" value=""/>
+	<input type="hidden" name="fcltType" value=""/>
+	<input type="hidden" name="menuName" value=""/>
+</form>
+<form id="bbsForm" name="bbsForm" method="post">
+	<input type="hidden" name="recordCountPerPage" value="10" />
+	<input type="hidden" name="pageIndex" value="1" />
+	<input type="hidden" name="fcltType" value="BBS" />
+	<input type="hidden" name="bbscttNo" value="" />
+	<input type="hidden" name="searchGubun" value="0" />
+</form>
+<form id="codeMapForm" name="codeMapForm" method="post">
+	<input type="hidden" name="menuName" value=""/>
+	<input type="hidden" name="fcltType" value=""/>
+</form>
+
+
+<div class="main-container">
+    <div class="c_bg"></div>
+    <!--main_visual -->
+    <div class="mvisual_area ">
+
+
+
+        <div class="main_visual">
+
+            <div class="mv_area">
+                <div class="bg mv1" ></div>
+            </div>
+
+        </div>
+
+        <div class="mvimg_area">
+
+            <div class="mvimg mv1" >
+                <div class="mv_txt">
+                <strong>공정하고 올바른 절차로 예약해주세요</strong>
+                <span style="white-space: pre-line;">□ 부정예약(개발자도구, 봇, 자동화프로그램 등) 시도 시, 1회적발/12개월 이용정지, 2회적발/영구정지 됩니다!!
+
+□ 예약일(현재) 기준, [일반회원]은 7일 후까지 [세종시민인증회원]은 20일 후까지 예약 가능합니다.
+ ※ 종합복지시설은 관련 조례에 따라, [모든회원] 예약일(현재) 기준 30일 후까지 예약 가능</span>
+                </div>
+                <span></span>
+            </div>
+
+        </div>
+
+
+
+
+        <div class="mv_control">
+                <button class="prev"><span>배너모음 이전</span></button>
+                <button class="next"><span>배너모음 다음</span></button>
+                <button class="play" style="display: none;"><span>배너모음 시작</span></button>
+                <button class="stop" style="display: none;"><span>배너모음 멈춤</span></button>
+        </div>
+    </div>
+    <!-- //main_visual -->
+
+    <!-- main_content -->
+    <div id="content" class="innerwrap">
+        <!-- section1 -->
+        <div class="section1 scrollbar-dynamic">
+            <div class="innerwrap">
+                <h2 class="hide">바로가기</h2>
+                <ul>
+                    <li><a href="/Usr/resve/sjCtznCheck.do" ><span style="color: red">세종시민인증</span></a></li>
+                    <li><a href="/Usr/etc/AdvenceOptrnNmSearch.do" ><span>시설물 검색</span></a></li>
+                    <li><a href="/Usr/etc/AdvenceDateSearch.do" ><span>일자별 검색</span></a></li>
+                    <li><a href="javascript:fn_myResveHist();" ><span>나의예약내역</span></a></li>
+                    <li><a href="javascript:fn_useInfo();" ><span>이용안내</span></a></li>
+                    <li><a href="/Usr/etc/revFcltInfo.do" ><span>시설안내</span></a></li>
+                    <li><a href="/Usr/bbs/boardList.do?bbsSeCode=BS_TEL" ><span>문의처안내</span></a></li>
+                </ul>
+            </div>
+        </div>
+        <!-- //section1 -->
+
+
+
+    
+
+
+
+        
+        <!-- //section2 -->
+        <!-- section3 -->
+        <div class="section3">
+            <h2>공지사항</h2>
+            <div class="notice-wrap">
+                <ul class="">
+
+
+                    <li>
+
+    
+    <span class="part">세종시설관리공단 </span>
+    
+    
+
+                        <a href="javascript:openBbs('B33095503736190966');" title="[세종중앙공원 파크골프장] 제2회 세종특별자치시 장애인골프협회장배 어울림 파크골프대회 개최에 따른 이용 협조 안내(11월 14일) 게시물 상세페이지로 이동">
+                            <strong>[세종중앙공원 파크골프장] 제2회 세종특별자치시 장애인골프협회장배 어울림 파크골프대회 개최에 따른 이용 협조 안내(11월 14일)</strong>
+                            <span>제2회 세종특별자치시 장애인골프협회장배 어울림 파크골프대회 개최에 따라, 중앙공원 파크골프장 이용에 참고하여 주시기 바랍니다.
+
+□ 장소 : 세종중앙공원 파크골프장 
+□ 일시 : 2026. 11. 14.(토) 08:00 ~ 13:00
+ ※ 행사 진행 상황에 따라 일정이 변동될 수 있습니다.
+□ 사유 : 제2회 세종특별자치시 장애인골프협회장배 어울림 파크골프대회 개최
+
+이용에 불편을 드려 죄송하며, 장애인에게 건전하고 활기찬 스포츠 활동 기회를 제공하기 위한 조치이오니 시민 여러분의 너른 양해와 협조를 부탁드립니다. 
+감사합니다.
+
+</span>
+                        </a>
+                        <span class='date'>2026-11-09</span>
+                    </li>
+
+
+
+                    <li>
+
+    
+    <span class="part">세종시설공단 생활체육팀</span>
+    
+    
+
+                        <a href="javascript:openBbs('B32221584960644504');" title="[`26.11.5~] 보람국민체육센터 피클볼 종목 추가 안내 게시물 상세페이지로 이동">
+                            <strong>[`26.11.5~] 보람국민체육센터 피클볼 종목 추가 안내</strong>
+                            <span>‘26년 11월부터 보람국민체육센터 체육관 운영방식이 아래와 같이 변경됨에 따라 안내드리니, 체육관 이용에 참고하여 주시기 바랍니다.
+
+□ (시행일자) ‘26. 11. 5.(목) ~
+□ (적용대상) 보람국민체육센터 체육관
+□ (변경내용) 목·금요일 야간 시간대 운영 종목 변경 (탁구 → 피클볼)
+
+ㅇ 피클볼은 `26. 11. 1. (일) 09시부터 예약 가능합니다.
+
+□ (세부운영)
+
+월·화요일 (전 시간대) : 배드민턴
+수요일 (전 시간대) : 배구
+목·금요일 (주간 09:00 ~ 18:00) : 탁구
+목·금요일 (야간 18:00 ~ 22:00) : 피클볼 (※변경)
+※ 기존 목·금요일 야간에 탁구를 이용하셨던 시민 여러분께서는 시설 이용에 착오 없으시기를 바랍니다.</span>
+                        </a>
+                        <span class='date'>2026-10-30</span>
+                    </li>
+
+
+
+                    <li>
+
+    
+    <span class="part">세종시설공단 생활체육팀</span>
+    
+    
+
+                        <a href="javascript:openBbs('B32205977694205338');" title="[세종시설공단] 2027년 공공체육시설 연간이용 단체신청 공고(~2026. 10. 30. ~ 11. 13.) 게시물 상세페이지로 이동">
+                            <strong>[세종시설공단] 2027년 공공체육시설 연간이용 단체신청 공고(~2026. 10. 30. ~ 11. 13.)</strong>
+                            <span>세종시설공단에서 안내드립니다.
+
+2027년 공공체육시설(테니스장)의 연간이용 단체를 모집하오니 첨부된 공고문을 숙지하시어 신청하여 주시기 바랍니다.
+
+감사합니다.
+
+세종시설공단 생활체육팀</span>
+                        </a>
+                        <span class='date'>2026-10-30</span>
+                    </li>
+
+
+
+                    <li>
+
+    
+    <span class="part">세종시설공단 생활체육팀</span>
+    
+    
+
+                        <a href="javascript:openBbs('B32032145271364294');" title="[시민(보조)체육관 개보수에 따른 대체시설(농어민문화체육센터) 운영 알림] 게시물 상세페이지로 이동">
+                            <strong>[시민(보조)체육관 개보수에 따른 대체시설(농어민문화체육센터) 운영 알림]</strong>
+                            <span>안녕하세요.
+세종시설관리공단 생활체육팀입니다.
+
+2027 충청 유니버시아드 대회 개최에 따른 시민(보조)체육관 개보수 공사가 진행됨에 따라, 대체 시설 여건 및 종목 특성 등을 고려하여, 
+배드민턴, 탁구 종목을 2026년 11월 16일부터 농어민문화체육센터에서 농구, 배구 종목과 공동으로 운영하게 되었습니다.
+
+
+ㅇ (기존) 2026년 11월 15일까지 농구, 배구 종목 정상 운영
+
+ㅇ (변경) 2026년 11월 16일 ~ 2027년 5월 31일(예정)
+
+ - 월 ~ 목 / 06시 ~ 22시 /  배드민턴 3면, 탁구장 5면 운영
+
+ - 금 ~ 일 / 06시 ~ 22시 / 농구, 배구장 운영
+
+※ 단, 매주 월요일 및 금요일은 시설물 설치, 점검 등으로 08시부터 운영 시작
+
+추가 문의사항이 있으신 경우 044-850-4277로 문의주시면 성심 껏 답변드리도록 하겠습니다.
+
+감사합니다.
+
+세종시설관리공단 생활체육팀
+</span>
+                        </a>
+                        <span class='date'>2026-10-28</span>
+                    </li>
+
+
+
+                    <li>
+
+    
+    <span class="part">세종시설관리공단</span>
+    
+    
+
+                        <a href="javascript:openBbs('B31975541372021630');" title="[11/16(월) 세종중앙공원 테니스장 추가예약 안내] 게시물 상세페이지로 이동">
+                            <strong>[11/16(월) 세종중앙공원 테니스장 추가예약 안내]</strong>
+                            <span>안녕하세요. 세종중앙공원 체육시설입니다.
+
+11월 16일(월) 중앙공원 테니스장의 시스템 예약시간 변경으로 인해 추가 예약 가능 자리가 발생하였습니다. 이에 따라 해당 일정에 대해 다시 예약을 진행하실 수 있도록 안내드립니다.
+
+-대상코트: 2번,3번,6번 코트
+-추가 예약가능 시간대: 11월 16일(월) 18시~20시, 20시~22시
+-예약 신청가능 일시: 10월28일 9시
+
+이용에 불편을 드린 점 너그러운 양해 부탁드리며, 보다 원활한 서비스 제공을 위해 최선을 다하겠습니다.
+
+감사합니다.</span>
+                        </a>
+                        <span class='date'>2026-10-27</span>
+                    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+                </ul>
+            </div>
+            <a href="javascript:openBbsList();" title="공지사항 목록 더보기" class="more"><span>공지사항 목록 더보기</span></a>
+        </div>
+        <!-- //section3 -->
+        <!-- section4 -->
+        <div class="section4">
+            <h2>기관별 예약서비스 안내</h2>
+            <div class="sd_close">
+                <div class="innerwrap">
+                    <div class="slide">
+                        
+                        <div class="item reBg4"><a href="javascript:void(0);" onclick="window.open('http://www.sjfmc.or.kr/boram.do','_blank');" title="보람수영장 새창열림" ><strong>보람수영장</strong><span>보람수영장 수강신청</span><span class="bg"></span></a></div>
+                        <div class="item reBg6"><a href="javascript:void(0);" onclick="window.open('https://www.sj-sporex.co.kr/','_blank');" title="아름스포츠&한솔수영장 새창열림 새창열림" ><strong>아름스포츠센터&<br>한솔복컴수영장</strong><span>수영, 헬스, 스피닝, GX, 풋살장 등<br>코오롱 스포렉스 위탁 운영</span><span class="bg"></span></a></div>
+                        <div class="item reBg10"><a href="javascript:void(0);" onclick="window.open('https://sjfmc.or.kr/jcw.do','_blank');" title="조치원 수영장 새창열림" ><strong>조치원 수영장</strong><span>조치원 수영장 수강 신청</span><span class="bg"></span></a></div>
+                        <div class="item reBg11"><a href="javascript:void(0);" onclick="window.open('https://www.sjcs-sporex.co.kr/','_blank');" title="정부세종청사 체육관 새창열림" ><strong>정부세종청사 체육관</strong><span>수영, 헬스 등 정부세종청사 체육 시설 수강 신청<br>코오롱 스포렉스 위탁 운영</span><span class="bg"></span></a></div>
+                        <div class="item reBg5"><a href="javascript:void(0);" onclick="window.open('https://www2.sejong.go.kr/sports/disorder/center','_blank');" title="장애인형 국민체육센터 새창열림" ><strong>장애인형 국민체육센터</strong><span>수영, 탁구, 헬스, 배드민턴,<br>필라테스 운영</span><span class="bg"></span></a></div>
+                        <div class="item reBg8"><a href="javascript:void(0);" onclick="window.open('http://rsv.sje.go.kr/index.do?sso=ok','_blank');" title="세종특별자치시 교육청 새창열림"><strong>학교시설 예약</strong><span>세종특별자치시교육청 운영</span><span class="bg"></span></a></div>
+                        
+                        <div class="item reBg9"><a href="javascript:void(0);" onclick="window.open('https://www.eshare.go.kr/UserPortal/Upm/Main/index.do','_blank');" title="공유누리 예약 새창열림" ><strong>공유누리 예약</strong><span>세종시 문화재단, 중앙행정기관 등<br>공공개방자원</span><span class="bg"></span></a></div>
+                        <div class="item reBg3"><a href="javascript:void(0);" onclick="window.open('https://sjfmc.moonhwain.net:451/rsvc/rsv_srm.html?b_id=hapgang','_blank');" title="세종 합강캠핑장 바비큐장 새창열림" ><strong>합강캠핑장 바비큐장</strong><span>합강캠핑장내 바비큐장 예약</span><span class="bg"></span></a></div>
+                        <div class="item reBg2"><a href="javascript:void(0);" onclick="window.open('https://sjfmc.moonhwain.net:451/rsvc/rsv_srm.html?b_id=jeonwolsan','_blank');" title="전월산국민여가캠핑장 새창열림" ><strong>전월산국민여가캠핑장</strong><span>이지캠핑장, 오토캠핑장 예약</span><span class="bg"></span></a></div>
+                    </div>
+                </div>
+                <div class="close_control">
+                    <button class="prev" title="기관별 예약서비스 배너모음 이전"><span>기관별 예약서비스 배너모음 이전</span></button>
+                    <button class="next" title="기관별 예약서비스 배너모음 다음"><span>기관별 예약서비스 배너모음 다음</span></button>
+                </div>
+            </div>
+
+            <a href="javascript:void(0);" class="btn_open" title="기관별 예약서비스 배너모음 펼치기"><span>기관별 예약서비스 배너모음 펼치기</span></a>
+            <a href="javascript:void(0);" class="btn_close" title="기관별 예약서비스 배너모음 닫기" style="display: none;"><span>기관별 예약서비스 배너모음 닫기</span></a>
+
+                <div class="sd_open" style="display: none;">
+                    
+                    <div class="item reBg4"><a href="javascript:void(0);" onclick="window.open('http://www.sjfmc.or.kr/boram.do','_blank');" title="보람수영장 새창열림" ><strong>보람수영장</strong><span>보람수영장 수강신청</span><span class="bg"></span></a></div>
+                    <div class="item reBg6"><a href="javascript:void(0);" onclick="window.open('https://www.sj-sporex.co.kr/','_blank');"  title="아름스포츠&한솔수영장 새창열림" ><strong>아름스포츠센터&<br>한솔복컴수영장</strong><span>수영, 헬스, 스피닝, GX, 풋살장 등<br>코오롱 스포렉스 위탁 운영</span><span class="bg"></span></a></div>
+                    <div class="item reBg10"><a href="javascript:void(0);" onclick="window.open('https://sjfmc.or.kr/jcw.do','_blank');" title="조치원 수영장 새창열림" ><strong>조치원 수영장</strong><span>조치원 수영장 수강 신청</span><span class="bg"></span></a></div>
+                    <div class="item reBg11"><a href="javascript:void(0);" onclick="window.open('https://www.sjcs-sporex.co.kr/','_blank');" title="정부세종청사 체육관 새창열림" ><strong>정부세종청사 체육관</strong><span>수영, 헬스 등 정부세종청사 체육 시설 수강 신청<br>코오롱 스포렉스 위탁 운영</span><span class="bg"></span></a></div>
+                    <div class="item reBg5"><a href="javascript:void(0);" onclick="window.open('https://www2.sejong.go.kr/sports/disorder/center','_blank');" title="장애인형 국민체육센터 새창열림" ><strong>장애인형 국민체육센터</strong><span>수영, 탁구, 헬스, 배드민턴,<br>필라테스 운영</span><span class="bg"></span></a></div>
+                    <div class="item reBg8"><a href="javascript:void(0);" onclick="window.open('http://rsv.sje.go.kr/index.do?sso=ok','_blank');" title="세종특별자치시 교육청 새창열림" ><strong>학교시설 예약</strong><span>세종특별자치시교육청 운영</span><span class="bg"></span></a></div>
+                    
+                    <div class="item reBg9"><a href="javascript:void(0);" onclick="window.open('https://www.eshare.go.kr/UserPortal/Upm/Main/index.do','_blank');" title="공유누리 예약 새창열림" ><strong>공유누리 예약</strong><span>세종시 문화재단, 중앙행정기관 등<br>공공개방자원</span><span class="bg"></span></a></div>
+                    <div class="item reBg3"><a href="javascript:void(0);" onclick="window.open('https://sjfmc.moonhwain.net:451/rsvc/rsv_srm.html?b_id=hapgang','_blank');" title="세종 합강캠핑장 바비큐장 새창열림" ><strong>합강캠핑장 바비큐장</strong><span>합강캠핑장내 바비큐장 예약</span><span class="bg"></span></a></div>
+                    <div class="item reBg2"><a href="javascript:void(0);" onclick="window.open('https://sjfmc.moonhwain.net:451/rsvc/rsv_srm.html?b_id=jeonwolsan','_blank');" title="전월산국민여가캠핑장 새창열림" ><strong>전월산국민여가캠핑장</strong><span>이지캠핑장, 오토캠핑장 예약</span><span class="bg"></span></a></div>
+                </div>
+        </div>
+        <!-- //section4 -->
+        <!-- section5 -->
+        <div class="section5">
+            <h2>FAQ & 묻고답하기</h2>
+            <div class="board_faq">
+                <dl class="item">
+
+<dt class="tit" title="1. 시설 예약 가능일과 새로운 시설 예약 오픈은 언제인가요?  답변 펼치기"><a href="javascript:void(0);" title="1. 시설 예약 가능일과 새로운 시설 예약 오픈은 언제인가요?  답변 펼치기">1. 시설 예약 가능일과 새로운 시설 예약 오픈은 언제인가요? </a></dt>
+<dd class="pt" style="white-space: pre-line;"> - 세종시민 인증을 한 계정은 신청일(현재)부터 20일 이후까지 예약이 가능하며, 세종시민 인증을 받지 않은 계정은 신청일(현재)부터 7일 이후까지 예약이 가능합니다.
+  ※ 종합복지시설은 관련 조례에 따라, [모든회원] 예약일(현재) 기준 30일 후까지 예약 가능
+
+ - 새로운 예약 가능 일자는 매일 오전 9시에 오픈됩니다. 
+   ※ 시설 운영 부서 규정에 따라 시설 예약 가능일이 다를 수 있습니다.</dd>
+
+
+<dt class="tit" title="2. 세종시민인데 예약하고 싶은 날짜가 대기로 보입니다. 언제 예약을 할 수 있나요?  답변 펼치기"><a href="javascript:void(0);" title="2. 세종시민인데 예약하고 싶은 날짜가 대기로 보입니다. 언제 예약을 할 수 있나요?  답변 펼치기">2. 세종시민인데 예약하고 싶은 날짜가 대기로 보입니다. 언제 예약을 할 수 있나요? </a></dt>
+<dd class="pt" style="white-space: pre-line;"> - 세종시민의 경우 로그인을 먼저하고 예약을 시도해 주세요.
+ - 세종시민이어도 세종시민인증을 하지 않거나 비로그인 상태에서는 세종시민 인증을 받지 않은 것으로 간주해 신청일(현재)부터 7일 이후까지만 예약 가능한 날짜로 보입니다. </dd>
+
+
+<dt class="tit" title="3. 예약횟수가 초과됐다고 안내가 뜨는데, 예약횟수는 어떻게 되나요?  답변 펼치기"><a href="javascript:void(0);" title="3. 예약횟수가 초과됐다고 안내가 뜨는데, 예약횟수는 어떻게 되나요?  답변 펼치기">3. 예약횟수가 초과됐다고 안내가 뜨는데, 예약횟수는 어떻게 되나요? </a></dt>
+<dd class="pt" style="white-space: pre-line;">- 사용일을 기준으로 앞으로 6일, 뒤로 6일(총 13일) 동안에 1인당 최대 예약 횟수는 아래와 같습니다.
+[그룹1] 최대 6회 시설 : 미술실, 음악실, 시청각실 등 대관시설(실내 체육시설은 제외)
+[그룹2] 최대 3회 시설 : 위 시설을 제외한 체육시설(배드민턴, 탁구장 등 실내 및 축구장, 테니스장, 파크골프장 등 실외), 바비큐, 피크닉장 등</dd>
+
+
+<dt class="tit" title="4. 야외 체육시설 예약 후 천재지변(우천 등)으로 인해 사용하지 못한 경우 환불 방법은?  답변 펼치기"><a href="javascript:void(0);" title="4. 야외 체육시설 예약 후 천재지변(우천 등)으로 인해 사용하지 못한 경우 환불 방법은?  답변 펼치기">4. 야외 체육시설 예약 후 천재지변(우천 등)으로 인해 사용하지 못한 경우 환불 방법은? </a></dt>
+<dd class="pt" style="white-space: pre-line;"> - (경미한 기상변화의 경우) &#034;당일&#034; 해당시설 담당 부서에 전화해서 환불 요청하시면 되며, 연락처는 예약확인 안내 문자 또는 문의처 안내 메뉴에서 확인하실 수 있습니다.
+  ※ 우천 시에도 시설을 이용한 경우에는 반환 불가
+
+ - 가상계좌 결제의 경우 환불계좌 입금을 위해 사용일 이후에도 결제 취소 버튼이 활성화 되어 있으며, 순서에 따라 환불계좌를 입력하시면 담당자 확인 후 환불처리가 됩니다.
+  ※ 일기 예보에 따른 사전 취소 요청은 불가하며, 
+  ※ 주의보, 경보 등 예보 후 &#034;자진 취소 요청분&#034;에 한하여 반환 기한에 관계없이 전액 환불됩니다.</dd>
+
+
+<dt class="tit" title="5. 결제 취소를 했는데 바로 환불되지 않아요. 답변 펼치기"><a href="javascript:void(0);" title="5. 결제 취소를 했는데 바로 환불되지 않아요. 답변 펼치기">5. 결제 취소를 했는데 바로 환불되지 않아요.</a></dt>
+<dd class="pt" style="white-space: pre-line;"> - 카드 결제 취소 시 : 카드사의 매입 및 취소 절차로 인해 영업일 3~4일 이후 처리됩니다.
+ - 가상계좌 결제 취소 시 : 시설 담당자 확인 후 환불처리가 진행되며, 환불처리 기간은 담당자 승인 후 영업일 기준 3~4일 정도 소요됩니다.
+
+※ 가상계좌 결제의 경우 환불계좌 입력을 위해 사용일 이후에도 결제 취소가 가능하도록 되어 있으나, 개인 사정에 의한 당일 취소의 경우 원칙적으로 환불이 불가 합니다.
+   당일 취소 요청의 경우 우천 등 최소 사유가 명확하지 않으면 취소 요청이 반려될 수 있습니다. 
+
+</dd>
+
+
+<dt class="tit" title="6. 1생활권(오가낭뜰, 기쁨뜰, 솔뜰근린공원) 체육시설 이용 비밀번호 확인 방법은? 답변 펼치기"><a href="javascript:void(0);" title="6. 1생활권(오가낭뜰, 기쁨뜰, 솔뜰근린공원) 체육시설 이용 비밀번호 확인 방법은? 답변 펼치기">6. 1생활권(오가낭뜰, 기쁨뜰, 솔뜰근린공원) 체육시설 이용 비밀번호 확인 방법은?</a></dt>
+<dd class="pt" style="white-space: pre-line;">  - 나의 예약내역 메뉴에서 사용 당일에 “오늘 사용할 시설”에서 비밀번호 확인이 가능하며, 시설 사용 당일을 제외한 날에는 비밀번호 확인이 불가능합니다.
+  * 대상시설 : 오가낭뜰 근린공원(풋살장, 족구장), 기쁨뜰근린공원(족구장). 솔뜰근린공원(풋살장, 농구장)</dd>
+
+
+<dt class="tit" title="7. 전화번호, 이름 등 개인정보를 수정하고 싶어요. 답변 펼치기"><a href="javascript:void(0);" title="7. 전화번호, 이름 등 개인정보를 수정하고 싶어요. 답변 펼치기">7. 전화번호, 이름 등 개인정보를 수정하고 싶어요.</a></dt>
+<dd class="pt" style="white-space: pre-line;"> - 통합예약시스템의 회원정보는 세종시청 대표홈페이지 회원정보를 연동하고 있습니다.
+ - 세종시청 대표 홈페이지에서 로그인 후 상단 이름을 클릭해 개인정보 수정 메뉴로 들어가서 휴대폰 번호 변경하기 버튼을 눌러 통신사 실명인증을 하면 이름과 전화번호가 통신사에 등록된 실명으로 자동 변경됩니다.
+ - 본의 명의의 휴대전화가 아니라 휴대폰 실명인증이 안되는 경우 세종시청 공보관실 044-300-2632~3 번으로 연락주시기 바랍니다.</dd>
+
+
+<dt class="tit" title="8. 세종시민인증은 어떻게 하는 건가요? 답변 펼치기"><a href="javascript:void(0);" title="8. 세종시민인증은 어떻게 하는 건가요? 답변 펼치기">8. 세종시민인증은 어떻게 하는 건가요?</a></dt>
+<dd class="pt" style="white-space: pre-line;"> - 통합예약시스템에 로그인 후 통합예약시스템의 세종시민 인증관리 메뉴로 들어가 자격확인을 하시면 됩니다.
+   (인증메뉴 접속 방법 : PC - 로그인 후 우측 상단 이름 클릭 / 모바일 - 로그인 후 우측 상단 ≡ 클릭 후 세종시민 자격인증 바로가기 클릭)
+ - 세종시민인증은 행정정보공동이용 비대면자격확인서비스 시스템과 연계해 세종시민 여부만 확인하며 주민번호를 따로 저장하지 않습니다.
+ - 세종시민인증은 3개월 주기로 갱신하여야 합니다.</dd>
+
+
+<dt class="tit" title="9. 매번 시설물을 찾아서 예약하기가 번거로운데 좀더 편하게 할 수 있는 방법은 없나요? 답변 펼치기"><a href="javascript:void(0);" title="9. 매번 시설물을 찾아서 예약하기가 번거로운데 좀더 편하게 할 수 있는 방법은 없나요? 답변 펼치기">9. 매번 시설물을 찾아서 예약하기가 번거로운데 좀더 편하게 할 수 있는 방법은 없나요?</a></dt>
+<dd class="pt" style="white-space: pre-line;">- 자주 이용하는 시설물의 예약 상세 화면에서 예약 즐겨찾기를 해두시면 메인페이지에 즐겨찾기 내역이 저장되어 매번 검색할 필요없이 예약이 가능합니다.
+※ 단, 즐겨찾기 기능을 이용하시려면 로그인이 필요합니다. </dd>
+
+
+<dt class="tit" title="10. 부정예약 판정 및 처분 기준은 어떻게 되나요 답변 펼치기"><a href="javascript:void(0);" title="10. 부정예약 판정 및 처분 기준은 어떻게 되나요 답변 펼치기">10. 부정예약 판정 및 처분 기준은 어떻게 되나요</a></dt>
+<dd class="pt" style="white-space: pre-line;">❍ 부정예약 판정 기준 
+   ① 정상적인 예약 절차를 건너뛰어 예약하는 경우
+       ※ 예약 절차는 시스템 개선 및 페이지 수정으로 변경될 수 있음
+   ② 사람이 예약할 수 없는 시간에 정상적인 예약 절차를 진행한 경우
+   ③ 이용자 행위분석(매크로 차단 솔루션 등), 비정상적인 특이점이 발견된 경우
+
+ ❍ 부정예약 처분 기준 
+   ① 1회 적발 시 12개월 이용정지, 2회 적발 시 영구 정지 처분
+   ② 회원 탈퇴 후 재가입시에 이용 정지 및 영구 정지 처분 유지
+
+&lt;기준일: 23.10.20.&gt;</dd>
+
+
+<dt class="tit" title="11. 개발자도구나 자동화프로그램을 사용 하지 않았는데 Error_Page/차단_page 가 표출됩니다. 답변 펼치기"><a href="javascript:void(0);" title="11. 개발자도구나 자동화프로그램을 사용 하지 않았는데 Error_Page/차단_page 가 표출됩니다. 답변 펼치기">11. 개발자도구나 자동화프로그램을 사용 하지 않았는데 Error_Page/차단_page 가 표출됩니다.</a></dt>
+<dd class="pt" style="white-space: pre-line;">1. 통합예약시스템에서는 부정예약을 방지하기 위해 예약시 불필요한 개발자도구 및 자동화프로그램 탐지하여 차단 페이지로 이동하고 있습니다.
+
+2. 브라우저에서 개발자도구를 실행하지 않았음에도 차단 페이지로 이동하는 경우 다른 브라우저를 이용하여 재시도 부탁드립니다. 
+(일부 플러그인이 설치되어 있거나, 브라우저 업데이트시 개발자 도구 실행으로 탐지하는 경우가 있습니다.)
+
+1) 윈도우 사용자
+1-1) 엣지 사용자 -&gt; 크롬, 파이어폭스 이용
+1-2) 크롬 사용자 -&gt; 엣지, 파이어폭스 이용
+1-3) 파이어폭스 사용자 -&gt; 엣지, 크롬 이용
+
+2) MAC 사용자
+2-1) 사파리 사용자 -&gt; 크롬, 파이어폭스 이용
+2-2) 크롬 사용자 -&gt; 사파리, 파이어폭스 이용
+2-3) 파이어폭스 사용자 -&gt; 사파리, 크롬 이용
+
+* 웨일 브라우저도 지원합니다.
+
+3) 모바일(안드로이드, iOS) 및 그 외 환경
+아래 안내된 연락처로 연락주십시오.
+
+3. 통합예약시스템을 이용하는 브라우저에서는 플러그인 설치를 자제하여 주시고 항상 최신 버전으로 유지하여 주시기 바랍니다.
+
+4. 위 브라우저 모두에서 별도의 플러그인 설치를 하지 않았음에도 차단 페이지로 이동하는 경우에는 세종시청 공보관실(044-300-2634)로 연락하여 주시면 
+증상 확인 후 PC 원격 지원이나 출장 지원 등을 통해 해당 문제 해결에 도움 드리도록 하겠습니다.
+</dd>
+
+
+                </dl>
+            </div>
+        </div>
+        <!-- //section5 -->
+    </div>
+    <!-- //main-content -->
+</div>
+<!-- //main-container -->
+    <!-- aichatbot floating button :s -->
+    <style>
+        .floating-button { z-index: 999; position: fixed; right: 20px; bottom: 50px; -webkit-animation:scrollerAllow ease-in-out 2s infinite;  -ms-animation:scrollerAllow ease-in-out 2s infinite;  animation:scrollerAllow ease-in-out 2s infinite; }
+        .floating-button button { position: absolute; left: 50%; bottom: -25px; border: solid 1px #888; border-radius: 50%; width: 20px; height: 20px; font-size: 10px; color: #888; line-height: 16px; margin-left: -10px; text-align: center; padding-right: 0;}
+        @-webkit-keyframes scrollerAllow {
+            0% { margin-bottom:0;}
+            75% { margin-bottom:5px;}
+            100% { margin-bottom:0;}
+        }
+
+        @keyframes scrollerAllow {
+            0% { margin-bottom:0;}
+            75% { margin-bottom:5px;}
+            100% { margin-bottom:0;}
+        }
+    </style>
+    <div class="floating-button">
+        <a href="https://aichat.sejong.go.kr/" target="_blank" title="AI충녕 챗봇 바로가기 새창열림"><img src="/v1/images/common/btn-chatbot3.png" alt="AI충녕 챗봇"></a>
+        <button type="button" class="close-floating" title="AI충녕 챗봇 버튼 닫기">X</button>
+    </div>
+    <script>
+        $('.close-floating').on('click', function () {
+            $(this).closest('.floating-button').fadeOut(300);
+        });
+    </script>
+    <!-- aichatbot floating button :e -->
+	<footer id="footerwrap_mainlayout">
+
+<!-- LOGGER TRACKING SCRIPT V.31 FOR onestop.sejong.go.kr / 1050 : FAIL-SAFE TYPE / DO NOT ALTER THIS SCRIPT. -->
+<!-- COPYRIGHT (C) 2002-2016 BIZSPRING INC. LOGGER(TM) ALL RIGHTS RESERVED. -->
+
+
+
+<!-- END OF LOGGER TRACKING SCRIPT -->
+
+
+<script  >
+
+	var ismain = "";
+	//console.log("");
+
+	if(eval("true")){
+		ismain = "sub01_01";
+	} else {
+		ismain = "sub0"+""+"_"+"";
+	}
+	var code2 = 0;
+	var code3 = 0;
+
+	if(ismain != ""){
+		code2 = $("a[data-thiscode='"+ismain.substr(0,6)+"00']").parent().index(); //01
+		code3 = $("a[data-thiscode='"+ismain.substr(0,6)+"0"+ismain.substr(6,8)+"']").parent().index();
+	}
+
+	var param = "#topmenu";
+
+	var obj = "#wrap,#swrap";
+	var btn = "#open_mn";
+	var index1 = code2 + 1; // th1 메뉴코드, index로 사용
+	var index2 = code2; // th1 메뉴코드, index로 사용
+	var index3 = code3; // th1 메뉴코드, index로 사용
+	var dur = 300; // 애니메이션 진행 속도
+	var meth = "easeOutExpo"; // 애니메이션 진행 타입
+
+	gnb_open(param,obj,btn,index1,index2,index3,dur,meth,ismain);
+
+	if(eval("true")){
+		$('.th1_lnk.ov').next().find('li > a[href*="1010000"]').css('background-color','#2196f3');
+	} else {
+		$('.th1_lnk.ov').next().find('li > a[href*=""]').css('background-color','#2196f3');
+	}
+
+	if(location.href.indexOf('/web/main.do') > -1){
+		$('.th1_lnk.ov').next().find('li > a').css('background-color','');
+		$('.th1_lnk.ov').next().css('display','none');
+		$('.th1_lnk.ov').removeClass('ov');
+	}
+
+	</script>
+
+
+
+
+
+
+
+
+
+<footer id="footerwrap">
+    <div id="footer" class="wrapper">
+		<div>
+			<h1 class="f_logo">세종특별자치시</h1>
+			<div class="footer-contents">
+				<div class="footer-info">
+					<address>세종특별자치시 한누리대로 2130(보람동) (우) 30151</address>
+					<p>대표전화 <b>(044) 120</b></p>
+					<p>상호 : 세종특별자치시청 <em>&middot;</em> 사업장주소 : 세종특별자치시 한누리대로 2130</p>
+				</div>
+				<div class="footer-link">
+					<ul class="fl">
+						<li><a href="http://www.sejong.go.kr/html/cyber/hall/index.html" target="_blank" title="청사안내 새창열림">청사안내</a></li>
+						<li class="last"><a href="http://www.sejong.go.kr/kor/sub01_0104.do" target="_blank" title="오시는길 새창열림">오시는길</a></li>
+						<li><a href="https://as82.kr/sejong" target="_blank" title="원격지원 새창열림">원격지원서비스</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<div class="footer-bottom-text">
+				<div class="footer-menu">
+					<ul class="utile_wrap">
+						<li><a href="http://www.sejong.go.kr/kor/sitemap_06.do" target="_blank" title="개인정보처리방침 새창열림"><b>개인정보처리방침</b></a></li>
+						<li><a href="http://www.sejong.go.kr/kor/sitemap_08.do" target="_blank" title="이메일주소무단수집거부 새창열림">이메일주소무단수집거부</a></li>
+						<li><a href="/Usr/bbs/boardList.do?bbsSeCode=BS_WA" target="_self" title="WA 품질인증 마크, 웹와치(WebWatch) 2026.01.12 ~ 2027.01.11">웹 접근성 품질인증 마크</a></li>
+					</ul>
+				</div>
+				<p>COPYRIGHT &copy; 2022 세종특별자치시 통합예약관리. All Rights Reserved.</p>
+			</div>
+		</div>
+    </div>
+</footer>
+
+
+<script type="text/javascript" src="//wcs.naver.net/wcslog.js"></script>
+<script type="text/javascript">
+if(!wcs_add) var wcs_add = {};
+wcs_add["wa"] = "e21fc2c9ccbef";
+wcs_do();
+</script>
+
+
+
+<script type="text/javascript" src="/v1/js/UserScriptConf.js" ></script></footer>
+</body>
+</html>
+
+<!--HTTP 200 https://onestop.sejong.go.kr/Usr/main/main.do-->
