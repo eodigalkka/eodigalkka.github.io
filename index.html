@@ -90,6 +90,10 @@ details[open] .chev{transform:rotate(180deg)}
 .links{display:flex;gap:8px}
 .links a{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;background:var(--soft);font-weight:700;font-size:14px;text-decoration:none}
 .src{font-size:12px;color:var(--sub);margin:0}
+p,.m,.sp,.src,.alert span{text-wrap:pretty}h1,h2,.sh,.t{text-wrap:balance}
+.n{white-space:nowrap}
+#sickView .filters{flex-wrap:wrap;overflow:visible}
+.srcl{list-style:none;margin:8px 0 0;padding:0;font-size:12.5px;color:var(--sub);display:grid;gap:3px}.srcl li::before{content:"· "}
 .sess{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .sess li{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:var(--soft);border-radius:10px;padding:8px 10px}
 .sess .sl{font-weight:700;font-size:14px}.sess .ss{font-size:12px;color:var(--sub)}.sess .ss.on{color:var(--green)}
@@ -193,11 +197,11 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
 </div></main>
 <section id="sickView" class="band-s sickband" hidden><div class="wrap">
  <div class="secthead"><span>🩺</span><div><h2>아플 때</h2><p>지금 진료하는 소아과, 밤·휴일에 여는 약국</p></div></div>
- <div class="alert"><b>응급 상황이면 바로 119</b><span>숨쉬기 힘들어하거나 경련, 의식이 흐린 경우에는 약국·의원보다 119가 먼저예요.</span></div>
+ <div class="alert"><b>응급 상황이면 바로 119</b><span><span class="n">숨쉬기 힘들어하거나</span> <span class="n">경련·의식 저하가 있으면</span><br><span class="n">약국·의원보다 119가 먼저예요.</span></span></div>
  <h2 class="sh">밤·휴일 소아 진료 (달빛어린이병원)</h2>
- <p class="sp">달빛어린이병원은 평일 밤과 주말·공휴일에 아이 경증 진료를 하는 보건복지부 지정 병원이에요. 지정 병원과 진료 시간이 바뀌는 경우가 있어서, 여기서는 공식 조회 화면으로 안내해요. 가기 전에 꼭 전화로 확인해 주세요.</p>
+ <p class="sp"><span class="n">평일 밤·주말·공휴일에</span> <span class="n">아이 경증 진료를 하는</span> <span class="n">보건복지부 지정 병원이에요.</span><br><span class="n">지정 병원이 바뀔 수 있어</span> <span class="n">공식 조회로 안내해요.</span></p>
  <div class="links"><a class="apply" href="https://www.e-gen.or.kr/" target="_blank" rel="noopener">응급의료포털 E-Gen에서 조회 ↗</a></div>
- <p class="sp" style="margin-top:6px">E-Gen에서 달빛어린이병원, 지금 문 연 병원·약국을 찾을 수 있어요. 전화 안내는 119 구급상황관리센터에서도 받을 수 있어요.</p>
+ <p class="sp" style="margin-top:8px"><span class="n">달빛어린이병원,</span> <span class="n">지금 문 연 병원·약국을</span> <span class="n">찾을 수 있어요.</span><br><span class="n">전화 안내:</span> <span class="n">119 구급상황관리센터</span></p>
  <h2 class="sh">청주 소아청소년과 진료시간</h2>
  <div class="filters" id="clF">
   <select class="sel-chip" id="clGu" aria-label="구"><option value="">청주 전체</option><option>상당구</option><option>서원구</option><option>흥덕구</option><option>청원구</option></select>
@@ -210,7 +214,7 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
  </div>
  <div class="dtitle"><h2 id="clT"></h2><span id="clC"></span></div>
  <div class="list" id="clL"></div>
- <p class="src" id="clS"></p>
+ <div id="clS"></div>
  <h2 class="sh">밤늦게·휴일에 여는 청주 약국</h2>
  <div class="filters" id="phF">
   <select class="sel-chip" id="phGu" aria-label="구"><option value="">청주 전체</option><option>상당구</option><option>서원구</option><option>흥덕구</option><option>청원구</option></select>
@@ -221,7 +225,7 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
  </div>
  <div class="dtitle"><h2 id="phT"></h2><span id="phC"></span></div>
  <div class="list" id="phL"></div>
- <p class="src" id="phS"></p>
+ <div id="phS"></div>
 </div></section>
 <footer><div class="wrap">
  <p>나이·비용·예약 정보가 공식 안내에 없는 곳은 카드를 펼쳤을 때 "확인 필요"로 알려 드려요. 나이 필터에서는 빼지 않지만, "무료" 필터에는 무료로 확인된 곳만 나와요. 일정은 기관 사정으로 바뀔 수 있으니 방문 전에 공식 안내를 꼭 확인해 주세요.</p>
@@ -546,15 +550,17 @@ function drawPh(){
  const lab={now:'지금('+nowHM()+') 여는 곳',late:'평일 밤 9시 이후까지 여는 곳',sun:'일요일에 여는 곳',hol:'공휴일 운영 시간이 등록된 곳'}[phSt.mode];
  document.getElementById('phT').textContent=(phSt.gu||'청주')+' · '+lab;document.getElementById('phC').textContent=L.length+'곳';
  const td=di(now);
- document.getElementById('phL').innerHTML=L.length?L.map(p=>'<div class="ph"><div class="t">'+esc(p.name)+(openNow(p)?' <span class="badge" style="background:var(--green)">지금 영업</span>':'')+'</div><div class="m"><b>오늘('+PD[td]+')</b> '+(p.hours[td]?p.hours[td][0]+' ~ '+p.hours[td][1]:'휴무')+'</div>'+
+ document.getElementById('phL').innerHTML=L.length?L.map(p=>'<div class="ph"><div class="t">'+esc(p.name)+(openNow(p)?' <span class="badge" style="background:var(--green)">지금 영업</span>':'')+'</div><div class="m"><b>오늘('+PD[td]+')</b> '+(p.hours[td]?(p.hours[td][0]==='00:00'&&p.hours[td][1]==='24:00'?'24시간':p.hours[td][0]+' ~ '+p.hours[td][1]):'휴무')+'</div>'+
   '<details><summary class="m">요일별 운영 시간</summary><table>'+p.hours.map((h,i)=>'<tr'+(i===td?' class="today"':'')+'><td>'+PD[i]+'</td><td>'+(h?h[0]+' ~ '+h[1]:'휴무')+'</td></tr>').join('')+'</table></details>'+
-  '<div class="m">'+esc(p.addr)+'</div><div class="m">전화 '+esc(p.tel)+'</div>'+
+  '<div class="m">'+addrH(p.addr)+'</div><div class="m">전화 <span class="n">'+esc(p.tel)+'</span></div>'+
   '<div class="links"><a href="tel:'+esc(p.tel.replace(/[^\d]/g,''))+'">전화</a><a href="'+MAP_N(p.name+' '+p.addr.split(' ').slice(0,4).join(' '))+'" target="_blank" rel="noopener">네이버 지도</a><a href="'+MAP_K(p.name)+'" target="_blank" rel="noopener">카카오맵</a></div></div>').join(''):'<div class="empty">조건에 맞는 약국이 없어요. 다른 조건을 골라 보세요.</div>';
- document.getElementById('phS').textContent='출처: 국립중앙의료원 전국 약국 정보(공공데이터포털) · '+ph.updated+' 기준 · 등록된 정규 운영 시간이라 휴무·변경이 있을 수 있어요. 가기 전에 전화로 확인해 주세요. 명절·공휴일 당번 약국은 따로 지정되니 E-Gen에서 확인해 주세요.';
+ document.getElementById('phS').innerHTML='<ul class="srcl"><li>출처: 국립중앙의료원 전국 약국 정보 (공공데이터포털)</li><li>'+esc(ph.updated)+' 기준 · 등록된 정규 운영 시간</li><li>휴무·변경이 있을 수 있어 <span class="n">가기 전 전화 확인</span></li><li>명절 당번 약국은 <span class="n">E-Gen에서 확인</span></li></ul>';
 }
 document.getElementById('phGu').addEventListener('change',e=>{phSt.gu=e.target.value;drawPh()});
 document.querySelectorAll('[data-ph]').forEach(b=>b.addEventListener('click',()=>{phSt.mode=b.dataset.ph;document.querySelectorAll('[data-ph]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawPh()}));
 // ---------- 아플 때: 소아과 ----------
+const addrH=a=>addrC(a).replace(/^충청북도\s*/,'').split(/,\s+/).map(x=>'<span class="n">'+esc(x)+'</span>').join(', ');
+const addrC=a=>String(a||'').replace(/-0(?=[,\s]|$)/g,'').replace(/,\s*\(/g,' (').replace(/\s+/g,' ').trim();
 let cl=null;const clSt={gu:'',mode:'now',all:false};
 const odd=p=>p.hours.some(x=>x&&x[0]==='00:00'&&x[1]==='24:00');
 function drawCl(){
@@ -569,9 +575,9 @@ function drawCl(){
   '<div class="m">'+esc(p.kind)+(p.ped?'':' · 소아청소년과 진료과목 등록')+' · '+esc(p.gu)+'</div>'+
   '<div class="m"><b>오늘('+PD[td]+')</b> '+(odd(p)?'등록 시간이 0시~24시로 되어 있어 확인 필요':t?t[0]+' ~ '+t[1]:'휴진')+'</div>'+
   '<details><summary class="m">요일별 진료시간</summary><table>'+p.hours.map((x,i)=>'<tr'+(i===td?' class="today"':'')+'><td>'+PD[i]+'</td><td>'+(x?x[0]+' ~ '+x[1]:'휴진')+'</td></tr>').join('')+'</table></details>'+
-  '<div class="m">'+esc(p.addr)+'</div><div class="m">전화 '+esc(p.tel)+'</div>'+
+  '<div class="m">'+addrH(p.addr)+'</div><div class="m">전화 <span class="n">'+esc(p.tel)+'</span></div>'+
   '<div class="links"><a href="tel:'+esc(String(p.tel).replace(/[^\d]/g,''))+'">전화</a><a href="'+MAP_N(p.name+' '+p.addr.split(' ').slice(0,4).join(' '))+'" target="_blank" rel="noopener">네이버 지도</a><a href="'+MAP_K(p.name)+'" target="_blank" rel="noopener">카카오맵</a></div></div>'}).join(''):'<div class="empty">조건에 맞는 곳이 없어요. 다른 조건을 골라 보세요.'+(clSt.mode==='now'?' 지금 문 연 소아과가 없으면 위의 E-Gen에서 달빛어린이병원·응급실을 확인해 주세요.':'')+'</div>';
- document.getElementById('clS').textContent='출처: 건강보험심사평가원 병원정보서비스(진료과목) + 국립중앙의료원 전국 병·의원 찾기 서비스(진료시간), 공공데이터포털 · '+cl.updated+' 기준 · 등록된 정규 진료시간이라 점심시간·접수 마감·임시 휴진은 반영되지 않아요. 접수는 보통 마감 30분 전쯤 끝나니 가기 전에 꼭 전화로 확인해 주세요.';
+ document.getElementById('clS').innerHTML='<ul class="srcl"><li>출처: 건강보험심사평가원(진료과목) + 국립중앙의료원(진료시간), 공공데이터포털</li><li>'+esc(cl.updated)+' 기준 · 등록된 정규 진료시간</li><li>점심시간·임시 휴진은 <span class="n">반영되지 않아요</span></li><li>접수는 보통 <span class="n">마감 30분 전</span> 끝나요 · <span class="n">가기 전 전화 확인</span></li></ul>';
 }
 document.getElementById('clGu').addEventListener('change',e=>{clSt.gu=e.target.value;drawCl()});
 document.querySelectorAll('[data-cl]').forEach(b=>b.addEventListener('click',()=>{clSt.mode=b.dataset.cl;document.querySelectorAll('[data-cl]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawCl()}));
