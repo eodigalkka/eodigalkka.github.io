@@ -115,6 +115,7 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
 .links{flex-wrap:wrap}
 .badge.new{background:#f2b705;color:#1c2632}
 .cafe-ask{display:block;font-size:14px;font-weight:700;color:var(--navy);text-decoration:none;padding:4px 0}
+.m.meta{font-size:12px;color:var(--sub);opacity:.9}
 @media(max-width:600px){.lead{display:none}}
 @media(prefers-reduced-motion:reduce){.chev{transition:none}}
 </style>
@@ -272,13 +273,17 @@ function crit(it){
  if(st.q){const q=st.q.toLowerCase().replace(/\s+/g,'');const hay=(it.title+it.where+(it.lib||'')+(it.libName||'')).toLowerCase().replace(/\s+/g,'');if(!hay.includes(q))return false}
  return true;
 }
-function meta(it){
+function meta(it){ // 확인된 정보만 짧게 보여 줌
  const a=[it.region==='cj'?'청주':it.area];
- a.push(it.free===true?'무료':it.free===false?'유료':it.feeText?it.feeText:'비용 확인');
+ if(it.free===true)a.push('무료');else if(it.free===false)a.push('유료');
  if(it.indoor===true)a.push('실내');
- a.push(it.ages?it.ages.map(x=>({0:'0~3세',4:'4~7세',8:'초등'})[x]).join('·'):'나이 안내 없음');
- a.push(it.resv===true?'신청 필요':it.resv===false?'예약 없이':'예약 확인');
+ if(it.ages)a.push(it.ages.map(x=>({0:'0~3세',4:'4~7세',8:'초등'})[x]).join('·'));
+ if(it.resv===true)a.push(it.kind==='event'?'예매 필요':'신청 필요');else if(it.resv===false)a.push('예약 없이');
  return a.join(' · ');
+}
+function unknowns(it){ // 공식 안내에 없어서 확인이 필요한 것
+ const u=[];if(it.free==null)u.push('비용');if(!it.ages)u.push('대상 나이');if(it.resv==null)u.push('예약 여부');
+ return u.length?u.join(', ')+'는 공식 안내에서 확인해 주세요.':'';
 }
 const color=it=>it.kind==='event'?'c'+it.c:it.kind==='prog'?(it.tk?'ct':'cg'):'cp';
 function sessList(g){
@@ -291,8 +296,8 @@ function card(it,day){
  const sub=it.kind==='prog'?(it.sessText||(it.sess&&it.sess[0]?'수업 '+mdw(it.sess[0]):'')):'';
  const open=it.id===openId;
  return '<details class="item" id="it-'+esc(it.id)+'"'+(open?' open':'')+'><summary><span class="bar '+color(it)+'"></span><div><div class="t">'+esc(it.title)+badge(it)+'</div><div class="m">'+nw(it.where+(sub?' · '+sub:''))+'</div>'+
-  '<div class="st '+cls+'">'+nw(txt)+'</div><div class="m">'+nw(meta(it))+'</div></div><span class="chev" aria-hidden="true">⌄</span></summary>'+
-  '<div class="more">'+(it.sessions?sessList(it):'')+'<ul class="rows">'+it.rows.map(r=>'<li><b>'+esc(r[0])+'</b><span>'+nw(r[1])+'</span></li>').join('')+'</ul>'+
+  '<div class="st '+cls+'">'+nw(txt)+'</div><div class="m meta">'+nw(meta(it))+'</div></div><span class="chev" aria-hidden="true">⌄</span></summary>'+
+  '<div class="more">'+(it.sessions?sessList(it):'')+'<ul class="rows">'+(unknowns(it)?'<li><b>확인 필요</b><span>'+esc(unknowns(it))+'</span></li>':'')+it.rows.map(r=>'<li><b>'+esc(r[0])+'</b><span>'+nw(r[1])+'</span></li>').join('')+'</ul>'+
   '<div class="links">'+(it.link&&!it.sessions?'<a class="apply" href="'+esc(it.link)+'" target="_blank" rel="noopener">신청 페이지 ↗</a>':'')+'<a href="'+MAP_N(it.q)+'" target="_blank" rel="noopener">네이버 지도</a><a href="'+MAP_K(it.q)+'" target="_blank" rel="noopener">카카오맵</a><button class="share" data-share="'+esc(it.id)+'">공유</button>'+(icsFor(it)?'<button class="share" data-ics="'+esc(it.id)+'">'+(kids(it).some(s=>s.regStart&&now<s.regStart)?'⏰ 접수 알림 저장':'📅 캘린더 저장')+'</button>':'')+'</div>'+
   '<a class="cafe-ask" data-ev="click-cafe-card" href="https://cafe.daangn.com/eodigalkkacheon" target="_blank" rel="noopener">가 본 후기·궁금한 점은 카페에서 나눠요 ↗</a>'+
   (it.state&&!it.sessions?'<p class="q">도서관 사이트 표시: '+esc(it.state)+'</p>':'')+
