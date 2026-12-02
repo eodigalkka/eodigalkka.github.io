@@ -1,213 +1,99 @@
 {
- "https://lib.sejong.go.kr/": {
-  "len": 0,
-  "title": "",
-  "links": []
- },
- "https://www.daejeon.go.kr/hanbatlibrary/index.do": {
-  "len": 44116,
-  "title": "대전광역시 한밭도서관",
+ "https://www.daejeon.go.kr/okr2019/eduRsvtList.do?menuSeq=8101": {
+  "len": 47967,
+  "title": "OK예약서비스 - 대전광역시",
   "links": [
-   [
-    "다문화자료실",
-    "https://www.daejeon.go.kr/hanbatlibrary/contentsHtmlView.do?menuSeq=6185"
-   ],
-   [
-    "생활문화센터",
-    "https://www.daejeon.go.kr/hanbatlibrary/contentsHtmlView.do?menuSeq=6217"
-   ],
-   [
-    "예약일정",
-    "https://www.daejeon.go.kr/hanbatlibrary/lifeCultureCenterList.do?menuSeq=6219"
-   ],
-   [
-    "희망도서신청",
-    "https://www.daejeon.go.kr/hanbatlibrary/contentsHtmlView.do?menuSeq=6228"
-   ],
-   [
-    "미리봄도서신청",
-    "https://www.daejeon.go.kr/hanbatlibrary/contentsHtmlView.do?menuSeq=6230"
-   ],
-   [
-    "행사안내",
-    "https://www.daejeon.go.kr/hanbatlibrary/cultureEventList.do?menuSeq=6234"
-   ],
-   [
-    "강좌신청",
-    "https://www.daejeon.go.kr/okr2019/eduRsvtList.do?itecd=I100000&fcltSeq=271&menuSeq=8101"
-   ],
-   [
-    "강좌신청",
-    "https://www.daejeon.go.kr/okr2019/eduRsvtList.do?menuSeq=8101&amp;keyword=%ED%95%9C%EB%B0%AD%EB%8F%84%EC%84%9C%EA%B4%80&amp;searchType=01"
-   ],
-   [
-    "미리메리크리스마스",
-    "https://www.daejeon.go.kr/hanbatlibrary/cultureEventDetailInfo.do?seq=6043&menuSeq=6234"
-   ],
-   [
-    "2026년 학부모 교육 특강 「엄마, 나도 공부하고 싶거든!」...",
-    "https://www.daejeon.go.kr/hanbatlibrary/cultureEventDetailInfo.do?seq=6042&menuSeq=6234"
-   ],
-   [
-    "이달의 문화행사 더보기",
-    "https://www.daejeon.go.kr/hanbatlibrary/cultureEventListView.do?menuSeq=6234"
-   ],
-   [
-    "사물함신청",
-    "https://www.daejeon.go.kr/hanbatlibrary/contentsHtmlView.do?menuSeq=6200"
-   ],
-   [
-    "시설대관 신청",
-    "https://www.daejeon.go.kr/hanbatlibrary/contentsHtmlView.do?menuSeq=6198"
-   ],
-   [
-    "견학신청",
-    "https://www.daejeon.go.kr/hanbatlibrary/contentsHtmlView.do?menuSeq=6197"
-   ],
-   [
-    "행사안내 SMS신청",
-    "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=1454"
-   ]
-  ]
- },
- "https://www.daejeon.go.kr/": {
-  "len": 266224,
-  "title": "대전광역시 - 대전이즈유",
-  "links": [
-   [
-    "주간행사계획",
-    "https://www.daejeon.go.kr/drh/open/drhDataOpen/drhDataOpenBoardView.do?boardSeq=640&amp;menuSeq=5788"
-   ],
-   [
-    "기부문화",
-    "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=1552"
-   ],
-   [
-    "민원신청/조회",
-    "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=1464"
-   ],
-   [
-    "인권침해 구제신청",
-    "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=5252"
-   ],
-   [
-    "의견진술 및 이의신청 안내",
-    "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=7198"
-   ],
-   [
-    "행사안내",
-    "https://www.daejeon.go.kr/fvu/index.do"
-   ],
-   [
-    "문화행사",
-    "https://www.daejeon.go.kr/drh/MediaList.do?notiType=NOTI_03&amp;menuSeq=2561"
-   ],
-   [
-    "교육·상담",
-    "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=1662"
-   ],
-   [
-    "가정복지ㆍ다문화",
-    "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=2269"
-   ],
-   [
-    "3대하천 편의시설 및 이용신청",
-    "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=2225"
-   ],
-   [
-    "시설이용신청",
-    "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=1706"
-   ],
-   [
-    "만남-빛이나는 HOLO",
-    "https://daejeon.familynet.or.kr/center/lay1/program/S295T322C449/receipt/view.do?seq=180364"
-   ],
-   [
-    "체험기관 (문화/놀이/역사)",
-    "https://www.daejeoni.or.kr/dolbom/map/index.do"
-   ],
-   [
-    "대전평생교육진흥원",
-    "https://www.dile.or.kr"
-   ],
    [
     "OK예약서비스",
     "https://www.daejeon.go.kr/okr2019/index.do"
    ],
    [
-    "채용행사",
-    "https://www.daejeon.go.kr/drh/jobBlogList.do?boardId=jobblog01&menuSeq=7650"
+    "강좌/교육",
+    "https://www.daejeon.go.kr/okr2019/OkrEduList.do?menuSeq=8100"
    ],
    [
-    "관광자료신청",
-    "https://daejeontour.co.kr/tourism_djt"
+    "강좌",
+    "https://www.daejeon.go.kr/okr2019/OkrEduList.do?menuSeq=8101"
    ],
    [
-    "연구개발특구 행사정보",
-    "https://www.innopolis.or.kr/innoSchedule?menuId=MENU01058&viewType=1"
+    "교육",
+    "https://www.daejeon.go.kr/okr2019/OkrEduList.do?menuSeq=8102"
    ],
    [
-    "#OK예약서비스",
-    "https://search.daejeon.go.kr/RSA/front/Search.jsp?menu=통합검색&qt=OK예약서비스"
+    "체험/관람",
+    "https://www.daejeon.go.kr/okr2019/OkrExpList.do?menuSeq=8200"
    ],
    [
-    "",
-    "https://www.daejeonsenior.or.kr/prog/eduinfo/kor/sub01_02_01/processView.do?idx=372"
+    "체험",
+    "https://www.daejeon.go.kr/okr2019/OkrExpList.do?menuSeq=8201"
    ],
    [
-    "김지우 귀국 플루트 독주회  새글        2026.12.27",
-    "https://www.daejeon.go.kr/fvu/FvuEventView.do?eventSeq=14667&amp;menuSeq=504"
+    "농장분양",
+    "https://www.daejeon.go.kr/okr2019/OkrEduList.do?menuSeq=8105"
    ],
    [
-    "민원신청 (국민신문고)",
-    "https://www.epeople.go.kr"
+    "교육시설",
+    "https://www.daejeon.go.kr/okr2019/OkrFcltHireList.do?menuSeq=8407"
    ],
    [
-    "정기 구독·해지 신청",
-    "https://www.daejeon.go.kr/its/ItsdjUserboardWrite.do?boardGubun=itsdj15&amp;menuSeq=5947"
+    "예약가능 시설",
+    "https://www.daejeon.go.kr/okr2019/OkrFactoryInfo.do?menuSeq=8607"
    ],
    [
-    "문화체육관광국",
-    "https://www.daejeon.go.kr/cul/index.do?menuSeq=44"
+    "예약정보 리스트",
+    "https://www.daejeon.go.kr/okr2019/okrUserRsvtList.do?menuSeq=8907"
+   ],
+   [
+    "나의예약현황",
+    "https://www.daejeon.go.kr/okr2019/OkrReservedInfo.do?menuSeq=8500"
+   ],
+   [
+    "예약/결제 정보",
+    "https://www.daejeon.go.kr/okr2019/OkrReservedInfo.do?menuSeq=8501"
    ]
   ]
  },
- "https://www.sejong.go.kr/": {
-  "len": 383,
+ "https://onestop.sejong.go.kr/Usr/main/main.do": {
+  "len": 1357,
+  "title": "통합예약시스템",
+  "links": []
+ },
+ "http://lib.sejong.go.kr/": {
+  "len": 0,
   "title": "",
   "links": []
  },
- "https://www.eshare.go.kr/": {
-  "len": 61088,
-  "title": "공유누리",
+ "https://www.daejeon.go.kr/fvu/index.do": {
+  "len": 23726,
+  "title": "행사안내 - 대전광역시",
   "links": [
    [
-    "자세히 보기",
-    "https://www.eshare.go.kr/UserPortal/Upp/UppInqReservUseList/index.do;"
+    "행사안내",
+    "https://www.daejeon.go.kr/fvu/FvuEventDayScheduleList.do?menuSeq=7419"
    ],
    [
-    "서울특별시 공공서비스 예약",
-    "http://yeyak.seoul.go.kr/"
+    "행사 상세검색",
+    "https://www.daejeon.go.kr/fvu/FvuEventList.do?menuSeq=504"
    ],
    [
-    "김해 공공시설예약 서비스",
-    "https://yes.gimhae.go.kr/"
+    "시립예술단 월간일정표",
+    "https://www.daejeon.go.kr/fvu/FvuEventBoardPerformanceList.do?menuSeq=506"
    ],
    [
-    "대구광역시 통합예약 시스템",
-    "https://yeyak.daegu.go.kr/"
+    "문화정보",
+    "https://www.daejeon.go.kr/fvu/FvuContentsHtmlView.do?menuSeq=711"
    ],
    [
-    "시흥시 통합예약포털",
-    "https://share.siheung.go.kr/"
+    "문화공간안내",
+    "https://www.daejeon.go.kr/fvu/ListFvuEventPlace.do?menuSeq=509"
    ],
    [
-    "안양시 통합예약",
-    "https://www.anyang.go.kr/reserve/index.do"
+    "시민추천행사",
+    "https://www.daejeon.go.kr/fvu/FvuEventBoardCivilEventList.do?menuSeq=514"
    ],
    [
-    "세종시 통합예약시스템",
-    "https://onestop.sejong.go.kr/Usr/main/main.do"
+    "",
+    "https://www.daejeon.go.kr/fvu/FvuEventWeekScheduleList.do?menuSeq=7419"
    ]
   ]
  }
