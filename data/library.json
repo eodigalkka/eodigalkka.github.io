@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 17:27",
+ "updated": "2026-12-02 17:52",
  "source": "청주시 시립도서관 프로그램 신청",
  "sourceUrl": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03",
  "count": 44,
@@ -295,7 +295,7 @@
    "id": "lib119893",
    "title": "AI로 바꾸는 우리 마을",
    "lib": "흥덕",
-   "state": "접수확인",
+   "state": "접수마감",
    "target": "아동 (*교육복지학교 초등5~6)",
    "ages": [
     "8"
@@ -315,7 +315,7 @@
    "id": "lib119891",
    "title": "AI농부의 하루",
    "lib": "흥덕",
-   "state": "접수확인",
+   "state": "접수마감",
    "target": "아동 (*교육복지학교 초등5~6)",
    "ages": [
     "8"
