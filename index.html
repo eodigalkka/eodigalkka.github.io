@@ -149,7 +149,7 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
   <h2>예매 오픈·새 행사 소식은 카페에 먼저 올라와요</h2>
   <p>이 달력은 카페에 올라온 소식을 확인해서 정리한 거예요. 예매 열리는 날, 신청 마감 같은 알림은 카페 글로 먼저 알려 드려요.</p>
   <p>빠진 행사가 있다면 날짜와 장소, 아이 나이, 비용, 예약 여부만 알려 주세요. 확인한 뒤 여기에 올릴게요.</p>
-  <a class="cta" href="https://cafe.daangn.com/eodigalkkacheon">당근 카페 '어디갈까청주' 가입하기</a>
+  <a class="cta" data-ev="click-cafe-join" href="https://cafe.daangn.com/eodigalkkacheon">당근 카페 '어디갈까청주' 가입하기</a>
  </section>
 </div></main>
 <footer><div class="wrap">
@@ -404,8 +404,17 @@ Promise.all([getJ('data/library.json'),getJ('data/ticket.json')]).then(([lb,tk])
  document.getElementById('upd').textContent=msg.length?'자동 업데이트: '+up+' · '+msg.join(', '):'프로그램 정보를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.';
  render();openFromHash();
 });
+
+// ---------- 방문 통계 (GoatCounter, 쿠키 없음) ----------
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a,button');if(!a||!window.goatcounter||!window.goatcounter.count)return;
+ let ev=a.dataset.ev||'';
+ if(!ev){const t=a.textContent;if(a.closest('.sess')||a.classList.contains('apply'))ev='click-apply';else if(/네이버|카카오/.test(t))ev='click-map';else if(a.dataset.share)ev='click-share';}
+ if(ev)try{window.goatcounter.count({path:ev,title:(a.closest('details')?.querySelector('.t')?.textContent||'').slice(0,60),event:true})}catch(_){}
+},true);
 sync();render();openFromHash();
 }
 </script>
+<script data-goatcounter="https://eodigalkka.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
