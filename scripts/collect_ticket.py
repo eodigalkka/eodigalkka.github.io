@@ -1,7 +1,17 @@
 """청주시 통합예약시스템(관광·체험, 기타)에서 아이·가족이 개인으로 신청할 수 있는 체험을 모아 data/ticket.json 으로 저장합니다."""
-import json, re, sys, time
+import json, re, subprocess, sys, time
 from datetime import datetime
-from collect_library import get, text, ages, KST
+from collect_library import UA, text, ages, KST
+
+
+def get(url):
+    """이 사이트는 파이썬 SSL과 맞지 않아 curl로 읽습니다. 실패하면 두 번 더 시도."""
+    for n in range(3):
+        r = subprocess.run(["curl", "-sS", "-L", "--max-time", "40", "-A", UA, url], capture_output=True)
+        if r.returncode == 0 and r.stdout:
+            return r.stdout.decode("utf-8", "replace")
+        time.sleep(3 * (n + 1))
+    raise RuntimeError("curl 실패: " + url + " " + r.stderr.decode(errors='replace')[:200])
 
 BASE = "https://ticket.cheongju.go.kr/www/"
 LIST = BASE + "selectExprnWebList.do?pageUnit=50&searchCnd=all&key={key}&viewMode=list&pageIndex={p}"
