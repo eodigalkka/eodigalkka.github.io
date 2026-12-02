@@ -25,6 +25,9 @@ def main():
             seqs.append((m.group(1), txt(m.group(2))))
     i = html.find("<table")
     debug = {"listLen": len(html), "seqs": seqs[:40], "listTable": re.sub(r"\s+", " ", html[i:i + 9000]) if i >= 0 else txt(html)[:4000]}
+    k = html.find("미리메리")
+    debug["around"] = re.sub(r"\s+", " ", html[max(0, k - 3000):k + 2000]) if k >= 0 else "none"
+    debug["calls"] = sorted(set(re.findall(r"(?:onclick|href)=\"([^\"]{0,120})\"", html)))[:80]
     if seqs:
         d = curl(BASE + f"cultureEventDetailInfo.do?seq={seqs[0][0]}&menuSeq=6234")
         j = d.find("<table")
