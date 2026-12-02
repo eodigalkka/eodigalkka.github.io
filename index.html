@@ -23,9 +23,9 @@
    COLOUR and TYPE: 숲 초록, 크리스마스 빨강, 남색 / Noto Sans KR
    LAYOUT: 짧은 머리 → 달력 → 보기 탭 → 한 줄 필터 → 접히는 목록 */
 :root{color-scheme:light dark;
---bg:light-dark(#f5f6f9,#10151f);--card:light-dark(#fff,#18202d);--ink:light-dark(#1c2632,#eceff4);
---sub:light-dark(#5d6873,#a3acba);--green:light-dark(#1f7a55,#5fbf95);--navy:light-dark(#22365a,#9fb7e0);--greenbg:light-dark(#22365a,#16223a);
---red:light-dark(#c8323c,#ff6b73);--line:light-dark(#e1e5ec,#2a3445);--soft:light-dark(#eef1f6,#212b3b)}
+--bg:light-dark(#eef2f0,#0e1110);--card:light-dark(#fff,#20252a);--ink:light-dark(#1c2632,#eef1f0);
+--sub:light-dark(#5d6873,#a9b2b8);--green:light-dark(#1f7a55,#5fbf95);--navy:light-dark(#174e3c,#7fd1ad);--greenbg:light-dark(#174e3c,#123b2d);
+--red:light-dark(#c8323c,#ff6b73);--line:light-dark(#dde3e0,#363d44);--soft:light-dark(#eef2f0,#2b3238)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
@@ -46,10 +46,10 @@ h1{font-size:clamp(24px,5vw,38px);line-height:1.2;margin:8px 0 4px;font-weight:9
 .cell .n{font-size:14px;font-weight:700;line-height:22px;min-width:24px;text-align:center}
 .cell.sun .n{color:#c8323c}.cell.sat .n{color:#2d4b7a}
 .cell.today .n{background:#c8323c;color:#fff;border-radius:12px}
-.cell.sel{box-shadow:inset 0 0 0 2.5px #22365a;background:#e6ecf6}
+.cell.sel{box-shadow:inset 0 0 0 2.5px #174e3c;background:#e3efe8}
 .cell:focus-visible{outline:3px solid #f2b705}
 .dots{display:flex;gap:3px}.dot{width:7px;height:7px;border-radius:50%}
-.c0{background:#1f7a55}.c1{background:#c8323c}.c2{background:#2d4b7a}.c3{background:#d08a1c}.cp{background:#8a5a12}.cg{background:#7a4fb5}
+.c0{background:#1f7a55}.c1{background:#c8323c}.c2{background:#2d4b7a}.c3{background:#d08a1c}.cp{background:#8a5a12}.cg{background:#7a4fb5}.ct{background:#2a7fb8}
 .dot.ring{background:none;box-shadow:inset 0 0 0 2px #7a4fb5}
 .mnav{display:flex;gap:6px}.mnav button{width:36px;height:36px;border-radius:18px;border:0;background:#eef1f6;color:#1c2632;font:700 18px sans-serif;cursor:pointer}.mnav button:disabled{opacity:.3;cursor:default}
 .links a.apply{background:var(--red);color:#fff}
@@ -68,7 +68,7 @@ main{padding:14px 0 8px}
 .dtitle{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:12px 0 8px}
 .dtitle h2{font-size:19px;margin:0}.dtitle span{font-size:13px;color:var(--sub);flex:none}
 .list{display:grid;gap:8px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.item{background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px #0000000f;border-radius:14px;overflow:hidden}
 .item summary{list-style:none;display:grid;grid-template-columns:6px 1fr auto;gap:12px;padding:12px 12px 12px 0;cursor:pointer;align-items:center}
 .item summary::-webkit-details-marker{display:none}
 .bar{align-self:stretch;border-radius:0 4px 4px 0}
@@ -278,7 +278,7 @@ function meta(it){
  a.push(it.resv===true?'신청 필요':it.resv===false?'예약 없이':'예약 확인');
  return a.join(' · ');
 }
-const color=it=>it.kind==='event'?'c'+it.c:it.kind==='prog'?'cg':'cp';
+const color=it=>it.kind==='event'?'c'+it.c:it.kind==='prog'?(it.tk?'ct':'cg'):'cp';
 function sessList(g){
  return '<ul class="sess">'+g.sessions.map(s=>{const r=regState(s);const can=r.open||r.wait||r.up;
   return '<li><div><div class="sl">'+nw(s.label)+'</div><div class="ss '+(r.open?'on':r.up?'soon':'')+'">'+nw(r.t)+'</div></div>'+
