@@ -296,11 +296,11 @@ const st={region:store.get('region')||'all',age:store.get('age')||'all',scope:'d
 const kids=it=>it.sessions||[it];
 function regState(it){ // 한 회차(또는 단일 항목)의 접수 상태
  if(!it.regStart)return null;
- if(now<it.regStart)return{c:'soon',t:'접수 시작 '+dtxt(dd(it.regStart))+' · '+md(it.regStart)+' '+hm(it.regStart),open:false,up:true};
+ if(now<it.regStart)return{c:'soon',t:'접수 시작 '+dtxt(dd(it.regStart))+' · '+md(it.regStart)+(it.noTime?'':' '+hm(it.regStart)),open:false,up:true};
  if(FULL(it.state))return{c:'off',t:WAIT(it.state)?'정원 마감 · 대기 신청 가능':'정원 마감',open:false,wait:WAIT(it.state)};
  if(/접수확인/.test(it.state||'')&&(!it.regEnd||now<=it.regEnd))return{c:'off',t:'신청 가능 여부는 사이트에서 확인 · 마감 '+md(it.regEnd),open:false,wait:true,chk:true};
  if(!it.regEnd)return{c:'on',t:'예매 진행 중',open:true};
- if(now<=it.regEnd){if(it.left!=null&&it.left<=2)return{c:'soon',t:(it.left<=0?'자리 없음':'남은 자리 '+it.left)+' ('+it.asOf+' 기준) · 신청 페이지에서 확인',open:true};return{c:'on',t:'접수 중 · 마감 '+dtxt(dd(it.regEnd))+' · '+md(it.regEnd)+' '+hm(it.regEnd),open:true}}
+ if(now<=it.regEnd){if(it.left!=null&&it.left<=2)return{c:'soon',t:(it.left<=0?'자리 없음':'남은 자리 '+it.left)+' ('+it.asOf+' 기준) · 신청 페이지에서 확인',open:true};return{c:'on',t:'접수 중 · 마감 '+dtxt(dd(it.regEnd))+' · '+md(it.regEnd)+(it.noTime?'':' '+hm(it.regEnd)),open:true}}
  return{c:'off',t:'접수 마감',open:false};
 }
 function hasClass(it,day){return kids(it).some(s=>(s.sess||[]).some(x=>same(x,day)))}
@@ -375,7 +375,7 @@ function card(it,day){
   '<div class="more">'+(it.sessions?sessList(it):'')+'<ul class="rows">'+(unknowns(it)?'<li><b>확인 필요</b><span>'+esc(unknowns(it))+'</span></li>':'')+it.rows.map(r=>'<li><b>'+esc(r[0])+'</b><span>'+nw(r[1])+'</span></li>').join('')+'</ul>'+
   '<div class="links">'+(it.link&&!it.sessions?'<a class="apply" href="'+esc(it.link)+'" target="_blank" rel="noopener">'+(it.kind==='event'?'예매 페이지 ↗':'신청 페이지 ↗')+'</a>':'')+'<a href="'+MAP_N(it.q)+'" target="_blank" rel="noopener">네이버 지도</a><a href="'+MAP_K(it.q)+'" target="_blank" rel="noopener">카카오맵</a><button class="share" data-share="'+esc(it.id)+'">공유</button>'+(icsFor(it)?'<button class="share" data-ics="'+esc(it.id)+'">'+(kids(it).some(s=>s.regStart&&now<s.regStart)?'⏰ 접수 알림 저장':'📅 캘린더 저장')+'</button>':'')+'</div>'+
   '<a class="cafe-ask" data-ev="click-cafe-card" href="https://cafe.daangn.com/eodigalkkacheon" target="_blank" rel="noopener">방문 후기·궁금한 점은 카페에서 나눠요 ↗</a>'+
-  (it.state&&!it.sessions?'<p class="q">도서관 사이트 표시: '+esc(it.state)+'</p>':'')+
+  (it.state&&!it.sessions?'<p class="q">'+(it.region==='djsj'?'OK예약 표시':it.tk?'통합예약 표시':'도서관 사이트 표시')+': '+esc(it.state)+'</p>':'')+
   '<p class="src">출처: '+esc(it.src)+'</p></div></details>';
 }
 
@@ -483,6 +483,17 @@ function fromLib(x,upd,tk){
   rows:[['대상',x.target],[tk?'신청/정원':'모집 정원',x.seats+(upd?' · '+upd.slice(11)+' 기준':'')],['비용',x.fee?(feeInfo(x.fee)[0]===true?'무료 ('+x.fee+')':x.fee):'신청 페이지 확인'],['접수',md(rs)+' '+hm(rs)+' ~ '+md(re)+' '+hm(re)],['수업',(s?mdw(s):'')+(e&&!one?' ~ '+mdw(e):'')+' '+time],['장소',x.place||libName]].concat((x.fixes||[]).map(f=>['원문 수정',({regStart:'접수 시작',regEnd:'접수 마감',start:'수업 시작',end:'수업 끝',title:'제목'}[f.field]||f.field)+' \''+f.from+'\' → \''+f.to+'\' · '+f.why])),
   src:(tk?'청주시 통합예약시스템':'청주시 시립도서관 프로그램 신청')+' (자동 수집 '+upd+')',link:x.link,tk:!!tk,firstSeen:x.firstSeen||'',left:seatsLeft(x.seats),asOf:upd.slice(11)};
 }
+function fromDj(x,upd){
+ const it=fromLib(x,upd,true);if(!it)return null;
+ it.region='djsj';it.q='대전 '+(x.lib||'');it.noTime=!x.regTimeKnown;it.tk=false;it.libName=x.lib||'대전';
+ it.src='대전광역시 OK예약서비스 (자동 수집 '+upd+')';it.asOf=upd.slice(11);
+ if(it.noTime)it.regEnd=new Date(it.regEnd.getFullYear(),it.regEnd.getMonth(),it.regEnd.getDate(),23,59);
+ it.rows=it.rows.map(r=>r[0]==='접수'?['접수',md(it.regStart)+' ~ '+md(it.regEnd)+(it.noTime?' (시작 시각은 신청 페이지 확인)':'')]:r[0]==='신청/정원'?['신청/정원',x.seats?x.seats+' · '+upd.slice(11)+' 기준':'']:r).filter(r=>r[1]);
+ if(x.method)it.rows.push(['모집 방법',x.method]);
+ it.area='대전';it.indoor=/놀이터|체험센터|도서관/.test(x.lib||'')&&!/숲|야외|나무상상/.test(x.lib||'')?true:null;
+ if(x.kind==='exp'){it.sessText=it.sessText.replace(/^수업/,'이용');it.rows=it.rows.map(r=>r[0]==='수업'?['이용 기간',r[1]]:r)}
+ return it;
+}
 function baseTitle(t){return t.replace(/\*.*$/,'').replace(/\(\s*\d+\s*월\s*\d+\s*일[^)]*\)/g,'').replace(/[\[\(]\s*\d+\s*부\s*[\]\}\)].*$/,'').replace(/\s+/g,' ').trim()}
 function groupProgs(list){
  const by={},out=[];
@@ -519,10 +530,11 @@ function fromKopis(x,upd){
   rows:[['공연 기간',md(s)+(same(s,e)?'':' ~ '+md(e))],['시간',x.times||'예매처 확인'],['관람 연령',x.age||'예매처 확인'],['가격',x.price||'예매처 확인'],['예매',(x.links||[]).map(l=>l[0]).join(', ')||'공연예술통합전산망']],
   src:'(재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr) · 자동 수집 '+upd};
 }
-Promise.all([getJ('data/library.json'),getJ('data/ticket.json'),getJ('data/kopis.json')]).then(([lb,tk,kp])=>{
+Promise.all([getJ('data/library.json'),getJ('data/ticket.json'),getJ('data/kopis.json'),getJ('data/daejeon.json')]).then(([lb,tk,kp,dj])=>{
  const msg=[];
  if(lb&&Array.isArray(lb.items)){items=items.concat(groupProgs(lb.items.map(x=>fromLib(x,String(lb.updated||''))).filter(Boolean)));msg.push('도서관 '+lb.items.length+'건')}
  if(tk&&Array.isArray(tk.items)){items=items.concat(tk.items.map(x=>fromLib(x,String(tk.updated||''),true)).filter(Boolean));msg.push('통합예약 체험 '+tk.items.length+'건')}
+ if(dj&&Array.isArray(dj.items)){items=items.concat(dj.items.map(x=>fromDj(x,String(dj.updated||''))).filter(Boolean));msg.push('대전 OK예약 '+dj.items.length+'건')}
  if(kp&&Array.isArray(kp.items)){items=items.concat(kp.items.map(x=>fromKopis(x,String(kp.updated||''))).filter(Boolean));msg.push('공연 '+kp.items.length+'건')}
  const up=(lb&&lb.updated)||(tk&&tk.updated)||'';
  document.getElementById('upd').innerHTML=msg.length?'<span class="n">자동 업데이트: '+esc(up)+'</span> · '+msg.map(x=>'<span class="n">'+esc(x)+'</span>').join(', '):'프로그램 정보를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.';

@@ -1,12 +1,12 @@
 """대전광역시 OK예약서비스(강좌·체험)에서 아이 대상 프로그램을 모아 data/daejeon.json 에 저장합니다.
-목록: 접수대기·접수중·대기자 접수중 상태만. 상세 페이지에서 대상·접수 시각을 확인합니다(새 항목만)."""
+목록(접수대기·접수중·대기자 접수중)만 읽습니다. 목록에 접수 시각이 없어 날짜만 저장합니다."""
 import json, re, subprocess, time, urllib.parse
 from datetime import datetime
 from collect_library import KST
 
 BASE = "https://www.daejeon.go.kr/okr2019/"
 LISTS = [("edu", "eduRsvtList.do", "8101", "eduRsvtListType"), ("exp", "expRsvtList.do", "8201", "expRsvtListType")]
-KID = re.compile(r"어린이|유아|영유아|아동|초등|키즈|가족|부모|엄마|아빠|자녀|아이|그림책|동화|놀이터|유치|어린이회관|어린이도서관|꼬마|주니어|청소년")
+KID = re.compile(r"어린이|유아|영유아|아동|초등|키즈|자녀|아이와|아이랑|아이 |놀이터|유치|꼬마|주니어|부모와|엄마와|아빠와|가족과 함께|가족체험")
 ADULT = re.compile(r"성인|어르신|시니어|노인|직장인|중급반|고급반|자격증|다이어트|폼롤러|요가|필라테스|은퇴|신중년|임산부|예비부부|학부모|반려|기관예약|단체")
 KID_FCLT = re.compile(r"놀이터|어린이|119시민체험센터")
 
@@ -87,7 +87,7 @@ def main():
     rows, log = [], {}
     for kind, page, menu, lt in LISTS:
         for stat in ("001", "002", "005"):
-            for p in range(1, 21):
+            for p in range(1, 31):
                 html = curl(BASE + page, {"pageIdx": p, "menuSeq": menu, "rsvtUseStatTpcd": stat, lt: "text"})
                 got = parse_rows(html)
                 for g in got:
@@ -114,16 +114,7 @@ def main():
             continue
         s, e, tm = use_period(r.get("이용기간", ""))
         prev = old.get(rid, {})
-        info = prev.get("_info") if prev.get("_info", {}).get("v") == 2 else None
-        if info is None:
-            try:
-                info, n = detail(r["_kind"], a)
-                if dbg < 3:
-                    info["_len"] = n
-                    dbg += 1
-            except Exception as ex:
-                info = {"err": str(ex)[:80]}
-            time.sleep(0.3)
+        info = {}
         rt = info.get("regTimes") or []
         rs = (rt[0][0] + " " + rt[0][1].zfill(5)) if rt else reg[0] + " 00:00"
         re_ = (rt[1][0] + " " + rt[1][1].zfill(5)) if len(rt) > 1 else (reg[-1] + " 23:59")
@@ -137,14 +128,13 @@ def main():
             "regStart": rs, "regEnd": re_, "regTimeKnown": bool(rt), "start": s, "end": e, "time": tm,
             "place": info.get("place") or fclt, "fee": fee, "method": r.get("모집방법", ""), "kind": r["_kind"],
             "link": f"{BASE}{'eduRsvtList' if r['_kind'] == 'edu' else 'expRsvtList'}.do?menuSeq={'8101' if r['_kind'] == 'edu' else '8201'}&searchType=02&keyword={kw}",
-            "firstSeen": prev.get("firstSeen") or now.strftime("%Y-%m-%d"), "_info": info,
+            "firstSeen": prev.get("firstSeen") or now.strftime("%Y-%m-%d"),
         })
     items.sort(key=lambda x: (x["regStart"], x["title"]))
     log["kids"] = len(items)
     with open("data/daejeon.json", "w", encoding="utf-8") as f:
         json.dump({"updated": now.strftime("%Y-%m-%d %H:%M"), "source": "대전광역시 OK예약서비스",
                    "sourceUrl": BASE + "index.do", "count": len(items), "log": log, "items": items}, f, ensure_ascii=False, indent=1)
-    json.dump({"html": DBG}, open("data/daejeon_debug.json", "w", encoding="utf-8"), ensure_ascii=False)
     print(log)
 
 
