@@ -38,6 +38,9 @@ jobs:
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
         continue-on-error: true
+      - name: 대전 OK예약 수집
+        run: PYTHONPATH=scripts python scripts/collect_daejeon.py
+        continue-on-error: true
       - name: 소아과 진료시간 수집
         run: PYTHONPATH=scripts python scripts/collect_clinic.py
         env:
