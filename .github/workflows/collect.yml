@@ -25,6 +25,11 @@ jobs:
       - name: 통합예약 체험 수집
         run: PYTHONPATH=scripts python scripts/collect_ticket.py
         continue-on-error: true
+      - name: 공연(KOPIS) 수집
+        run: PYTHONPATH=scripts python scripts/collect_kopis.py
+        env:
+          KOPIS_KEY: ${{ secrets.KOPIS_KEY }}
+        continue-on-error: true
       - name: 바뀐 내용 저장
         run: |
           git config user.name "github-actions"

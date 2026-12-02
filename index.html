@@ -51,7 +51,7 @@ h1{font-size:clamp(24px,5vw,38px);line-height:1.2;margin:8px 0 4px;font-weight:9
 .cell.sel{box-shadow:inset 0 0 0 2.5px #174e3c;background:#e3efe8}
 .cell:focus-visible{outline:3px solid #f2b705}
 .dots{display:flex;gap:3px}.dot{width:7px;height:7px;border-radius:50%}
-.c0{background:#1f7a55}.c1{background:#c8323c}.c2{background:#2d4b7a}.c3{background:#d08a1c}.cp{background:#8a5a12}.cg{background:#7a4fb5}.ct{background:#2a7fb8}
+.c0{background:#1f7a55}.c1{background:#c8323c}.c2{background:#2d4b7a}.c3{background:#d08a1c}.cp{background:#8a5a12}.cg{background:#7a4fb5}.ct{background:#2a7fb8}.c4{background:#d0458a}
 .dot.ring{background:none;box-shadow:inset 0 0 0 2px #7a4fb5}
 .mnav{display:flex;gap:6px}.mnav button{width:36px;height:36px;border-radius:18px;border:0;background:#eef1f6;color:#1c2632;font:700 18px sans-serif;cursor:pointer}.mnav button:disabled{opacity:.3;cursor:default}
 .links a.apply{background:var(--red);color:#fff}
@@ -300,7 +300,7 @@ function card(it,day){
  return '<details class="item" id="it-'+esc(it.id)+'"'+(open?' open':'')+'><summary><span class="bar '+color(it)+'"></span><div><div class="t">'+esc(it.title)+badge(it)+'</div><div class="m">'+nw(it.where+(sub?' · '+sub:''))+'</div>'+
   '<div class="st '+cls+'">'+nw(txt)+'</div><div class="m meta">'+nw(meta(it))+'</div></div><span class="chev" aria-hidden="true">⌄</span></summary>'+
   '<div class="more">'+(it.sessions?sessList(it):'')+'<ul class="rows">'+(unknowns(it)?'<li><b>확인 필요</b><span>'+esc(unknowns(it))+'</span></li>':'')+it.rows.map(r=>'<li><b>'+esc(r[0])+'</b><span>'+nw(r[1])+'</span></li>').join('')+'</ul>'+
-  '<div class="links">'+(it.link&&!it.sessions?'<a class="apply" href="'+esc(it.link)+'" target="_blank" rel="noopener">신청 페이지 ↗</a>':'')+'<a href="'+MAP_N(it.q)+'" target="_blank" rel="noopener">네이버 지도</a><a href="'+MAP_K(it.q)+'" target="_blank" rel="noopener">카카오맵</a><button class="share" data-share="'+esc(it.id)+'">공유</button>'+(icsFor(it)?'<button class="share" data-ics="'+esc(it.id)+'">'+(kids(it).some(s=>s.regStart&&now<s.regStart)?'⏰ 접수 알림 저장':'📅 캘린더 저장')+'</button>':'')+'</div>'+
+  '<div class="links">'+(it.link&&!it.sessions?'<a class="apply" href="'+esc(it.link)+'" target="_blank" rel="noopener">'+(it.kind==='event'?'예매 페이지 ↗':'신청 페이지 ↗')+'</a>':'')+'<a href="'+MAP_N(it.q)+'" target="_blank" rel="noopener">네이버 지도</a><a href="'+MAP_K(it.q)+'" target="_blank" rel="noopener">카카오맵</a><button class="share" data-share="'+esc(it.id)+'">공유</button>'+(icsFor(it)?'<button class="share" data-ics="'+esc(it.id)+'">'+(kids(it).some(s=>s.regStart&&now<s.regStart)?'⏰ 접수 알림 저장':'📅 캘린더 저장')+'</button>':'')+'</div>'+
   '<a class="cafe-ask" data-ev="click-cafe-card" href="https://cafe.daangn.com/eodigalkkacheon" target="_blank" rel="noopener">방문 후기·궁금한 점은 카페에서 나눠요 ↗</a>'+
   (it.state&&!it.sessions?'<p class="q">도서관 사이트 표시: '+esc(it.state)+'</p>':'')+
   '<p class="src">출처: '+esc(it.src)+'</p></div></details>';
@@ -437,10 +437,20 @@ function openFromHash(){
 }
 window.addEventListener('hashchange',openFromHash);
 const getJ=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
-Promise.all([getJ('data/library.json'),getJ('data/ticket.json')]).then(([lb,tk])=>{
+function fromKopis(x,upd){
+ const s=pd(x.start),e=pd(x.end);if(!s||!e)return null;
+ const free=/무료/.test(x.price||'')&&!/[1-9][\d,]*원/.test(x.price||'');
+ const link=(x.links&&x.links[0]&&x.links[0][1])||x.kopis;
+ return {id:x.id,region:x.region||'cj',area:x.area,kind:'event',c:4,short:'공연',title:x.title,where:x.place+(x.region!=='cj'&&x.area?' ('+x.area+')':''),q:x.place,
+  start:s,end:e,indoor:true,free:free?true:(x.price?false:null),ages:x.ages&&x.ages.length?x.ages:null,resv:true,firstSeen:x.firstSeen,link,
+  rows:[['공연 기간',md(s)+(same(s,e)?'':' ~ '+md(e))],['시간',x.times||'예매처 확인'],['관람 연령',x.age||'예매처 확인'],['가격',x.price||'예매처 확인'],['예매',(x.links||[]).map(l=>l[0]).join(', ')||'공연예술통합전산망']],
+  src:'공연예술통합전산망 KOPIS (자동 수집 '+upd+')'};
+}
+Promise.all([getJ('data/library.json'),getJ('data/ticket.json'),getJ('data/kopis.json')]).then(([lb,tk,kp])=>{
  const msg=[];
  if(lb&&Array.isArray(lb.items)){items=items.concat(groupProgs(lb.items.map(x=>fromLib(x,String(lb.updated||''))).filter(Boolean)));msg.push('도서관 '+lb.items.length+'건')}
  if(tk&&Array.isArray(tk.items)){items=items.concat(tk.items.map(x=>fromLib(x,String(tk.updated||''),true)).filter(Boolean));msg.push('통합예약 체험 '+tk.items.length+'건')}
+ if(kp&&Array.isArray(kp.items)){items=items.concat(kp.items.map(x=>fromKopis(x,String(kp.updated||''))).filter(Boolean));msg.push('공연 '+kp.items.length+'건')}
  const up=(lb&&lb.updated)||(tk&&tk.updated)||'';
  document.getElementById('upd').textContent=msg.length?'자동 업데이트: '+up+' · '+msg.join(', '):'프로그램 정보를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.';
  tidyRegions();staleCheck((lb&&lb.updated)||(tk&&tk.updated));sync();render();openFromHash();
