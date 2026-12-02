@@ -7,8 +7,8 @@ from collect_library import KST
 BASE = "https://www.daejeon.go.kr/okr2019/"
 LISTS = [("edu", "eduRsvtList.do", "8101", "eduRsvtListType"), ("exp", "expRsvtList.do", "8201", "expRsvtListType")]
 KID = re.compile(r"어린이|유아|영유아|아동|초등|키즈|가족|부모|엄마|아빠|자녀|아이|그림책|동화|놀이터|유치|어린이회관|어린이도서관|꼬마|주니어|청소년")
-ADULT = re.compile(r"성인|어르신|시니어|노인|직장인|중급반|고급반|자격증|다이어트|폼롤러|요가|필라테스|은퇴|신중년|임산부|예비부부")
-KID_FCLT = re.compile(r"놀이터|어린이|119시민체험센터|숲체원|자연휴양림|천문대|목재문화체험장|동물원|과학관|박물관")
+ADULT = re.compile(r"성인|어르신|시니어|노인|직장인|중급반|고급반|자격증|다이어트|폼롤러|요가|필라테스|은퇴|신중년|임산부|예비부부|학부모|반려|기관예약|단체")
+KID_FCLT = re.compile(r"놀이터|어린이|119시민체험센터")
 
 
 def curl(url, data=None):
@@ -55,11 +55,17 @@ def use_period(s):
     return (d[0] if d else ""), (d[1] if len(d) > 1 else (d[0] if d else "")), t
 
 
+DBG = []
+
+
 def detail(kind, args):
     itecd, fclt, rsvt, dtl, mthd, stat, dgr, tab = (args + [""] * 8)[:8]
     page = "eduRsvtDtl.do" if kind == "edu" else "expRsvtDtl.do"
     html = curl(BASE + page, {"itecd": itecd, "fcltSeq": fclt, "rsvtSeq": rsvt, "rsvtUseDtlSeq": dtl,
                               "statCd": stat, "dgr": dgr, "tabNo": tab, "menuSeq": "8101" if kind == "edu" else "8201"})
+    global DBG
+    if len(DBG) < 2:
+        DBG.append(html[:60000])
     t = txt(html)
     info = {}
     for key, lab in (("target", r"(?:교육|이용|모집|신청)?\s*대상"), ("reg", r"접수\s*기간"), ("place", r"(?:교육|이용)?\s*장소")):
@@ -67,6 +73,7 @@ def detail(kind, args):
         if m:
             info[key] = m.group(1).strip()
     rt = re.findall(r"(\d{4}-\d{2}-\d{2})\s*(\d{1,2}:\d{2})", info.get("reg", ""))
+    info["v"] = 1
     info["regTimes"] = rt
     return info, len(html)
 
@@ -100,14 +107,14 @@ def main():
         title, fclt = r["예약명"], r.get("시설명", "")
         if ADULT.search(title):
             continue
-        if not (KID.search(title) or KID.search(fclt) or (r["_kind"] == "exp" and KID_FCLT.search(fclt))):
+        if ADULT.search(fclt) or not (KID.search(title) or KID_FCLT.search(fclt)):
             continue
         reg = re.findall(r"\d{4}-\d{2}-\d{2}", r.get("접수기간", ""))
         if not reg:
             continue
         s, e, tm = use_period(r.get("이용기간", ""))
         prev = old.get(rid, {})
-        info = prev.get("_info")
+        info = prev.get("_info") if prev.get("_info", {}).get("v") == 2 else None
         if info is None:
             try:
                 info, n = detail(r["_kind"], a)
@@ -137,6 +144,7 @@ def main():
     with open("data/daejeon.json", "w", encoding="utf-8") as f:
         json.dump({"updated": now.strftime("%Y-%m-%d %H:%M"), "source": "대전광역시 OK예약서비스",
                    "sourceUrl": BASE + "index.do", "count": len(items), "log": log, "items": items}, f, ensure_ascii=False, indent=1)
+    json.dump({"html": DBG}, open("data/daejeon_debug.json", "w", encoding="utf-8"), ensure_ascii=False)
     print(log)
 
 
