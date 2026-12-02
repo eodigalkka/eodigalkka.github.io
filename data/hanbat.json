@@ -1,93 +1,137 @@
 {
- "updated": "2026-12-02 22:04",
+ "updated": "2026-12-02 22:06",
  "count": 0,
  "items": [],
  "debug": {
   "listLen": 1842242,
-  "seqs": [],
-  "listTable": "<table class=\"calendar_tbl\"> <caption>문화행사목록</caption> <thead> <tr> <th scope=\"col\">일</th> <th scope=\"col\">월</th> <th scope=\"col\">화</th> <th scope=\"col\">수</th> <th scope=\"col\">목</th> <th scope=\"col\">금</th> <th scope=\"col\">토</th> </tr> </thead> <tbody> <!-- 첫번째 빈공백 채우기 start--> <td>&nbsp;</td> <td>&nbsp;</td> <!-- 첫번째 빈공백 채우기 end--> <!-- 날짜 채우기 start--> <td> <em>01</em> ",
-  "around": " <a href=\"javascript:fn_detailInfo( 6043 )\"> <span class=\"bul_cal icon_01\"><i>토요문화행사</i></span>미리메리크리스마스 </a> ",
-  "calls": [
-   "#contents",
-   "#hidden_aside",
-   "#language",
-   "#none",
-   "#tab_mobile_ti",
-   "/cmm/memberLogin.do?siteCd=hanbatlibrary",
-   "/css/drh/layout/charge.css",
-   "/css/hanbatlibrary/style.css",
-   "/drh/DrhContentsHtmlView.do?menuSeq=1454",
-   "/drh/DrhContentsHtmlView.do?menuSeq=2062",
-   "/drh/board/boardNormalList.do?boardId=homepage_0001&menuSeq=1507",
-   "/gar/index.do",
-   "/hanbatlibrary/best.do?bookGubun=child&amp;menuSeq=6969",
-   "/hanbatlibrary/best.do?bookGubun=normal&amp;menuSeq=6968",
-   "/hanbatlibrary/best.do?bookGubun=normal&menuSeq=6968",
-   "/hanbatlibrary/board/boardNormalList.do?boardId=normal_1020&amp;menuSeq=6242",
-   "/hanbatlibrary/board/boardNormalList.do?boardId=normal_1020&menuSeq=6242",
-   "/hanbatlibrary/board/boardNormalList.do?boardId=normal_1021&amp;menuSeq=6244",
-   "/hanbatlibrary/board/boardNormalList.do?boardId=normal_1022&amp;menuSeq=6248",
-   "/hanbatlibrary/board/boardNormalList.do?boardId=normal_1023&amp;menuSeq=6249",
-   "/hanbatlibrary/board/boardNormalList.do?boardId=normal_1027&amp;menuSeq=6625",
-   "/hanbatlibrary/board/boardNormalList.do?boardId=normal_1027&menuSeq=6625",
-   "/hanbatlibrary/board/boardNormalList.do?boardId=normal_1030&amp;menuSeq=6626",
-   "/hanbatlibrary/board/boardNormalList.do?boardId=normal_1031&amp;menuSeq=6665",
-   "/hanbatlibrary/contentsHtmlView.do?menuSeq=6152",
-   "/hanbatlibrary/contentsHtmlView.do?menuSeq=6153",
-   "/hanbatlibrary/contentsHtmlView.do?menuSeq=6154",
-   "/hanbatlibrary/contentsHtmlView.do?menuSeq=6173",
-   "/hanbatlibrary/contentsHtmlView.do?menuSeq=6174",
-   "/hanbatlibrary/contentsHtmlView.do?menuSeq=6177",
-   "/hanbatlibrary/contentsHtmlView.do?menuSeq=6180",
-   "/hanbatlibrary/contentsHtmlView.do?menuSeq=6181",
-   "/hanbatlibrary/contentsHtmlView.do?menuSeq=6183",
-   "/hanbatlibrary/contentsHtmlView.do?menuSeq=6185",
-   "/hanbatlibrary/contentsHtmlView.do?menuSeq=6189",
-   "/hanbatlibrary/contentsHtmlView.do?menuSeq=6197",
-   "/hanbatlibrary/contentsHtmlView.do?menuSeq=6198",
-   "/hanbatlibrary/contentsHtmlView.do?menuSeq=6200",
-   "/hanbatlibrary/contentsHtmlView.do?menuSeq=6205",
-   "/hanbatlibrary/contentsHtmlView.do?menuSeq=6217",
-   "/hanbatlibrary/contentsHtmlView.do?menuSeq=6228",
-   "/hanbatlibrary/contentsHtmlView.do?menuSeq=6230",
-   "/hanbatlibrary/contentsHtmlView.do?menuSeq=6265",
-   "/hanbatlibrary/contentsHtmlView.do?menuSeq=6272",
-   "/hanbatlibrary/contentsHtmlView.do?menuSeq=6912",
-   "/hanbatlibrary/contentsHtmlView.do?menuSeq=7979",
-   "/hanbatlibrary/contentsHtmlView.do?menuSeq=8053",
-   "/hanbatlibrary/cultureEventList.do?menuSeq=6234",
-   "/hanbatlibrary/cultureEventList.do?menuSeq=6234&gubun=1",
-   "/hanbatlibrary/cultureEventList.do?menuSeq=6234&gubun=2",
-   "/hanbatlibrary/cultureEventList.do?menuSeq=6234&gubun=3",
-   "/hanbatlibrary/cultureEventList.do?menuSeq=6234&gubun=4",
-   "/hanbatlibrary/cultureEventList.do?menuSeq=6234&gubun=6",
-   "/hanbatlibrary/dataSearch.do?menuSeq=6222",
-   "/hanbatlibrary/hanlibHopeList.do?menuSeq=6246",
-   "/hanbatlibrary/hanlibQnAList.do?menuSeq=6245",
-   "/hanbatlibrary/hanlibStaffList.do?menuSeq=6170",
-   "/hanbatlibrary/index.do",
-   "/hanbatlibrary/libraryStatus.do?menuSeq=6156",
-   "/hanbatlibrary/lifeCultureCenterList.do?menuSeq=6219",
-   "/hanbatlibrary/new.do?menuSeq=6224",
-   "/hanbatlibrary/reccommBook.do?menuSeq=6227",
-   "/hanbatlibraryc",
-   "/hanbatlibrarye",
-   "/hanbatlibraryj",
-   "/hanbatlibraryv",
-   "/okr2019/eduRsvtList.do?itecd=I100000&amp;fcltSeq=271&amp;menuSeq=8101",
-   "/okr2019/eduRsvtList.do?itecd=I100000&fcltSeq=271&menuSeq=8101",
-   "/okr2019/eduRsvtList.do?menuSeq=8101&amp;keyword=%ED%95%9C%EB%B0%AD%EB%8F%84%EC%84%9C%EA%B4%80&amp;searchType=01",
-   "fn_moveCalendar( 'next' )",
-   "fn_moveCalendar( 'prev' )",
-   "https://www.daejeon.go.kr/ddj/index.do",
-   "https://www.daejeon.go.kr/index.do",
-   "https://www.u-library.kr",
-   "https://www.u-library.kr/",
-   "https://www.u-library.kr/mynotice/list",
-   "https://www.u-library.kr/mynotice/list?menuSeq=6971",
-   "https://www.u-library.kr/schosite/list/1?menuSeq=6258",
-   "https://www.u-library.kr/search/tot",
-   "https://www.u-library.kr/webcontent/info/61?menuSeq=6254"
-  ]
+  "events": [
+   {
+    "seq": "6034",
+    "title": "[다문화]인생을 쓰고 읽는 낭독극",
+    "cat": "강좌",
+    "days": [
+     5,
+     12,
+     19
+    ]
+   },
+   {
+    "seq": "6032",
+    "title": "[다문화]케이컬쳐 꿀잼 인형극 콘서트",
+    "cat": "강좌",
+    "days": [
+     5,
+     12,
+     19
+    ]
+   },
+   {
+    "seq": "6043",
+    "title": "미리메리크리스마스",
+    "cat": "토요문화행사",
+    "days": [
+     5
+    ]
+   },
+   {
+    "seq": "6042",
+    "title": "2026년 학부모 교육 특강 「엄마, 나도 공부하고 싶거든!」",
+    "cat": "강연회",
+    "days": [
+     10
+    ]
+   }
+  ],
+  "moveFn": "function fn_moveCalendar( val ){ var tempYear = $( \"#searchCondition\" ).val(); var tempMonth = $( \"#searchCondition2\" ).val(); var year; var month; if( val == \"prev\" ){ if( tempMonth == \"01\" ){ month = parseInt( \"12\", 10 ); year = parseInt( tempYear, 10 ) - 1; }else{ year = tempYear; month = parseInt( tempMonth, 10 ) - 1; } }else{ if( tempMonth == \"12\" ){ month = \"01\"; year = parseInt( tempYear, 10 ) + 1; }else{ year = tempYear; month = parseInt( tempMonth, 10 ) + 1; } } if( month.toString().length == 1 ){ month = \"0\" + month; } $( \"#searchCondition\" ).val( year ); $( \"#searchCondition2\" ).val( month ); document.getElementById( \"listForm\" ).action = \"/hanbatlibrary/cultur",
+  "detailFn": "function fn_detailInfo( seq ){ $( \"#seq\" ).val( seq ); document.getElementById( \"listForm\" ).action = \"/hanbatlibrary/cultureEventDetailInfo.do\"; document.getElementById( \"listForm\" ).submit(); } </script> </head> <body> <div class=\"skiptoContent\"><a href=\"#contents\">본문내용 바로가기</a></div> <!-- Top Wrapper --> <div id=\"wrap\" class=\"wrap\"> <!-- header --> <!-- 상단고정배너 --> <header id=\"head",
+  "details": {
+   "6034": "id=\"contents\"> 문화행사전체 Home 행사안내 문화행사 문화행사전체 인쇄 Facebook Twitter [다문화]인생을 쓰고 읽는 낭독극 행사구분 강좌 행사일자 2026-11-14&nbsp;09:30&nbsp; ~ &nbsp;2026-12-19&nbsp;11:30 행사장소 독서동아리방(지하1층) 담당자&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 김진(270-7504) 첨부파일 행사내용 목록보기 달력보기 담당부서 :&nbsp; 한밭도서관 자료운영과 문의전화 :&nbsp; 042-270-7482 대전공공도서관 통합회원가입 대전공공도서관 통합검색 희망도서신청 사물함신청 강좌신청 시설대관 신청 견학신청 행사안내 SMS신청 --> 와이파이 이용방법 사이드메뉴 닫기 개인정보처리방침 이용약관 누리집 개선의견 (35020) 대전광역시 중구 서문로 10(문화동)&nbsp; / &nbsp; 대표전화 042-270-7420 &nbsp; / &nbsp; 팩스번호 (관리과)042-270-7429, (자료정책과)042-270-7469, (자료운영과)042-270-7489 COPYRIGHT 2019 (C) DAEJEON METROPOLITAN CITY. ALL RIGHTS RESERVED. 대전광역시",
+   "6032": "id=\"contents\"> 문화행사전체 Home 행사안내 문화행사 문화행사전체 인쇄 Facebook Twitter [다문화]케이컬쳐 꿀잼 인형극 콘서트 행사구분 강좌 행사일자 2026-11-14&nbsp;09:30&nbsp; ~ &nbsp;2026-12-19&nbsp;11:30 행사장소 강의실2(지하1층) 담당자&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 김진(270-7504) 첨부파일 행사내용 목록보기 달력보기 담당부서 :&nbsp; 한밭도서관 자료운영과 문의전화 :&nbsp; 042-270-7482 대전공공도서관 통합회원가입 대전공공도서관 통합검색 희망도서신청 사물함신청 강좌신청 시설대관 신청 견학신청 행사안내 SMS신청 --> 와이파이 이용방법 사이드메뉴 닫기 개인정보처리방침 이용약관 누리집 개선의견 (35020) 대전광역시 중구 서문로 10(문화동)&nbsp; / &nbsp; 대표전화 042-270-7420 &nbsp; / &nbsp; 팩스번호 (관리과)042-270-7429, (자료정책과)042-270-7469, (자료운영과)042-270-7489 COPYRIGHT 2019 (C) DAEJEON METROPOLITAN CITY. ALL RIGHTS RESERVED. 대전광역시",
+   "6043": "id=\"contents\"> 문화행사전체 Home 행사안내 문화행사 문화행사전체 인쇄 Facebook Twitter 미리메리크리스마스 행사구분 토요문화행사 행사일자 2026-12-05&nbsp;17:00&nbsp; ~ &nbsp;2026-12-05&nbsp;18:00 행사장소 한밭도서관 1층 로비 담당자&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 042-270-7482 첨부파일 공연계획서.hwpx 행사내용 「미리메리크리스마스」 ○ (일 시) 2026. 12. 5.(토) 17:00~ ○ (대 상) 대전시민 누구나 100여명 ○ (장 소) 한밭도서관 1층 로비 ○ (참여방법) 당일 16:40부터 선착순 착석 목록보기 달력보기 담당부서 :&nbsp; 한밭도서관 자료운영과 문의전화 :&nbsp; 042-270-7482 대전공공도서관 통합회원가입 대전공공도서관 통합검색 희망도서신청 사물함신청 강좌신청 시설대관 신청 견학신청 행사안내 SMS신청 --> 와이파이 이용방법 사이드메뉴 닫기 개인정보처리방침 이용약관 누리집 개선의견 (35020) 대전광역시 중구 서문로 10(문화동)&nbsp; / &nbsp; 대표전화 042-270-7420 &nbsp; / &nbsp; 팩스번호 (관리과)042-270-7429, (자료정책과)042-270-7469, (자료운영과)042-270-7489 COPYRIGHT 2019 (C) DAEJEON METROPOLITAN CITY. ALL RIGHTS RESERVED. 대전광역시",
+   "6042": "id=\"contents\"> 문화행사전체 Home 행사안내 문화행사 문화행사전체 인쇄 Facebook Twitter 2026년 학부모 교육 특강 「엄마, 나도 공부하고 싶거든!」 행사구분 강연회 행사일자 2026-12-10&nbsp;10:00&nbsp; ~ &nbsp;2026-12-10&nbsp;12:00 행사장소 한밭도서관 다목적홀(지하1층) 담당자&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 자료운영과 첨부파일 행사내용 (일 시) 2026. 12. 10.(목) 10:00~ (장 소) 한밭도서관 다목적홀(지하1층) (대 상) 대전시민 누구나 / 30명 내외 (내 용) 자녀의 학습 동기 이해 및 자기주도적 학습 습관 형성을 위한 부모의 역할 (강 사 명) 김종숙(청소년 교육성장 전략가) (참여신청) 2026. 11. 18.(수) 09:00 ~ / 대전시 OK예약서비스 (문 의) 자료운영과(042-270-7482) 목록보기 달력보기 담당부서 :&nbsp; 한밭도서관 자료운영과 문의전화 :&nbsp; 042-270-7482 대전공공도서관 통합회원가입 대전공공도서관 통합검색 희망도서신청 사물함신청 강좌신청 시설대관 신청 견학신청 행사안내 SMS신청 --> 와이파이 이용방법 사이드메뉴 닫기 개인정보처리방침 이용약관 누리집 개선의견 (35020) 대전광역시 중구 서문로 10(문화동)&nbsp; / &nbsp; 대표전화 042-270-7420 &nbsp; / &nbsp; 팩스번호 (관리과)042-270-7429, (자료정책과)042-270-7469, (자료운영과)042-270-7489 COPYRIGHT 2019 (C) DAEJEON METROPOLITAN CITY. ALL RIGHTS RESERVED. 대전광역시"
+  },
+  "ulib": [
+   [
+    "",
+    "/event/list"
+   ],
+   [
+    "\" target=\"_self\">[석봉/문화공연] 빛과 ",
+    "/event/detail/2077"
+   ],
+   [
+    "(안산도서관 12월 어린이 가족 공연) 도서관에 마술사",
+    "/event/detail/2071"
+   ],
+   [
+    "12월 오가다 주말 공연",
+    "/event/detail/2079"
+   ],
+   [
+    "2026년 학부모 교육 특강 「엄마, 나도 공부하고 싶",
+    "/event/detail/2078"
+   ],
+   [
+    "공지사항/행사안내",
+    "/bbs/list/1"
+   ],
+   [
+    "대전교육청컬렉션",
+    "/digicol/list/72"
+   ],
+   [
+    "대전학생교육문화원",
+    "/webcontent/info/181"
+   ],
+   [
+    "대전학생교육문화원",
+    "https://dsecc.djsch.kr/djsecc/main.do"
+   ],
+   [
+    "대출/예약/연장/신청",
+    "/myloan/list"
+   ],
+   [
+    "문화시설 할인",
+    "/bbs/list/8"
+   ],
+   [
+    "문화행사",
+    "/event/list"
+   ],
+   [
+    "미리메리크리스마스",
+    "/event/detail/2080"
+   ],
+   [
+    "신청",
+    "/bls/write"
+   ],
+   [
+    "신청현황",
+    "/bls/list"
+   ],
+   [
+    "신청현황",
+    "/sdi/listAll"
+   ],
+   [
+    "이달의 문화시설",
+    "/bbs/list/8"
+   ],
+   [
+    "한국교육학술정보원 학술연구 정보를 선도하는 정보화 전문",
+    "https://www.keris.or.kr/"
+   ],
+   [
+    "행사안내",
+    "/event/list"
+   ],
+   [
+    "향토·역사·문화자료",
+    "/digicol/list/123"
+   ]
+  ],
+  "ulibLen": 345927
  }
 }
