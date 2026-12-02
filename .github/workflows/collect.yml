@@ -41,6 +41,9 @@ jobs:
       - name: 대전 OK예약 수집
         run: PYTHONPATH=scripts python scripts/collect_daejeon.py
         continue-on-error: true
+      - name: 대전 한밭도서관 행사 수집
+        run: PYTHONPATH=scripts python scripts/collect_hanbat.py
+        continue-on-error: true
       - name: 소아과 진료시간 수집
         run: PYTHONPATH=scripts python scripts/collect_clinic.py
         env:
