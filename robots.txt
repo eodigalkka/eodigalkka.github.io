@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eodigalkka.github.io/sitemap.xml
