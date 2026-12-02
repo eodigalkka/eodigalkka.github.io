@@ -1,7 +1,9 @@
 name: collect-programs
 on:
   schedule:
-    - cron: '30 20 * * *'   # 매일 05:30 (한국 시간)
+    - cron: '0,30 22,23 * * *'   # 한국 시간 07:00~08:30, 30분마다
+    - cron: '0,30 0-14 * * *'    # 한국 시간 09:00~23:30, 30분마다
+    - cron: '30 20 * * *'        # 한국 시간 05:30
   workflow_dispatch:
   push:
     paths: ['scripts/*.py', '.github/workflows/collect.yml']

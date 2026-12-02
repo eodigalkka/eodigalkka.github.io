@@ -133,7 +133,14 @@ def main():
         if end and end < today:
             continue
         keep.append(it)
+    try:
+        prev_fee = {x["id"]: x.get("fee", "") for x in json.load(open("data/library.json", encoding="utf-8")).get("items", []) if "fee" in x}
+    except Exception:
+        prev_fee = {}
     for it in keep:
+        if it["id"] in prev_fee:  # 비용은 잘 안 바뀌어서 처음 볼 때만 상세 페이지를 읽음
+            it["fee"] = prev_fee[it["id"]]
+            continue
         try:
             time.sleep(1.0)
             it["fee"] = fee_of(get(it["link"]))
