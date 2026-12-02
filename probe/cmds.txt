@@ -1,4 +1,0 @@
-'https://onestop.sejong.go.kr/Usr/main/main.do'
--X POST -d 'ac=N&RelayState=https://onestop.sejong.go.kr/Usr/login/doSsoLogin.do&ifa=N&id=ebook.sejong.go.kr' https://sso.sejong.go.kr/svc/tk/Auth.do
--X POST -d 'status=failure&failureCause=unauthorized&RelayState=https://onestop.sejong.go.kr/Usr/login/doSsoLogin.do' https://onestop.sejong.go.kr/exsignon/sso/sso_identify.jsp
-'https://onestop.sejong.go.kr/Usr/resve/instList.do?fcltClCode=MT_PLAYGROUND'

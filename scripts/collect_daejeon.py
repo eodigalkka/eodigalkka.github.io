@@ -7,7 +7,7 @@ from collect_library import KST
 BASE = "https://www.daejeon.go.kr/okr2019/"
 LISTS = [("edu", "eduRsvtList.do", "8101", "eduRsvtListType"), ("exp", "expRsvtList.do", "8201", "expRsvtListType")]
 KID = re.compile(r"어린이|유아|영유아|아동|초등|키즈|자녀|아이와|아이랑|아이 |놀이터|유치|꼬마|주니어|부모와|엄마와|아빠와|가족과 함께|가족체험")
-ADULT = re.compile(r"성인|어르신|시니어|노인|직장인|중급반|고급반|자격증|다이어트|폼롤러|요가|필라테스|은퇴|신중년|임산부|예비부부|학부모|반려|기관예약|단체")
+ADULT = re.compile(r"성인|어르신|시니어|노인|직장인|중급반|고급반|자격증|다이어트|폼롤러|요가|필라테스|은퇴|신중년|임산부|예비부부|학부모|반려|기관예약|단체|아동복")
 KID_FCLT = re.compile(r"놀이터|어린이|119시민체험센터")
 
 
@@ -108,6 +108,8 @@ def main():
         if ADULT.search(title):
             continue
         if ADULT.search(fclt) or not (KID.search(title) or KID_FCLT.search(fclt)):
+            continue
+        if "여성가족원" in fclt and not re.search(r"어린이|초등|유아|자녀|아이와|부모와", title):
             continue
         reg = re.findall(r"\d{4}-\d{2}-\d{2}", r.get("접수기간", ""))
         if not reg:
