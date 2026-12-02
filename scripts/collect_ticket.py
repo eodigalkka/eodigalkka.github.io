@@ -99,6 +99,13 @@ def main():
             if stop:  # 최신순 목록이라 한 쪽 전체가 지난 일정이면 그만 읽음
                 break
             time.sleep(1.5)
+    try:
+        prev = {x["id"]: x.get("firstSeen", "2026-12-01") for x in json.load(open("data/ticket.json", encoding="utf-8")).get("items", [])}
+    except Exception:
+        prev = None
+    stamp = datetime.now(KST).strftime("%Y-%m-%d")
+    for it in keep:
+        it["firstSeen"] = (prev.get(it["id"], stamp) if prev is not None else "2026-12-01")
     keep.sort(key=lambda x: x["regStart"])
     out = {"updated": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "source": "청주시 통합예약시스템",
            "sourceUrl": BASE + "index.do", "count": len(keep), "items": keep}

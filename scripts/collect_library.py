@@ -140,6 +140,13 @@ def main():
         except Exception as e:  # 상세 페이지 하나가 실패해도 전체는 계속
             it["fee"] = ""
             print("fee fail", it["id"], e, file=sys.stderr)
+    try:
+        prev = {x["id"]: x.get("firstSeen", "2026-12-01") for x in json.load(open("data/library.json", encoding="utf-8")).get("items", [])}
+    except Exception:
+        prev = None
+    stamp = datetime.now(KST).strftime("%Y-%m-%d")
+    for it in keep:
+        it["firstSeen"] = (prev.get(it["id"], stamp) if prev is not None else "2026-12-01")
     keep.sort(key=lambda x: x["regStart"])
     out = {
         "updated": datetime.now(KST).strftime("%Y-%m-%d %H:%M"),

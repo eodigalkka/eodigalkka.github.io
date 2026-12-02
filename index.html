@@ -110,6 +110,8 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
 .links .share{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:none;color:var(--ink);font:700 14px "Noto Sans KR",sans-serif;cursor:pointer}
 .legend i.ringk{background:none;box-shadow:inset 0 0 0 2px #7a4fb5}
 .links{flex-wrap:wrap}
+.badge.new{background:#f2b705;color:#1c2632}
+.cafe-ask{display:block;font-size:14px;font-weight:700;color:var(--green);text-decoration:none;padding:4px 0}
 @media(max-width:600px){.lead{display:none}}
 @media(prefers-reduced-motion:reduce){.chev{transition:none}}
 </style>
@@ -247,7 +249,9 @@ function status(it,day){
  const up=it.sessions.filter((s,i)=>rs[i].up);if(up.length){const r=regState(up.reduce((a,b)=>a.regStart<b.regStart?a:b));return[r.c,r.t]}
  return['off',rs.some(r=>r.wait)?'전 회차 정원 마감 · 대기 신청 가능':'전 회차 정원 마감'];
 }
-function badge(it){
+function isNew(it){const f=kids(it).map(s=>s.firstSeen).filter(Boolean).sort().pop();if(!f)return false;const d=new Date(f+'T00:00:00');return (today-d)/dayMs<=3}
+function badge(it){return (isNew(it)?'<span class="badge new">NEW</span>':'')+badge0(it)}
+function badge0(it){
  if(it.kind==='event'&&it.regStart&&!it.regEnd){const r=regState(it);if(r.up&&dd(it.regStart)<=7)return '<span class="badge">예매 '+dtxt(dd(it.regStart))+'</span>';return r.open&&dd(it.start)>=0?'<span class="badge">예매 중</span>':''}
  if(it.kind!=='prog')return'';
  const rs=kids(it).map(regState);
@@ -285,11 +289,31 @@ function card(it,day){
  return '<details class="item" id="it-'+esc(it.id)+'"'+(open?' open':'')+'><summary><span class="bar '+color(it)+'"></span><div><div class="t">'+esc(it.title)+badge(it)+'</div><div class="m">'+esc(it.where)+(sub?' · '+esc(sub):'')+'</div>'+
   '<div class="st '+cls+'">'+esc(txt)+'</div><div class="m">'+esc(meta(it))+'</div></div><span class="chev" aria-hidden="true">⌄</span></summary>'+
   '<div class="more">'+(it.sessions?sessList(it):'')+'<ul class="rows">'+it.rows.map(r=>'<li><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></li>').join('')+'</ul>'+
-  '<div class="links">'+(it.link&&!it.sessions?'<a class="apply" href="'+esc(it.link)+'" target="_blank" rel="noopener">신청 페이지 ↗</a>':'')+'<a href="'+MAP_N(it.q)+'" target="_blank" rel="noopener">네이버 지도</a><a href="'+MAP_K(it.q)+'" target="_blank" rel="noopener">카카오맵</a><button class="share" data-share="'+esc(it.id)+'">공유</button></div>'+
+  '<div class="links">'+(it.link&&!it.sessions?'<a class="apply" href="'+esc(it.link)+'" target="_blank" rel="noopener">신청 페이지 ↗</a>':'')+'<a href="'+MAP_N(it.q)+'" target="_blank" rel="noopener">네이버 지도</a><a href="'+MAP_K(it.q)+'" target="_blank" rel="noopener">카카오맵</a><button class="share" data-share="'+esc(it.id)+'">공유</button>'+(icsFor(it)?'<button class="share" data-ics="'+esc(it.id)+'">'+(kids(it).some(s=>s.regStart&&now<s.regStart)?'⏰ 접수 알림 저장':'📅 캘린더 저장')+'</button>':'')+'</div>'+
+  '<a class="cafe-ask" data-ev="click-cafe-card" href="https://cafe.daangn.com/eodigalkkacheon" target="_blank" rel="noopener">가 본 후기·궁금한 점은 카페에서 나눠요 ↗</a>'+
   (it.state&&!it.sessions?'<p class="q">도서관 사이트 표시: '+esc(it.state)+'</p>':'')+
   '<p class="src">출처: '+esc(it.src)+'</p></div></details>';
 }
 
+
+// ---------- 내 캘린더에 알림 저장 (.ics) ----------
+function icsDate(d,allDay){const p=n=>String(n).padStart(2,'0');return allDay?d.getFullYear()+p(d.getMonth()+1)+p(d.getDate()):d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'T'+p(d.getHours())+p(d.getMinutes())+'00'}
+function icsFor(it){
+ const ev=[],esc2=s=>String(s||'').replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,' ');
+ const url=SITE+'#'+encodeURIComponent(it.id);
+ kids(it).forEach(s=>{
+  if(s.regStart&&now<s.regStart){const e=new Date(+s.regStart+30*60000);ev.push(['[접수 시작] '+(s.label||s.title||it.title),icsDate(s.regStart),icsDate(e),false,s.link||url])}
+  (s.sess||[]).filter(x=>x>=today).forEach(x=>ev.push(['[수업] '+(s.label||s.title||it.title),icsDate(x,true),icsDate(new Date(+x+dayMs),true),true,s.link||url]));
+ });
+ if(it.kind==='event'&&it.end>=today)ev.push([it.title,icsDate(it.start<today?today:it.start,true),icsDate(new Date(+it.end+dayMs),true),true,url]);
+ if(!ev.length)return null;
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//eodigalkka//calendar//KO','CALSCALE:GREGORIAN'];
+ ev.forEach((e,i)=>{L.push('BEGIN:VEVENT','UID:'+it.id+'-'+i+'@eodigalkka.github.io','DTSTAMP:'+now.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),
+  (e[3]?'DTSTART;VALUE=DATE:':'DTSTART:')+e[1],(e[3]?'DTEND;VALUE=DATE:':'DTEND:')+e[2],'SUMMARY:'+esc2(e[0]),'LOCATION:'+esc2(it.where),'DESCRIPTION:'+esc2('어디갈까청주 · '+e[4]),'URL:'+e[4]);
+  if(!e[3])L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc2(e[0]),'TRIGGER:-PT10M','END:VALARM');
+  L.push('END:VEVENT')});
+ L.push('END:VCALENDAR');return L.join('\r\n');
+}
 // ---------- 달력 ----------
 const month=document.getElementById('month');
 function drawMonth(){
@@ -349,6 +373,7 @@ let qt;document.getElementById('q').addEventListener('input',e=>{clearTimeout(qt
 document.getElementById('reset').addEventListener('click',resetAll);
 document.getElementById('list').addEventListener('click',e=>{
  if(e.target.closest('[data-reset]')){resetAll();return}
+ const ib=e.target.closest('[data-ics]');if(ib){e.preventDefault();const it=items.find(x=>x.id===ib.dataset.ics);const s=it&&icsFor(it);if(!s)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/calendar;charset=utf-8'}));a.download='eodigalkka-'+it.id+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);ib.textContent='저장됨 · 캘린더 앱에서 열어 주세요';if(window.goatcounter&&goatcounter.count)try{goatcounter.count({path:'click-ics',event:true})}catch(_){}return}
  const b=e.target.closest('[data-share]');if(!b)return;e.preventDefault();
  const it=items.find(x=>x.id===b.dataset.share);const url=SITE+'#'+encodeURIComponent(b.dataset.share);
  const done=()=>{b.textContent='링크 복사됨';setTimeout(()=>b.textContent='공유',1800)};
@@ -367,7 +392,7 @@ function fromLib(x,upd,tk){
  return {id:x.id,region:'cj',kind:'prog',libName,title:x.title,where:tk?(x.place||libName):(x.place&&x.place.includes('도서관')?x.place:libName+(x.place?' '+x.place:'')),q:'청주 '+libName,
   regStart:rs,regEnd:re,sess:one?[s]:[],classEnd:e,sessText:one?'수업 '+mdw(s)+' '+time:(s&&e?'수업 '+md(s)+' ~ '+md(e)+' '+time:time),indoor:true,free,feeText,ages:x.ages&&x.ages.length?x.ages:null,resv:true,state:x.state,
   rows:[['대상',x.target],['모집 정원',x.seats],['비용',x.fee?(feeInfo(x.fee)[0]===true?'무료 ('+x.fee+')':x.fee):'신청 페이지 확인'],['접수',md(rs)+' '+hm(rs)+' ~ '+md(re)+' '+hm(re)],['수업',(s?mdw(s):'')+(e&&!one?' ~ '+mdw(e):'')+' '+time],['장소',x.place||libName]],
-  src:(tk?'청주시 통합예약시스템':'청주시 시립도서관 프로그램 신청')+' (자동 수집 '+upd+')',link:x.link,tk:!!tk};
+  src:(tk?'청주시 통합예약시스템':'청주시 시립도서관 프로그램 신청')+' (자동 수집 '+upd+')',link:x.link,tk:!!tk,firstSeen:x.firstSeen||''};
 }
 function baseTitle(t){return t.replace(/\*.*$/,'').replace(/\(\s*\d+\s*월\s*\d+\s*일[^)]*\)/g,'').replace(/[\[\(]\s*\d+\s*부\s*[\]\}\)].*$/,'').replace(/\s+/g,' ').trim()}
 function groupProgs(list){
