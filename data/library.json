@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-02 17:56",
+ "updated": "2026-12-02 20:05",
  "source": "청주시 시립도서관 프로그램 신청",
  "sourceUrl": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03",
- "count": 44,
+ "count": 47,
  "items": [
   {
    "id": "lib119910",
@@ -563,7 +563,7 @@
    "ages": [
     "8"
    ],
-   "seats": "20 ( 접수 : 20 / 20, 대기자수 : 2/5 )",
+   "seats": "20 ( 접수 : 20 / 20, 대기자수 : 3/5 )",
    "regStart": "2026.12.02 / 10:00",
    "regEnd": "2026.12.11 / 18:00",
    "start": "2026.12.12",
@@ -776,6 +776,26 @@
    "firstSeen": "2026-12-01"
   },
   {
+   "id": "lib119924",
+   "title": "[겨울독서교실] 콩닥콩닥! 그림책과 함께하는 과학실험",
+   "lib": "상당",
+   "state": "대기중",
+   "target": "아동 (초등1~3학년)",
+   "ages": [
+    "8"
+   ],
+   "seats": "15 ( 접수 : 0 / 15, 대기자수 : 0/10 )",
+   "regStart": "2026.12.22 / 10:00",
+   "regEnd": "2027.01.09 / 18:00",
+   "start": "2027.01.26",
+   "end": "2027.01.30",
+   "time": "09:30~12:00(화~토)",
+   "place": "평생학습실1",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3170&leCode=119924&cate=&siteCode=ST04&allLec=&bstart=&lecStatus=all",
+   "fee": "수강료 0원 · 재료비 무료",
+   "firstSeen": "2026-12-02"
+  },
+  {
    "id": "lib119913",
    "title": "[방학특강] 겨울빛 그림책 여행",
    "lib": "오창",
@@ -794,6 +814,46 @@
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=201&leCode=119913&cate=&siteCode=ST06&allLec=&bstart=&lecStatus=all",
    "fee": "수강료 0원",
    "firstSeen": "2026-12-01"
+  },
+  {
+   "id": "lib119927",
+   "title": "[겨울방학특강] 우리나라 선사시대 무엇이든 물어보살",
+   "lib": "상당",
+   "state": "대기중",
+   "target": "아동 (초등3~5학년(15명))",
+   "ages": [
+    "8"
+   ],
+   "seats": "15 ( 접수 : 0 / 15, 대기자수 : 0/10 )",
+   "regStart": "2026.12.23 / 10:00",
+   "regEnd": "2026.12.31 / 18:00",
+   "start": "2027.01.12",
+   "end": "2027.01.15",
+   "time": "10:00~12:00 (화~금)",
+   "place": "평생학습실1",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3170&leCode=119927&cate=&siteCode=ST04&allLec=&bstart=&lecStatus=all",
+   "fee": "수강료 0원 · 재료비 10,000원",
+   "firstSeen": "2026-12-02"
+  },
+  {
+   "id": "lib119926",
+   "title": "[겨울방학특강] 귀쫑긋 주니어 영어",
+   "lib": "상당",
+   "state": "대기중",
+   "target": "아동 (6~7세)",
+   "ages": [
+    "4"
+   ],
+   "seats": "15 ( 접수 : 0 / 15, 대기자수 : 0/10 )",
+   "regStart": "2026.12.23 / 10:00",
+   "regEnd": "2026.12.31 / 18:00",
+   "start": "2027.01.05",
+   "end": "2027.01.08",
+   "time": "16:30~18:00(화~금)",
+   "place": "평생학습실1",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3170&leCode=119926&cate=&siteCode=ST04&allLec=&bstart=&lecStatus=all",
+   "fee": "수강료 0원 · 재료비 4,000원",
+   "firstSeen": "2026-12-02"
   },
   {
    "id": "lib119923",
