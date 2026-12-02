@@ -61,7 +61,7 @@ main{padding:14px 0 8px}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--soft);border-radius:14px;padding:4px;gap:4px}
 .tab{min-height:44px;border:0;border-radius:10px;background:none;color:var(--sub);font:700 14px "Noto Sans KR",sans-serif;cursor:pointer}
 .tab[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}
-.filters{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 4px}
 .filters::-webkit-scrollbar{display:none}
 .chip,.sel-chip{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 14px "Noto Sans KR",sans-serif;cursor:pointer}
 .sel-chip{appearance:none;padding-right:28px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 15px) 17px,calc(100% - 10px) 17px;background-size:5px 5px;background-repeat:no-repeat}
@@ -189,9 +189,9 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
  <div class="dtitle"><h2 id="dtitle"></h2><span id="count"></span></div>
  <div class="list" id="list"></div>
  <section class="tip">
-  <h2>예매 오픈·새 행사 소식은 카페에 먼저 올라와요</h2>
-  <p>이 달력은 도서관·청주시 통합예약 같은 공식 누리집과 카페 제보를 확인해서 정리해요. 예매 열리는 날, 신청 마감 같은 알림은 카페 글로 먼저 알려 드려요.</p>
-  <p>빠진 행사가 있다면 날짜와 장소, 아이 나이, 비용, 예약 여부만 알려 주세요. 확인한 뒤 여기에 올릴게요.</p>
+  <h2><span class="n">예매 오픈·새 행사 소식은</span> <span class="n">카페에 먼저 올라와요</span></h2>
+  <p><span class="n">도서관·청주시 통합예약 같은</span> <span class="n">공식 누리집과 카페 제보를</span> <span class="n">확인해서 정리해요.</span><br><span class="n">예매 열리는 날, 신청 마감은</span> <span class="n">카페 글로 먼저 알려 드려요.</span></p>
+  <p><span class="n">빠진 행사가 있다면</span> <span class="n">날짜·장소·아이 나이·비용·예약 여부만</span> <span class="n">알려 주세요.</span> <span class="n">확인한 뒤 여기에 올릴게요.</span></p>
   <a class="cta" data-ev="click-cafe-join" href="https://cafe.daangn.com/eodigalkkacheon">당근 카페 '어디갈까청주' 가입하기</a>
  </section>
 </div></main>
@@ -228,9 +228,13 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
  <div id="phS"></div>
 </div></section>
 <footer><div class="wrap">
- <p>나이·비용·예약 정보가 공식 안내에 없는 곳은 카드를 펼쳤을 때 "확인 필요"로 알려 드려요. 나이 필터에서는 빼지 않지만, "무료" 필터에는 무료로 확인된 곳만 나와요. 일정은 기관 사정으로 바뀔 수 있으니 방문 전에 공식 안내를 꼭 확인해 주세요.</p>
- <p>공연 정보 출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr)</p>
- <p>행사·장소 정보 확인일: 2026년 12월 2일</p>
+ <ul class="srcl">
+  <li>공식 안내에 없는 나이·비용·예약 정보는 <span class="n">카드에 "확인 필요"로</span> 표시해요.</li>
+  <li><span class="n">"무료" 필터에는</span> <span class="n">무료로 확인된 곳만 나와요.</span></li>
+  <li><span class="n">일정은 기관 사정으로 바뀔 수 있어요.</span> <span class="n">방문 전 공식 안내를 확인해 주세요.</span></li>
+  <li><span class="n">공연 정보 출처:</span> <span class="n">(재)예술경영지원센터</span> <span class="n">공연예술통합전산망(www.kopis.or.kr)</span></li>
+  <li><span class="n">행사·장소 정보 확인일:</span> <span class="n">2026년 12월 2일</span></li>
+ </ul>
  <p id="upd">도서관 프로그램을 불러오는 중이에요.</p>
 </div></footer>
 <script>
@@ -278,6 +282,7 @@ const mdw=d=>md(d)+'('+W[d.getDay()]+')';
 const hm=d=>d.getHours()+(d.getMinutes()?':'+String(d.getMinutes()).padStart(2,'0'):'')+'시';
 const dd=d=>Math.round((dayOf(d)-today)/dayMs);
 const dtxt=n=>n===0?'오늘':n===1?'내일':'D-'+n;
+const tt=s=>String(s||'').replace(/_/g,' ').replace(/\s+-\s+/g,' ').replace(/\s{2,}/g,' ').trim();
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nw=s=>esc(s).split(' · ').map(p=>'<span class="nw">'+p.replace(/(\d{1,2}[\/:]\d{1,2}(?:\([^)]\))?)\s*~\s*(\d{1,2}[\/:]\d{1,2}(?:\([^)]\))?(?:\s*\([월화수목금토일~,·\s]{1,9}\))?)/g,'<span class="nr">$1 ~ $2</span>')+'</span>').join(' · ');
 const FULL=s=>/마감|대기자/.test(s||'');
@@ -365,7 +370,7 @@ function card(it,day){
  const [cls,txt]=st.scope==='reg'&&it.regStart&&!it.sessions?(r=>[r.c,r.t])(regState(it)):status(it,day);
  const sub=it.kind==='prog'?(it.sessText||(it.sess&&it.sess[0]?'수업 '+mdw(it.sess[0]):'')):'';
  const open=it.id===openId;
- return '<details class="item" id="it-'+esc(it.id)+'"'+(open?' open':'')+'><summary><span class="bar '+color(it)+'"></span><div><div class="t">'+esc(it.title)+badge(it)+'</div><div class="m">'+nw(it.where+(sub?' · '+sub:''))+'</div>'+
+ return '<details class="item" id="it-'+esc(it.id)+'"'+(open?' open':'')+'><summary><span class="bar '+color(it)+'"></span><div><div class="t">'+esc(tt(it.title))+badge(it)+'</div><div class="m">'+nw(it.where+(sub?' · '+sub:''))+'</div>'+
   '<div class="st '+cls+'">'+nw(txt)+'</div><div class="m meta">'+nw(meta(it))+'</div></div><span class="chev" aria-hidden="true">⌄</span></summary>'+
   '<div class="more">'+(it.sessions?sessList(it):'')+'<ul class="rows">'+(unknowns(it)?'<li><b>확인 필요</b><span>'+esc(unknowns(it))+'</span></li>':'')+it.rows.map(r=>'<li><b>'+esc(r[0])+'</b><span>'+nw(r[1])+'</span></li>').join('')+'</ul>'+
   '<div class="links">'+(it.link&&!it.sessions?'<a class="apply" href="'+esc(it.link)+'" target="_blank" rel="noopener">'+(it.kind==='event'?'예매 페이지 ↗':'신청 페이지 ↗')+'</a>':'')+'<a href="'+MAP_N(it.q)+'" target="_blank" rel="noopener">네이버 지도</a><a href="'+MAP_K(it.q)+'" target="_blank" rel="noopener">카카오맵</a><button class="share" data-share="'+esc(it.id)+'">공유</button>'+(icsFor(it)?'<button class="share" data-ics="'+esc(it.id)+'">'+(kids(it).some(s=>s.regStart&&now<s.regStart)?'⏰ 접수 알림 저장':'📅 캘린더 저장')+'</button>':'')+'</div>'+
@@ -520,7 +525,7 @@ Promise.all([getJ('data/library.json'),getJ('data/ticket.json'),getJ('data/kopis
  if(tk&&Array.isArray(tk.items)){items=items.concat(tk.items.map(x=>fromLib(x,String(tk.updated||''),true)).filter(Boolean));msg.push('통합예약 체험 '+tk.items.length+'건')}
  if(kp&&Array.isArray(kp.items)){items=items.concat(kp.items.map(x=>fromKopis(x,String(kp.updated||''))).filter(Boolean));msg.push('공연 '+kp.items.length+'건')}
  const up=(lb&&lb.updated)||(tk&&tk.updated)||'';
- document.getElementById('upd').textContent=msg.length?'자동 업데이트: '+up+' · '+msg.join(', '):'프로그램 정보를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.';
+ document.getElementById('upd').innerHTML=msg.length?'<span class="n">자동 업데이트: '+esc(up)+'</span> · '+msg.map(x=>'<span class="n">'+esc(x)+'</span>').join(', '):'프로그램 정보를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.';
  tidyRegions();staleCheck((lb&&lb.updated)||(tk&&tk.updated));sync();render();openFromHash();
 });
 
