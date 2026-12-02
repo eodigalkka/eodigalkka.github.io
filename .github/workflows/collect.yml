@@ -33,6 +33,11 @@ jobs:
       - name: 문화포털 공연 수집
         run: PYTHONPATH=scripts python scripts/collect_culture.py
         continue-on-error: true
+      - name: 약국(국립중앙의료원) 수집
+        run: PYTHONPATH=scripts python scripts/collect_pharmacy.py
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        continue-on-error: true
       - name: 바뀐 내용 저장
         run: |
           git config user.name "github-actions"
