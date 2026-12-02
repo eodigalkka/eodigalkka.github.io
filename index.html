@@ -40,12 +40,15 @@ h1{font-size:clamp(24px,5vw,38px);line-height:1.2;margin:8px 0 4px;font-weight:9
 .cell.sel{box-shadow:inset 0 0 0 2.5px #174e3c;background:#e3efe8}
 .cell:focus-visible{outline:3px solid #f2b705}
 .dots{display:flex;gap:3px}.dot{width:7px;height:7px;border-radius:50%}
-.c0{background:#174e3c}.c1{background:#c8323c}.c2{background:#2d4b7a}.cp{background:#8a5a12}
+.c0{background:#174e3c}.c1{background:#c8323c}.c2{background:#2d4b7a}.c3{background:#d08a1c}.cp{background:#8a5a12}.cg{background:#7a4fb5}
+.dot.ring{background:none;box-shadow:inset 0 0 0 2px #7a4fb5}
+.mnav{display:flex;gap:6px}.mnav button{width:36px;height:36px;border-radius:18px;border:0;background:#eef3f0;color:#1c2632;font:700 18px sans-serif;cursor:pointer}.mnav button:disabled{opacity:.3;cursor:default}
+.links a.apply{background:var(--green);color:light-dark(#fff,#0f1a15)}
 .legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#5d6873;margin:10px 6px 0}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
 main{padding:14px 0 8px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--soft);border-radius:14px;padding:4px;gap:4px}
-.tab{min-height:44px;border:0;border-radius:10px;background:none;color:var(--sub);font:700 15px "Noto Sans KR",sans-serif;cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--soft);border-radius:14px;padding:4px;gap:4px}
+.tab{min-height:44px;border:0;border-radius:10px;background:none;color:var(--sub);font:700 14px "Noto Sans KR",sans-serif;cursor:pointer}
 .tab[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}
 .filters{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
@@ -88,9 +91,9 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
 <header><div class="wrap">
  <div class="brand"><svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><circle cx="22" cy="24" r="16" fill="#b07046"/><circle cx="78" cy="24" r="16" fill="#b07046"/><circle cx="50" cy="55" r="40" fill="#c98b5a"/><ellipse cx="50" cy="68" rx="17" ry="13" fill="#f3d9b8"/><circle cx="37" cy="50" r="4.5" fill="#3c281e"/><circle cx="63" cy="50" r="4.5" fill="#3c281e"/><ellipse cx="50" cy="62" rx="5.5" ry="4" fill="#462d23"/></svg>어디갈까청주</div>
  <h1>청주 아이랑 언제 어디 갈까요</h1>
- <p class="lead">날짜를 누르면 그날 갈 수 있는 곳이 나와요. 모든 정보에 출처와 확인 날짜를 적어 두었어요.</p>
+ <p class="lead">날짜를 누르면 그날 갈 수 있는 곳과 접수 중인 프로그램이 나와요. 모든 정보에 출처와 확인 날짜를 적어 두었어요.</p>
  <div class="cal">
-  <div class="calhead"><h2>2026년 12월</h2><span>날짜를 눌러 보세요</span></div>
+  <div class="calhead"><h2 id="mtitle">2026년 12월</h2><div class="mnav"><button id="prev" aria-label="이전 달">‹</button><button id="next" aria-label="다음 달">›</button></div></div>
   <div class="month" id="month"></div>
   <div class="legend" id="legend"></div>
  </div>
@@ -99,7 +102,8 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
  <div class="tabs" role="group" aria-label="보기">
   <button class="tab" data-scope="day" aria-pressed="true">고른 날</button>
   <button class="tab" data-scope="weekend" aria-pressed="false">이번 주말</button>
-  <button class="tab" data-scope="month" aria-pressed="false">12월 전체</button>
+  <button class="tab" data-scope="reg" aria-pressed="false">접수 일정</button>
+  <button class="tab" data-scope="all" aria-pressed="false">전체</button>
  </div>
  <div class="filters" aria-label="조건">
   <select class="sel-chip" id="region" aria-label="지역"><option value="all">지역 전체</option><option value="cj">청주</option><option value="cb">충북 (청주 외)</option><option value="djsj">대전·세종</option></select>
@@ -123,62 +127,105 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
 </div></footer>
 <script>
 {
-const Y=2026,M=11;
-const D=(m,d)=>new Date(Y,m,d);
+const T=(y,m,d,h=0,mi=0)=>new Date(y,m-1,d,h,mi);
 const MAP_N=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q);
 const MAP_K=q=>'https://map.kakao.com/link/search/'+encodeURIComponent(q);
+const LIB='https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03';
+const LIBSRC='청주시 시립도서관 프로그램 신청 페이지 (2026.12.2 확인)';
+// ages: 아이 나이 구간 ['0'=0~3세,'4'=4~7세,'8'=초등], null = 안내 없음
+// resv: true 신청·예매 필요, false 예약 없이, null 확인 필요
 const items=[
- {id:'santa',region:'cj',kind:'event',short:'산타도서관',title:'산타의 도서관',where:'청주열린도서관 (문화제조창)',q:'청주열린도서관',
-  start:D(M,1),end:D(M,20),indoor:true,free:null,minAge:null,resv:null,c:0,
+ {id:'santa',region:'cj',kind:'event',c:0,short:'산타의 도서관',title:'산타의 도서관',where:'청주열린도서관 (문화제조창)',q:'청주열린도서관',
+  start:T(2026,12,1),end:T(2026,12,20),indoor:true,free:null,ages:null,resv:null,
   rows:[['축제 기간','12/1 ~ 12/20'],['포토존','12/31까지 (도서관 안내 기준)'],['체험','12/12·13·19·20 (토·일)'],['공연','12/20(일) 매직쇼'],['참여 방법','도서관 공지 확인']],
   src:'청주열린도서관 안내, 국제뉴스 2026.11.22'},
- {id:'photo',region:'cj',kind:'event',short:'산타포토존',title:'산타의 도서관 포토존',where:'청주열린도서관 (문화제조창)',q:'청주열린도서관',
-  start:D(M,21),end:D(M,31),indoor:true,free:null,minAge:null,resv:null,c:0,
-  rows:[['기간','축제 뒤에도 12/31까지 (도서관 안내 기준)'],['운영 시간','도서관 공지 확인']],
-  src:'청주열린도서관 안내'},
- {id:'xmas',region:'cj',kind:'event',short:'성탄축제',title:'크리스마스 축제 「포근한 빛의 정원」',where:'청주교구청 일원',q:'천주교 청주교구청',
-  start:D(M,3),end:D(M,6),indoor:null,free:null,minAge:null,resv:null,c:1,
-  rows:[['기간','12/3 ~ 12/6'],['내용','포토존, 회전목마, 어린이 합창단 공연, 체험'],['시간·비용','공식 안내 확인']],
-  src:'충청매일 2026.11.26'},
- {id:'dance',region:'cj',kind:'event',short:'무용극',title:'무용극 「짠돌이 구두쇠 스크루지」',where:'청주예술의전당 소공연장',q:'청주예술의전당',
-  start:D(M,18),end:D(M,20),indoor:true,free:false,minAge:4,resv:true,c:2,open:new Date(Y,M,2,16,0),
+ {id:'photo',region:'cj',kind:'event',c:0,short:'산타의 도서관',title:'산타의 도서관 포토존',where:'청주열린도서관 (문화제조창)',q:'청주열린도서관',
+  start:T(2026,12,21),end:T(2026,12,31),indoor:true,free:null,ages:null,resv:null,
+  rows:[['기간','축제 뒤에도 12/31까지 (도서관 안내 기준)'],['운영 시간','도서관 공지 확인']],src:'청주열린도서관 안내'},
+ {id:'xmas',region:'cj',kind:'event',c:1,short:'크리스마스 축제',title:'크리스마스 축제 「포근한 빛의 정원」',where:'청주교구청 일원',q:'천주교 청주교구청',
+  start:T(2026,12,3),end:T(2026,12,6),indoor:null,free:null,ages:null,resv:null,
+  rows:[['기간','12/3 ~ 12/6'],['내용','포토존, 회전목마, 어린이 합창단 공연, 체험'],['시간·비용','공식 안내 확인']],src:'충청매일 2026.11.26'},
+ {id:'dance',region:'cj',kind:'event',c:2,short:'무용극',title:'무용극 「짠돌이 구두쇠 스크루지」',where:'청주예술의전당 소공연장',q:'청주예술의전당',
+  start:T(2026,12,18),end:T(2026,12,20),indoor:true,free:false,ages:['4','8'],resv:true,regStart:T(2026,12,2,16),
   rows:[['공연','12/18(금) 19:30 · 12/19(토)·20(일) 14:00, 17:00'],['관람','4세 이상'],['관람료','전석 5,000원 (보도 기준)'],['예매','12/2(수) 오후 4시부터']],
   src:'충북넷·문화투데이 2026.11.30'},
+ {id:'geumbit',region:'cj',kind:'event',c:3,short:'메리 북스마스',title:'메리 북스마스 (금빛도서관)',where:'청주금빛도서관',q:'청주금빛도서관',
+  start:T(2026,12,1),end:T(2026,12,31),indoor:true,free:null,ages:null,resv:false,
+  rows:[['기간','12/1 ~ 12/31, 1층 로비 크리스마스 사진 공간'],['책 속 산타를 찾아라','12/20 ~ 12/26, 1층 어린이자료실 (QR 미션 게임)'],['상품','60개 한정, 현장 선착순'],['참여 방법','현장 참여']],
+  src:'충북넷 2026.11.25'},
+ // 도서관 접수 프로그램
+ {id:'p59',region:'cj',kind:'prog',title:'크리스마스 별빛트리 만들기',where:'옥산도서관 2층 문화강좌실',q:'청주 옥산도서관',lib:'옥산도서관',
+  regStart:T(2026,12,9,10),regEnd:T(2026,12,12,17),sess:[T(2026,12,13)],indoor:true,free:null,ages:['8'],resv:true,
+  rows:[['대상','초등 1~3학년 · 10명'],['접수','12/9(수) 10:00 ~ 12/12(토) 17:00'],['수업','12/13(일) 10:00 ~ 11:30']],src:LIBSRC,link:LIB},
+ {id:'p60',region:'cj',kind:'prog',title:'우리 모두가 겨울 선물',where:'오창도서관 2층 다목적실',q:'청주 오창도서관',lib:'오창도서관',
+  regStart:T(2026,12,14,10),regEnd:T(2026,12,17,18),sess:[T(2026,12,20)],indoor:true,free:null,ages:['8'],resv:true,
+  rows:[['대상','초등 1~4학년 · 16명'],['접수','12/14(월) 10:00 ~ 12/17(목) 18:00'],['수업','12/20(일) 10:00 ~ 12:00']],src:LIBSRC,link:LIB},
+ {id:'p61',region:'cj',kind:'prog',title:'맛있는 그림책',where:'청주기적의도서관 1층 다목적홀',q:'청주기적의도서관',lib:'청주기적의도서관',
+  regStart:T(2026,12,15,10),regEnd:T(2027,1,3,16),sessText:'1/5 ~ 1/8 화~금 16:00 ~ 18:00',indoor:true,free:null,ages:['4'],resv:true,
+  rows:[['대상','유아 6~7세 (2020~2021년생) · 15명, 대기 10명'],['접수','12/15(화) 10:00 ~ 1/3(일) 16:00'],['수업','1/5 ~ 1/8 화~금 16:00 ~ 18:00']],src:LIBSRC,link:LIB},
+ {id:'p62',region:'cj',kind:'prog',title:'맛있는 옛날, 신나는 오늘!',where:'청주기적의도서관 1층 다목적홀',q:'청주기적의도서관',lib:'청주기적의도서관',
+  regStart:T(2026,12,15,10),regEnd:T(2027,1,7,15),sessText:'1/8 ~ 1/29 매주 금 14:00 ~ 16:00',indoor:true,free:null,ages:['8'],resv:true,
+  rows:[['대상','초등 4~6학년 · 15명, 대기 10명'],['접수','12/15(화) 10:00 ~ 1/7(목) 15:00'],['수업','1/8 ~ 1/29 매주 금 14:00 ~ 16:00']],src:LIBSRC,link:LIB},
+ {id:'p63',region:'cj',kind:'prog',title:"우리 전통 식문화와 'K-푸드'",where:'청주기적의도서관 1층 다목적홀',q:'청주기적의도서관',lib:'청주기적의도서관',
+  regStart:T(2026,12,15,10),regEnd:T(2027,1,17,15),sessText:'1/19 ~ 1/22 화~금 10:00 ~ 12:00',indoor:true,free:null,ages:['8'],resv:true,
+  rows:[['대상','초등 3~4학년 · 15명, 대기 10명'],['접수','12/15(화) 10:00 ~ 1/17(일) 15:00'],['수업','1/19 ~ 1/22 화~금 10:00 ~ 12:00']],src:LIBSRC,link:LIB},
+ {id:'p64',region:'cj',kind:'prog',title:'따끈따끈 겨울 그림책 (독서교실)',where:'청주기적의도서관 1층 다목적홀',q:'청주기적의도서관',lib:'청주기적의도서관',
+  regStart:T(2026,12,15,10),regEnd:T(2027,1,24,14),sessText:'1/26 ~ 1/29 화~금 10:00 ~ 12:00',indoor:true,free:null,ages:['8'],resv:true,
+  rows:[['대상','초등 1~2학년 · 15명, 대기 10명'],['접수','12/15(화) 10:00 ~ 1/24(일) 14:00'],['수업','1/26 ~ 1/29 화~금 10:00 ~ 12:00']],src:LIBSRC,link:LIB},
+ {id:'p65',region:'cj',kind:'prog',title:'겨울빛 그림책 여행 (방학특강)',where:'오창도서관 2층 다목적실',q:'청주 오창도서관',lib:'오창도서관',
+  regStart:T(2026,12,22,10),regEnd:T(2027,1,6,18),sessText:'1/11 ~ 1/14 월~목 10:00 ~ 12:00',indoor:true,free:null,ages:['8'],resv:true,
+  rows:[['대상','초등 1~2학년 · 16명'],['접수','12/22(화) 10:00 ~ 1/6(수) 18:00'],['수업','1/11 ~ 1/14 월~목 10:00 ~ 12:00']],src:LIBSRC,link:LIB},
+ {id:'p66',region:'cj',kind:'prog',title:'튼튼한 겨울나기 (방학특강)',where:'오창도서관 2층 다목적실',q:'청주 오창도서관',lib:'오창도서관',
+  regStart:T(2027,1,5,10),regEnd:T(2027,1,19,18),sessText:'1/25 ~ 1/28 월~목 16:00 ~ 18:00',indoor:true,free:null,ages:['4'],resv:true,
+  rows:[['대상','만 5~6세 (2020~2021년생) · 12명'],['접수','1/5(화) 10:00 ~ 1/19(화) 18:00'],['수업','1/25 ~ 1/28 월~목 16:00 ~ 18:00']],src:LIBSRC,link:LIB},
+ {id:'p67',region:'cj',kind:'prog',title:'역사를 바꾼 위대한 영웅들의 선택 (독서교실)',where:'오창도서관 2층 다목적실',q:'청주 오창도서관',lib:'오창도서관',
+  regStart:T(2027,1,5,10),regEnd:T(2027,1,19,18),sessText:'1/24 ~ 1/28 09:30 ~ 12:30 (5회)',indoor:true,free:null,ages:['8'],resv:true,
+  rows:[['대상','초등 3~5학년 (2015~2017년생) · 20명'],['접수','1/5(화) 10:00 ~ 1/19(화) 18:00'],['수업','1/24 ~ 1/28 09:30 ~ 12:30 (5회)']],src:LIBSRC,link:LIB},
+ // 상시 장소
  {id:'museum',region:'cj',kind:'place',title:'국립청주박물관',where:'청주시 상당구',q:'국립청주박물관',
-  hours:'09:00 ~ 18:00',closedMon:true,indoor:true,free:true,minAge:null,resv:null,
-  rows:[['관람료','무료'],['운영','09:00 ~ 18:00'],['휴관','매주 월요일 (공휴일이면 다음 평일)'],['어린이박물관','예약 방법 누리집 확인']],
-  src:'문체부 자료 기반 정리 (2026.4.8 기준)'},
+  hours:'09:00 ~ 18:00',closedMon:true,indoor:true,free:true,ages:null,resv:null,
+  rows:[['관람료','무료'],['운영','09:00 ~ 18:00'],['휴관','매주 월요일 (공휴일이면 다음 평일)'],['어린이박물관','예약 방법 누리집 확인']],src:'문체부 자료 기반 정리 (2026.4.8 기준)'},
  {id:'mmca',region:'cj',kind:'place',title:'국립현대미술관 청주',where:'청원구 상당로 314 (문화제조창)',q:'국립현대미술관 청주',
-  hours:'10:00 ~ 18:00',closedMon:true,indoor:true,free:true,minAge:null,resv:null,
-  rows:[['관람료','개방 수장고 무료'],['운영','화~일 10:00 ~ 18:00'],['휴관','매주 월요일'],['주차','문화제조창 주차장 (평일 2시간·주말 무료, 현장 확인)']],
-  src:'문화포털 2026.9 전시 안내'},
+  hours:'10:00 ~ 18:00',closedMon:true,indoor:true,free:true,ages:null,resv:null,
+  rows:[['관람료','개방 수장고 무료'],['운영','화~일 10:00 ~ 18:00'],['휴관','매주 월요일'],['주차','문화제조창 주차장 (평일 2시간·주말 무료, 현장 확인)']],src:'문화포털 2026.9 전시 안내'},
  {id:'nmcik',region:'djsj',area:'세종',kind:'place',title:'국립어린이박물관',where:'세종특별자치시 세종동',q:'국립어린이박물관 세종',
-  hours:'회차제 운영',closedMon:true,indoor:true,free:true,minAge:null,resv:true,
-  rows:[['관람료','상설전시 무료 (기획전시 별도)'],['휴관','매주 월요일, 1/1, 설·추석 당일'],['예약','사전 온라인 예약 필요 (국립박물관단지 통합예약)'],['회차·예약 오픈','자료마다 달라 통합예약 누리집 확인']],
-  src:'육아크루 정리글·이용자 후기 (공식 누리집 미확인)'}
+  hours:'회차제 운영',closedMon:true,indoor:true,free:true,ages:null,resv:true,
+  rows:[['관람료','상설전시 무료 (기획전시 별도)'],['휴관','매주 월요일, 1/1, 설·추석 당일'],['예약','사전 온라인 예약 필요 (국립박물관단지 통합예약)'],['회차·예약 오픈','자료마다 달라 통합예약 누리집 확인']],src:'육아크루 정리글·이용자 후기 (공식 누리집 미확인)'}
 ];
+const MONTHS=[[2026,12],[2027,1]];
 const dayMs=864e5,now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-const inMonth=today.getFullYear()===Y&&today.getMonth()===M;
-const st={region:'all',age:'all',scope:'day',free:false,indoor:false,noresv:false,sel:inMonth?today.getDate():1};
-const AGE={0:[0,3],4:[4,7],8:[8,13]};
 const W=['일','월','화','수','목','금','토'];
+const same=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+const dayOf=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+let mi=MONTHS.findIndex(([y,m])=>today.getFullYear()===y&&today.getMonth()===m-1);if(mi<0)mi=0;
+const st={region:'all',age:'all',scope:'day',free:false,indoor:false,noresv:false,sel:mi>=0&&MONTHS.some(([y,m])=>today.getFullYear()===y&&today.getMonth()===m-1)?today:T(2026,12,1)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const openOn=(it,day)=>it.kind==='event'?day>=it.start&&day<=it.end:!(it.closedMon&&day.getDay()===1);
+const md=d=>(d.getMonth()+1)+'/'+d.getDate();
+const hm=d=>d.getHours()+(d.getMinutes()?':'+String(d.getMinutes()).padStart(2,'0'):'')+'시';
+function openOn(it,day){
+ if(it.kind==='event')return day>=it.start&&day<=it.end;
+ if(it.kind==='place')return !(it.closedMon&&day.getDay()===1);
+ return (day>=dayOf(it.regStart)&&day<=dayOf(it.regEnd))||(it.sess||[]).some(s=>same(s,day));
+}
 function crit(it){
  if(st.region!=='all'&&it.region!==st.region)return false;
  if(st.free&&it.free!==true)return false;
  if(st.indoor&&it.indoor!==true)return false;
  if(st.noresv&&it.resv===true)return false;
- if(st.age!=='all'&&it.minAge!=null&&it.minAge>AGE[st.age][1])return false;
+ if(st.age!=='all'&&it.ages&&!it.ages.includes(st.age))return false;
  return true;
 }
-function days(){
- if(st.scope==='day')return[D(M,st.sel)];
- if(st.scope==='weekend'){const b=inMonth?today:D(M,1),w=b.getDay(),sat=new Date(b);sat.setDate(b.getDate()+(w===0?-1:6-w));const sun=new Date(sat);sun.setDate(sat.getDate()+1);return[sat,sun]}
- return Array.from({length:31},(_,i)=>D(M,i+1));
+const finished=it=>it.kind==='event'?today>it.end:it.kind==='prog'?now>it.regEnd&&!(it.sess||[]).some(s=>s>=today):false;
+function weekend(){const w=today.getDay(),sat=new Date(today);sat.setDate(today.getDate()+(w===0?-1:6-w));const sun=new Date(sat);sun.setDate(sat.getDate()+1);return[sat,sun]}
+function regStatus(it){
+ if(now<it.regStart){const dd=Math.round((dayOf(it.regStart)-today)/dayMs);return['soon','접수 시작 '+(dd===0?'오늘 ':'D-'+dd+' · ')+md(it.regStart)+' '+hm(it.regStart)]}
+ if(it.regEnd&&now<=it.regEnd){const dd=Math.round((dayOf(it.regEnd)-today)/dayMs);return['on','접수 중 · 마감 '+(dd===0?'오늘 ':'D-'+dd+' · ')+md(it.regEnd)+' '+hm(it.regEnd)]}
+ if(!it.regEnd)return['on','예매 진행 중'];
+ return['off','접수 마감'];
 }
 function status(it,day){
  if(it.kind==='place')return openOn(it,day)?['on','열려요 · '+it.hours]:['off','휴관이에요'];
+ if(it.kind==='prog'){if((it.sess||[]).some(s=>same(s,day)))return['on','이날 수업이 있어요'];return regStatus(it)}
  if(day>it.end)return['off','끝난 행사예요'];
  if(day>=it.start)return['on','열리는 중 · 끝나기까지 '+Math.round((it.end-day)/dayMs)+'일'];
  return['soon','시작까지 D-'+Math.round((it.start-day)/dayMs)];
@@ -187,47 +234,60 @@ function meta(it){
  const a=[it.region==='cj'?'청주':it.area];
  a.push(it.free===true?'무료':it.free===false?'유료':'비용 확인');
  if(it.indoor===true)a.push('실내');
- a.push(it.minAge!=null?it.minAge+'세 이상':'나이 안내 없음');
- a.push(it.resv===true?'예약 필요':it.resv===false?'예약 없이':'예약 확인');
+ a.push(it.ages?it.ages.map(x=>({0:'0~3세',4:'4~7세',8:'초등'})[x]).join('·'):'나이 안내 없음');
+ a.push(it.resv===true?'신청 필요':it.resv===false?'예약 없이':'예약 확인');
  return a.join(' · ');
 }
 function badge(it){
- if(!it.open)return'';
- if(now<it.open){const sameDay=it.open.toDateString()===now.toDateString();return '<span class="badge">예매 '+(sameDay?'오늘 '+it.open.getHours()+'시':'D-'+Math.ceil((it.open-now)/dayMs))+'</span>'}
- return '<span class="badge">예매 중</span>';
+ if(!it.regStart)return'';
+ const [c,t]=regStatus(it);if(c==='off')return'';
+ if(c==='on')return '<span class="badge">접수 중</span>';
+ const dd=Math.round((dayOf(it.regStart)-today)/dayMs);return dd<=7?'<span class="badge">접수 '+(dd===0?'오늘':'D-'+dd)+'</span>':'';
 }
+function color(it){return it.kind==='event'?'c'+it.c:it.kind==='prog'?'cg':'cp'}
 function card(it,day){
- const [cls,txt]=status(it,day);
- const color=it.kind==='event'?'c'+it.c:'cp';
- return '<details class="item"><summary><span class="bar '+color+'"></span><div><div class="t">'+esc(it.title)+badge(it)+'</div><div class="m">'+esc(it.where)+'</div>'+
-  (st.scope!=='month'?'<div class="st '+cls+'">'+esc(txt)+'</div>':'')+'<div class="m">'+esc(meta(it))+'</div></div><span class="chev" aria-hidden="true">⌄</span></summary>'+
+ const [cls,txt]=it.kind!=='prog'&&st.scope==='reg'&&it.regStart?regStatus(it):status(it,day);
+ const showSt=st.scope==='day'||st.scope==='reg'||it.kind==='prog';
+ const sub=it.kind==='prog'?(it.sessText?'수업 '+it.sessText:'수업 '+(it.sess||[]).map(md).join(', ')):'';
+ return '<details class="item"><summary><span class="bar '+color(it)+'"></span><div><div class="t">'+esc(it.title)+badge(it)+'</div><div class="m">'+esc(it.where)+(sub?' · '+esc(sub):'')+'</div>'+
+  (showSt?'<div class="st '+cls+'">'+esc(txt)+'</div>':'')+'<div class="m">'+esc(meta(it))+'</div></div><span class="chev" aria-hidden="true">⌄</span></summary>'+
   '<div class="more"><ul class="rows">'+it.rows.map(r=>'<li><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></li>').join('')+'</ul>'+
-  '<div class="links"><a href="'+MAP_N(it.q)+'">네이버 지도</a><a href="'+MAP_K(it.q)+'">카카오맵</a></div>'+
+  '<div class="links">'+(it.link?'<a class="apply" href="'+it.link+'">신청 페이지 ↗</a>':'')+'<a href="'+MAP_N(it.q)+'">네이버 지도</a><a href="'+MAP_K(it.q)+'">카카오맵</a></div>'+
+  (it.link?'<p class="q">신청 페이지에서 '+esc(it.lib||'')+' 프로그램을 찾아 신청해 주세요.</p>':'')+
   '<p class="src">출처: '+esc(it.src)+'</p></div></details>';
 }
 const month=document.getElementById('month');
 function drawMonth(){
+ const [y,m]=MONTHS[mi];document.getElementById('mtitle').textContent=y+'년 '+m+'월';
+ document.getElementById('prev').disabled=mi===0;document.getElementById('next').disabled=mi===MONTHS.length-1;
  let h=W.map((w,i)=>'<div class="wd'+(i===0?' sun':i===6?' sat':'')+'">'+w+'</div>').join('');
- for(let i=0;i<D(M,1).getDay();i++)h+='<div class="cell blank"></div>';
- for(let d=1;d<=31;d++){const dt=D(M,d),w=dt.getDay(),isT=inMonth&&d===today.getDate();
-  const evs=items.filter(i=>i.kind==='event'&&openOn(i,dt)&&crit(i));
-  const cs=[...new Set(evs.map(e=>e.c))];
-  h+='<button class="cell'+(w===0?' sun':w===6?' sat':'')+(isT?' today':'')+(st.scope==='day'&&d===st.sel?' sel':'')+'" data-d="'+d+'" aria-label="12월 '+d+'일, 행사 '+evs.length+'개"><span class="n">'+d+'</span><span class="dots">'+cs.map(c=>'<i class="dot c'+c+'"></i>').join('')+'</span></button>'}
+ const first=T(y,m,1),last=new Date(y,m,0).getDate();
+ for(let i=0;i<first.getDay();i++)h+='<div class="cell blank"></div>';
+ for(let d=1;d<=last;d++){const dt=T(y,m,d),w=dt.getDay();
+  const vis=items.filter(crit);
+  const cs=[...new Set(vis.filter(i=>i.kind==='event'&&openOn(i,dt)).map(e=>'c'+e.c))];
+  if(vis.some(i=>i.kind==='prog'&&(i.sess||[]).some(s=>same(s,dt))))cs.push('cg');
+  const rs=vis.some(i=>i.regStart&&same(dayOf(i.regStart),dt));
+  h+='<button class="cell'+(w===0?' sun':w===6?' sat':'')+(same(dt,today)?' today':'')+(st.scope==='day'&&same(dt,st.sel)?' sel':'')+'" data-d="'+d+'" aria-label="'+m+'월 '+d+'일"><span class="n">'+d+'</span><span class="dots">'+cs.map(c=>'<i class="dot '+c+'"></i>').join('')+(rs?'<i class="dot ring"></i>':'')+'</span></button>'}
  month.innerHTML=h;
 }
-month.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;st.sel=+b.dataset.d;st.scope='day';sync();render();
+month.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const [y,m]=MONTHS[mi];st.sel=T(y,m,+b.dataset.d);st.scope='day';sync();render();
  document.getElementById('dtitle').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})});
-document.getElementById('legend').innerHTML=[['c0','산타의 도서관'],['c1','크리스마스 축제'],['c2','무용극']].map(l=>'<span><i class="'+l[0]+'"></i>'+l[1]+'</span>').join('')+'<span style="opacity:.8">· 상시 장소는 목록에 나와요</span>';
+document.getElementById('prev').addEventListener('click',()=>{if(mi>0){mi--;render()}});
+document.getElementById('next').addEventListener('click',()=>{if(mi<MONTHS.length-1){mi++;render()}});
+document.getElementById('legend').innerHTML=[['c0','산타의 도서관'],['c1','크리스마스 축제'],['c2','무용극'],['c3','메리 북스마스'],['cg','도서관 수업일']].map(l=>'<span><i class="'+l[0]+'"></i>'+l[1]+'</span>').join('')+'<span><i style="background:none;box-shadow:inset 0 0 0 2px #7a4fb5"></i>접수 시작</span>';
 function render(){
  drawMonth();
- const ds=days(),shown=items.filter(it=>crit(it)&&ds.some(d=>openOn(it,d)));
- shown.sort((a,b)=>(a.kind===b.kind?0:a.kind==='event'?-1:1));
- const t=document.getElementById('dtitle');
- if(st.scope==='day'){const dt=D(M,st.sel);t.textContent='12월 '+st.sel+'일('+W[dt.getDay()]+')'}
- else if(st.scope==='weekend')t.textContent='이번 주말 ('+ds[0].getDate()+'일·'+ds[1].getDate()+'일)';
- else t.textContent='12월 전체';
+ let shown,t;
+ if(st.scope==='day'){shown=items.filter(it=>crit(it)&&openOn(it,st.sel));t=(st.sel.getMonth()+1)+'월 '+st.sel.getDate()+'일('+W[st.sel.getDay()]+')'}
+ else if(st.scope==='weekend'){const ds=weekend();shown=items.filter(it=>crit(it)&&ds.some(d=>openOn(it,d)));t='이번 주말 ('+md(ds[0])+'·'+md(ds[1])+')'}
+ else if(st.scope==='reg'){shown=items.filter(it=>crit(it)&&it.regStart&&!(it.regEnd&&now>it.regEnd)&&!(it.kind==='event'&&today>it.end)).sort((a,b)=>a.regStart-b.regStart);t='접수·예매 일정'}
+ else{shown=items.filter(it=>crit(it)&&!finished(it));t='전체'}
+ if(st.scope!=='reg')shown.sort((a,b)=>({event:0,prog:1,place:2})[a.kind]-({event:0,prog:1,place:2})[b.kind]);
+ document.getElementById('dtitle').textContent=t;
  document.getElementById('count').textContent=shown.length+'곳';
- document.getElementById('list').innerHTML=shown.length?shown.map(it=>card(it,ds[0])).join(''):'<div class="empty">조건에 맞는 곳이 아직 없어요. 조건을 바꿔 보시거나, 아는 행사를 카페에 알려 주세요.</div>';
+ const ref=st.scope==='day'?st.sel:st.scope==='weekend'?weekend()[0]:today;
+ document.getElementById('list').innerHTML=shown.length?shown.map(it=>card(it,ref)).join(''):'<div class="empty">조건에 맞는 곳이 아직 없어요. 조건을 바꿔 보시거나, 아는 행사를 카페에 알려 주세요.</div>';
 }
 function sync(){
  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scope===st.scope)));
@@ -239,6 +299,7 @@ document.querySelectorAll('.tg').forEach(b=>b.addEventListener('click',()=>{st[b
 ['region','age'].forEach(k=>document.getElementById(k).addEventListener('change',e=>{st[k]=e.target.value;sync();render()}));
 sync();render();
 }
+
 </script>
 </body>
 </html>
