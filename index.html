@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>어디갈까청주 행사지도</title>
+<meta name="description" content="청주 아이랑 갈 행사와 장소를 날짜·아이 나이·무료·실내·예약 여부로 찾는 달력. 모든 정보에 출처와 확인 날짜를 적습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 동네 엄마 아빠에게 건네는 다정하고 정확한 안내판
+   IDEA: 냉장고에 붙여 두는 월간 행사 달력 — 날짜를 누르면 그날 갈 곳이 나온다
+   PICTURE: 12월 월간 달력, 칸마다 행사 이름표, 오늘과 고른 날 표시
+   COLOUR and TYPE: 숲 초록, 크리스마스 빨강, 남색 / Noto Sans KR 900·700·400
+   LAYOUT: 머리 → 달력 → 기준 선택 → 고른 날의 목록 → 제보 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f8f5,#0f1a15);--card:light-dark(#ffffff,#16241d);--ink:light-dark(#1c2632,#e9efe9);
+--sub:light-dark(#5d6873,#a7b3ac);--green:light-dark(#174e3c,#5fbf95);--greenbg:light-dark(#174e3c,#123b2d);
+--red:light-dark(#c8323c,#ff6b73);--line:light-dark(#dde7e1,#27392f);--soft:light-dark(#ecf3ef,#1c2e25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header.band{background:var(--greenbg);color:#fff;padding-bottom:28px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px;opacity:.9}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.12;margin:14px 0 8px;font-weight:900}
+.lead{margin:0;max-width:60ch;opacity:.9}
+.cal{margin-top:22px;background:#fff;color:#1c2632;border-radius:20px;padding:16px clamp(8px,2vw,18px) 14px}
+.calhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:0 4px 10px}
+.calhead h2{font-size:19px;margin:0}
+.calhead span{font-size:13px;color:#5d6873}
+.month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.wd{text-align:center;font-size:13px;font-weight:700;color:#5d6873;padding:4px 0}
+.wd.sun{color:#c8323c}.wd.sat{color:#2d4b7a}
+.cell{min-height:78px;border:0;border-radius:10px;background:#f3f6f4;padding:4px 3px;display:flex;flex-direction:column;gap:2px;align-items:stretch;cursor:pointer;font-family:inherit;color:#1c2632;text-align:start}
+.cell.blank{background:none;cursor:default}
+.cell .n{font-size:13px;font-weight:700;padding-left:3px}
+.cell.sun .n{color:#c8323c}.cell.sat .n{color:#2d4b7a}
+.cell.today .n{background:#c8323c;color:#fff;border-radius:8px;width:max-content;padding:0 6px}
+.cell.sel{box-shadow:inset 0 0 0 3px #174e3c;background:#e3efe8}
+.cell:focus-visible{outline:3px solid #f2b705;outline-offset:1px}
+.ev{font-size:11px;font-weight:700;color:#fff;border-radius:5px;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.c0{background:#174e3c}.c1{background:#c8323c}.c2{background:#2d4b7a}.c3{background:#8a5a12}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#5d6873;margin:12px 4px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.crit{display:grid;gap:14px;margin-bottom:20px}
+.crit fieldset{border:0;margin:0;padding:0}
+.crit legend{font-weight:700;font-size:15px;margin-bottom:8px;color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 15px "Noto Sans KR",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:light-dark(#fff,#0f1a15)}
+.chip:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.reset{background:none;border:0;color:var(--sub);text-decoration:underline;font:15px "Noto Sans KR",sans-serif;cursor:pointer;min-height:44px;padding:0;width:max-content}
+.daytitle{font-size:24px;margin:0 0 4px}
+.count{color:var(--sub);font-size:14px;margin:0 0 14px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:12px;background:var(--soft);color:var(--green)}
+.tag.red{background:var(--red);color:#fff}
+.tag.q{background:none;border:1px dashed var(--line);color:var(--sub)}
+.item h3{font-size:21px;line-height:1.25;margin:0}
+.where{color:var(--sub);font-size:15px;margin:0}
+.rows{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.rows li{display:grid;grid-template-columns:5em 1fr;gap:8px;font-size:15px}
+.rows b{color:var(--green);font-size:14px}
+.status{font-weight:700;font-size:15px;margin:0}
+.status.on{color:var(--green)}.status.off{color:var(--sub)}.status.soon{color:var(--red)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.links a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:12px;background:var(--soft);font-weight:700;font-size:14px;text-decoration:none}
+.links a:focus-visible{outline:3px solid var(--red)}
+.src{font-size:13px;color:var(--sub);margin:0;border-top:1px dashed var(--line);padding-top:8px}
+.empty{padding:28px;text-align:center;color:var(--sub);background:var(--card);border-radius:18px;border:1px dashed var(--line)}
+.tip{background:var(--card);border-radius:20px;border:1px solid var(--line);padding:22px;display:grid;gap:8px}
+.tip h2{margin:0;font-size:22px}.tip p{margin:0}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:24px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;max-width:100%}
+footer{color:var(--sub);font-size:13px}
+@media(max-width:600px){.cell{min-height:64px;padding:3px 2px}.ev{font-size:10px;padding:1px 2px}.cell .n{font-size:12px}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="brand"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><circle cx="22" cy="24" r="16" fill="#b07046"/><circle cx="78" cy="24" r="16" fill="#b07046"/><circle cx="22" cy="24" r="8" fill="#ecbe96"/><circle cx="78" cy="24" r="8" fill="#ecbe96"/><circle cx="50" cy="55" r="40" fill="#c98b5a"/><ellipse cx="50" cy="68" rx="17" ry="13" fill="#f3d9b8"/><circle cx="37" cy="50" r="4.5" fill="#3c281e"/><circle cx="63" cy="50" r="4.5" fill="#3c281e"/><ellipse cx="50" cy="62" rx="5.5" ry="4" fill="#462d23"/></svg>어디갈까청주</div>
+  <h1>청주 아이랑<br>언제 어디 갈까</h1>
+  <p class="lead">날짜를 누르고, 아이 나이와 조건을 고르면 그날 갈 곳만 보여요. 모든 정보에 출처와 확인 날짜를 적어 둬요.</p>
+  <div class="cal">
+   <div class="calhead"><h2>2026년 12월</h2><span>날짜를 눌러 봐</span></div>
+   <div class="month" id="month" role="grid" aria-label="12월 달력"></div>
+   <div class="legend" id="legend"></div>
+  </div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap">
+  <div class="crit">
+   <fieldset><legend>지역</legend><div class="chips" data-k="region">
+    <button class="chip" data-v="all" aria-pressed="true">전체</button>
+    <button class="chip" data-v="cj" aria-pressed="false">청주</button>
+    <button class="chip" data-v="cb" aria-pressed="false">충북 (청주 외)</button>
+    <button class="chip" data-v="djsj" aria-pressed="false">대전·세종</button></div></fieldset>
+   <fieldset><legend>아이 나이</legend><div class="chips" data-k="age">
+    <button class="chip" data-v="all" aria-pressed="true">전체</button>
+    <button class="chip" data-v="0" aria-pressed="false">0~3세</button>
+    <button class="chip" data-v="4" aria-pressed="false">4~7세</button>
+    <button class="chip" data-v="8" aria-pressed="false">초등</button></div></fieldset>
+   <fieldset><legend>조건</legend><div class="chips">
+    <button class="chip tg" data-t="free" aria-pressed="false">무료만</button>
+    <button class="chip tg" data-t="indoor" aria-pressed="false">실내만</button>
+    <button class="chip tg" data-t="noresv" aria-pressed="false">예약 없이</button></div></fieldset>
+   <fieldset><legend>보기</legend><div class="chips" data-k="scope">
+    <button class="chip" data-v="day" aria-pressed="true">고른 날</button>
+    <button class="chip" data-v="weekend" aria-pressed="false">이번 주말</button>
+    <button class="chip" data-v="month" aria-pressed="false">12월 전체</button></div></fieldset>
+   <button class="reset" id="reset">기준 모두 풀기</button>
+  </div>
+  <h2 class="daytitle" id="dtitle"></h2>
+  <p class="count" id="count"></p>
+  <div class="list" id="list"></div>
+ </div>
+</main>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap tip">
+  <h2>예매 오픈·새 행사 소식은 카페에 먼저 올라와</h2>
+  <p>이 달력은 카페에 올라온 소식을 확인해서 정리한 거야. 예매 열리는 날, 신청 마감 같은 알림은 카페 글로 먼저 알려 줘.</p>
+  <p>빠진 행사는 날짜랑 장소, 아이 나이, 비용, 예약 여부만 알려 줘도 돼. 확인해서 여기에 올릴게.</p>
+  <a class="cta" href="https://cafe.daangn.com/eodigalkkacheon">당근 카페 '어디갈까청주' 가입하기</a>
+ </div>
+</section>
+
+<footer class="band" style="padding-top:0">
+ <div class="wrap">
+  <p>나이·예약 정보가 공식 안내에 없는 곳은 "확인 필요"로 표시하고, 나이 필터에서 빼지 않아요. 일정은 기관 사정으로 바뀔 수 있으니 가기 전에 공식 안내를 꼭 확인해 주세요.</p>
+  <p>정보 확인일: 2026년 12월 2일</p>
+ </div>
+</footer>
+
+<script>
+{
+const Y=2026,M=11;
+const D=(m,d)=>new Date(Y,m,d);
+const MAP_N=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q);
+const MAP_K=q=>'https://map.kakao.com/link/search/'+encodeURIComponent(q);
+// minAge: 공식·보도로 확인된 최소 관람 나이, null = 안내 없음
+// resv: true 예약/예매 필요, false 예약 없이, null = 확인 필요
+const items=[
+ {id:'santa',region:'cj',kind:'event',short:'산타도서관',title:'산타의 도서관',where:'청주열린도서관 (문화제조창)',q:'청주열린도서관',
+  start:D(M,1),end:D(M,20),indoor:true,free:null,minAge:null,resv:null,c:0,
+  rows:[['축제 기간','12/1 ~ 12/20'],['포토존','12/31까지 (도서관 안내 기준)'],['체험','12/12·13·19·20 (토·일)'],['공연','12/20(일) 매직쇼'],['참여 방법','도서관 공지 확인']],
+  src:'청주열린도서관 안내, 국제뉴스 2026.11.22'},
+ {id:'photo',region:'cj',kind:'event',short:'산타포토존',title:'산타의 도서관 포토존',where:'청주열린도서관 (문화제조창)',q:'청주열린도서관',
+  start:D(M,21),end:D(M,31),indoor:true,free:null,minAge:null,resv:null,c:0,
+  rows:[['기간','축제 뒤에도 12/31까지 (도서관 안내 기준)'],['운영 시간','도서관 공지 확인']],
+  src:'청주열린도서관 안내'},
+ {id:'xmas',region:'cj',kind:'event',short:'성탄축제',title:'크리스마스 축제 「포근한 빛의 정원」',where:'청주교구청 일원',q:'천주교 청주교구청',
+  start:D(M,3),end:D(M,6),indoor:null,free:null,minAge:null,resv:null,c:1,
+  rows:[['기간','12/3 ~ 12/6'],['내용','포토존, 회전목마, 어린이 합창단 공연, 체험'],['시간·비용','공식 안내 확인']],
+  src:'충청매일 2026.11.26'},
+ {id:'dance',region:'cj',kind:'event',short:'무용극',title:'무용극 「짠돌이 구두쇠 스크루지」',where:'청주예술의전당 소공연장',q:'청주예술의전당',
+  start:D(M,18),end:D(M,20),indoor:true,free:false,minAge:4,resv:true,c:2,open:new Date(Y,M,2,16,0),
+  rows:[['공연','12/18(금) 19:30 · 12/19(토)·20(일) 14:00, 17:00'],['관람','4세 이상'],['관람료','전석 5,000원 (보도 기준)'],['예매','12/2(수) 오후 4시부터']],
+  src:'충북넷·문화투데이 2026.11.30'},
+ {id:'museum',region:'cj',kind:'place',title:'국립청주박물관',where:'청주시 상당구',q:'국립청주박물관',
+  hours:'09:00 ~ 18:00',closedMon:true,indoor:true,free:true,minAge:null,resv:null,
+  rows:[['관람료','무료'],['운영','09:00 ~ 18:00'],['휴관','매주 월요일 (공휴일이면 다음 평일)'],['어린이박물관','예약 방법 누리집 확인']],
+  src:'문체부 자료 기반 정리 (2026.4.8 기준)'},
+ {id:'mmca',region:'cj',kind:'place',title:'국립현대미술관 청주',where:'청원구 상당로 314 (문화제조창)',q:'국립현대미술관 청주',
+  hours:'10:00 ~ 18:00',closedMon:true,indoor:true,free:true,minAge:null,resv:null,
+  rows:[['관람료','개방 수장고 무료'],['운영','화~일 10:00 ~ 18:00'],['휴관','매주 월요일'],['주차','문화제조창 주차장 (평일 2시간·주말 무료, 현장 확인)']],
+  src:'문화포털 2026.9 전시 안내'},
+ {id:'nmcik',region:'djsj',area:'세종',kind:'place',title:'국립어린이박물관',where:'세종특별자치시 세종동',q:'국립어린이박물관 세종',
+  hours:'회차제 운영',closedMon:true,indoor:true,free:true,minAge:null,resv:true,
+  rows:[['관람료','상설전시 무료 (기획전시 별도)'],['휴관','매주 월요일, 1/1, 설·추석 당일'],['예약','사전 온라인 예약 필요 (국립박물관단지 통합예약)'],['회차·예약 오픈','자료마다 달라 통합예약 누리집 확인']],
+  src:'육아크루 정리글·이용자 후기 (공식 누리집 미확인)'}
+];
+const dayMs=864e5,now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const inMonth=today.getFullYear()===Y&&today.getMonth()===M;
+const st={region:'all',age:'all',scope:'day',free:false,indoor:false,noresv:false,sel:inMonth?today.getDate():1};
+const AGE={0:[0,3],4:[4,7],8:[8,13]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const W=['일','월','화','수','목','금','토'];
+function openOn(it,day){return it.kind==='event'?day>=it.start&&day<=it.end:!(it.closedMon&&day.getDay()===1)}
+function crit(it){
+ if(st.region!=='all'&&it.region!==st.region)return false;
+ if(st.free&&it.free!==true)return false;
+ if(st.indoor&&it.indoor!==true)return false;
+ if(st.noresv&&it.resv===true)return false;
+ if(st.age!=='all'&&it.minAge!=null&&it.minAge>AGE[st.age][1])return false;
+ return true;
+}
+function days(){
+ if(st.scope==='day')return[D(M,st.sel)];
+ if(st.scope==='weekend'){const b=inMonth?today:D(M,1);const w=b.getDay();const sat=new Date(b);sat.setDate(b.getDate()+(w===0?-1:6-w));const sun=new Date(sat);sun.setDate(sat.getDate()+1);return[sat,sun]}
+ return Array.from({length:31},(_,i)=>D(M,i+1));
+}
+function status(it,day){
+ if(it.kind==='place')return openOn(it,day)?['on','이날 열어요 · '+it.hours]:['off','이날은 휴관이에요'];
+ if(day>it.end)return['off','끝난 행사예요'];
+ if(day>=it.start)return['on','열리는 중 · 끝나기까지 '+Math.round((it.end-day)/dayMs)+'일'];
+ return['soon','시작까지 D-'+Math.round((it.start-day)/dayMs)];
+}
+function card(it,day){
+ const [cls,txt]=status(it,day);
+ let open='';
+ if(it.open){open=now<it.open?'<span class="tag red">예매 오픈 '+(it.open-now<dayMs&&it.open.getDate()===now.getDate()?'오늘 16시':'D-'+Math.ceil((it.open-now)/dayMs))+'</span>':'<span class="tag">예매 진행 중</span>'}
+ const tags=['<span class="tag red" style="background:'+(it.region==='cj'?'#174e3c':'#8a5a12')+'">'+(it.region==='cj'?'청주':esc(it.area))+'</span>',it.kind==='event'?'<span class="tag">기간 행사</span>':'<span class="tag">상시 장소</span>',
+  it.free===true?'<span class="tag">무료</span>':it.free===false?'<span class="tag">유료</span>':'<span class="tag q">비용 확인 필요</span>',
+  it.indoor===true?'<span class="tag">실내</span>':'',
+  it.minAge!=null?'<span class="tag">'+it.minAge+'세 이상</span>':'<span class="tag q">나이 안내 없음</span>',
+  it.resv===true?'<span class="tag">예매 필요</span>':it.resv===false?'<span class="tag">예약 없이</span>':'<span class="tag q">예약 확인 필요</span>',open].join('');
+ return '<article class="item"><div class="tags">'+tags+'</div><h3>'+esc(it.title)+'</h3><p class="where">'+esc(it.where)+'</p>'+
+ (st.scope==='day'?'<p class="status '+cls+'">'+esc(txt)+'</p>':'')+
+ '<ul class="rows">'+it.rows.map(r=>'<li><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></li>').join('')+'</ul>'+
+ '<div class="links"><a href="'+MAP_N(it.q)+'">네이버 지도</a><a href="'+MAP_K(it.q)+'">카카오맵</a></div>'+
+ '<p class="src">출처: '+esc(it.src)+'</p></article>';
+}
+const month=document.getElementById('month');
+function drawMonth(){
+ let h=W.map((w,i)=>'<div class="wd'+(i===0?' sun':i===6?' sat':'')+'">'+w+'</div>').join('');
+ const first=D(M,1).getDay();for(let i=0;i<first;i++)h+='<div class="cell blank"></div>';
+ for(let d=1;d<=31;d++){const dt=D(M,d),w=dt.getDay();
+  const evs=items.filter(i=>i.kind==='event'&&openOn(i,dt)&&crit(i));
+  const isT=inMonth&&d===today.getDate();
+  h+='<button class="cell'+(w===0?' sun':w===6?' sat':'')+(isT?' today':'')+(st.scope==='day'&&d===st.sel?' sel':'')+'" data-d="'+d+'" aria-label="12월 '+d+'일, 행사 '+evs.length+'개">'+
+   '<span class="n">'+d+'</span>'+evs.map(e=>'<span class="ev c'+e.c+'">'+esc(e.short)+'</span>').join('')+'</button>'}
+ month.innerHTML=h;
+}
+month.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;st.sel=+b.dataset.d;st.scope='day';sync();render();
+ document.getElementById('dtitle').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+document.getElementById('legend').innerHTML=[['c0','산타의 도서관'],['c1','크리스마스 축제'],['c2','무용극']].map(l=>'<span><i class="'+l[0]+'"></i>'+l[1]+'</span>').join('');
+function render(){
+ drawMonth();
+ const ds=days();
+ const shown=items.filter(it=>crit(it)&&ds.some(d=>openOn(it,d)));
+ const t=document.getElementById('dtitle');
+ if(st.scope==='day'){const dt=D(M,st.sel);t.textContent='12월 '+st.sel+'일('+W[dt.getDay()]+') 갈 수 있는 곳'}
+ else if(st.scope==='weekend'){t.textContent='이번 주말 ('+ds[0].getDate()+'일·'+ds[1].getDate()+'일) 갈 수 있는 곳'}
+ else t.textContent='12월 전체';
+ document.getElementById('count').textContent=shown.length?shown.length+'곳 · 조건: '+desc():'';
+ document.getElementById('list').innerHTML=shown.length?shown.map(it=>card(it,ds[0])).join(''):'<div class="empty">이 조건에 맞는 곳이 아직 없어요. 기준을 풀어 보거나, 아는 행사를 카페에 알려 줘.</div>';
+}
+function desc(){const a=[];if(st.region!=='all')a.push(({cj:'청주',cb:'충북',djsj:'대전·세종'})[st.region]);a.push(st.age==='all'?'모든 나이':({0:'0~3세',4:'4~7세',8:'초등'})[st.age]);if(st.free)a.push('무료');if(st.indoor)a.push('실내');if(st.noresv)a.push('예약 없이');return a.join(' · ')}
+function sync(){
+ document.querySelectorAll('[data-k]').forEach(g=>g.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(st[g.dataset.k])))));
+ document.querySelectorAll('.tg').forEach(b=>b.setAttribute('aria-pressed',String(st[b.dataset.t])));
+}
+document.querySelectorAll('[data-k]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st[g.dataset.k]=b.dataset.v;sync();render()}));
+document.querySelectorAll('.tg').forEach(b=>b.addEventListener('click',()=>{st[b.dataset.t]=!st[b.dataset.t];sync();render()}));
+document.getElementById('reset').addEventListener('click',()=>{st.region='all';st.age='all';st.free=st.indoor=st.noresv=false;sync();render()});
+sync();render();
+}
+</script>
+</body>
+</html>
