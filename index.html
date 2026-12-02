@@ -123,8 +123,8 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
 .seg a[aria-selected=true]{background:#fff;color:#174e3c;opacity:1}
 .quick[hidden]{display:none}
 .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.quick a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;min-height:64px;justify-content:center}
-.quick b{font-size:24px;line-height:1.1;font-weight:900}.quick span{font-size:13px;line-height:1.3;opacity:.92}
+.quick a{display:flex;flex-direction:column;gap:2px;padding:10px 8px 10px 10px;border-radius:14px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;min-height:64px;justify-content:center}
+.quick b{font-size:24px;line-height:1.1;font-weight:900}.quick span{font-size:clamp(11px,3.1vw,13px);line-height:1.3;opacity:.92;white-space:nowrap;letter-spacing:-.02em;overflow:hidden;text-overflow:clip}
 .quick a[aria-current=page]{background:#fff;color:#174e3c;border-color:#fff}
 .quick a.sick b{color:#ffb3b8}.quick a.sick[aria-current=page] b{color:#c8323c}
 .views{display:flex;gap:8px;padding-top:14px}
@@ -153,7 +153,7 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
  <p class="lead">날짜를 누르면 그날 갈 수 있는 곳과 접수 중인 프로그램이 나와요. 모든 정보에 출처와 확인 날짜를 적어 두었어요.</p>
  <div class="seg" role="tablist" aria-label="화면 선택"><a href="#" data-view="play" role="tab">🎈 놀러 가기</a><a href="#sick" data-view="sick" role="tab">🩺 아플 때</a></div>
  <nav class="quick" aria-label="바로 보기">
-  <a href="#" data-q="day"><b id="qDay">·</b><span>오늘 갈 곳</span></a>
+  <a href="#" data-q="day"><b id="qDay">·</b><span>오늘 진행 중 행사</span></a>
   <a href="#" data-q="reg"><b id="qReg">·</b><span>접수 중·예정</span></a>
   <a href="#sick" data-q="sick" class="sick"><b id="qSick">·</b><span id="qSickL">지금 진료 소아과</span></a>
  </nav>
@@ -579,9 +579,9 @@ document.getElementById('clAll').addEventListener('click',e=>{clSt.all=!clSt.all
 // ---------- 머리 바로 보기 ----------
 function regList(){return items.filter(it=>it.regStart&&kids(it).some(s=>{const r=regState(s);return r&&(r.open||r.up)})&&!(it.kind==='event'&&today>it.end))}
 function updateQuick(){
- document.getElementById('qDay').textContent=items.filter(it=>openOn(it,today)).length+'곳';
+ document.getElementById('qDay').textContent=items.filter(it=>it.kind==='event'?(today>=it.start&&today<=it.end):it.kind==='prog'&&hasClass(it,today)).length+'건';
  document.getElementById('qReg').textContent=regList().length+'건';
- if(cl){const n=cl.items.filter(p=>p.ped&&!odd(p)&&openNow(p)).length;document.getElementById('qSick').textContent=n?n+'곳':'약국';document.getElementById('qSickL').textContent=n?'지금 진료 소아과':'지금 진료 소아과 없음 · 여는 약국 보기'}
+ if(cl){const n=cl.items.filter(p=>p.ped&&!odd(p)&&openNow(p)).length;document.getElementById('qSick').textContent=n?n+'곳':'약국';document.getElementById('qSickL').textContent=n?'지금 진료 소아과':'여는 약국 보기'}
  document.querySelectorAll('.quick a').forEach(a=>a.setAttribute('aria-current',a.dataset.q===st.scope&&(st.scope!=='day'||same(st.sel,today))?'page':'false'));
 }
 document.querySelectorAll('.quick a[data-q=day],.quick a[data-q=reg]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
