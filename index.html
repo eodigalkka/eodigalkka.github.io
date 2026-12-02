@@ -216,6 +216,7 @@ function regState(it){ // 한 회차(또는 단일 항목)의 접수 상태
  if(!it.regStart)return null;
  if(now<it.regStart)return{c:'soon',t:'접수 시작 '+dtxt(dd(it.regStart))+' · '+md(it.regStart)+' '+hm(it.regStart),open:false,up:true};
  if(FULL(it.state))return{c:'off',t:WAIT(it.state)?'정원 마감 · 대기 신청 가능':'정원 마감',open:false,wait:WAIT(it.state)};
+ if(/접수확인/.test(it.state||'')&&(!it.regEnd||now<=it.regEnd))return{c:'off',t:'신청 가능 여부는 사이트에서 확인 · 마감 '+md(it.regEnd),open:false,wait:true,chk:true};
  if(!it.regEnd)return{c:'on',t:'예매 진행 중',open:true};
  if(now<=it.regEnd)return{c:'on',t:'접수 중 · 마감 '+dtxt(dd(it.regEnd))+' · '+md(it.regEnd)+' '+hm(it.regEnd),open:true};
  return{c:'off',t:'접수 마감',open:false};
@@ -275,7 +276,7 @@ const color=it=>it.kind==='event'?'c'+it.c:it.kind==='prog'?'cg':'cp';
 function sessList(g){
  return '<ul class="sess">'+g.sessions.map(s=>{const r=regState(s);const can=r.open||r.wait||r.up;
   return '<li><div><div class="sl">'+esc(s.label)+'</div><div class="ss '+(r.open?'on':r.up?'soon':'')+'">'+esc(r.t)+'</div></div>'+
-  (can?'<a href="'+esc(s.link)+'" target="_blank" rel="noopener">'+(r.up?'보기':r.wait?'대기':'신청')+' ↗</a>':'<span class="full">마감</span>')+'</li>'}).join('')+'</ul>';
+  (can?'<a href="'+esc(s.link)+'" target="_blank" rel="noopener">'+(r.up?'보기':r.chk?'확인':r.wait?'대기':'신청')+' ↗</a>':'<span class="full">마감</span>')+'</li>'}).join('')+'</ul>';
 }
 function card(it,day){
  const [cls,txt]=st.scope==='reg'&&it.regStart&&!it.sessions?(r=>[r.c,r.t])(regState(it)):status(it,day);
