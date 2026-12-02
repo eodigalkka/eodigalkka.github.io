@@ -4,7 +4,7 @@ from datetime import datetime
 from collect_library import KST
 
 BASE = "https://www.daejeon.go.kr/hanbatlibrary/"
-LIST = BASE + "cultureEventList.do?menuSeq=6234"
+LIST = BASE + "cultureEventListView.do?menuSeq=6234"
 
 
 def curl(url):
@@ -20,11 +20,11 @@ def main():
     now = datetime.now(KST).replace(tzinfo=None)
     html = curl(LIST)
     seqs = []
-    for m in re.finditer(r'cultureEventDetailInfo\.do\?seq=(\d+)[^"]*"[^>]*>(.*?)</a>', html, re.S):
+    for m in re.finditer(r'seq=(\d+)[^>]*>(.*?)</a>', html, re.S):
         if m.group(1) not in [s for s, _ in seqs]:
             seqs.append((m.group(1), txt(m.group(2))))
     i = html.find("<table")
-    debug = {"listLen": len(html), "seqs": seqs[:40], "listTable": re.sub(r"\s+", " ", html[i:i + 6000]) if i >= 0 else txt(html)[:4000]}
+    debug = {"listLen": len(html), "seqs": seqs[:40], "listTable": re.sub(r"\s+", " ", html[i:i + 9000]) if i >= 0 else txt(html)[:4000]}
     if seqs:
         d = curl(BASE + f"cultureEventDetailInfo.do?seq={seqs[0][0]}&menuSeq=6234")
         j = d.find("<table")
