@@ -1,0 +1,7 @@
+view.html 200 150648 https://www.mcst.go.kr/site/s_culture/culture/cultureView.jsp?pSeq=75957
+list.html 200 202064 https://www.mcst.go.kr/site/s_culture/culture/cultureList.jsp
+list2.html 200 201326 https://www.mcst.go.kr/site/s_culture/culture/cultureList.jsp?pCurrentPage=1&pArea=%EC%B6%A9%EB%B6%81
+robots.txt 200 52 https://www.mcst.go.kr/robots.txt
+art.html 404 1718 https://www.cheongju.go.kr/art/index.do
+arts2.html 000 0 https://arts.cheongju.go.kr/
+arts2.html fail
