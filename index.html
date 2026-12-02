@@ -87,6 +87,11 @@ details[open] .chev{transform:rotate(180deg)}
 .links{display:flex;gap:8px}
 .links a{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;background:var(--soft);font-weight:700;font-size:14px;text-decoration:none}
 .src{font-size:12px;color:var(--sub);margin:0}
+.sess{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.sess li{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:var(--soft);border-radius:10px;padding:8px 10px}
+.sess .sl{font-weight:700;font-size:14px}.sess .ss{font-size:12px;color:var(--sub)}.sess .ss.on{color:var(--green)}
+.sess a{min-height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:9px;background:var(--green);color:light-dark(#fff,#0f1a15);font-weight:700;font-size:13px;text-decoration:none}
+.sess .full{font-size:12px;color:var(--sub);font-weight:700}
 .empty{padding:22px;text-align:center;color:var(--sub);background:var(--card);border-radius:14px;border:1px dashed var(--line);font-size:15px}
 .tip{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:18px;display:grid;gap:8px;margin:18px 0}
 .tip h2{margin:0;font-size:18px}.tip p{margin:0;font-size:15px}
@@ -187,6 +192,7 @@ const hm=d=>d.getHours()+(d.getMinutes()?':'+String(d.getMinutes()).padStart(2,'
 function openOn(it,day){
  if(it.kind==='event')return day>=it.start&&day<=it.end;
  if(it.kind==='place')return !(it.closedMon&&day.getDay()===1);
+ if(it.sessions)return it.sessions.some(s=>openOn(s,day));
  return (day>=dayOf(it.regStart)&&day<=dayOf(it.regEnd))||(it.sess||[]).some(s=>same(s,day));
 }
 function crit(it){
@@ -207,7 +213,8 @@ function regStatus(it){
 }
 function status(it,day){
  if(it.kind==='place')return openOn(it,day)?['on','열려요 · '+it.hours]:['off','휴관이에요'];
- if(it.kind==='prog'){if((it.sess||[]).some(s=>same(s,day)))return['on','이날 수업이 있어요'];const r=regStatus(it);if(r[0]==='on'&&/마감/.test(it.state||''))return['off','정원 마감 · 대기 신청은 사이트 확인'];return r}
+ if(it.sessions){const td=it.sessions.filter(s=>(s.sess||[]).some(x=>same(x,day)));if(td.length)return['on','이날 수업 '+td.length+'회'];const open=it.sessions.filter(s=>now>=s.regStart&&now<=s.regEnd&&!/마감|대기자/.test(s.state||''));if(open.length){const e=open.reduce((a,b)=>a.regEnd<b.regEnd?a:b).regEnd;const dd=Math.round((dayOf(e)-today)/dayMs);return['on','접수 중 '+open.length+'회차 · 가장 빠른 마감 '+(dd===0?'오늘':'D-'+dd)]}const up=it.sessions.filter(s=>now<s.regStart);if(up.length)return regStatus(up.reduce((a,b)=>a.regStart<b.regStart?a:b));return['off',it.sessions.some(s=>/대기자/.test(s.state||''))?'전 회차 정원 마감 · 대기 신청 가능':'전 회차 정원 마감']}
+ if(it.kind==='prog'){if((it.sess||[]).some(s=>same(s,day)))return['on','이날 수업이 있어요'];const r=regStatus(it);if(r[0]==='on'&&/마감|대기자/.test(it.state||''))return['off',/대기자/.test(it.state)?'정원 마감 · 대기 신청 가능':'정원 마감 · 대기 신청은 사이트 확인'];return r}
  if(day>it.end)return['off','끝난 행사예요'];
  if(day>=it.start)return['on','열리는 중 · 끝나기까지 '+Math.round((it.end-day)/dayMs)+'일'];
  return['soon','시작까지 D-'+Math.round((it.start-day)/dayMs)];
@@ -221,8 +228,9 @@ function meta(it){
  return a.join(' · ');
 }
 function badge(it){
+ if(it.sessions){const o=it.sessions.some(s=>now>=s.regStart&&now<=s.regEnd&&!/마감|대기자/.test(s.state||''));return o?'<span class="badge">접수 중</span>':''}
  if(!it.regStart)return'';
- const [c,t]=regStatus(it);if(c==='off'||/마감/.test(it.state||''))return'';
+ const [c,t]=regStatus(it);if(c==='off'||/마감|대기자/.test(it.state||''))return'';
  if(c==='on')return '<span class="badge">접수 중</span>';
  const dd=Math.round((dayOf(it.regStart)-today)/dayMs);return dd<=7?'<span class="badge">접수 '+(dd===0?'오늘':'D-'+dd)+'</span>':'';
 }
@@ -233,9 +241,9 @@ function card(it,day){
  const sub=it.kind==='prog'?(it.sessText?'수업 '+it.sessText:'수업 '+(it.sess||[]).map(md).join(', ')):'';
  return '<details class="item"><summary><span class="bar '+color(it)+'"></span><div><div class="t">'+esc(it.title)+badge(it)+'</div><div class="m">'+esc(it.where)+(sub?' · '+esc(sub):'')+'</div>'+
   (showSt?'<div class="st '+cls+'">'+esc(txt)+'</div>':'')+'<div class="m">'+esc(meta(it))+'</div></div><span class="chev" aria-hidden="true">⌄</span></summary>'+
-  '<div class="more"><ul class="rows">'+it.rows.map(r=>'<li><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></li>').join('')+'</ul>'+
+  '<div class="more">'+(it.sessions?sessList(it):'')+'<ul class="rows">'+it.rows.map(r=>'<li><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></li>').join('')+'</ul>'+
   '<div class="links">'+(it.link?'<a class="apply" href="'+it.link+'">신청 페이지 ↗</a>':'')+'<a href="'+MAP_N(it.q)+'">네이버 지도</a><a href="'+MAP_K(it.q)+'">카카오맵</a></div>'+
-  (it.state?'<p class="q">도서관 사이트 표시: '+esc(it.state)+'</p>':'')+
+  (it.state&&!it.sessions?'<p class="q">도서관 사이트 표시: '+esc(it.state)+'</p>':'')+
   '<p class="src">출처: '+esc(it.src)+'</p></div></details>';
 }
 const month=document.getElementById('month');
@@ -265,8 +273,8 @@ function render(){
  else if(st.scope==='weekend'){const ds=weekend();shown=items.filter(it=>crit(it)&&ds.some(d=>openOn(it,d)));t='이번 주말 ('+md(ds[0])+'·'+md(ds[1])+')'}
  else if(st.scope==='reg'){shown=items.filter(it=>crit(it)&&it.regStart&&!(it.regEnd&&now>it.regEnd)&&!(it.kind==='event'&&today>it.end)).sort((a,b)=>a.regStart-b.regStart);t='접수·예매 일정'}
  else{shown=items.filter(it=>crit(it)&&!finished(it));t='전체'}
- const rank=it=>({event:0,prog:1,place:2})[it.kind]+(/마감/.test(it.state||'')?2.5:0);
- if(st.scope!=='reg')shown.sort((a,b)=>rank(a)-rank(b));else shown.sort((a,b)=>(/마감/.test(a.state||'')-/마감/.test(b.state||''))||a.regStart-b.regStart);
+ const rank=it=>({event:0,prog:1,place:2})[it.kind]+(/마감|대기자/.test(it.state||'')?2.5:0);
+ if(st.scope!=='reg')shown.sort((a,b)=>rank(a)-rank(b));else shown.sort((a,b)=>(/마감|대기자/.test(a.state||'')-/마감|대기자/.test(b.state||''))||a.regStart-b.regStart);
  document.getElementById('dtitle').textContent=t;
  document.getElementById('count').textContent=shown.length+'곳';
  const ref=st.scope==='day'?st.sel:st.scope==='weekend'?weekend()[0]:today;
@@ -287,16 +295,39 @@ function fromLib(x,upd){
  const libName=x.lib?x.lib+'도서관':'시립도서관';
  const one=s&&e&&same(s,e);
  const time=String(x.time||'').replace(/\s+/g,' ').trim();
- return {id:x.id,region:'cj',kind:'prog',title:x.title,where:x.place&&x.place.includes('도서관')?x.place:libName+(x.place?' '+x.place:''),q:'청주 '+libName,
+ return {id:x.id,region:'cj',kind:'prog',libName,title:x.title,where:x.place&&x.place.includes('도서관')?x.place:libName+(x.place?' '+x.place:''),q:'청주 '+libName,
   regStart:rs,regEnd:re,sess:one?[s]:[],sessText:one?'':(s&&e?md(s)+' ~ '+md(e)+' '+time:time),indoor:true,free:null,ages:x.ages&&x.ages.length?x.ages:null,resv:true,state:x.state,
   rows:[['대상',x.target],['모집 정원',x.seats],['접수',md(rs)+' '+hm(rs)+' ~ '+md(re)+' '+hm(re)],['수업',(s?md(s):'')+(e&&!one?' ~ '+md(e):'')+' '+time],['장소',x.place||libName]],
   src:'청주시 시립도서관 프로그램 신청 (자동 수집 '+upd+')',link:x.link};
 }
+function sessList(g){
+ return '<ul class="sess">'+g.sessions.map(s=>{const full=/마감|대기자/.test(s.state||'');const [c,t]=regStatus(s);
+  return '<li><div><div class="sl">'+esc(s.label)+'</div><div class="ss '+(c==='on'&&!full?'on':'')+'">'+esc(full?(/대기자/.test(s.state)?'정원 마감 · 대기 신청 가능':'정원 마감'):t)+'</div></div>'+
+  (full&&!/대기자/.test(s.state)?'<span class="full">마감</span>':'<a href="'+s.link+'">신청 ↗</a>')+'</li>'}).join('')+'</ul>';
+}
+function baseTitle(t){return t.replace(/\*.*$/,'').replace(/\(\s*\d+\s*월\s*\d+\s*일[^)]*\)/g,'').replace(/[\[\(]\s*\d+\s*부\s*[\]\}\)].*$/,'').replace(/\s+/g,' ').trim()}
+function groupProgs(list){
+ const by={},out=[];
+ list.forEach(p=>{const k=p.libName+'|'+baseTitle(p.title);(by[k]=by[k]||[]).push(p)});
+ Object.values(by).forEach(ps=>{
+  if(ps.length<2){out.push(ps[0]);return}
+  ps.sort((a,b)=>((a.sess[0]||a.regStart)-(b.sess[0]||b.regStart))||a.title.localeCompare(b.title));
+  const base=baseTitle(ps[0].title);
+  ps.forEach(p=>{let rest=p.title.replace(base,'').replace(/\s+/g,' ').trim();p.label=((p.sess[0]?md(p.sess[0])+'('+W[p.sess[0].getDay()]+') ':'')+rest.replace(/\(\s*\d+\s*월\s*\d+\s*일[^)]*\)/,'').replace(/^\*/,'').replace(/^\s*\d+\s*\.\s*\d+\s*\.?\s*\(.\)\s*/,'').replace(/\}/g,']').replace(/(\d)~(\d)/g,'$1 ~ $2').trim())||p.title});
+  const f=ps[0],ages=[...new Set(ps.flatMap(p=>p.ages||[]))].sort();
+  out.push({id:'g_'+f.id,region:'cj',kind:'prog',title:base,where:f.where,q:f.q,libName:f.libName,
+   regStart:new Date(Math.min(...ps.map(p=>p.regStart))),regEnd:new Date(Math.max(...ps.map(p=>p.regEnd))),sess:[],
+   sessText:ps.length+'회차 · '+[...new Set(ps.filter(p=>p.sess[0]).map(p=>md(p.sess[0])))].join(', '),
+   indoor:true,free:null,ages:ages.length?ages:null,resv:true,state:ps.every(p=>/마감|대기자/.test(p.state||''))?'마감':'',
+   rows:f.rows.filter(r=>['대상','장소'].includes(r[0])),src:f.src,sessions:ps});
+ });
+ return out;
+}
 fetch('data/library.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
  if(!d||!Array.isArray(d.items))return;
- const add=d.items.map(x=>fromLib(x,String(d.updated||''))).filter(Boolean);
+ const add=groupProgs(d.items.map(x=>fromLib(x,String(d.updated||''))).filter(Boolean));
  items=items.concat(add);
- const u=document.getElementById('upd');if(u)u.textContent='도서관 프로그램 자동 업데이트: '+String(d.updated||'')+' · '+add.length+'건';
+ const u=document.getElementById('upd');if(u)u.textContent='도서관 프로그램 자동 업데이트: '+String(d.updated||'')+' · '+d.items.length+'건';
  render();
 }).catch(()=>{const u=document.getElementById('upd');if(u)u.textContent='도서관 프로그램을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'});
 sync();render();
