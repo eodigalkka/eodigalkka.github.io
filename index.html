@@ -24,7 +24,7 @@
    PICTURE: 색 점이 찍힌 12월 달력
    COLOUR and TYPE: 숲 초록, 크리스마스 빨강, 남색 / Noto Sans KR
    LAYOUT: 짧은 머리 → 달력 → 보기 탭 → 한 줄 필터 → 접히는 목록 */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#eef2f0,#0e1110);--card:light-dark(#fff,#20252a);--ink:light-dark(#1c2632,#eef1f0);
 --sub:light-dark(#5d6873,#a9b2b8);--green:light-dark(#1f7a55,#5fbf95);--navy:light-dark(#174e3c,#7fd1ad);--greenbg:light-dark(#174e3c,#123b2d);
 --red:light-dark(#c8323c,#ff6b73);--line:light-dark(#dde3e0,#363d44);--soft:light-dark(#eef2f0,#2b3238)}
@@ -127,6 +127,10 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
 .vw{flex:1;text-align:center;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-weight:900;font-size:16px;text-decoration:none;color:var(--sub)}
 .vw[aria-current=page]{background:var(--greenbg);border-color:var(--greenbg);color:#fff}
 .band-s{padding:14px 0 8px}
+.sickband{margin-top:28px;border-top:8px solid var(--line);padding-top:22px;scroll-margin-top:0}
+.secthead{display:flex;gap:12px;align-items:center;margin-bottom:14px}.secthead span{font-size:30px}
+.secthead h2{margin:0;font-size:24px;font-weight:900}.secthead p{margin:0;color:var(--sub);font-size:14px}
+
 .alert{display:grid;gap:4px;background:light-dark(#fdecee,#3a1d21);border:1.5px solid var(--red);border-radius:14px;padding:14px;margin-bottom:16px}
 .alert b{color:var(--red);font-size:17px}.alert span{font-size:14px}
 .sh{font-size:19px;margin:18px 0 6px}.sp{margin:0 0 10px;font-size:15px;color:var(--sub)}
@@ -154,7 +158,36 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
   <div class="legend" id="legend"></div>
  </div>
 </div></header>
-<section id="sickView" class="band-s" hidden><div class="wrap">
+<main id="playView"><div class="wrap">
+ <div class="bar-sticky">
+ <div class="tabs" role="group" aria-label="보기">
+  <button class="tab" data-scope="day" aria-pressed="true">고른 날</button>
+  <button class="tab" data-scope="weekend" aria-pressed="false">이번 주말</button>
+  <button class="tab" data-scope="reg" aria-pressed="false">접수 일정</button>
+  <button class="tab" data-scope="all" aria-pressed="false">전체</button>
+ </div>
+ <div class="search"><input id="q" type="search" placeholder="프로그램·도서관 이름으로 찾기" aria-label="검색" autocomplete="off"></div>
+ <div class="filters" aria-label="조건">
+  <select class="sel-chip" id="region" aria-label="지역"><option value="all">지역 전체</option><option value="cj">청주</option><option value="cb">충북 (청주 외)</option><option value="djsj">대전·세종</option></select>
+  <select class="sel-chip" id="age" aria-label="아이 나이"><option value="all">나이 전체</option><option value="0">0~3세</option><option value="4">4~7세</option><option value="8">초등</option></select>
+  <button class="chip tg" data-t="free" aria-pressed="false">무료</button>
+  <button class="chip tg" data-t="indoor" aria-pressed="false">실내</button>
+  <button class="chip tg" data-t="noresv" aria-pressed="false">예약 없이 이용</button>
+ </div>
+ </div>
+ <p class="fnote"><span id="fcount"></span><button class="linkbtn" id="reset" hidden>조건 모두 풀기</button></p>
+ <p class="stale" id="stale" hidden></p>
+ <div class="dtitle"><h2 id="dtitle"></h2><span id="count"></span></div>
+ <div class="list" id="list"></div>
+ <section class="tip">
+  <h2>예매 오픈·새 행사 소식은 카페에 먼저 올라와요</h2>
+  <p>이 달력은 도서관·청주시 통합예약 같은 공식 누리집과 카페 제보를 확인해서 정리해요. 예매 열리는 날, 신청 마감 같은 알림은 카페 글로 먼저 알려 드려요.</p>
+  <p>빠진 행사가 있다면 날짜와 장소, 아이 나이, 비용, 예약 여부만 알려 주세요. 확인한 뒤 여기에 올릴게요.</p>
+  <a class="cta" data-ev="click-cafe-join" href="https://cafe.daangn.com/eodigalkkacheon">당근 카페 '어디갈까청주' 가입하기</a>
+ </section>
+</div></main>
+<section id="sick" class="band-s sickband"><div class="wrap">
+ <div class="secthead"><span>🩺</span><div><h2>아플 때</h2><p>지금 진료하는 소아과, 밤·휴일에 여는 약국</p></div></div>
  <div class="alert"><b>응급 상황이면 바로 119</b><span>숨쉬기 힘들어하거나 경련, 의식이 흐린 경우에는 약국·의원보다 119가 먼저예요.</span></div>
  <h2 class="sh">밤·휴일 소아 진료 (달빛어린이병원)</h2>
  <p class="sp">달빛어린이병원은 평일 밤과 주말·공휴일에 아이 경증 진료를 하는 보건복지부 지정 병원이에요. 지정 병원과 진료 시간이 바뀌는 경우가 있어서, 여기서는 공식 조회 화면으로 안내해요. 가기 전에 꼭 전화로 확인해 주세요.</p>
@@ -185,34 +218,6 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
  <div class="list" id="phL"></div>
  <p class="src" id="phS"></p>
 </div></section>
-<main id="playView"><div class="wrap">
- <div class="bar-sticky">
- <div class="tabs" role="group" aria-label="보기">
-  <button class="tab" data-scope="day" aria-pressed="true">고른 날</button>
-  <button class="tab" data-scope="weekend" aria-pressed="false">이번 주말</button>
-  <button class="tab" data-scope="reg" aria-pressed="false">접수 일정</button>
-  <button class="tab" data-scope="all" aria-pressed="false">전체</button>
- </div>
- <div class="search"><input id="q" type="search" placeholder="프로그램·도서관 이름으로 찾기" aria-label="검색" autocomplete="off"></div>
- <div class="filters" aria-label="조건">
-  <select class="sel-chip" id="region" aria-label="지역"><option value="all">지역 전체</option><option value="cj">청주</option><option value="cb">충북 (청주 외)</option><option value="djsj">대전·세종</option></select>
-  <select class="sel-chip" id="age" aria-label="아이 나이"><option value="all">나이 전체</option><option value="0">0~3세</option><option value="4">4~7세</option><option value="8">초등</option></select>
-  <button class="chip tg" data-t="free" aria-pressed="false">무료</button>
-  <button class="chip tg" data-t="indoor" aria-pressed="false">실내</button>
-  <button class="chip tg" data-t="noresv" aria-pressed="false">예약 없이 이용</button>
- </div>
- </div>
- <p class="fnote"><span id="fcount"></span><button class="linkbtn" id="reset" hidden>조건 모두 풀기</button></p>
- <p class="stale" id="stale" hidden></p>
- <div class="dtitle"><h2 id="dtitle"></h2><span id="count"></span></div>
- <div class="list" id="list"></div>
- <section class="tip">
-  <h2>예매 오픈·새 행사 소식은 카페에 먼저 올라와요</h2>
-  <p>이 달력은 도서관·청주시 통합예약 같은 공식 누리집과 카페 제보를 확인해서 정리해요. 예매 열리는 날, 신청 마감 같은 알림은 카페 글로 먼저 알려 드려요.</p>
-  <p>빠진 행사가 있다면 날짜와 장소, 아이 나이, 비용, 예약 여부만 알려 주세요. 확인한 뒤 여기에 올릴게요.</p>
-  <a class="cta" data-ev="click-cafe-join" href="https://cafe.daangn.com/eodigalkkacheon">당근 카페 '어디갈까청주' 가입하기</a>
- </section>
-</div></main>
 <footer><div class="wrap">
  <p>나이·비용·예약 정보가 공식 안내에 없는 곳은 카드를 펼쳤을 때 "확인 필요"로 알려 드려요. 나이 필터에서는 빼지 않지만, "무료" 필터에는 무료로 확인된 곳만 나와요. 일정은 기관 사정으로 바뀔 수 있으니 방문 전에 공식 안내를 꼭 확인해 주세요.</p>
  <p>공연 정보 출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr)</p>
@@ -536,8 +541,9 @@ function drawPh(){
  const lab={now:'지금('+nowHM()+') 여는 곳',late:'평일 밤 9시 이후까지 여는 곳',sun:'일요일에 여는 곳',hol:'공휴일 운영 시간이 등록된 곳'}[phSt.mode];
  document.getElementById('phT').textContent=(phSt.gu||'청주')+' · '+lab;document.getElementById('phC').textContent=L.length+'곳';
  const td=di(now);
- document.getElementById('phL').innerHTML=L.length?L.map(p=>'<div class="ph"><div class="t">'+esc(p.name)+(openNow(p)?' <span class="badge" style="background:var(--green)">지금 영업</span>':'')+'</div><div class="m">'+esc(p.addr)+'</div><div class="m">전화 '+esc(p.tel)+'</div>'+
-  '<table>'+p.hours.map((h,i)=>h?'<tr'+(i===td?' class="today"':'')+'><td>'+PD[i]+'</td><td>'+h[0]+' ~ '+h[1]+'</td></tr>':'').join('')+'</table>'+
+ document.getElementById('phL').innerHTML=L.length?L.map(p=>'<div class="ph"><div class="t">'+esc(p.name)+(openNow(p)?' <span class="badge" style="background:var(--green)">지금 영업</span>':'')+'</div><div class="m"><b>오늘('+PD[td]+')</b> '+(p.hours[td]?p.hours[td][0]+' ~ '+p.hours[td][1]:'휴무')+'</div>'+
+  '<details><summary class="m">요일별 운영 시간</summary><table>'+p.hours.map((h,i)=>'<tr'+(i===td?' class="today"':'')+'><td>'+PD[i]+'</td><td>'+(h?h[0]+' ~ '+h[1]:'휴무')+'</td></tr>').join('')+'</table></details>'+
+  '<div class="m">'+esc(p.addr)+'</div><div class="m">전화 '+esc(p.tel)+'</div>'+
   '<div class="links"><a href="tel:'+esc(p.tel.replace(/[^\d]/g,''))+'">전화</a><a href="'+MAP_N(p.name+' '+p.addr.split(' ').slice(0,4).join(' '))+'" target="_blank" rel="noopener">네이버 지도</a><a href="'+MAP_K(p.name)+'" target="_blank" rel="noopener">카카오맵</a></div></div>').join(''):'<div class="empty">조건에 맞는 약국이 없어요. 다른 조건을 골라 보세요.</div>';
  document.getElementById('phS').textContent='출처: 국립중앙의료원 전국 약국 정보(공공데이터포털) · '+ph.updated+' 기준 · 등록된 정규 운영 시간이라 휴무·변경이 있을 수 있어요. 가기 전에 전화로 확인해 주세요. 명절·공휴일 당번 약국은 따로 지정되니 E-Gen에서 확인해 주세요.';
 }
@@ -571,17 +577,15 @@ function updateQuick(){
  document.getElementById('qDay').textContent=items.filter(it=>openOn(it,today)).length+'곳';
  document.getElementById('qReg').textContent=regList().length+'건';
  if(cl){const n=cl.items.filter(p=>p.ped&&!odd(p)&&openNow(p)).length;document.getElementById('qSick').textContent=n?n+'곳':'약국';document.getElementById('qSickL').textContent=n?'지금 진료 소아과':'지금 진료 소아과 없음 · 여는 약국 보기'}
- const sick=location.hash==='#sick';
- document.querySelectorAll('.quick a').forEach(a=>a.setAttribute('aria-current',String(sick?a.dataset.q==='sick':(a.dataset.q===st.scope&&(st.scope!=='day'||same(st.sel,today))))==='true'?'page':'false'));
+ document.querySelectorAll('.quick a').forEach(a=>a.setAttribute('aria-current',a.dataset.q===st.scope&&(st.scope!=='day'||same(st.sel,today))?'page':'false'));
 }
 document.querySelectorAll('.quick a[data-q=day],.quick a[data-q=reg]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
- if(location.hash)history.pushState('',document.title,location.pathname+location.search);setView();
  st.scope=a.dataset.q;if(st.scope==='day')st.sel=today;sync();render();
  const L=document.querySelector('.bar-sticky');if(L)L.scrollIntoView({behavior:'smooth',block:'start'})}));
-function setView(){const sick=location.hash==='#sick';document.getElementById('sickView').hidden=!sick;document.getElementById('playView').hidden=sick;document.querySelector('header .cal').hidden=sick;
+function setView(){
  if(typeof updateQuick==='function')updateQuick();
- if(!cl)getJ('data/clinic.json').then(d=>{cl=d&&Array.isArray(d.items)?d:{items:[],updated:'-'};drawCl();updateQuick()});
- if(sick&&!ph)getJ('data/pharmacy.json').then(d=>{ph=d&&Array.isArray(d.items)?d:{items:[],updated:'-'};drawPh()});}
+ if(!cl)getJ('data/clinic.json').then(d=>{cl=d&&Array.isArray(d.items)?d:{items:[],updated:'-'};drawCl();updateQuick();if(location.hash==='#sick')document.getElementById('sick').scrollIntoView()});
+ if(!ph)getJ('data/pharmacy.json').then(d=>{ph=d&&Array.isArray(d.items)?d:{items:[],updated:'-'};drawPh()});}
 window.addEventListener('hashchange',setView);setView();
 sync();render();openFromHash();
 }
