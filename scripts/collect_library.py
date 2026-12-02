@@ -118,6 +118,54 @@ def fee_of(page):
     return " · ".join(seen[:2])
 
 
+def suspects(it):
+    """목록 값 중 오타로 의심되는 것을 찾습니다."""
+    out = []
+    rs, re_, st = dt(it["regStart"]), dt(it["regEnd"]), dt(it["start"])
+    if rs and re_ and rs > re_:
+        out.append("접수 시작이 마감보다 늦음")
+    if rs and re_ and (re_ - rs).days > 200:
+        out.append("접수 기간이 200일 넘음")
+    if rs and st and rs > st:
+        out.append("접수 시작이 수업보다 늦음")
+    if it["title"].count("[") != it["title"].count("]"):
+        out.append("제목 괄호 짝이 안 맞음")
+    return out
+
+
+DATE_RE = re.compile(r"(20\d\d)\s*[.\-년]\s*(\d{1,2})\s*[.\-월]\s*(\d{1,2})")
+
+
+def verify_and_fix(it, page_text):
+    """상세 페이지(공식 원문)로 확인되는 경우에만 고칩니다. 고친 내용은 fixes에 근거와 함께 남깁니다."""
+    fixes = []
+    rs, re_ = dt(it["regStart"]), dt(it["regEnd"])
+    if rs and re_ and (re_ - rs).days > 200 and rs.year < re_.year:
+        found = {(int(y), int(m), int(d)) for y, m, d in DATE_RE.findall(page_text)}
+        cand = (re_.year, rs.month, rs.day)
+        if cand in found and (rs.year, rs.month, rs.day) not in found:
+            new = it["regStart"].replace(str(rs.year), str(re_.year), 1)
+            fixes.append({"field": "regStart", "from": it["regStart"], "to": new,
+                          "why": "상세 안내에 " + f"{cand[0]}.{cand[1]:02d}.{cand[2]:02d}" + "로 적혀 있음"})
+            it["regStart"] = new
+    return fixes
+
+
+def apply_overrides(items):
+    """사람이 공식 출처로 확인한 수정(data/overrides.json)을 적용합니다."""
+    try:
+        ov = json.load(open("data/overrides.json", encoding="utf-8"))
+    except Exception:
+        return
+    for it in items:
+        o = ov.get(it["id"])
+        if not o:
+            continue
+        for k, v in o.get("set", {}).items():
+            it.setdefault("fixes", []).append({"field": k, "from": it.get(k, ""), "to": v, "why": o.get("why", "") + " (" + o.get("checked", "") + " 확인)"})
+            it[k] = v
+
+
 def main():
     first = get(LIST.format(p=1))
     m = re.search(r'class="red">\d+</strong>\s*/\s*(\d+)', first)
@@ -154,6 +202,25 @@ def main():
     stamp = datetime.now(KST).strftime("%Y-%m-%d")
     for it in keep:
         it["firstSeen"] = (prev.get(it["id"], stamp) if prev is not None else "2026-12-01")
+    review = []
+    for it in keep:
+        sus = suspects(it)
+        if not sus:
+            continue
+        try:
+            time.sleep(1.0)
+            fx = verify_and_fix(it, text(get(it["link"])))
+        except Exception as e:
+            fx = []
+            print("verify fail", it["id"], e, file=sys.stderr)
+        if fx:
+            it["fixes"] = fx
+        left = suspects(it)
+        if left:
+            review.append({"id": it["id"], "title": it["title"], "issues": left, "link": it["link"]})
+    apply_overrides(keep)
+    with open("data/review.json", "w", encoding="utf-8") as f:
+        json.dump({"updated": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "items": review}, f, ensure_ascii=False, indent=1)
     keep.sort(key=lambda x: x["regStart"])
     out = {
         "updated": datetime.now(KST).strftime("%Y-%m-%d %H:%M"),
