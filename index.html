@@ -145,7 +145,7 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
   <select class="sel-chip" id="age" aria-label="아이 나이"><option value="all">나이 전체</option><option value="0">0~3세</option><option value="4">4~7세</option><option value="8">초등</option></select>
   <button class="chip tg" data-t="free" aria-pressed="false">무료</button>
   <button class="chip tg" data-t="indoor" aria-pressed="false">실내</button>
-  <button class="chip tg" data-t="noresv" aria-pressed="false">예약 없이</button>
+  <button class="chip tg" data-t="noresv" aria-pressed="false">예약 없이 이용</button>
  </div>
  </div>
  <p class="fnote"><span id="fcount"></span><button class="linkbtn" id="reset" hidden>조건 모두 풀기</button></p>
@@ -278,7 +278,7 @@ function meta(it){ // 확인된 정보만 짧게 보여 줌
  if(it.free===true)a.push('무료');else if(it.free===false)a.push('유료');
  if(it.indoor===true)a.push('실내');
  if(it.ages)a.push(it.ages.map(x=>({0:'0~3세',4:'4~7세',8:'초등'})[x]).join('·'));
- if(it.resv===true)a.push(it.kind==='event'?'예매 필요':'신청 필요');else if(it.resv===false)a.push('예약 없이');
+ if(it.resv===true)a.push(it.kind==='event'?'예매 필요':'신청 필요');else if(it.resv===false)a.push('예약 없이 이용');
  return a.join(' · ');
 }
 function unknowns(it){ // 공식 안내에 없어서 확인이 필요한 것
