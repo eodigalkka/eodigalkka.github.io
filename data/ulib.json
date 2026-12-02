@@ -1,25 +1,45 @@
 {
- "updated": "2026-12-02 22:09",
- "count": 0,
- "items": [],
- "debug": {
-  "listLen": 235129,
-  "listChunk": ">유성엑스포도서관(분관)</option><option value=\"23\">자양도서관</option><option value=\"4797\">전민도서관</option><option value=\"12\">진잠도서관</option><option value=\"22\">판암도서관</option><option value=\"1\">한밭도서관</option><option value=\"24\">홍도도서관</option><option value=\"6077\">용산도서관</option> </select> <input id=\"searchTitle\" name=\"searchTitle\" class=\"inputTextType1 sw\" title=\"제목 검색어\" type=\"text\" value=\"\" maxlength=\"100\" placeHolder=\"검색어를 입력하세요\"/> </span> <span class=\"bunch\"> <input id=\"searchESD\" name=\"searchESD\" class=\"datePicker\" title=\"행사시작일 (20180101)\" type=\"text\" value=\"\" size=\"8\" maxlength=\"8\" placeHolder=\"행사시작일\"/> ~ <input id=\"searchEED\" name=\"searchEED\" class=\"datePicker\" title=\"행사종료일 (20180101)\" type=\"text\" value=\"\" size=\"8\" maxlength=\"8\" placeHolder=\"행사종료일\"/> </span> <input type=\"submit\" class=\"btnType5\" value=\"조회\"/> </fieldset> </form> </div> <!-- Content Num Of Search Result --> <div class=\"listInfo\"> <div class=\"listInfo1\"> <p class=\"totalCnt\">총 <span class=\"totalcount\">1394</span> 건</p> <p class=\"pageNum\">,<span>1</span>/140페이지</p> </div> <div class=\"listInfo2\"> <div class=\"scheduleType\"> <p class=\"schTypeSelect\"><a href=\"javascript:void(0);\"> <img src=\"https://www.u-library.kr/image/ko/solution/common/ico/calListIcoOn.png\" alt=\"목록\"> <img src=\"https://www.u-library.kr/image/ko/solution/common/ico/calTypeOpen.png\" alt=\"열기\"></a></p> <ul> <li><a href=\"javascript:void(0);\" id=\"month\"><img id=\"calMonthIco\" src=\"https://www.u-library.kr/image/ko/solution/common/ico/calMonthIco.png\" alt=\"\"><span>월별</span></a></li> <li><a href=\"javascript:void(0);\" id=\"list\"><img id=\"calListIco\" src=\"https://www.u-library.kr/image/ko/solution/common/ico/calListIcoOn.png\" alt=\"\"><span>목록</span></a></li> </ul> </div> </div> </div> <!-- List --> <div class=\"listTable\"> <table class=\"mobileTable\"> <thead> <tr> <th scope=\"col\" data-hide=\"phone\">No.</th> <th scope=\"col\">도서관명</th> <th scope=\"col\">행사명</th> <th scope=\"col\" data-class=\"expand\" >행사일자</th> <th scope=\"col\" data-hide=\"phone\">장소</th> <th scope=\"col\" data-hide=\"phone\">조회수</th> <th scope=\"col\" data-hide=\"phone\" >연락처</th> </tr> </thead> <tbody> <tr> <td class=\"num\">1</td> <td>석봉도서관</td> <td class=\"title\"><a href=\"/event/detail/2077\">[석봉/문화공연] 빛과 음악이 어우러지는 클래식 연주회 <더캔들 콘서트></a></td> <td class=\"eventDate\">2026-12-19 ~ 2026-12-19</td> <td>석봉도서관</td> <td>527</td> <td>&nbsp;</td> </tr> <tr> <td class=\"num\">2</td> <td>동대전도서관</td> <td class=\"title\"><a href=\"/event/detail/2079\">12월 오가다 주말 공연</a></td> <td class=\"eventDate\">2026-12-13 ~ 2026-12-13</td> <td>1층 로비</td> <td>343</td> <td>&nbsp;</td> </tr> <tr> <td class=\"num\">3</td> <td>안산도서관</td> <td class=\"title\"><a href=\"/event/detail/2071\">(안산도서관 12월 어린이 가족 공연) 도서관에 마술사가 산다!</a></td> <td class=\"eventDate\">2026-12-12 ~ 2026-12-12</td> <td>안산도서관</td> <td>545</td> <td>&nbsp;</td> </tr> <tr> <td class=\"num\">4</td> <td>한밭도서관</td> <td class=\"title\"><a href=\"/event/detail/2078\">2026년 학부모 교육 특강 「엄마, 나도 공부하고 싶거든!」</a></td> <td class=\"eventDate\">2026-12-10 ~ 2026-12-10</td> <td>한밭도서관 다목적홀(지하1층)</td> <td>339</td> <td>&nbsp;</td> </tr> <tr> <td class=\"num\">5</td> <td>한밭도서관</td> <td class=\"title\"><a href=\"/event/detail/2080\">미리메리크리스마스</a></td> <td class=\"eventDate\">2026-12-05 ~ 2026-12-05</td> <td>한밭도서관 1층 로비</td> <td>243</td> <td>&nbsp;</td> </tr> <tr> <td class=\"num\">6</td> <td>한밭도서관</td> <td class=\"title\"><a href=\"/event/detail/2076\">(퓨전국악)열두달이 다 좋아</a></td> <td class=\"eventDate\">2026-11-28 ~ 2026-11-28</td> <td>한밭도서관 다목적홀(지하1층)</td> <td>387</td> <td>&nbsp;</td> </tr> <tr> <td class=\"num\">7</td> <td>한밭도서관</td> <td class=\"title\"><a href=\"/event/detail/1999\">2026년 하반기 인문학에게 길을 묻다. 5차시</a></td> <td class=\"eventDate\">2026-11-26 ~ 2026-11-26</td> <td>한밭도서관 다목적홀(지하1층)</td> <td>1735</td> <td>&nbsp;</td> </tr> <tr> <td class=\"num\">8</td> <td>한밭도서관</td> <td class=\"title\"><a href=\"/event/detail/2073\">어울림 마당</a></td> <td class=\"eventDate\">2026-11-21 ~ 2026-11-21</td> <td>한밭도서관 로비(1층), 다목적홀(지하1층)</td> <td>190</td> <td>&nbsp;</td> </tr> <tr> <td class=\"num\">9</td> <td>한밭도서관</td> <td class=\"title\"><a href=\"/event/detail/2075\">(마당놀이)심청이 온다</a></td> <td class=\"eventDate\">2026-11-21 ~ 2026-11-21</td> <td>한밭도서관 다목적홀(지하1층)</td> <td>277</td> <td>&nbsp;</td> </tr> <tr> <td class=\"num\">10</td> <td>한밭도서관</td> <td class=\"title\"><a href=\"/event/detail/2072\">(전시)「어울림 한자락」展</a></td> <td class=\"eventDate\">2026-11-07 ~ 2026-11-29</td> <td>한밭도서관 전시실(1층)</td> <td>240</td> <td>&nbsp;</td> </tr> </tbody> </table> </div> <!-- Paging --> <div class=\"paging\"> <span><span>1</span><a href=\"?pn=2\">2</a><a href=\"?pn=3\">3</a><a href=\"?pn=4\">4</a><a href=\"?pn=5\">5</a></span><a href=\"?pn=6\" class=\"page\" title=\"다음\"><img src=\"/image/ko/solution/common/btn/nextPage.gif\" alt=\"다음\" title=\"다음\"></a><a href=\"?pn=140\" class=\"page\" title=\"맨뒤\"><img src=\"/image/ko/solution/common/btn/lastPage.gif\" alt=\"맨뒤\" title=\"맨뒤\"></a> </div> <!-- btn --> </div> <script> var CONST_MONTH_NAME = [\"년 1월\",\"년 2월\",\"년 3월\",\"년 4월\",\"년 5월\",\"년 6월\",\"년 7월\",\"년 8월\",\"년 9월\",\"년 10월\",\"년 11월\",\"년 12월\"]; var CONST_DAY_NAME = [\"일\", \"월\", \"화\", \"수\",\"목\", \"금\", \"토\"]; var MSG_INVALID_DATE = \"시작일이 종료일보다 큽니다.\"; var IMG_PATH = \"https://www.u-library.kr/image/ko/\"; function isValidDate(form) { var startDate = $('#searchESD').val(); var endDate = $('#searchEED').val(); if (startDate > endDate){ alert(MSG_INVALID_DATE); return false; } } </script> <script src=\"/script/dateList.js\"></script> <script src=\"https://www.u-library.kr/jsf/common/ui.core.js\"></script> <script src=\"https://www.u-library.kr/jsf/common/ui.datepicker.js\"></script> <script src=\"https://www.u-library.kr/jsf/svp/event/list.js\"></script> <script src=\"/script/list.js\"></script> </div> </div> <footer class=\"footer\" id=\"divFooter\"> <div class=\"topFooter\"> <div class=\"inner\"> <div class=\"topBox\"> <ul class=\"praviteList\"> <li class=\"on\"><a href=\"/nonRelation/privacy\" target=\"_blank\" title=\"개인정보처리방침\">개인정보처리방침</a></li> <li><a href=\"/webc",
-  "paging": [
-   "/mypage/infographics"
-  ],
-  "ids": [
-   "2077",
-   "2079",
-   "2071",
-   "2078",
-   "2080",
-   "2076",
-   "1999",
-   "2073",
-   "2075",
-   "2072"
-  ],
-  "detail": "<h3 class=\"skip\">도서관행사 상세</h3> <div class=\"eventInfo\"> <h3 class=\"eventTitle\">[석봉도서관]&nbsp;[석봉/문화공연] 빛과 음악이 어우러지는 클래식 연주회 <더캔들 콘서트></h3> <div class=\"sliderkit photosgallery-std counter-demo1 img\"> <div class=\"sliderkit-nav\"> <div class=\"sliderkit-nav-clip\"> <ul> </ul> </div> </div> <div class=\"sliderkit-panels\"> <img src=\"https://www.u-library.kr/image/ko/solution/local/eventImg2.jpg\" width=\"200\" height=\"155\" alt=\"[석봉/문화공연] 빛과 음악이 어우러지는 클래식 연주회 <더캔들 콘서트>\"/> </div> </div> <ul> <li><span>행사기간</span> : 2026-12-19 ~ 2026-12-19</li> <li><span>장소</span> : 석봉도서관</li> <li>&nbsp;</li> <li>&nbsp;</li> </ul> </div> <div class=\"boardContent\"> <p><strong><span style=\"font-family: 굴림,gulim; font-size: 12pt;\">■ 공연 신청 시 유의사항</span></strong></p><p><span style=\"font-family: 굴림,gulim; font-size: 12pt;\">1. 신청 시 참석자의 </span><strong><span style=\"color: rgb(255, 0, 0); font-family: 굴림,gulim; font-size: 12pt;\">이름, 성별, 나이, 거주동</span></strong><span style=\"font-family: 굴림,gulim; font-size: 12pt;\">을 정확히 기재해 주시기 바랍니다. </span><span style=\"font-family: 굴림,gulim; font-size: 12pt;\">☞ </span><span style=\"font-family: 굴림,gulim; font-size: 12pt;\">예시) 홍길동(남, 40대, 석봉동)</span></p><p>&nbsp;</p><p><strong><span style=\"color: rgb(255, 0, 0); font-family: 굴림,gulim; font-size: 12pt;\">2. </span><strong><span style=\"color: rgb(255, 0, 0); font-family: 굴림,gulim; font-size: 12pt;\">1회 최대 5명까지 단체 신청</span></strong><span style=\"color: rgb(255, 0, 0); font-family: 굴림,gulim; font-size: 12pt;\">이 가능합니다.</span></strong></p><p><span style=\"font-family: 굴림,gulim; font-size: 12pt;\">&nbsp;&nbsp;&nbsp; 2명 이상이 신청할 경우 </span><strong><span style=\"color: rgb(255, 0, 0); font-family: 굴림,gulim; font-size: 12pt;\">신청 인원을 정확히 선택</span></strong><span style=\"font-family: 굴림,gulim; font-size: 12pt;\">하고, <strong><span style=\"color: rgb(255, 0, 0); font-family: 굴림,gulim; font-size: 12pt;\">'하고 싶은 말'</span></strong>에 동반 참석자 전원의 정보(이름, 성별, 나이, 거주동)를 기재해 주시기 바랍니다.</span></p><p><span style=\"font-family: 굴림,gulim; font-size: 12pt;\">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;☞ 예시) <span style=\"font-family: 굴림,gulim; font-size: 12pt;\"><span><span style=\"font-family: 굴림,gulim; font-size: 12pt;\">신청자: 홍길동(남, 40대, 석봉동) / <span style=\"font-family: 굴림,gulim; font-size: 12pt;\"><span><span style=\"font-family: 굴림,gulim; font-size: 12pt;\"><span><span><span style=\"font-family: 굴림,gulim; font-size: 12pt;\">하고 싶은 말: 홍자녀(여, 초2, 석봉동)</span></span></span></span></span></span></span></span></span></span></p><p><span style=\"font-family: 굴림,gulim; font-size: 12pt;\">&nbsp;&nbsp;&nbsp; </span><span style=\"font-family: 굴림,gulim; font-size: 12pt;\">※ 참석자 정보를 정확히 기재해 주시면 더욱 원활한 접</span><span style=\"font-family: 굴림,gulim; font-size: 12pt;\">수 및 안내가 가능합</span><span style=\"font-family: 굴림,gulim; font-size: 12pt;\">니다.</span></p><p>&nbsp;</p><p><strong><span style=\"color: rgb(255, 0, 0); font-family: 굴림,gulim; font-size: 12pt;\">3. </span><span style=\"color: rgb(255, 0, 0); font-family: 굴림,gulim; font-size: 12pt;\">연락처를 잘못 입력하실 경우 안내 문자를 받지 못하실 수 있으므로, </span><span style=\"color: rgb(255, 0, 0); font-family: 굴림,gulim; font-size: 12pt;\">정확한 연락처를 기재</span><span style=\"color: rgb(255, 0, 0); font-family: 굴림,gulim; font-size: 12pt;\">해 주시기 바랍니다.</span></strong></p><p>&nbsp;</p><p><span style=\"font-family: 굴림,gulim; font-size: 12pt;\">4. </span><span style=\"font-family: 굴림,gulim; font-size: 12pt;\">본 공연은 홈페이지 접수와 전화 접수가 동시에 진행되므로, 접수 상황에 따라 홈페이지 모집 인원이 변동될 수 있습니다.</span></p><p>&nbsp;</p> </div> <!-- Content Buttons --> <div class=\"buttons\"> <span class=\"LinkButtonA\"><a href=\"\" class=\"LinkButton\">목록</a></span> </div> <!-- Content Footer --> </div> </div> </div> <footer class=\"footer\" id=\"divFooter\"> <div class=\"topFooter\"> <div class=\"inner\"> <div class=\"topBox\"> <ul class=\"praviteList\"> <li class=\"on\"><a href=\"/nonRelation/privacy\" target=\"_blank\" title=\"개인정보처리방침\">개인정보처리방침</a></li> <li><a href=\"/webcontent/info/41\" title=\"이메일 무단수집 거부\">이메일 무단수집 거부</a></li> <li><a href=\"/libGuide/list?kind_code=0001&mId=40301000\" target=\"_self\" title=\"찾아오시는 길\">찾아오시는 길</a></li> </ul> <div class=\"rightBox\"> <div class=\"siteListF\"> <a href=\"#\">관련사이트 바로가기</a> <ul> <li> <a href=\"https://www.daejeon.go.kr/hanbatlibrary/index.do\" target=\"_blank\" title=\"대전광역시한밭도서관\">대전광역시한밭도서관</a> </li> <li> <a href=\"https://dsecc.djsch.kr/djsecc/main.do\" target=\"_blank\" title=\"대전학생교육문화원\">대전학생교육문화원</a> </li> <li> <a href=\"https://www.donggu.go.kr/dg/lib\" target=\"_blank\" title=\"동구 공공도서관\">동구 공공도서관</a> </li> <li> <a href=\"https://www.seogu.go.kr/learning/contents/learning/main.jsp\" target=\"_blank\" title=\"서구 평생학습원\">서구 평생학습원</a> </li> <li> <a href=\"https://lib.yuseong.go.kr/\" target=\"_blank\" title=\"유성구 통합도서관\">유성구 통합도서관</a> </li> <li> <a href=\"https://lib.daedeok.go.kr/daedeoklib/index.do\" target=\"_blank\" title=\"대덕구 도서관\">대덕구 도서관</a> </li> </ul> </div> </div> </div> </div> </div> <div class=\"btmFooter\"> <div class=\"inner\"> <div class=\"btmBox\"> <div class=\"leftBox\"> <ul><li><span>대전광역시 (한밭도서관)</span><p>(35020) 중구 서문로 10 (문화동) / ☎ 042)270-7420</p></li><li><span>대전교육청 (대전학생교육문화원)</span><p>(34849) 중구 동서대로 1360 / ☎ 042)229-1470</p></li><li><span>동구청 (가오도서관)</span><p>(34691) 동구 동구청로 147(가오동) / ☎ 042)259-7051</p></li><li><span>서구청 (갈마도서관)</span><p>(35280) 서구 신갈마로127번길 138(갈마동) / ☎ 042)288-4740</p></li><li><span>유성구 (노은도서관)</spa"
- }
+ "updated": "2026-12-02 22:13",
+ "source": "대전공공도서관 통합 누리집 문화행사",
+ "sourceUrl": "https://www.u-library.kr/event/list",
+ "checked": 20,
+ "count": 2,
+ "items": [
+  {
+   "eid": "2080",
+   "lib": "한밭도서관",
+   "title": "미리메리크리스마스",
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "place": "한밭도서관 1층 로비",
+   "id": "ul2080",
+   "info": {
+    "target": "대전시민 누구나 100여명",
+    "when": "2026. 12. 5.(토) 17:00~",
+    "how": "당일 16:40부터 선착순 착석",
+    "fee": ""
+   },
+   "time": "17:00",
+   "link": "https://www.u-library.kr/event/detail/2080",
+   "firstSeen": "2026-12-02"
+  },
+  {
+   "eid": "2071",
+   "lib": "안산도서관",
+   "title": "(안산도서관 12월 어린이 가족 공연) 도서관에 마술사가 산다!",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "place": "안산도서관",
+   "id": "ul2071",
+   "info": {
+    "target": "",
+    "when": "",
+    "how": "",
+    "fee": ""
+   },
+   "time": "",
+   "link": "https://www.u-library.kr/event/detail/2071",
+   "firstSeen": "2026-12-02"
+  }
+ ]
 }
