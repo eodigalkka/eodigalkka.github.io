@@ -80,11 +80,25 @@ def main():
         pass
     log = {}
     # 1) 심평원: 소아청소년과 신고 기관 (충북 sidoCd=330000), 청주만
-    hira = [h for h in pages(HIRA, sidoCd="330000", dgsbjtCd="11") if "청주" in t(h, "addr")]
+    hira, nmc = [], []
+    for url in (HIRA, HIRA.replace("hospInfoServicev2", "hospInfoService")):
+        try:
+            hira = [h for h in pages(url, sidoCd="330000", dgsbjtCd="11") if "청주" in t(h, "addr")]
+            log["hira_url"] = url
+            break
+        except Exception as e:
+            log.setdefault("errors", []).append(url.rsplit("/", 2)[-2] + ": " + str(e)[:200])
     log["hira_cheongju"] = len(hira)
     # 2) 국립중앙의료원: 청주시 병·의원 진료시간
-    nmc = [n for n in pages(NMC, Q0="충청북도", Q1="청주시") if "청주" in t(n, "dutyAddr")]
+    try:
+        nmc = [n for n in pages(NMC, Q0="충청북도", Q1="청주시") if "청주" in t(n, "dutyAddr")]
+    except Exception as e:
+        log.setdefault("errors", []).append("NMC: " + str(e)[:200])
     log["nmc_cheongju"] = len(nmc)
+    if not hira or not nmc:
+        json.dump({"updated": "", "count": 0, "log": log, "items": []}, open("data/clinic.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print("수집 실패:", log)
+        return
     by_tel, by_name = {}, {}
     for n in nmc:
         if digits(t(n, "dutyTel1")):
