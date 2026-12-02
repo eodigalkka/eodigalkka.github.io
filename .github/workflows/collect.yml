@@ -1,10 +1,10 @@
-name: collect-library
+name: collect-programs
 on:
   schedule:
     - cron: '30 20 * * *'   # 매일 05:30 (한국 시간)
   workflow_dispatch:
   push:
-    paths: ['scripts/collect_library.py', '.github/workflows/collect.yml']
+    paths: ['scripts/*.py', '.github/workflows/collect.yml']
 permissions:
   contents: write
 concurrency:
@@ -20,12 +20,15 @@ jobs:
           python-version: '3.12'
       - name: 도서관 프로그램 수집
         run: python scripts/collect_library.py
+      - name: 통합예약 체험 수집
+        run: PYTHONPATH=scripts python scripts/collect_ticket.py
+        continue-on-error: true
       - name: 바뀐 내용 저장
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add data/library.json
+          git add data/*.json
           git diff --cached --quiet && echo "변경 없음" && exit 0
-          git commit -m "data: 도서관 프로그램 자동 업데이트"
+          git commit -m "data: 프로그램 자동 업데이트"
           git pull --rebase -q
           git push
