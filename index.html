@@ -123,7 +123,8 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
 </div></main>
 <footer><div class="wrap">
  <p>나이·비용·예약 정보가 공식 안내에 없는 곳은 "확인 필요"로 표시하고, 필터에서 빼지 않아요. 일정은 기관 사정으로 바뀔 수 있으니 방문 전에 공식 안내를 꼭 확인해 주세요.</p>
- <p>정보 확인일: 2026년 12월 2일</p>
+ <p>행사·장소 정보 확인일: 2026년 12월 2일</p>
+ <p id="upd">도서관 프로그램을 불러오는 중이에요.</p>
 </div></footer>
 <script>
 {
@@ -134,7 +135,7 @@ const LIB='https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m
 const LIBSRC='청주시 시립도서관 프로그램 신청 페이지 (2026.12.2 확인)';
 // ages: 아이 나이 구간 ['0'=0~3세,'4'=4~7세,'8'=초등], null = 안내 없음
 // resv: true 신청·예매 필요, false 예약 없이, null 확인 필요
-const items=[
+let items=[
  {id:'santa',region:'cj',kind:'event',c:0,short:'산타의 도서관',title:'산타의 도서관',where:'청주열린도서관 (문화제조창)',q:'청주열린도서관',
   start:T(2026,12,1),end:T(2026,12,20),indoor:true,free:null,ages:null,resv:null,
   rows:[['축제 기간','12/1 ~ 12/20'],['포토존','12/31까지 (도서관 안내 기준)'],['체험','12/12·13·19·20 (토·일)'],['공연','12/20(일) 매직쇼'],['참여 방법','도서관 공지 확인']],
@@ -153,34 +154,6 @@ const items=[
   start:T(2026,12,1),end:T(2026,12,31),indoor:true,free:null,ages:null,resv:false,
   rows:[['기간','12/1 ~ 12/31, 1층 로비 크리스마스 사진 공간'],['책 속 산타를 찾아라','12/20 ~ 12/26, 1층 어린이자료실 (QR 미션 게임)'],['상품','60개 한정, 현장 선착순'],['참여 방법','현장 참여']],
   src:'충북넷 2026.11.25'},
- // 도서관 접수 프로그램
- {id:'p59',region:'cj',kind:'prog',title:'크리스마스 별빛트리 만들기',where:'옥산도서관 2층 문화강좌실',q:'청주 옥산도서관',lib:'옥산도서관',
-  regStart:T(2026,12,9,10),regEnd:T(2026,12,12,17),sess:[T(2026,12,13)],indoor:true,free:null,ages:['8'],resv:true,
-  rows:[['대상','초등 1~3학년 · 10명'],['접수','12/9(수) 10:00 ~ 12/12(토) 17:00'],['수업','12/13(일) 10:00 ~ 11:30']],src:LIBSRC,link:LIB},
- {id:'p60',region:'cj',kind:'prog',title:'우리 모두가 겨울 선물',where:'오창도서관 2층 다목적실',q:'청주 오창도서관',lib:'오창도서관',
-  regStart:T(2026,12,14,10),regEnd:T(2026,12,17,18),sess:[T(2026,12,20)],indoor:true,free:null,ages:['8'],resv:true,
-  rows:[['대상','초등 1~4학년 · 16명'],['접수','12/14(월) 10:00 ~ 12/17(목) 18:00'],['수업','12/20(일) 10:00 ~ 12:00']],src:LIBSRC,link:LIB},
- {id:'p61',region:'cj',kind:'prog',title:'맛있는 그림책',where:'청주기적의도서관 1층 다목적홀',q:'청주기적의도서관',lib:'청주기적의도서관',
-  regStart:T(2026,12,15,10),regEnd:T(2027,1,3,16),sessText:'1/5 ~ 1/8 화~금 16:00 ~ 18:00',indoor:true,free:null,ages:['4'],resv:true,
-  rows:[['대상','유아 6~7세 (2020~2021년생) · 15명, 대기 10명'],['접수','12/15(화) 10:00 ~ 1/3(일) 16:00'],['수업','1/5 ~ 1/8 화~금 16:00 ~ 18:00']],src:LIBSRC,link:LIB},
- {id:'p62',region:'cj',kind:'prog',title:'맛있는 옛날, 신나는 오늘!',where:'청주기적의도서관 1층 다목적홀',q:'청주기적의도서관',lib:'청주기적의도서관',
-  regStart:T(2026,12,15,10),regEnd:T(2027,1,7,15),sessText:'1/8 ~ 1/29 매주 금 14:00 ~ 16:00',indoor:true,free:null,ages:['8'],resv:true,
-  rows:[['대상','초등 4~6학년 · 15명, 대기 10명'],['접수','12/15(화) 10:00 ~ 1/7(목) 15:00'],['수업','1/8 ~ 1/29 매주 금 14:00 ~ 16:00']],src:LIBSRC,link:LIB},
- {id:'p63',region:'cj',kind:'prog',title:"우리 전통 식문화와 'K-푸드'",where:'청주기적의도서관 1층 다목적홀',q:'청주기적의도서관',lib:'청주기적의도서관',
-  regStart:T(2026,12,15,10),regEnd:T(2027,1,17,15),sessText:'1/19 ~ 1/22 화~금 10:00 ~ 12:00',indoor:true,free:null,ages:['8'],resv:true,
-  rows:[['대상','초등 3~4학년 · 15명, 대기 10명'],['접수','12/15(화) 10:00 ~ 1/17(일) 15:00'],['수업','1/19 ~ 1/22 화~금 10:00 ~ 12:00']],src:LIBSRC,link:LIB},
- {id:'p64',region:'cj',kind:'prog',title:'따끈따끈 겨울 그림책 (독서교실)',where:'청주기적의도서관 1층 다목적홀',q:'청주기적의도서관',lib:'청주기적의도서관',
-  regStart:T(2026,12,15,10),regEnd:T(2027,1,24,14),sessText:'1/26 ~ 1/29 화~금 10:00 ~ 12:00',indoor:true,free:null,ages:['8'],resv:true,
-  rows:[['대상','초등 1~2학년 · 15명, 대기 10명'],['접수','12/15(화) 10:00 ~ 1/24(일) 14:00'],['수업','1/26 ~ 1/29 화~금 10:00 ~ 12:00']],src:LIBSRC,link:LIB},
- {id:'p65',region:'cj',kind:'prog',title:'겨울빛 그림책 여행 (방학특강)',where:'오창도서관 2층 다목적실',q:'청주 오창도서관',lib:'오창도서관',
-  regStart:T(2026,12,22,10),regEnd:T(2027,1,6,18),sessText:'1/11 ~ 1/14 월~목 10:00 ~ 12:00',indoor:true,free:null,ages:['8'],resv:true,
-  rows:[['대상','초등 1~2학년 · 16명'],['접수','12/22(화) 10:00 ~ 1/6(수) 18:00'],['수업','1/11 ~ 1/14 월~목 10:00 ~ 12:00']],src:LIBSRC,link:LIB},
- {id:'p66',region:'cj',kind:'prog',title:'튼튼한 겨울나기 (방학특강)',where:'오창도서관 2층 다목적실',q:'청주 오창도서관',lib:'오창도서관',
-  regStart:T(2027,1,5,10),regEnd:T(2027,1,19,18),sessText:'1/25 ~ 1/28 월~목 16:00 ~ 18:00',indoor:true,free:null,ages:['4'],resv:true,
-  rows:[['대상','만 5~6세 (2020~2021년생) · 12명'],['접수','1/5(화) 10:00 ~ 1/19(화) 18:00'],['수업','1/25 ~ 1/28 월~목 16:00 ~ 18:00']],src:LIBSRC,link:LIB},
- {id:'p67',region:'cj',kind:'prog',title:'역사를 바꾼 위대한 영웅들의 선택 (독서교실)',where:'오창도서관 2층 다목적실',q:'청주 오창도서관',lib:'오창도서관',
-  regStart:T(2027,1,5,10),regEnd:T(2027,1,19,18),sessText:'1/24 ~ 1/28 09:30 ~ 12:30 (5회)',indoor:true,free:null,ages:['8'],resv:true,
-  rows:[['대상','초등 3~5학년 (2015~2017년생) · 20명'],['접수','1/5(화) 10:00 ~ 1/19(화) 18:00'],['수업','1/24 ~ 1/28 09:30 ~ 12:30 (5회)']],src:LIBSRC,link:LIB},
  // 상시 장소
  {id:'museum',region:'cj',kind:'place',title:'국립청주박물관',where:'청주시 상당구',q:'국립청주박물관',
   hours:'09:00 ~ 18:00',closedMon:true,indoor:true,free:true,ages:null,resv:null,
@@ -225,7 +198,7 @@ function regStatus(it){
 }
 function status(it,day){
  if(it.kind==='place')return openOn(it,day)?['on','열려요 · '+it.hours]:['off','휴관이에요'];
- if(it.kind==='prog'){if((it.sess||[]).some(s=>same(s,day)))return['on','이날 수업이 있어요'];return regStatus(it)}
+ if(it.kind==='prog'){if((it.sess||[]).some(s=>same(s,day)))return['on','이날 수업이 있어요'];const r=regStatus(it);if(r[0]==='on'&&/마감/.test(it.state||''))return['off','정원 마감 · 대기 신청은 사이트 확인'];return r}
  if(day>it.end)return['off','끝난 행사예요'];
  if(day>=it.start)return['on','열리는 중 · 끝나기까지 '+Math.round((it.end-day)/dayMs)+'일'];
  return['soon','시작까지 D-'+Math.round((it.start-day)/dayMs)];
@@ -240,7 +213,7 @@ function meta(it){
 }
 function badge(it){
  if(!it.regStart)return'';
- const [c,t]=regStatus(it);if(c==='off')return'';
+ const [c,t]=regStatus(it);if(c==='off'||/마감/.test(it.state||''))return'';
  if(c==='on')return '<span class="badge">접수 중</span>';
  const dd=Math.round((dayOf(it.regStart)-today)/dayMs);return dd<=7?'<span class="badge">접수 '+(dd===0?'오늘':'D-'+dd)+'</span>':'';
 }
@@ -253,7 +226,7 @@ function card(it,day){
   (showSt?'<div class="st '+cls+'">'+esc(txt)+'</div>':'')+'<div class="m">'+esc(meta(it))+'</div></div><span class="chev" aria-hidden="true">⌄</span></summary>'+
   '<div class="more"><ul class="rows">'+it.rows.map(r=>'<li><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></li>').join('')+'</ul>'+
   '<div class="links">'+(it.link?'<a class="apply" href="'+it.link+'">신청 페이지 ↗</a>':'')+'<a href="'+MAP_N(it.q)+'">네이버 지도</a><a href="'+MAP_K(it.q)+'">카카오맵</a></div>'+
-  (it.link?'<p class="q">신청 페이지에서 '+esc(it.lib||'')+' 프로그램을 찾아 신청해 주세요.</p>':'')+
+  (it.state?'<p class="q">도서관 사이트 표시: '+esc(it.state)+'</p>':'')+
   '<p class="src">출처: '+esc(it.src)+'</p></div></details>';
 }
 const month=document.getElementById('month');
@@ -297,6 +270,25 @@ function sync(){
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{st.scope=b.dataset.scope;sync();render()}));
 document.querySelectorAll('.tg').forEach(b=>b.addEventListener('click',()=>{st[b.dataset.t]=!st[b.dataset.t];sync();render()}));
 ['region','age'].forEach(k=>document.getElementById(k).addEventListener('change',e=>{st[k]=e.target.value;sync();render()}));
+
+const pd=s=>{const m=String(s||'').match(/(\d{4})\.(\d{2})\.(\d{2})(?:\s*\/\s*(\d{1,2}):(\d{2}))?/);return m?new Date(+m[1],+m[2]-1,+m[3],+(m[4]||0),+(m[5]||0)):null};
+function fromLib(x,upd){
+ const rs=pd(x.regStart),re=pd(x.regEnd),s=pd(x.start),e=pd(x.end);if(!rs||!re)return null;
+ const libName=x.lib?x.lib+'도서관':'시립도서관';
+ const one=s&&e&&same(s,e);
+ const time=String(x.time||'').replace(/\s+/g,' ').trim();
+ return {id:x.id,region:'cj',kind:'prog',title:x.title,where:x.place&&x.place.includes('도서관')?x.place:libName+(x.place?' '+x.place:''),q:'청주 '+libName,
+  regStart:rs,regEnd:re,sess:one?[s]:[],sessText:one?'':(s&&e?md(s)+' ~ '+md(e)+' '+time:time),indoor:true,free:null,ages:x.ages&&x.ages.length?x.ages:null,resv:true,state:x.state,
+  rows:[['대상',x.target],['모집 정원',x.seats],['접수',md(rs)+' '+hm(rs)+' ~ '+md(re)+' '+hm(re)],['수업',(s?md(s):'')+(e&&!one?' ~ '+md(e):'')+' '+time],['장소',x.place||libName]],
+  src:'청주시 시립도서관 프로그램 신청 (자동 수집 '+upd+')',link:x.link};
+}
+fetch('data/library.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+ if(!d||!Array.isArray(d.items))return;
+ const add=d.items.map(x=>fromLib(x,String(d.updated||''))).filter(Boolean);
+ items=items.concat(add);
+ const u=document.getElementById('upd');if(u)u.textContent='도서관 프로그램 자동 업데이트: '+String(d.updated||'')+' · '+add.length+'건';
+ render();
+}).catch(()=>{const u=document.getElementById('upd');if(u)u.textContent='도서관 프로그램을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'});
 sync();render();
 }
 
