@@ -1,0 +1,127 @@
+{
+ "updated": "2026-12-02 17:10",
+ "source": "청주시 통합예약시스템",
+ "sourceUrl": "https://ticket.cheongju.go.kr/www/index.do",
+ "count": 6,
+ "items": [
+  {
+   "id": "tk105",
+   "title": "맹꽁이 자연 학교",
+   "lib": "맹꽁이생태문화관",
+   "state": "운영중",
+   "target": "초등학생",
+   "ages": [
+    "8"
+   ],
+   "seats": "44 /48",
+   "regStart": "2026-02-12 10:00",
+   "regEnd": "2026-02-25 00:00",
+   "start": "2026-03-07",
+   "end": "2026-12-05",
+   "time": "10:00 ~ 12:00",
+   "place": "맹꽁이생태문화관",
+   "fee": "무료",
+   "link": "https://ticket.cheongju.go.kr/www/selectExprnWebView.do?exprnNo=105&key=8"
+  },
+  {
+   "id": "tk679",
+   "title": "2026년 청주시 재난안전 체험마당",
+   "lib": "각 초등학교",
+   "state": "운영중",
+   "target": "초등학생",
+   "ages": [
+    "8"
+   ],
+   "seats": "502 /8000",
+   "regStart": "2026-09-30 09:00",
+   "regEnd": "2026-10-08 18:00",
+   "start": "2026-10-19",
+   "end": "2026-12-11",
+   "time": "09:00 ~ 12:10",
+   "place": "각 초등학교",
+   "fee": "무료",
+   "link": "https://ticket.cheongju.go.kr/www/selectExprnWebView.do?exprnNo=679&key=8"
+  },
+  {
+   "id": "tk620",
+   "title": "청주시 어린이건강체험관 '건강마을' 개인 예약(12월)",
+   "lib": "서원보건소",
+   "state": "접수중",
+   "target": "아동",
+   "ages": [
+    "4",
+    "8"
+   ],
+   "seats": "100 /360",
+   "regStart": "2026-11-16 10:00",
+   "regEnd": "2026-12-31 16:00",
+   "start": "2026-12-07",
+   "end": "2026-12-31",
+   "time": "16:00 ~ 17:40",
+   "place": "서원보건소",
+   "fee": "무료",
+   "link": "https://ticket.cheongju.go.kr/www/selectExprnWebView.do?exprnNo=620&key=8"
+  },
+  {
+   "id": "tk744",
+   "title": "청주시 목재문화체험장 내 공공형 실내 키즈카페 이용_개인예약(11월 ~ 12월)",
+   "lib": "목재문화체험장",
+   "state": "접수중",
+   "target": "영유아·아동·초등학생",
+   "ages": [
+    "0",
+    "4",
+    "8"
+   ],
+   "seats": "1507 /1520",
+   "regStart": "2026-11-18 00:00",
+   "regEnd": "2026-12-29 12:00",
+   "start": "2026-11-24",
+   "end": "2026-12-31",
+   "time": "10:00 ~ 17:00",
+   "place": "목재문화체험장",
+   "fee": "무료",
+   "link": "https://ticket.cheongju.go.kr/www/selectExprnWebView.do?exprnNo=744&key=8"
+  },
+  {
+   "id": "tk745",
+   "title": "서원보건소 아이키움자람터 이용 - 개인예약(12월)",
+   "lib": "서원보건소",
+   "state": "접수중",
+   "target": "영유아",
+   "ages": [
+    "0",
+    "4"
+   ],
+   "seats": "334 /380",
+   "regStart": "2026-11-23 00:00",
+   "regEnd": "2026-12-31 00:00",
+   "start": "2026-12-07",
+   "end": "2026-12-31",
+   "time": "14:00 ~ 15:30",
+   "place": "서원보건소",
+   "fee": "무료",
+   "link": "https://ticket.cheongju.go.kr/www/selectExprnWebView.do?exprnNo=745&key=8"
+  },
+  {
+   "id": "tk748",
+   "title": "청주랜드 천체투영관 천문영상 개인관람 접수(12월)",
+   "lib": "청주랜드",
+   "state": "접수마감",
+   "target": "아동·초등학생·청소년·성인·어르신·장애인·기타",
+   "ages": [
+    "4",
+    "8"
+   ],
+   "seats": "400 /400",
+   "regStart": "2026-11-27 09:00",
+   "regEnd": "2026-12-24 18:00",
+   "start": "2026-12-05",
+   "end": "2026-12-27",
+   "time": "10:00 ~ 14:40",
+   "place": "청주랜드",
+   "fee": "무료",
+   "link": "https://ticket.cheongju.go.kr/www/selectExprnWebView.do?exprnNo=748&key=8"
+  }
+ ]
+}

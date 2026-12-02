@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 17:06",
+ "updated": "2026-12-02 17:09",
  "source": "청주시 시립도서관 프로그램 신청",
  "sourceUrl": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03",
  "count": 43,
@@ -218,7 +218,7 @@
    "time": "화( 16:30 ~ 18:00 )",
    "place": "1층 동아리실",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=60&leCode=119824&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": ""
   },
   {
    "id": "lib119822",
@@ -757,25 +757,6 @@
    "fee": "수강료 0원"
   },
   {
-   "id": "lib119922",
-   "title": "[복사] 창의력 빛을 만나다",
-   "lib": "청주시립",
-   "state": "대기중",
-   "target": "아동 (초등1~3힉년)",
-   "ages": [
-    "8"
-   ],
-   "seats": "15 ( 접수 : 0 / 15, 대기자수 : 0/10 )",
-   "regStart": "2026.12.23 / 10:00",
-   "regEnd": "2027.01.15 / 23:00",
-   "start": "2027.01.20",
-   "end": "2027.01.23",
-   "time": "수,목,금,토(10:00~11:30)",
-   "place": "3층 모두실",
-   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=210&leCode=119922&cate=&siteCode=ST02&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원 · 수강료 무료"
-  },
-  {
    "id": "lib119921",
    "title": "창의력 빛을 만나다",
    "lib": "청주시립",
@@ -792,6 +773,25 @@
    "time": "수,목,금,토(10:00~11:30)",
    "place": "3층 모두실",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=210&leCode=119921&cate=&siteCode=ST02&allLec=&bstart=&lecStatus=all",
+   "fee": "수강료 0원 · 수강료 무료"
+  },
+  {
+   "id": "lib119922",
+   "title": "아이디어 빛으로 조각하다",
+   "lib": "청주시립",
+   "state": "대기중",
+   "target": "아동 (초등3~6힉년)",
+   "ages": [
+    "8"
+   ],
+   "seats": "15 ( 접수 : 0 / 15, 대기자수 : 0/10 )",
+   "regStart": "2026.12.23 / 10:00",
+   "regEnd": "2027.01.15 / 23:00",
+   "start": "2027.01.20",
+   "end": "2027.01.23",
+   "time": "수,목,금,토(12:00~13:30)",
+   "place": "3층 모두실",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=210&leCode=119922&cate=&siteCode=ST02&allLec=&bstart=&lecStatus=all",
    "fee": "수강료 0원 · 수강료 무료"
   },
   {
