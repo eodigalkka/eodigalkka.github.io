@@ -38,6 +38,11 @@ jobs:
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
         continue-on-error: true
+      - name: 소아과 진료시간 수집
+        run: PYTHONPATH=scripts python scripts/collect_clinic.py
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        continue-on-error: true
       - name: 바뀐 내용 저장
         run: |
           git config user.name "github-actions"
