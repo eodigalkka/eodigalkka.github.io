@@ -59,8 +59,12 @@ def main():
                 end = d(per[-1]) if per else None
                 if end and end < today:
                     continue
-                time.sleep(0.8)
-                v = get(BASE + "cultureView.jsp?pSeq=" + seq)
+                time.sleep(1.5)
+                try:
+                    v = get(BASE + "cultureView.jsp?pSeq=" + seq)
+                except Exception as e:  # 상세 하나가 실패해도 목록 정보로 계속
+                    print("detail fail", seq, e, file=sys.stderr)
+                    v = ""
                 intro = text(v.split('class="view_con"', 1)[-1].split('class="culture-guide"', 1)[0])[:600]
                 genre = text(dd(v, "분야"))
                 kid = any(k in title + " " + intro for k in KID)
