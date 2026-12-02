@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>어디갈까청주 행사지도</title>
 <meta name="description" content="청주·충북·대전·세종 아이랑 갈 행사와 장소를 날짜, 아이 나이, 무료, 실내, 예약 여부로 찾는 달력입니다. 모든 정보에 출처와 확인 날짜를 적습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="어디갈까청주 · 청주 아이랑 언제 어디 갈까요">
+<meta property="og:description" content="청주·충북·대전·세종 아이 행사 달력과 도서관 프로그램 접수 일정. 매일 업데이트.">
+<meta property="og:url" content="https://eodigalkka.github.io/">
+<meta property="og:image" content="https://eodigalkka.github.io/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="canonical" href="https://eodigalkka.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -165,13 +174,13 @@ let items=[
   hours:'회차제 운영',closedMon:true,indoor:true,free:true,ages:null,resv:true,
   rows:[['관람료','상설전시 무료 (기획전시 별도)'],['휴관','매주 월요일, 1/1, 설·추석 당일'],['예약','사전 온라인 예약 필요 (국립박물관단지 통합예약)'],['회차·예약 오픈','자료마다 달라 통합예약 누리집 확인']],src:'육아크루 정리글·이용자 후기 (공식 누리집 미확인)'}
 ];
-const MONTHS=[[2026,12],[2027,1]];
+const MONTHS=(()=>{const n=new Date(),a=[];for(let k=0;k<3;k++){const d=new Date(n.getFullYear(),n.getMonth()+k,1);a.push([d.getFullYear(),d.getMonth()+1])}return a})();
 const dayMs=864e5,now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const W=['일','월','화','수','목','금','토'];
 const same=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
 const dayOf=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
-let mi=MONTHS.findIndex(([y,m])=>today.getFullYear()===y&&today.getMonth()===m-1);if(mi<0)mi=0;
-const st={region:'all',age:'all',scope:'day',free:false,indoor:false,noresv:false,sel:mi>=0&&MONTHS.some(([y,m])=>today.getFullYear()===y&&today.getMonth()===m-1)?today:T(2026,12,1)};
+let mi=0;
+const st={region:'all',age:'all',scope:'day',free:false,indoor:false,noresv:false,sel:today};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const md=d=>(d.getMonth()+1)+'/'+d.getDate();
 const hm=d=>d.getHours()+(d.getMinutes()?':'+String(d.getMinutes()).padStart(2,'0'):'')+'시';
@@ -256,7 +265,8 @@ function render(){
  else if(st.scope==='weekend'){const ds=weekend();shown=items.filter(it=>crit(it)&&ds.some(d=>openOn(it,d)));t='이번 주말 ('+md(ds[0])+'·'+md(ds[1])+')'}
  else if(st.scope==='reg'){shown=items.filter(it=>crit(it)&&it.regStart&&!(it.regEnd&&now>it.regEnd)&&!(it.kind==='event'&&today>it.end)).sort((a,b)=>a.regStart-b.regStart);t='접수·예매 일정'}
  else{shown=items.filter(it=>crit(it)&&!finished(it));t='전체'}
- if(st.scope!=='reg')shown.sort((a,b)=>({event:0,prog:1,place:2})[a.kind]-({event:0,prog:1,place:2})[b.kind]);
+ const rank=it=>({event:0,prog:1,place:2})[it.kind]+(/마감/.test(it.state||'')?2.5:0);
+ if(st.scope!=='reg')shown.sort((a,b)=>rank(a)-rank(b));else shown.sort((a,b)=>(/마감/.test(a.state||'')-/마감/.test(b.state||''))||a.regStart-b.regStart);
  document.getElementById('dtitle').textContent=t;
  document.getElementById('count').textContent=shown.length+'곳';
  const ref=st.scope==='day'?st.sel:st.scope==='weekend'?weekend()[0]:today;
