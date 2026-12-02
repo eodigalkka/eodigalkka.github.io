@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-02 17:09",
+ "updated": "2026-12-02 17:20",
  "source": "청주시 시립도서관 프로그램 신청",
  "sourceUrl": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03",
- "count": 43,
+ "count": 44,
  "items": [
   {
    "id": "lib119910",
@@ -22,7 +22,8 @@
    "time": "일( 10:30~11:30 )",
    "place": "다목적실(A동 2층)",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3157&leCode=119910&cate=&siteCode=ST05&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib118726",
@@ -41,7 +42,8 @@
    "time": "일( 10:00~12:00 )",
    "place": "문화강좌실A",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3228&leCode=118726&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 10,000원"
+   "fee": "수강료 10,000원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119028",
@@ -61,7 +63,8 @@
    "time": "토( 15:00~15:50 )",
    "place": "",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=659&leCode=119028&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119026",
@@ -81,7 +84,8 @@
    "time": "토( 14:00~14:50 )",
    "place": "",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=659&leCode=119026&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119025",
@@ -101,7 +105,8 @@
    "time": "토( 15:00~15:50 )",
    "place": "",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=659&leCode=119025&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119024",
@@ -121,7 +126,8 @@
    "time": "토( 14:00~14:50 )",
    "place": "",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=659&leCode=119024&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119023",
@@ -141,7 +147,8 @@
    "time": "토( 15:00~15:50 )",
    "place": "",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=659&leCode=119023&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119022",
@@ -161,7 +168,8 @@
    "time": "토( 14:00~14:50 )",
    "place": "",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=659&leCode=119022&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119638",
@@ -180,7 +188,8 @@
    "time": "10:00~12:00",
    "place": "오창호수도서관 1층 E.N.J.O.Y",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=650&leCode=119638&cate=&siteCode=ST03&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119830",
@@ -199,7 +208,8 @@
    "time": "토( 10:00~12:00 )",
    "place": "내수도서관 2층 슬기샘",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=290&leCode=119830&cate=&siteCode=ST15&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 5,000원 · 재료비 5,000원"
+   "fee": "수강료 5,000원 · 재료비 5,000원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119824",
@@ -218,7 +228,8 @@
    "time": "화( 16:30 ~ 18:00 )",
    "place": "1층 동아리실",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=60&leCode=119824&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all",
-   "fee": ""
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119822",
@@ -237,7 +248,8 @@
    "time": "토( 9:30~11:30 )",
    "place": "1층 동아리실",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=60&leCode=119822&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119825",
@@ -256,7 +268,8 @@
    "time": "수( 16:30 ~ 18:00 )",
    "place": "1층 다목적홀",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=60&leCode=119825&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119882",
@@ -275,7 +288,8 @@
    "time": "14:00~15:40",
    "place": "2층 문화교실",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=286&leCode=119882&cate=&siteCode=ST12&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 5,000원"
+   "fee": "수강료 5,000원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119893",
@@ -294,7 +308,8 @@
    "time": "토( 09:30~12:20 )일( 09:30~12:20 )",
    "place": "1층 행복IT존",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3237&leCode=119893&cate=&siteCode=ST10&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119891",
@@ -313,7 +328,8 @@
    "time": "토( 09:30~12:20 )일( 09:30~12:20 )",
    "place": "1층 행복IT존",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3237&leCode=119891&cate=&siteCode=ST10&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119900",
@@ -332,7 +348,8 @@
    "time": "일( 14:00~16:00 )",
    "place": "3층 문화교실 5",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=698&leCode=119900&cate=&siteCode=ST03&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119894",
@@ -351,7 +368,8 @@
    "time": "토( 10:00 ~10:40 )",
    "place": "3층 동화구연실",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3206&leCode=119894&cate=&siteCode=ST07&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119895",
@@ -370,7 +388,8 @@
    "time": "토( 11:00 ~11:40 )",
    "place": "3층 동화구연실",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3206&leCode=119895&cate=&siteCode=ST07&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119896",
@@ -389,7 +408,8 @@
    "time": "토( 10:00 ~10:40 )",
    "place": "3층 동화구연실",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3206&leCode=119896&cate=&siteCode=ST07&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119897",
@@ -408,7 +428,8 @@
    "time": "토( 11:00~11:40 )",
    "place": "3층 동화구연실",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3206&leCode=119897&cate=&siteCode=ST07&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119898",
@@ -427,7 +448,8 @@
    "time": "일( 10:30~12:00 )",
    "place": "3층 동화구연실",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3206&leCode=119898&cate=&siteCode=ST07&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119899",
@@ -446,7 +468,8 @@
    "time": "일( 14:00 ~ 15:30 )",
    "place": "",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3206&leCode=119899&cate=&siteCode=ST07&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119902",
@@ -467,7 +490,8 @@
    "time": "토( 14:00~15:00 )",
    "place": "1층 다목적홀",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=625&leCode=119902&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119901",
@@ -487,7 +511,8 @@
    "time": "토( 10:00 ~ 12:00 )",
    "place": "1층 다목적홀",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=625&leCode=119901&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119892",
@@ -506,7 +531,8 @@
    "time": "토( 10:00~12:00 )",
    "place": "문화강좌실A",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=173&leCode=119892&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119887",
@@ -525,7 +551,8 @@
    "time": "14:00~16:00 일",
    "place": "청원도서관 A동 2층 다목적실",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=65&leCode=119887&cate=&siteCode=ST05&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원 · 재료비 없음"
+   "fee": "수강료 0원 · 재료비 없음",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119903",
@@ -544,7 +571,8 @@
    "time": "토( 14:00~16:00 )",
    "place": "오송도서관 3층 문화강좌실A",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=325&leCode=119903&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119906",
@@ -563,7 +591,8 @@
    "time": "토( 14:00~15:00 )",
    "place": "3층 문화강좌실A",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=325&leCode=119906&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119905",
@@ -582,7 +611,8 @@
    "time": "토( 11:00~12:00 )",
    "place": "3층 문화강좌실A",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=325&leCode=119905&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119912",
@@ -602,7 +632,8 @@
    "time": "토( 10:00~12:00 )",
    "place": "문화교실6",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3183&leCode=119912&cate=&siteCode=ST03&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119911",
@@ -621,7 +652,8 @@
    "time": "토( 10:00~12:00 )",
    "place": "문화교실 5",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3183&leCode=119911&cate=&siteCode=ST03&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119888",
@@ -640,7 +672,8 @@
    "time": "일요일 10:00~11:30",
    "place": "2층 문화강좌실",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=520&leCode=119888&cate=&siteCode=ST13&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원 · 수강료 무료"
+   "fee": "수강료 0원 · 수강료 무료",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119916",
@@ -659,7 +692,8 @@
    "time": "일( 10:00~12:00 )",
    "place": "오창도서관 2층 다목적실",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=498&leCode=119916&cate=&siteCode=ST06&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119920",
@@ -678,7 +712,8 @@
    "time": "10:00 ~ 12:00 (화~금)",
    "place": "청주기적의도서관 1층 다목적홀",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=330&leCode=119920&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119919",
@@ -697,7 +732,8 @@
    "time": "10:00 ~ 12:00 (화~금)",
    "place": "청주기적의도서관 1층 다목적홀",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=330&leCode=119919&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119918",
@@ -716,7 +752,8 @@
    "time": "14:00 ~ 16:00 (매주 금)",
    "place": "청주기적의도서관 1층 다목적홀",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=330&leCode=119918&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119917",
@@ -735,7 +772,8 @@
    "time": "16:00 ~ 18:00 (화~금)",
    "place": "청주기적의도서관 1층 다목적홀",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=330&leCode=119917&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119913",
@@ -754,26 +792,28 @@
    "time": "10:00~12:00월,화,수,목4회",
    "place": "오창도서관 2층 다목적실",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=201&leCode=119913&cate=&siteCode=ST06&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
-   "id": "lib119921",
-   "title": "창의력 빛을 만나다",
+   "id": "lib119923",
+   "title": "생각하고 움직이는 미래 친구 AI",
    "lib": "청주시립",
    "state": "대기중",
-   "target": "아동 (초등1~3힉년)",
+   "target": "아동 (초등3~5힉년)",
    "ages": [
     "8"
    ],
    "seats": "15 ( 접수 : 0 / 15, 대기자수 : 0/10 )",
    "regStart": "2026.12.23 / 10:00",
    "regEnd": "2027.01.15 / 23:00",
-   "start": "2027.01.20",
-   "end": "2027.01.23",
-   "time": "수,목,금,토(10:00~11:30)",
+   "start": "2027.01.26",
+   "end": "2027.01.29",
+   "time": "화,수,목,금(10:00~12:00)",
    "place": "3층 모두실",
-   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=210&leCode=119921&cate=&siteCode=ST02&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원 · 수강료 무료"
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=210&leCode=119923&cate=&siteCode=ST02&allLec=&bstart=&lecStatus=all",
+   "fee": "수강료 0원 · 수강료 무료",
+   "firstSeen": "2026-12-02"
   },
   {
    "id": "lib119922",
@@ -792,7 +832,28 @@
    "time": "수,목,금,토(12:00~13:30)",
    "place": "3층 모두실",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=210&leCode=119922&cate=&siteCode=ST02&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원 · 수강료 무료"
+   "fee": "수강료 0원 · 수강료 무료",
+   "firstSeen": "2026-12-01"
+  },
+  {
+   "id": "lib119921",
+   "title": "창의력 빛을 만나다",
+   "lib": "청주시립",
+   "state": "대기중",
+   "target": "아동 (초등1~3힉년)",
+   "ages": [
+    "8"
+   ],
+   "seats": "15 ( 접수 : 0 / 15, 대기자수 : 0/10 )",
+   "regStart": "2026.12.23 / 10:00",
+   "regEnd": "2027.01.15 / 23:00",
+   "start": "2027.01.20",
+   "end": "2027.01.23",
+   "time": "수,목,금,토(10:00~11:30)",
+   "place": "3층 모두실",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=210&leCode=119921&cate=&siteCode=ST02&allLec=&bstart=&lecStatus=all",
+   "fee": "수강료 0원 · 수강료 무료",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119915",
@@ -811,7 +872,8 @@
    "time": "09:30 ~ 12:30일,월,화,수,목5회",
    "place": "오창도서관 2층 다목적실",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=201&leCode=119915&cate=&siteCode=ST06&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원"
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "lib119914",
@@ -830,7 +892,8 @@
    "time": "16:00~18:00월,화,수,목4회",
    "place": "오창도서관 2층 다목적실",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=201&leCode=119914&cate=&siteCode=ST06&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원 · 재료비 12,000원"
+   "fee": "수강료 0원 · 재료비 12,000원",
+   "firstSeen": "2026-12-01"
   }
  ]
 }
