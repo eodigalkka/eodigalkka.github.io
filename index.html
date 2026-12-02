@@ -357,7 +357,7 @@ document.getElementById('list').addEventListener('click',e=>{
 
 // ---------- 도서관 자동 수집 데이터 ----------
 const pd=s=>{const m=String(s||'').match(/(\d{4})\.(\d{2})\.(\d{2})(?:\s*\/\s*(\d{1,2}):(\d{2}))?/);return m?new Date(+m[1],+m[2]-1,+m[3],+(m[4]||0),+(m[5]||0)):null};
-function feeInfo(f){if(!f)return[null,''];const won=/\d[\d,]*원/.test(f);if(!won&&/무료|없음/.test(f))return[true,'무료'];return[won?false:null,f]}
+function feeInfo(f){if(!f)return[null,''];const am=(f.match(/\d[\d,]*(?=원)/g)||[]).map(x=>+x.replace(/,/g,''));if(am.some(x=>x>0))return[false,f.replace(/수강료 0원 · |· 수강료 0원/,'').trim()];if(am.length||/무료|없음/.test(f))return[true,'무료'];return[null,f]}
 function fromLib(x,upd){
  const rs=pd(x.regStart),re=pd(x.regEnd),s=pd(x.start),e=pd(x.end);if(!rs||!re)return null;
  const libName=x.lib?x.lib+'도서관':'시립도서관',one=s&&e&&same(s,e);
@@ -365,7 +365,7 @@ function fromLib(x,upd){
  const [free,feeText]=feeInfo(x.fee);
  return {id:x.id,region:'cj',kind:'prog',libName,title:x.title,where:x.place&&x.place.includes('도서관')?x.place:libName+(x.place?' '+x.place:''),q:'청주 '+libName,
   regStart:rs,regEnd:re,sess:one?[s]:[],classEnd:e,sessText:one?'수업 '+mdw(s)+' '+time:(s&&e?'수업 '+md(s)+' ~ '+md(e)+' '+time:time),indoor:true,free,feeText,ages:x.ages&&x.ages.length?x.ages:null,resv:true,state:x.state,
-  rows:[['대상',x.target],['모집 정원',x.seats],['비용',x.fee||'신청 페이지 확인'],['접수',md(rs)+' '+hm(rs)+' ~ '+md(re)+' '+hm(re)],['수업',(s?mdw(s):'')+(e&&!one?' ~ '+mdw(e):'')+' '+time],['장소',x.place||libName]],
+  rows:[['대상',x.target],['모집 정원',x.seats],['비용',x.fee?(feeInfo(x.fee)[0]===true?'무료 ('+x.fee+')':x.fee):'신청 페이지 확인'],['접수',md(rs)+' '+hm(rs)+' ~ '+md(re)+' '+hm(re)],['수업',(s?mdw(s):'')+(e&&!one?' ~ '+mdw(e):'')+' '+time],['장소',x.place||libName]],
   src:'청주시 시립도서관 프로그램 신청 (자동 수집 '+upd+')',link:x.link};
 }
 function baseTitle(t){return t.replace(/\*.*$/,'').replace(/\(\s*\d+\s*월\s*\d+\s*일[^)]*\)/g,'').replace(/[\[\(]\s*\d+\s*부\s*[\]\}\)].*$/,'').replace(/\s+/g,' ').trim()}
