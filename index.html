@@ -118,6 +118,10 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
 .m.meta{font-size:12px;color:var(--sub);opacity:.9}
 .stale{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:light-dark(#fff4d6,#3a3115);color:light-dark(#6b4e00,#f2d58a);font-size:14px;font-weight:700}
 
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:12px;padding:4px;border-radius:16px;background:rgba(0,0,0,.22)}
+.seg a{min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:12px;color:#fff;text-decoration:none;font-weight:900;font-size:16px;opacity:.8}
+.seg a[aria-selected=true]{background:#fff;color:#174e3c;opacity:1}
+.quick[hidden]{display:none}
 .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .quick a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;min-height:64px;justify-content:center}
 .quick b{font-size:24px;line-height:1.1;font-weight:900}.quick span{font-size:13px;line-height:1.3;opacity:.92}
@@ -127,7 +131,7 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
 .vw{flex:1;text-align:center;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-weight:900;font-size:16px;text-decoration:none;color:var(--sub)}
 .vw[aria-current=page]{background:var(--greenbg);border-color:var(--greenbg);color:#fff}
 .band-s{padding:14px 0 8px}
-.sickband{margin-top:28px;border-top:8px solid var(--line);padding-top:22px;scroll-margin-top:0}
+.sickband{padding-top:16px}
 .secthead{display:flex;gap:12px;align-items:center;margin-bottom:14px}.secthead span{font-size:30px}
 .secthead h2{margin:0;font-size:24px;font-weight:900}.secthead p{margin:0;color:var(--sub);font-size:14px}
 
@@ -147,6 +151,7 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
  <div class="brand"><svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><circle cx="22" cy="24" r="16" fill="#b07046"/><circle cx="78" cy="24" r="16" fill="#b07046"/><circle cx="50" cy="55" r="40" fill="#c98b5a"/><ellipse cx="50" cy="68" rx="17" ry="13" fill="#f3d9b8"/><circle cx="37" cy="50" r="4.5" fill="#3c281e"/><circle cx="63" cy="50" r="4.5" fill="#3c281e"/><ellipse cx="50" cy="62" rx="5.5" ry="4" fill="#462d23"/></svg>어디갈까청주</div>
  <h1>청주 아이랑 언제 어디 갈까요</h1>
  <p class="lead">날짜를 누르면 그날 갈 수 있는 곳과 접수 중인 프로그램이 나와요. 모든 정보에 출처와 확인 날짜를 적어 두었어요.</p>
+ <div class="seg" role="tablist" aria-label="화면 선택"><a href="#" data-view="play" role="tab">🎈 놀러 가기</a><a href="#sick" data-view="sick" role="tab">🩺 아플 때</a></div>
  <nav class="quick" aria-label="바로 보기">
   <a href="#" data-q="day"><b id="qDay">·</b><span>오늘 갈 곳</span></a>
   <a href="#" data-q="reg"><b id="qReg">·</b><span>접수 중·예정</span></a>
@@ -186,7 +191,7 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
   <a class="cta" data-ev="click-cafe-join" href="https://cafe.daangn.com/eodigalkkacheon">당근 카페 '어디갈까청주' 가입하기</a>
  </section>
 </div></main>
-<section id="sick" class="band-s sickband"><div class="wrap">
+<section id="sickView" class="band-s sickband" hidden><div class="wrap">
  <div class="secthead"><span>🩺</span><div><h2>아플 때</h2><p>지금 진료하는 소아과, 밤·휴일에 여는 약국</p></div></div>
  <div class="alert"><b>응급 상황이면 바로 119</b><span>숨쉬기 힘들어하거나 경련, 의식이 흐린 경우에는 약국·의원보다 119가 먼저예요.</span></div>
  <h2 class="sh">밤·휴일 소아 진료 (달빛어린이병원)</h2>
@@ -580,13 +585,20 @@ function updateQuick(){
  document.querySelectorAll('.quick a').forEach(a=>a.setAttribute('aria-current',a.dataset.q===st.scope&&(st.scope!=='day'||same(st.sel,today))?'page':'false'));
 }
 document.querySelectorAll('.quick a[data-q=day],.quick a[data-q=reg]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
+ if(location.hash==='#sick'){history.pushState('',document.title,location.pathname+location.search);setView()}
  st.scope=a.dataset.q;if(st.scope==='day')st.sel=today;sync();render();
  const L=document.querySelector('.bar-sticky');if(L)L.scrollIntoView({behavior:'smooth',block:'start'})}));
 function setView(){
+ const sick=location.hash==='#sick';
+ document.getElementById("sickView").hidden=!sick;document.getElementById('playView').hidden=sick;
+ document.querySelector('header .cal').hidden=sick;document.querySelector('header .quick').hidden=sick;
+ document.querySelectorAll('.seg a').forEach(a=>a.setAttribute('aria-selected',String((a.dataset.view==='sick')===sick)));
  if(typeof updateQuick==='function')updateQuick();
- if(!cl)getJ('data/clinic.json').then(d=>{cl=d&&Array.isArray(d.items)?d:{items:[],updated:'-'};drawCl();updateQuick();if(location.hash==='#sick')document.getElementById('sick').scrollIntoView()});
+ if(sick)window.scrollTo(0,0);
+ if(!cl)getJ('data/clinic.json').then(d=>{cl=d&&Array.isArray(d.items)?d:{items:[],updated:'-'};drawCl();updateQuick()});
  if(!ph)getJ('data/pharmacy.json').then(d=>{ph=d&&Array.isArray(d.items)?d:{items:[],updated:'-'};drawPh()});}
-window.addEventListener('hashchange',setView);setView();
+document.querySelector('.seg a[data-view=play]').addEventListener('click',e=>{e.preventDefault();history.pushState('',document.title,location.pathname+location.search);setView();window.scrollTo(0,0)});
+window.addEventListener('hashchange',setView);window.addEventListener('popstate',setView);setView();
 sync();render();openFromHash();
 }
 </script>
