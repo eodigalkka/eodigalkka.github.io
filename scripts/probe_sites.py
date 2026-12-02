@@ -10,6 +10,8 @@ for u in START:
                               capture_output=True).stdout.decode("utf-8", "replace")
     except Exception as e:
         out[u] = {"error": str(e)}; continue
+    i = START.index(u)
+    open(f"probe/raw_{i}.html", "w", encoding="utf-8").write(html[:400000])
     links = []
     for m in re.finditer(r'<a\b[^>]*href="([^"#]+)"[^>]*>(.*?)</a>', html, re.S | re.I):
         text = re.sub(r"<[^>]+>|\s+", " ", m.group(2)).strip()

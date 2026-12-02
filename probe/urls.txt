@@ -1,5 +1,4 @@
-https://lib.sejong.go.kr/
-https://www.daejeon.go.kr/hanbatlibrary/index.do
-https://www.daejeon.go.kr/
-https://www.sejong.go.kr/
-https://www.eshare.go.kr/
+https://www.daejeon.go.kr/okr2019/eduRsvtList.do?menuSeq=8101
+https://onestop.sejong.go.kr/Usr/main/main.do
+http://lib.sejong.go.kr/
+https://www.daejeon.go.kr/fvu/index.do
