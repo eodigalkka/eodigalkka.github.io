@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 17:10",
+ "updated": "2026-12-02 17:28",
  "source": "청주시 통합예약시스템",
  "sourceUrl": "https://ticket.cheongju.go.kr/www/index.do",
  "count": 6,
@@ -21,7 +21,8 @@
    "time": "10:00 ~ 12:00",
    "place": "맹꽁이생태문화관",
    "fee": "무료",
-   "link": "https://ticket.cheongju.go.kr/www/selectExprnWebView.do?exprnNo=105&key=8"
+   "link": "https://ticket.cheongju.go.kr/www/selectExprnWebView.do?exprnNo=105&key=8",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "tk679",
@@ -40,7 +41,8 @@
    "time": "09:00 ~ 12:10",
    "place": "각 초등학교",
    "fee": "무료",
-   "link": "https://ticket.cheongju.go.kr/www/selectExprnWebView.do?exprnNo=679&key=8"
+   "link": "https://ticket.cheongju.go.kr/www/selectExprnWebView.do?exprnNo=679&key=8",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "tk620",
@@ -60,7 +62,8 @@
    "time": "16:00 ~ 17:40",
    "place": "서원보건소",
    "fee": "무료",
-   "link": "https://ticket.cheongju.go.kr/www/selectExprnWebView.do?exprnNo=620&key=8"
+   "link": "https://ticket.cheongju.go.kr/www/selectExprnWebView.do?exprnNo=620&key=8",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "tk744",
@@ -73,7 +76,7 @@
     "4",
     "8"
    ],
-   "seats": "1507 /1520",
+   "seats": "1505 /1520",
    "regStart": "2026-11-18 00:00",
    "regEnd": "2026-12-29 12:00",
    "start": "2026-11-24",
@@ -81,7 +84,8 @@
    "time": "10:00 ~ 17:00",
    "place": "목재문화체험장",
    "fee": "무료",
-   "link": "https://ticket.cheongju.go.kr/www/selectExprnWebView.do?exprnNo=744&key=8"
+   "link": "https://ticket.cheongju.go.kr/www/selectExprnWebView.do?exprnNo=744&key=8",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "tk745",
@@ -101,7 +105,8 @@
    "time": "14:00 ~ 15:30",
    "place": "서원보건소",
    "fee": "무료",
-   "link": "https://ticket.cheongju.go.kr/www/selectExprnWebView.do?exprnNo=745&key=8"
+   "link": "https://ticket.cheongju.go.kr/www/selectExprnWebView.do?exprnNo=745&key=8",
+   "firstSeen": "2026-12-01"
   },
   {
    "id": "tk748",
@@ -121,7 +126,8 @@
    "time": "10:00 ~ 14:40",
    "place": "청주랜드",
    "fee": "무료",
-   "link": "https://ticket.cheongju.go.kr/www/selectExprnWebView.do?exprnNo=748&key=8"
+   "link": "https://ticket.cheongju.go.kr/www/selectExprnWebView.do?exprnNo=748&key=8",
+   "firstSeen": "2026-12-01"
   }
  ]
 }
