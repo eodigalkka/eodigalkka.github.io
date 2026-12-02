@@ -97,6 +97,19 @@ details[open] .chev{transform:rotate(180deg)}
 .tip h2{margin:0;font-size:18px}.tip p{margin:0;font-size:15px}
 .cta{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:24px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
 footer{color:var(--sub);font-size:12px;padding-bottom:28px}
+
+.bar-sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 2px;margin:0 -2px}
+.search input{width:100%;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:16px "Noto Sans KR",sans-serif;padding:0 14px;margin-top:8px}
+.search input:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.fnote{margin:6px 0 0;font-size:13px;color:var(--sub);min-height:4px}
+.linkbtn{background:none;border:0;padding:0;color:var(--green);font:700 13px "Noto Sans KR",sans-serif;text-decoration:underline;cursor:pointer;min-height:32px}
+.todaybtn{width:auto!important;padding:0 12px;font-size:13px!important}
+.cell.past .n{opacity:.45}
+.badge.soon{background:#7a4fb5}
+.sess .ss.soon{color:var(--red)}
+.links .share{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:none;color:var(--ink);font:700 14px "Noto Sans KR",sans-serif;cursor:pointer}
+.legend i.ringk{background:none;box-shadow:inset 0 0 0 2px #7a4fb5}
+.links{flex-wrap:wrap}
 @media(max-width:600px){.lead{display:none}}
 @media(prefers-reduced-motion:reduce){.chev{transition:none}}
 </style>
@@ -107,18 +120,20 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
  <h1>청주 아이랑 언제 어디 갈까요</h1>
  <p class="lead">날짜를 누르면 그날 갈 수 있는 곳과 접수 중인 프로그램이 나와요. 모든 정보에 출처와 확인 날짜를 적어 두었어요.</p>
  <div class="cal">
-  <div class="calhead"><h2 id="mtitle">2026년 12월</h2><div class="mnav"><button id="prev" aria-label="이전 달">‹</button><button id="next" aria-label="다음 달">›</button></div></div>
+  <div class="calhead"><h2 id="mtitle">2026년 12월</h2><div class="mnav"><button id="today" class="todaybtn">오늘</button><button id="prev" aria-label="이전 달">‹</button><button id="next" aria-label="다음 달">›</button></div></div>
   <div class="month" id="month"></div>
   <div class="legend" id="legend"></div>
  </div>
 </div></header>
 <main><div class="wrap">
+ <div class="bar-sticky">
  <div class="tabs" role="group" aria-label="보기">
   <button class="tab" data-scope="day" aria-pressed="true">고른 날</button>
   <button class="tab" data-scope="weekend" aria-pressed="false">이번 주말</button>
   <button class="tab" data-scope="reg" aria-pressed="false">접수 일정</button>
   <button class="tab" data-scope="all" aria-pressed="false">전체</button>
  </div>
+ <div class="search"><input id="q" type="search" placeholder="프로그램·도서관 이름으로 찾기" aria-label="검색" autocomplete="off"></div>
  <div class="filters" aria-label="조건">
   <select class="sel-chip" id="region" aria-label="지역"><option value="all">지역 전체</option><option value="cj">청주</option><option value="cb">충북 (청주 외)</option><option value="djsj">대전·세종</option></select>
   <select class="sel-chip" id="age" aria-label="아이 나이"><option value="all">나이 전체</option><option value="0">0~3세</option><option value="4">4~7세</option><option value="8">초등</option></select>
@@ -126,6 +141,8 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
   <button class="chip tg" data-t="indoor" aria-pressed="false">실내</button>
   <button class="chip tg" data-t="noresv" aria-pressed="false">예약 없이</button>
  </div>
+ </div>
+ <p class="fnote"><span id="fcount"></span><button class="linkbtn" id="reset" hidden>조건 모두 풀기</button></p>
  <div class="dtitle"><h2 id="dtitle"></h2><span id="count"></span></div>
  <div class="list" id="list"></div>
  <section class="tip">
@@ -145,10 +162,7 @@ footer{color:var(--sub);font-size:12px;padding-bottom:28px}
 const T=(y,m,d,h=0,mi=0)=>new Date(y,m-1,d,h,mi);
 const MAP_N=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q);
 const MAP_K=q=>'https://map.kakao.com/link/search/'+encodeURIComponent(q);
-const LIB='https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03';
-const LIBSRC='청주시 시립도서관 프로그램 신청 페이지 (2026.12.2 확인)';
-// ages: 아이 나이 구간 ['0'=0~3세,'4'=4~7세,'8'=초등], null = 안내 없음
-// resv: true 신청·예매 필요, false 예약 없이, null 확인 필요
+const SITE='https://eodigalkka.github.io/';
 let items=[
  {id:'santa',region:'cj',kind:'event',c:0,short:'산타의 도서관',title:'산타의 도서관',where:'청주열린도서관 (문화제조창)',q:'청주열린도서관',
   start:T(2026,12,1),end:T(2026,12,20),indoor:true,free:null,ages:null,resv:null,
@@ -179,21 +193,66 @@ let items=[
   hours:'회차제 운영',closedMon:true,indoor:true,free:true,ages:null,resv:true,
   rows:[['관람료','상설전시 무료 (기획전시 별도)'],['휴관','매주 월요일, 1/1, 설·추석 당일'],['예약','사전 온라인 예약 필요 (국립박물관단지 통합예약)'],['회차·예약 오픈','자료마다 달라 통합예약 누리집 확인']],src:'육아크루 정리글·이용자 후기 (공식 누리집 미확인)'}
 ];
-const MONTHS=(()=>{const n=new Date(),a=[];for(let k=0;k<3;k++){const d=new Date(n.getFullYear(),n.getMonth()+k,1);a.push([d.getFullYear(),d.getMonth()+1])}return a})();
 const dayMs=864e5,now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const W=['일','월','화','수','목','금','토'];
-const same=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+const same=(a,b)=>a&&b&&a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
 const dayOf=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
-let mi=0;
-const st={region:'all',age:'all',scope:'day',free:false,indoor:false,noresv:false,sel:today};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const md=d=>(d.getMonth()+1)+'/'+d.getDate();
+const mdw=d=>md(d)+'('+W[d.getDay()]+')';
 const hm=d=>d.getHours()+(d.getMinutes()?':'+String(d.getMinutes()).padStart(2,'0'):'')+'시';
+const dd=d=>Math.round((dayOf(d)-today)/dayMs);
+const dtxt=n=>n===0?'오늘':n===1?'내일':'D-'+n;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FULL=s=>/마감|대기자/.test(s||'');
+const WAIT=s=>/대기자/.test(s||'');
+const MONTHS=(()=>{const a=[];for(let k=0;k<3;k++){const d=new Date(today.getFullYear(),today.getMonth()+k,1);a.push([d.getFullYear(),d.getMonth()+1])}return a})();
+const store={get(k){try{return localStorage.getItem('eg_'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('eg_'+k,v)}catch(e){}}};
+let mi=0;
+const st={region:store.get('region')||'all',age:store.get('age')||'all',scope:'day',free:false,indoor:false,noresv:false,sel:today,q:''};
+
+// ---------- 상태 계산 ----------
+const kids=it=>it.sessions||[it];
+function regState(it){ // 한 회차(또는 단일 항목)의 접수 상태
+ if(!it.regStart)return null;
+ if(now<it.regStart)return{c:'soon',t:'접수 시작 '+dtxt(dd(it.regStart))+' · '+md(it.regStart)+' '+hm(it.regStart),open:false,up:true};
+ if(FULL(it.state))return{c:'off',t:WAIT(it.state)?'정원 마감 · 대기 신청 가능':'정원 마감',open:false,wait:WAIT(it.state)};
+ if(!it.regEnd)return{c:'on',t:'예매 진행 중',open:true};
+ if(now<=it.regEnd)return{c:'on',t:'접수 중 · 마감 '+dtxt(dd(it.regEnd))+' · '+md(it.regEnd)+' '+hm(it.regEnd),open:true};
+ return{c:'off',t:'접수 마감',open:false};
+}
+function hasClass(it,day){return kids(it).some(s=>(s.sess||[]).some(x=>same(x,day)))}
 function openOn(it,day){
  if(it.kind==='event')return day>=it.start&&day<=it.end;
  if(it.kind==='place')return !(it.closedMon&&day.getDay()===1);
- if(it.sessions)return it.sessions.some(s=>openOn(s,day));
- return (day>=dayOf(it.regStart)&&day<=dayOf(it.regEnd))||(it.sess||[]).some(s=>same(s,day));
+ return kids(it).some(s=>(s.regStart&&day>=dayOf(s.regStart)&&day<=dayOf(s.regEnd)&&!FULL(s.state))||(s.sess||[]).some(x=>same(x,day)));
+}
+function finished(it){
+ if(it.kind==='event')return today>it.end;
+ if(it.kind==='place')return false;
+ return kids(it).every(s=>now>s.regEnd&&!(s.classEnd&&s.classEnd>=today));
+}
+function status(it,day){
+ if(it.kind==='place')return openOn(it,day)?['on','열려요 · '+it.hours]:['off','이날은 휴관이에요'];
+ if(it.kind==='event'){
+  if(day>it.end)return['off','끝난 행사예요'];
+  if(day>=it.start)return['on','열리는 중 · '+(dd(it.end)<=0&&same(day,today)?'오늘 끝나요':'끝나기까지 '+Math.round((it.end-day)/dayMs)+'일')];
+  return['soon','시작까지 '+dtxt(Math.round((it.start-day)/dayMs))];
+ }
+ const n=kids(it).filter(s=>(s.sess||[]).some(x=>same(x,day))).length;
+ if(n)return['on','이날 수업'+(it.sessions?' '+n+'회':'이 있어요')];
+ if(!it.sessions){const r=regState(it);return[r.c,r.t]}
+ const rs=it.sessions.map(regState),open=it.sessions.filter((s,i)=>rs[i].open);
+ if(open.length){const e=open.reduce((a,b)=>a.regEnd<b.regEnd?a:b).regEnd;return['on','접수 중 '+open.length+'회차 · 가장 빠른 마감 '+dtxt(dd(e))]}
+ const up=it.sessions.filter((s,i)=>rs[i].up);if(up.length){const r=regState(up.reduce((a,b)=>a.regStart<b.regStart?a:b));return[r.c,r.t]}
+ return['off',rs.some(r=>r.wait)?'전 회차 정원 마감 · 대기 신청 가능':'전 회차 정원 마감'];
+}
+function badge(it){
+ if(it.kind==='event'&&it.regStart&&!it.regEnd){const r=regState(it);if(r.up&&dd(it.regStart)<=7)return '<span class="badge">예매 '+dtxt(dd(it.regStart))+'</span>';return r.open&&dd(it.start)>=0?'<span class="badge">예매 중</span>':''}
+ if(it.kind!=='prog')return'';
+ const rs=kids(it).map(regState);
+ if(rs.some(r=>r&&r.open)){const e=Math.min(...kids(it).filter((s,i)=>rs[i].open).map(s=>dd(s.regEnd)));return '<span class="badge">'+(e<=1?'마감 '+dtxt(e):'접수 중')+'</span>'}
+ const ups=kids(it).filter((s,i)=>rs[i]&&rs[i].up);if(ups.length){const n=Math.min(...ups.map(s=>dd(s.regStart)));if(n<=7)return '<span class="badge soon">접수 '+dtxt(n)+'</span>'}
+ return'';
 }
 function crit(it){
  if(st.region!=='all'&&it.region!==st.region)return false;
@@ -201,109 +260,113 @@ function crit(it){
  if(st.indoor&&it.indoor!==true)return false;
  if(st.noresv&&it.resv===true)return false;
  if(st.age!=='all'&&it.ages&&!it.ages.includes(st.age))return false;
+ if(st.q){const q=st.q.toLowerCase().replace(/\s+/g,'');const hay=(it.title+it.where+(it.lib||'')+(it.libName||'')).toLowerCase().replace(/\s+/g,'');if(!hay.includes(q))return false}
  return true;
-}
-const finished=it=>it.kind==='event'?today>it.end:it.kind==='prog'?now>it.regEnd&&!(it.sess||[]).some(s=>s>=today):false;
-function weekend(){const w=today.getDay(),sat=new Date(today);sat.setDate(today.getDate()+(w===0?-1:6-w));const sun=new Date(sat);sun.setDate(sat.getDate()+1);return[sat,sun]}
-function regStatus(it){
- if(now<it.regStart){const dd=Math.round((dayOf(it.regStart)-today)/dayMs);return['soon','접수 시작 '+(dd===0?'오늘 ':'D-'+dd+' · ')+md(it.regStart)+' '+hm(it.regStart)]}
- if(it.regEnd&&now<=it.regEnd){const dd=Math.round((dayOf(it.regEnd)-today)/dayMs);return['on','접수 중 · 마감 '+(dd===0?'오늘 ':'D-'+dd+' · ')+md(it.regEnd)+' '+hm(it.regEnd)]}
- if(!it.regEnd)return['on','예매 진행 중'];
- return['off','접수 마감'];
-}
-function status(it,day){
- if(it.kind==='place')return openOn(it,day)?['on','열려요 · '+it.hours]:['off','휴관이에요'];
- if(it.sessions){const td=it.sessions.filter(s=>(s.sess||[]).some(x=>same(x,day)));if(td.length)return['on','이날 수업 '+td.length+'회'];const open=it.sessions.filter(s=>now>=s.regStart&&now<=s.regEnd&&!/마감|대기자/.test(s.state||''));if(open.length){const e=open.reduce((a,b)=>a.regEnd<b.regEnd?a:b).regEnd;const dd=Math.round((dayOf(e)-today)/dayMs);return['on','접수 중 '+open.length+'회차 · 가장 빠른 마감 '+(dd===0?'오늘':'D-'+dd)]}const up=it.sessions.filter(s=>now<s.regStart);if(up.length)return regStatus(up.reduce((a,b)=>a.regStart<b.regStart?a:b));return['off',it.sessions.some(s=>/대기자/.test(s.state||''))?'전 회차 정원 마감 · 대기 신청 가능':'전 회차 정원 마감']}
- if(it.kind==='prog'){if((it.sess||[]).some(s=>same(s,day)))return['on','이날 수업이 있어요'];const r=regStatus(it);if(r[0]==='on'&&/마감|대기자/.test(it.state||''))return['off',/대기자/.test(it.state)?'정원 마감 · 대기 신청 가능':'정원 마감 · 대기 신청은 사이트 확인'];return r}
- if(day>it.end)return['off','끝난 행사예요'];
- if(day>=it.start)return['on','열리는 중 · 끝나기까지 '+Math.round((it.end-day)/dayMs)+'일'];
- return['soon','시작까지 D-'+Math.round((it.start-day)/dayMs)];
 }
 function meta(it){
  const a=[it.region==='cj'?'청주':it.area];
- a.push(it.free===true?'무료':it.free===false?'유료':'비용 확인');
+ a.push(it.free===true?'무료':it.free===false?'유료':it.feeText?it.feeText:'비용 확인');
  if(it.indoor===true)a.push('실내');
  a.push(it.ages?it.ages.map(x=>({0:'0~3세',4:'4~7세',8:'초등'})[x]).join('·'):'나이 안내 없음');
  a.push(it.resv===true?'신청 필요':it.resv===false?'예약 없이':'예약 확인');
  return a.join(' · ');
 }
-function badge(it){
- if(it.sessions){const o=it.sessions.some(s=>now>=s.regStart&&now<=s.regEnd&&!/마감|대기자/.test(s.state||''));return o?'<span class="badge">접수 중</span>':''}
- if(!it.regStart)return'';
- const [c,t]=regStatus(it);if(c==='off'||/마감|대기자/.test(it.state||''))return'';
- if(c==='on')return '<span class="badge">접수 중</span>';
- const dd=Math.round((dayOf(it.regStart)-today)/dayMs);return dd<=7?'<span class="badge">접수 '+(dd===0?'오늘':'D-'+dd)+'</span>':'';
+const color=it=>it.kind==='event'?'c'+it.c:it.kind==='prog'?'cg':'cp';
+function sessList(g){
+ return '<ul class="sess">'+g.sessions.map(s=>{const r=regState(s);const can=r.open||r.wait||r.up;
+  return '<li><div><div class="sl">'+esc(s.label)+'</div><div class="ss '+(r.open?'on':r.up?'soon':'')+'">'+esc(r.t)+'</div></div>'+
+  (can?'<a href="'+esc(s.link)+'" target="_blank" rel="noopener">'+(r.up?'보기':r.wait?'대기':'신청')+' ↗</a>':'<span class="full">마감</span>')+'</li>'}).join('')+'</ul>';
 }
-function color(it){return it.kind==='event'?'c'+it.c:it.kind==='prog'?'cg':'cp'}
 function card(it,day){
- const [cls,txt]=it.kind!=='prog'&&st.scope==='reg'&&it.regStart?regStatus(it):status(it,day);
- const showSt=st.scope==='day'||st.scope==='reg'||it.kind==='prog';
- const sub=it.kind==='prog'?(it.sessText?'수업 '+it.sessText:'수업 '+(it.sess||[]).map(md).join(', ')):'';
- return '<details class="item"><summary><span class="bar '+color(it)+'"></span><div><div class="t">'+esc(it.title)+badge(it)+'</div><div class="m">'+esc(it.where)+(sub?' · '+esc(sub):'')+'</div>'+
-  (showSt?'<div class="st '+cls+'">'+esc(txt)+'</div>':'')+'<div class="m">'+esc(meta(it))+'</div></div><span class="chev" aria-hidden="true">⌄</span></summary>'+
+ const [cls,txt]=st.scope==='reg'&&it.regStart&&!it.sessions?(r=>[r.c,r.t])(regState(it)):status(it,day);
+ const sub=it.kind==='prog'?(it.sessText||(it.sess&&it.sess[0]?'수업 '+mdw(it.sess[0]):'')):'';
+ const open=it.id===openId;
+ return '<details class="item" id="it-'+esc(it.id)+'"'+(open?' open':'')+'><summary><span class="bar '+color(it)+'"></span><div><div class="t">'+esc(it.title)+badge(it)+'</div><div class="m">'+esc(it.where)+(sub?' · '+esc(sub):'')+'</div>'+
+  '<div class="st '+cls+'">'+esc(txt)+'</div><div class="m">'+esc(meta(it))+'</div></div><span class="chev" aria-hidden="true">⌄</span></summary>'+
   '<div class="more">'+(it.sessions?sessList(it):'')+'<ul class="rows">'+it.rows.map(r=>'<li><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></li>').join('')+'</ul>'+
-  '<div class="links">'+(it.link?'<a class="apply" href="'+it.link+'">신청 페이지 ↗</a>':'')+'<a href="'+MAP_N(it.q)+'">네이버 지도</a><a href="'+MAP_K(it.q)+'">카카오맵</a></div>'+
+  '<div class="links">'+(it.link&&!it.sessions?'<a class="apply" href="'+esc(it.link)+'" target="_blank" rel="noopener">신청 페이지 ↗</a>':'')+'<a href="'+MAP_N(it.q)+'" target="_blank" rel="noopener">네이버 지도</a><a href="'+MAP_K(it.q)+'" target="_blank" rel="noopener">카카오맵</a><button class="share" data-share="'+esc(it.id)+'">공유</button></div>'+
   (it.state&&!it.sessions?'<p class="q">도서관 사이트 표시: '+esc(it.state)+'</p>':'')+
   '<p class="src">출처: '+esc(it.src)+'</p></div></details>';
 }
+
+// ---------- 달력 ----------
 const month=document.getElementById('month');
 function drawMonth(){
  const [y,m]=MONTHS[mi];document.getElementById('mtitle').textContent=y+'년 '+m+'월';
  document.getElementById('prev').disabled=mi===0;document.getElementById('next').disabled=mi===MONTHS.length-1;
+ const vis=items.filter(crit),flat=vis.flatMap(kids);
  let h=W.map((w,i)=>'<div class="wd'+(i===0?' sun':i===6?' sat':'')+'">'+w+'</div>').join('');
  const first=T(y,m,1),last=new Date(y,m,0).getDate();
  for(let i=0;i<first.getDay();i++)h+='<div class="cell blank"></div>';
- for(let d=1;d<=last;d++){const dt=T(y,m,d),w=dt.getDay();
-  const vis=items.filter(crit);
+ for(let d=1;d<=last;d++){const dt=T(y,m,d),w=dt.getDay(),past=dt<today;
   const cs=[...new Set(vis.filter(i=>i.kind==='event'&&openOn(i,dt)).map(e=>'c'+e.c))];
-  if(vis.some(i=>i.kind==='prog'&&(i.sess||[]).some(s=>same(s,dt))))cs.push('cg');
-  const rs=vis.some(i=>i.regStart&&same(dayOf(i.regStart),dt));
-  h+='<button class="cell'+(w===0?' sun':w===6?' sat':'')+(same(dt,today)?' today':'')+(st.scope==='day'&&same(dt,st.sel)?' sel':'')+'" data-d="'+d+'" aria-label="'+m+'월 '+d+'일"><span class="n">'+d+'</span><span class="dots">'+cs.map(c=>'<i class="dot '+c+'"></i>').join('')+(rs?'<i class="dot ring"></i>':'')+'</span></button>'}
+  if(flat.some(s=>s.kind==='prog'&&(s.sess||[]).some(x=>same(x,dt))))cs.push('cg');
+  const rs=flat.some(s=>s.regStart&&same(dayOf(s.regStart),dt));
+  h+='<button class="cell'+(w===0?' sun':w===6?' sat':'')+(past?' past':'')+(same(dt,today)?' today':'')+(st.scope==='day'&&same(dt,st.sel)?' sel':'')+'" data-d="'+d+'" aria-label="'+m+'월 '+d+'일'+(cs.length?', 일정 있음':'')+(rs?', 접수 시작':'')+'"><span class="n">'+d+'</span><span class="dots">'+cs.slice(0,4).map(c=>'<i class="dot '+c+'"></i>').join('')+(rs?'<i class="dot ring"></i>':'')+'</span></button>'}
  month.innerHTML=h;
+ const lg=[...new Map(vis.filter(i=>i.kind==='event'&&!finished(i)).map(i=>['c'+i.c,i.short||i.title])).entries()];
+ document.getElementById('legend').innerHTML=lg.map(l=>'<span><i class="'+l[0]+'"></i>'+esc(l[1])+'</span>').join('')+'<span><i class="cg"></i>도서관 수업일</span><span><i class="ringk"></i>접수 시작</span>';
 }
 month.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const [y,m]=MONTHS[mi];st.sel=T(y,m,+b.dataset.d);st.scope='day';sync();render();
- document.getElementById('dtitle').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})});
-document.getElementById('prev').addEventListener('click',()=>{if(mi>0){mi--;render()}});
-document.getElementById('next').addEventListener('click',()=>{if(mi<MONTHS.length-1){mi++;render()}});
-document.getElementById('legend').innerHTML=[['c0','산타의 도서관'],['c1','크리스마스 축제'],['c2','무용극'],['c3','메리 북스마스'],['cg','도서관 수업일']].map(l=>'<span><i class="'+l[0]+'"></i>'+l[1]+'</span>').join('')+'<span><i style="background:none;box-shadow:inset 0 0 0 2px #7a4fb5"></i>접수 시작</span>';
+ document.getElementById('dtitle').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+document.getElementById('prev').addEventListener('click',()=>{if(mi>0){mi--;drawMonth()}});
+document.getElementById('next').addEventListener('click',()=>{if(mi<MONTHS.length-1){mi++;drawMonth()}});
+document.getElementById('today').addEventListener('click',()=>{mi=0;st.sel=today;st.scope='day';sync();render()});
+
+// ---------- 목록 ----------
+let openId=null;
+function weekend(){const w=today.getDay();if(w===0)return[today];const sat=new Date(today);sat.setDate(today.getDate()+6-w);const sun=new Date(sat);sun.setDate(sat.getDate()+1);return[sat,sun]}
+const rank=it=>({event:0,prog:1,place:3})[it.kind]+(it.kind==='prog'&&kids(it).every(s=>FULL(s.state))?1.5:0);
 function render(){
  drawMonth();
- let shown,t;
- if(st.scope==='day'){shown=items.filter(it=>crit(it)&&openOn(it,st.sel));t=(st.sel.getMonth()+1)+'월 '+st.sel.getDate()+'일('+W[st.sel.getDay()]+')'}
- else if(st.scope==='weekend'){const ds=weekend();shown=items.filter(it=>crit(it)&&ds.some(d=>openOn(it,d)));t='이번 주말 ('+md(ds[0])+'·'+md(ds[1])+')'}
- else if(st.scope==='reg'){shown=items.filter(it=>crit(it)&&it.regStart&&!(it.regEnd&&now>it.regEnd)&&!(it.kind==='event'&&today>it.end)).sort((a,b)=>a.regStart-b.regStart);t='접수·예매 일정'}
- else{shown=items.filter(it=>crit(it)&&!finished(it));t='전체'}
- const rank=it=>({event:0,prog:1,place:2})[it.kind]+(/마감|대기자/.test(it.state||'')?2.5:0);
- if(st.scope!=='reg')shown.sort((a,b)=>rank(a)-rank(b));else shown.sort((a,b)=>(/마감|대기자/.test(a.state||'')-/마감|대기자/.test(b.state||''))||a.regStart-b.regStart);
+ let shown,t,ref=today;
+ const base=items.filter(it=>crit(it));
+ if(st.scope==='day'){ref=st.sel;shown=base.filter(it=>openOn(it,st.sel));t=(st.sel.getMonth()+1)+'월 '+st.sel.getDate()+'일('+W[st.sel.getDay()]+')'+(same(st.sel,today)?' 오늘':'')}
+ else if(st.scope==='weekend'){const ds=weekend();ref=ds[0];shown=base.filter(it=>ds.some(d=>openOn(it,d)));t=ds.length>1?'이번 주말 '+mdw(ds[0])+'·'+mdw(ds[1]):'오늘 '+mdw(ds[0])}
+ else if(st.scope==='reg'){shown=base.filter(it=>it.regStart&&kids(it).some(s=>{const r=regState(s);return r&&(r.open||r.up||r.wait)})&&!(it.kind==='event'&&today>it.end));t='접수·예매 일정';
+  const key=it=>{const rs=kids(it).map(regState);const o=kids(it).filter((s,i)=>rs[i].open);if(o.length)return[0,Math.min(...o.map(s=>+s.regEnd))];const u=kids(it).filter((s,i)=>rs[i].up);if(u.length)return[1,Math.min(...u.map(s=>+s.regStart))];return[2,0]};
+  shown.sort((a,b)=>{const x=key(a),y=key(b);return x[0]-y[0]||x[1]-y[1]})}
+ else{shown=base.filter(it=>!finished(it));t='전체'}
+ if(st.scope!=='reg')shown.sort((a,b)=>rank(a)-rank(b));
  document.getElementById('dtitle').textContent=t;
- document.getElementById('count').textContent=shown.length+'곳';
- const ref=st.scope==='day'?st.sel:st.scope==='weekend'?weekend()[0]:today;
- document.getElementById('list').innerHTML=shown.length?shown.map(it=>card(it,ref)).join(''):'<div class="empty">조건에 맞는 곳이 아직 없어요. 조건을 바꿔 보시거나, 아는 행사를 카페에 알려 주세요.</div>';
+ document.getElementById('count').textContent=shown.length+'건';
+ const L=document.getElementById('list');
+ if(shown.length){L.innerHTML=shown.map(it=>card(it,ref)).join('')}
+ else{L.innerHTML='<div class="empty">'+(st.q?'"'+esc(st.q)+'"에 맞는 곳이 없어요.':'조건에 맞는 곳이 아직 없어요.')+'<br><button class="linkbtn" data-reset>조건 모두 풀기</button></div>'}
+ const f=document.getElementById('fcount');const n=(st.region!=='all')+(st.age!=='all')+st.free+st.indoor+st.noresv+(st.q?1:0);f.textContent=n?'조건 '+n+'개 적용 중 · ':'';document.getElementById('reset').hidden=!n;
 }
 function sync(){
  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scope===st.scope)));
  document.querySelectorAll('.tg').forEach(b=>b.setAttribute('aria-pressed',String(st[b.dataset.t])));
  ['region','age'].forEach(k=>{const s=document.getElementById(k);s.value=st[k];s.classList.toggle('on',st[k]!=='all')});
 }
+function resetAll(){st.region='all';st.age='all';st.free=st.indoor=st.noresv=false;st.q='';document.getElementById('q').value='';store.set('region','all');store.set('age','all');sync();render()}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{st.scope=b.dataset.scope;sync();render()}));
 document.querySelectorAll('.tg').forEach(b=>b.addEventListener('click',()=>{st[b.dataset.t]=!st[b.dataset.t];sync();render()}));
-['region','age'].forEach(k=>document.getElementById(k).addEventListener('change',e=>{st[k]=e.target.value;sync();render()}));
+['region','age'].forEach(k=>document.getElementById(k).addEventListener('change',e=>{st[k]=e.target.value;store.set(k,st[k]);sync();render()}));
+let qt;document.getElementById('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=e.target.value.trim();if(st.q&&st.scope==='day')st.scope='all';sync();render()},200)});
+document.getElementById('reset').addEventListener('click',resetAll);
+document.getElementById('list').addEventListener('click',e=>{
+ if(e.target.closest('[data-reset]')){resetAll();return}
+ const b=e.target.closest('[data-share]');if(!b)return;e.preventDefault();
+ const it=items.find(x=>x.id===b.dataset.share);const url=SITE+'#'+encodeURIComponent(b.dataset.share);
+ const done=()=>{b.textContent='링크 복사됨';setTimeout(()=>b.textContent='공유',1800)};
+ if(navigator.share){navigator.share({title:it?it.title:'어디갈까청주',text:it?it.title+' · '+it.where:'',url}).catch(()=>{})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(url).then(done,()=>{b.textContent='복사 실패'})}
+});
 
+// ---------- 도서관 자동 수집 데이터 ----------
 const pd=s=>{const m=String(s||'').match(/(\d{4})\.(\d{2})\.(\d{2})(?:\s*\/\s*(\d{1,2}):(\d{2}))?/);return m?new Date(+m[1],+m[2]-1,+m[3],+(m[4]||0),+(m[5]||0)):null};
+function feeInfo(f){if(!f)return[null,''];const won=/\d[\d,]*원/.test(f);if(!won&&/무료|없음/.test(f))return[true,'무료'];return[won?false:null,f]}
 function fromLib(x,upd){
  const rs=pd(x.regStart),re=pd(x.regEnd),s=pd(x.start),e=pd(x.end);if(!rs||!re)return null;
- const libName=x.lib?x.lib+'도서관':'시립도서관';
- const one=s&&e&&same(s,e);
- const time=String(x.time||'').replace(/\s+/g,' ').trim();
+ const libName=x.lib?x.lib+'도서관':'시립도서관',one=s&&e&&same(s,e);
+ let time=String(x.time||'').replace(/\s+/g,' ').trim().replace(/^([월화수목금토일,]+)\s*\(\s*(.*?)\s*\)$/,(m,d,t)=>one?t:t+' ('+d+')').replace(/(\d)\s*~\s*(\d)/g,'$1 ~ $2');
+ const [free,feeText]=feeInfo(x.fee);
  return {id:x.id,region:'cj',kind:'prog',libName,title:x.title,where:x.place&&x.place.includes('도서관')?x.place:libName+(x.place?' '+x.place:''),q:'청주 '+libName,
-  regStart:rs,regEnd:re,sess:one?[s]:[],sessText:one?'':(s&&e?md(s)+' ~ '+md(e)+' '+time:time),indoor:true,free:null,ages:x.ages&&x.ages.length?x.ages:null,resv:true,state:x.state,
-  rows:[['대상',x.target],['모집 정원',x.seats],['접수',md(rs)+' '+hm(rs)+' ~ '+md(re)+' '+hm(re)],['수업',(s?md(s):'')+(e&&!one?' ~ '+md(e):'')+' '+time],['장소',x.place||libName]],
+  regStart:rs,regEnd:re,sess:one?[s]:[],classEnd:e,sessText:one?'수업 '+mdw(s)+' '+time:(s&&e?'수업 '+md(s)+' ~ '+md(e)+' '+time:time),indoor:true,free,feeText,ages:x.ages&&x.ages.length?x.ages:null,resv:true,state:x.state,
+  rows:[['대상',x.target],['모집 정원',x.seats],['비용',x.fee||'신청 페이지 확인'],['접수',md(rs)+' '+hm(rs)+' ~ '+md(re)+' '+hm(re)],['수업',(s?mdw(s):'')+(e&&!one?' ~ '+mdw(e):'')+' '+time],['장소',x.place||libName]],
   src:'청주시 시립도서관 프로그램 신청 (자동 수집 '+upd+')',link:x.link};
-}
-function sessList(g){
- return '<ul class="sess">'+g.sessions.map(s=>{const full=/마감|대기자/.test(s.state||'');const [c,t]=regStatus(s);
-  return '<li><div><div class="sl">'+esc(s.label)+'</div><div class="ss '+(c==='on'&&!full?'on':'')+'">'+esc(full?(/대기자/.test(s.state)?'정원 마감 · 대기 신청 가능':'정원 마감'):t)+'</div></div>'+
-  (full&&!/대기자/.test(s.state)?'<span class="full">마감</span>':'<a href="'+s.link+'">신청 ↗</a>')+'</li>'}).join('')+'</ul>';
 }
 function baseTitle(t){return t.replace(/\*.*$/,'').replace(/\(\s*\d+\s*월\s*\d+\s*일[^)]*\)/g,'').replace(/[\[\(]\s*\d+\s*부\s*[\]\}\)].*$/,'').replace(/\s+/g,' ').trim()}
 function groupProgs(list){
@@ -313,26 +376,32 @@ function groupProgs(list){
   if(ps.length<2){out.push(ps[0]);return}
   ps.sort((a,b)=>((a.sess[0]||a.regStart)-(b.sess[0]||b.regStart))||a.title.localeCompare(b.title));
   const base=baseTitle(ps[0].title);
-  ps.forEach(p=>{let rest=p.title.replace(base,'').replace(/\s+/g,' ').trim();p.label=((p.sess[0]?md(p.sess[0])+'('+W[p.sess[0].getDay()]+') ':'')+rest.replace(/\(\s*\d+\s*월\s*\d+\s*일[^)]*\)/,'').replace(/^\*/,'').replace(/^\s*\d+\s*\.\s*\d+\s*\.?\s*\(.\)\s*/,'').replace(/\}/g,']').replace(/(\d)~(\d)/g,'$1 ~ $2').trim())||p.title});
-  const f=ps[0],ages=[...new Set(ps.flatMap(p=>p.ages||[]))].sort();
+  ps.forEach(p=>{const rest=p.title.replace(base,'').replace(/\(\s*\d+\s*월\s*\d+\s*일[^)]*\)/,'').replace(/^\s*\*/,'').replace(/^\s*\d+\s*\.\s*\d+\s*\.?\s*\(.\)\s*/,'').replace(/\}/g,']').replace(/(\d)~(\d)/g,'$1 ~ $2').replace(/\s+/g,' ').trim();
+   p.label=((p.sess[0]?mdw(p.sess[0])+' ':'')+rest).trim()||p.title});
+  const f=ps[0],ages=[...new Set(ps.flatMap(p=>p.ages||[]))].sort(),frees=[...new Set(ps.map(p=>p.free))];
   out.push({id:'g_'+f.id,region:'cj',kind:'prog',title:base,where:f.where,q:f.q,libName:f.libName,
-   regStart:new Date(Math.min(...ps.map(p=>p.regStart))),regEnd:new Date(Math.max(...ps.map(p=>p.regEnd))),sess:[],
-   sessText:ps.length+'회차 · '+[...new Set(ps.filter(p=>p.sess[0]).map(p=>md(p.sess[0])))].join(', '),
-   indoor:true,free:null,ages:ages.length?ages:null,resv:true,state:ps.every(p=>/마감|대기자/.test(p.state||''))?'마감':'',
-   rows:f.rows.filter(r=>['대상','장소'].includes(r[0])),src:f.src,sessions:ps});
+   regStart:new Date(Math.min(...ps.map(p=>+p.regStart))),regEnd:new Date(Math.max(...ps.map(p=>+p.regEnd))),sess:[],
+   sessText:'수업 '+ps.length+'회차 · '+[...new Set(ps.filter(p=>p.sess[0]).map(p=>md(p.sess[0])))].join(', '),
+   indoor:true,free:frees.length===1?frees[0]:null,feeText:frees.length===1?f.feeText:'',ages:ages.length?ages:null,resv:true,
+   rows:f.rows.filter(r=>['대상','비용','장소'].includes(r[0])),src:f.src,sessions:ps});
  });
  return out;
 }
-fetch('data/library.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
- if(!d||!Array.isArray(d.items))return;
- const add=groupProgs(d.items.map(x=>fromLib(x,String(d.updated||''))).filter(Boolean));
- items=items.concat(add);
- const u=document.getElementById('upd');if(u)u.textContent='도서관 프로그램 자동 업데이트: '+String(d.updated||'')+' · '+d.items.length+'건';
- render();
-}).catch(()=>{const u=document.getElementById('upd');if(u)u.textContent='도서관 프로그램을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'});
-sync();render();
+function openFromHash(){
+ const id=decodeURIComponent(location.hash.slice(1));if(!id)return;
+ const it=items.find(x=>x.id===id||(x.sessions&&x.sessions.some(s=>s.id===id)));if(!it)return;
+ openId=it.id;st.scope='all';st.q='';sync();render();
+ const el=document.getElementById('it-'+it.id);if(el)el.scrollIntoView({block:'start'});
 }
-
+window.addEventListener('hashchange',openFromHash);
+fetch('data/library.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+ if(!d||!Array.isArray(d.items))throw 0;
+ items=items.concat(groupProgs(d.items.map(x=>fromLib(x,String(d.updated||''))).filter(Boolean)));
+ document.getElementById('upd').textContent='도서관 프로그램 자동 업데이트: '+String(d.updated||'')+' · '+d.items.length+'건';
+ render();openFromHash();
+}).catch(()=>{document.getElementById('upd').textContent='도서관 프로그램을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'});
+sync();render();openFromHash();
+}
 </script>
 </body>
 </html>

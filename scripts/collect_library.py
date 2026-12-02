@@ -105,6 +105,19 @@ def parse(page):
     return items
 
 
+FEE_RE = re.compile(r"(재료비|수강료|참가비|교육비|체험비)\s*[:：]?\s*(무료|없음|[\d,]+\s*원)")
+
+
+def fee_of(page):
+    """상세 페이지 본문에서 비용 문구를 찾습니다. 못 찾으면 빈 문자열."""
+    seen = []
+    for k, v in FEE_RE.findall(text(page)):
+        h = f"{k} {v.replace(' ', '')}"
+        if h not in seen:
+            seen.append(h)
+    return " · ".join(seen[:2])
+
+
 def main():
     first = get(LIST.format(p=1))
     m = re.search(r'class="red">\d+</strong>\s*/\s*(\d+)', first)
@@ -120,6 +133,13 @@ def main():
         if end and end < today:
             continue
         keep.append(it)
+    for it in keep:
+        try:
+            time.sleep(1.0)
+            it["fee"] = fee_of(get(it["link"]))
+        except Exception as e:  # 상세 페이지 하나가 실패해도 전체는 계속
+            it["fee"] = ""
+            print("fee fail", it["id"], e, file=sys.stderr)
     keep.sort(key=lambda x: x["regStart"])
     out = {
         "updated": datetime.now(KST).strftime("%Y-%m-%d %H:%M"),
