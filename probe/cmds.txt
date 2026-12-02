@@ -1,0 +1,7 @@
+-X POST -d 'pageIdx=1&menuSeq=8101&rsvtUseStatTpcd=002&eduRsvtListType=text' https://www.daejeon.go.kr/okr2019/eduRsvtList.do
+'https://www.daejeon.go.kr/okr2019/OkrExpList.do?menuSeq=8201'
+'https://onestop.sejong.go.kr/Usr/main/main.do'
+-X POST -d 'ac=N&RelayState=https://onestop.sejong.go.kr/Usr/login/doSsoLogin.do&ifa=N&id=ebook.sejong.go.kr' https://sso.sejong.go.kr/svc/tk/Auth.do
+'https://onestop.sejong.go.kr/Usr/main/main.do'
+'https://lib.sejong.go.kr/'
+'https://lib.sejong.go.kr/main/index.do'

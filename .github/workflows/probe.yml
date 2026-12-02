@@ -2,7 +2,7 @@ name: probe-sites
 on:
   workflow_dispatch:
   push:
-    paths: ['scripts/probe_sites.py', 'probe/urls.txt', '.github/workflows/probe.yml']
+    paths: ['scripts/probe_cmds.sh', 'probe/cmds.txt', '.github/workflows/probe.yml']
 permissions:
   contents: write
 concurrency:
@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python scripts/probe_sites.py $(cat probe/urls.txt)
+      - run: bash scripts/probe_cmds.sh
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
