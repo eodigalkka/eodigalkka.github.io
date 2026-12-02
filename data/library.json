@@ -1,59 +1,642 @@
 {
- "updated": "2026-12-02 16:30",
+ "updated": "2026-12-02 16:28",
+ "source": "청주시 시립도서관 프로그램 신청",
+ "sourceUrl": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03",
+ "count": 42,
  "items": [
   {
-   "id": "lib119915",
-   "title": "[독서교실] 역사를 바꾼 위대한 영웅들의 선택",
-   "lib": "오창",
-   "state": "대기중",
-   "target": "아동 (초등3~5학년 (2015~2017년생))",
+   "id": "lib119910",
+   "title": "[마술] 로니의 크리스마스 매직쇼!",
+   "lib": "청원",
+   "state": "접수마감",
+   "target": "기타 (청주시민(5세~초등 저학년))",
+   "ages": [
+    "4",
+    "8"
+   ],
+   "seats": "50 ( 접수 : 50 / 50, 대기자수 : 10/10 )",
+   "regStart": "2025.12.02 / 10:00",
+   "regEnd": "2026.12.19 / 10:00",
+   "start": "2026.12.20",
+   "end": "2026.12.20",
+   "time": "일( 10:30~11:30 )",
+   "place": "다목적실(A동 2층)",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3157&leCode=119910&cate=&siteCode=ST05&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib118726",
+   "title": "과학을 발견하다(2기)",
+   "lib": "오송",
+   "state": "접수마감",
+   "target": "아동 (초등 3~5학년)",
    "ages": [
     "8"
    ],
-   "seats": "20 ( 접수 : 0 / 20, 대기자수 : 0/5 )",
-   "regStart": "2027.01.05 / 10:00",
-   "regEnd": "2027.01.19 / 18:00",
-   "start": "2027.01.24",
-   "end": "2027.01.28",
-   "time": "09:30 ~ 12:30일,월,화,수,목5회",
-   "place": "오창도서관 2층 다목적실",
-   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=201&leCode=119915&cate=&siteCode=ST06&allLec=&bstart=&lecStatus=all"
+   "seats": "15 ( 접수 : 15 / 15, 대기자수 : 6/10 )",
+   "regStart": "2026.09.24 / 10:00",
+   "regEnd": "2026.10.30 / 18:00",
+   "start": "2026.11.08",
+   "end": "2026.12.06",
+   "time": "일( 10:00~12:00 )",
+   "place": "문화강좌실A",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3228&leCode=118726&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all"
   },
   {
-   "id": "lib119914",
-   "title": "[방학특강] 튼튼한 겨울나기",
-   "lib": "오창",
-   "state": "대기중",
-   "target": "영유아 (만5~6세 (2020~2021년생))",
+   "id": "lib119028",
+   "title": "12월 천체투영관 특강 (12월19일 토) [2부}15:00~15:50",
+   "lib": "기적",
+   "state": "대기자신청",
+   "target": "기타 (6세이상어린이가족)",
    "ages": [
     "4"
    ],
-   "seats": "12 ( 접수 : 0 / 12, 대기자수 : 0/5 )",
-   "regStart": "2027.01.05 / 10:00",
-   "regEnd": "2027.01.19 / 18:00",
-   "start": "2027.01.25",
-   "end": "2027.01.28",
-   "time": "16:00~18:00월,화,수,목4회",
-   "place": "오창도서관 2층 다목적실",
-   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=201&leCode=119914&cate=&siteCode=ST06&allLec=&bstart=&lecStatus=all"
+   "seats": "7 ( 접수 : 7 / 7, 대기자수 : 4/5 )",
+   "regStart": "2026.10.20 / 10:00",
+   "regEnd": "2026.12.18 / 18:00",
+   "start": "2026.12.19",
+   "end": "2026.12.19",
+   "time": "토( 15:00~15:50 )",
+   "place": "",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=659&leCode=119028&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all"
   },
   {
-   "id": "lib119913",
-   "title": "[방학특강] 겨울빛 그림책 여행",
+   "id": "lib119026",
+   "title": "12월 천체투영관 특강 (12월19일 토) [1부]14:00~14:50",
+   "lib": "기적",
+   "state": "대기자신청",
+   "target": "기타 (6세이상어린이가족)",
+   "ages": [
+    "4"
+   ],
+   "seats": "7 ( 접수 : 7 / 7, 대기자수 : 4/5 )",
+   "regStart": "2026.10.20 / 10:00",
+   "regEnd": "2026.12.18 / 18:00",
+   "start": "2026.12.19",
+   "end": "2026.12.19",
+   "time": "토( 14:00~14:50 )",
+   "place": "",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=659&leCode=119026&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119025",
+   "title": "12월 천체투영관 특강 (12월12일 토) [2부}15:00~15:50",
+   "lib": "기적",
+   "state": "접수마감",
+   "target": "기타 (6세이상어린이가족)",
+   "ages": [
+    "4"
+   ],
+   "seats": "7 ( 접수 : 7 / 7, 대기자수 : 5/5 )",
+   "regStart": "2026.10.20 / 10:00",
+   "regEnd": "2026.12.11 / 18:00",
+   "start": "2026.12.12",
+   "end": "2026.12.12",
+   "time": "토( 15:00~15:50 )",
+   "place": "",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=659&leCode=119025&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119024",
+   "title": "12월 천체투영관 특강 (12월12일 토) [1부]14:00~14:50",
+   "lib": "기적",
+   "state": "대기자신청",
+   "target": "기타 (6세이상어린이가족)",
+   "ages": [
+    "4"
+   ],
+   "seats": "7 ( 접수 : 7 / 7, 대기자수 : 3/5 )",
+   "regStart": "2026.10.20 / 10:00",
+   "regEnd": "2026.12.11 / 18:00",
+   "start": "2026.12.12",
+   "end": "2026.12.12",
+   "time": "토( 14:00~14:50 )",
+   "place": "",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=659&leCode=119024&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119023",
+   "title": "12월 천체투영관 특강 (12월05일 토) [2부}15:00~15:50",
+   "lib": "기적",
+   "state": "대기자신청",
+   "target": "기타 (6세이상어린이가족)",
+   "ages": [
+    "4"
+   ],
+   "seats": "7 ( 접수 : 7 / 7, 대기자수 : 3/5 )",
+   "regStart": "2026.10.20 / 10:00",
+   "regEnd": "2026.12.04 / 18:00",
+   "start": "2026.12.05",
+   "end": "2026.12.05",
+   "time": "토( 15:00~15:50 )",
+   "place": "",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=659&leCode=119023&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119022",
+   "title": "12월 천체투영관 특강 (12월05일 토) [1부]14:00~14:50",
+   "lib": "기적",
+   "state": "대기자신청",
+   "target": "기타 (6세이상어린이가족)",
+   "ages": [
+    "4"
+   ],
+   "seats": "7 ( 접수 : 7 / 7, 대기자수 : 2/5 )",
+   "regStart": "2026.10.20 / 10:00",
+   "regEnd": "2026.12.04 / 18:00",
+   "start": "2026.12.05",
+   "end": "2026.12.05",
+   "time": "토( 14:00~14:50 )",
+   "place": "",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=659&leCode=119022&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119638",
+   "title": "질문하고 토론하는 어린이 독서리더(초등3~5학년 / 아이이름으로 신청)",
+   "lib": "오창호수",
+   "state": "접수마감",
+   "target": "아동 (초등학생)",
+   "ages": [
+    "8"
+   ],
+   "seats": "15 ( 접수 : 15 / 15, 대기자수 : 5/5 )",
+   "regStart": "2026.10.27 / 10:00",
+   "regEnd": "2026.11.06 / 18:00",
+   "start": "2026.11.07",
+   "end": "2026.12.12",
+   "time": "10:00~12:00",
+   "place": "오창호수도서관 1층 E.N.J.O.Y",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=650&leCode=119638&cate=&siteCode=ST03&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119830",
+   "title": "일리아드, 오디세이 탐험대(초등2~4학년)",
+   "lib": "내수",
+   "state": "접수마감",
+   "target": "아동 (초등 2~4 12명)",
+   "ages": [
+    "8"
+   ],
+   "seats": "12 ( 접수 : 12 / 12, 대기자수 : 0/8 )",
+   "regStart": "2026.10.28 / 10:00",
+   "regEnd": "2026.11.27 / 18:00",
+   "start": "2026.11.28",
+   "end": "2026.12.05",
+   "time": "토( 10:00~12:00 )",
+   "place": "내수도서관 2층 슬기샘",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=290&leCode=119830&cate=&siteCode=ST15&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119822",
+   "title": "Playing With English (영어 보드게임)",
+   "lib": "기적",
+   "state": "접수마감",
+   "target": "아동 (초2~4)",
+   "ages": [
+    "8"
+   ],
+   "seats": "15 ( 접수 : 15 / 15, 대기자수 : 1/5 )",
+   "regStart": "2026.11.03 / 10:00",
+   "regEnd": "2026.11.19 / 18:00",
+   "start": "2026.11.21",
+   "end": "2026.12.19",
+   "time": "토( 9:30~11:30 )",
+   "place": "1층 동아리실",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=60&leCode=119822&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119824",
+   "title": "[특별] 영어 체험형 동화구연(초등1-2학년)",
+   "lib": "기적",
+   "state": "접수확인",
+   "target": "아동 (초1~2)",
+   "ages": [
+    "8"
+   ],
+   "seats": "10 ( 접수 : 9 / 10, 대기자수 : 0/4 )",
+   "regStart": "2026.11.03 / 10:00",
+   "regEnd": "2026.12.06 / 18:00",
+   "start": "2026.12.08",
+   "end": "2026.12.22",
+   "time": "화( 16:30 ~ 18:00 )",
+   "place": "1층 동아리실",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=60&leCode=119824&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119159",
+   "title": "시니어_AI와 함께하는 스마트한 생활",
+   "lib": "흥덕",
+   "state": "접수마감",
+   "target": "기타 (만 55세 이상 성인)",
+   "ages": [
+    "8"
+   ],
+   "seats": "12 ( 접수 : 12 / 12, 대기자수 : 2/8 )",
+   "regStart": "2026.11.11 / 10:00",
+   "regEnd": "2026.11.22 / 18:00",
+   "start": "2026.11.22",
+   "end": "2026.12.20",
+   "time": "일( 10:00~11:30 )",
+   "place": "문화교실1(지하1층)",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=665&leCode=119159&cate=&siteCode=ST10&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119825",
+   "title": "[특별] 책 속에서 꺼낸 겨울",
+   "lib": "기적",
+   "state": "접수마감",
+   "target": "아동 (초1~3)",
+   "ages": [
+    "8"
+   ],
+   "seats": "15 ( 접수 : 5 / 15, 대기자수 : 0/5 )",
+   "regStart": "2026.11.17 / 10:00",
+   "regEnd": "2026.11.29 / 18:00",
+   "start": "2026.12.02",
+   "end": "2026.12.16",
+   "time": "수( 16:30 ~ 18:00 )",
+   "place": "1층 다목적홀",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=60&leCode=119825&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119882",
+   "title": "겨울 공책",
+   "lib": "강내",
+   "state": "접수마감",
+   "target": "아동 (초등1-3학년)",
+   "ages": [
+    "8"
+   ],
+   "seats": "15 ( 접수 : 15 / 15, 대기자수 : 2/5 )",
+   "regStart": "2026.11.19 / 10:00",
+   "regEnd": "2026.11.28 / 18:00",
+   "start": "2026.11.28",
+   "end": "2026.12.19",
+   "time": "14:00~15:40",
+   "place": "2층 문화교실",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=286&leCode=119882&cate=&siteCode=ST12&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119893",
+   "title": "AI로 바꾸는 우리 마을",
+   "lib": "흥덕",
+   "state": "접수확인",
+   "target": "아동 (*교육복지학교 초등5~6)",
+   "ages": [
+    "8"
+   ],
+   "seats": "15 ( 접수 : 2 / 15, 대기자수 : 0/5 )",
+   "regStart": "2026.11.25 / 10:00",
+   "regEnd": "2026.12.05 / 18:00",
+   "start": "2026.12.05",
+   "end": "2026.12.06",
+   "time": "토( 09:30~12:20 )일( 09:30~12:20 )",
+   "place": "1층 행복IT존",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3237&leCode=119893&cate=&siteCode=ST10&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119891",
+   "title": "AI농부의 하루",
+   "lib": "흥덕",
+   "state": "접수확인",
+   "target": "아동 (*교육복지학교 초등5~6)",
+   "ages": [
+    "8"
+   ],
+   "seats": "15 ( 접수 : 1 / 15, 대기자수 : 0/5 )",
+   "regStart": "2026.11.25 / 10:00",
+   "regEnd": "2026.12.05 / 18:00",
+   "start": "2026.12.12",
+   "end": "2026.12.13",
+   "time": "토( 09:30~12:20 )일( 09:30~12:20 )",
+   "place": "1층 행복IT존",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3237&leCode=119891&cate=&siteCode=ST10&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119900",
+   "title": "[독서이벤트] 모루 크리스마스 도어벨 만들기",
+   "lib": "오창호수",
+   "state": "접수마감",
+   "target": "기타 (초등1~6학년 16명)",
+   "ages": [
+    "8"
+   ],
+   "seats": "16 ( 접수 : 16 / 16, 대기자수 : 4/4 )",
+   "regStart": "2026.11.29 / 10:00",
+   "regEnd": "2026.12.04 / 18:00",
+   "start": "2026.12.06",
+   "end": "2026.12.06",
+   "time": "일( 14:00~16:00 )",
+   "place": "3층 문화교실 5",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=698&leCode=119900&cate=&siteCode=ST03&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119894",
+   "title": "체험형 동화구연'아기돼지 삼형제' *12.5.(토)10:00 ~ 10:40",
+   "lib": "금빛",
+   "state": "접수마감",
+   "target": "아동 (유아5-7세)",
+   "ages": [
+    "4"
+   ],
+   "seats": "8 ( 접수 : 8 / 8, 대기자수 : 3/3 )",
+   "regStart": "2026.11.30 / 10:00",
+   "regEnd": "2026.12.16 / 18:00",
+   "start": "2026.12.05",
+   "end": "2026.12.05",
+   "time": "토( 10:00 ~10:40 )",
+   "place": "3층 동화구연실",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3206&leCode=119894&cate=&siteCode=ST07&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119895",
+   "title": "체험형 동화구연'아기돼지 삼형제' *12.5.(토)11:00 ~ 11:40",
+   "lib": "금빛",
+   "state": "접수마감",
+   "target": "아동 (유아5-7세)",
+   "ages": [
+    "4"
+   ],
+   "seats": "8 ( 접수 : 8 / 8, 대기자수 : 3/3 )",
+   "regStart": "2026.11.30 / 10:00",
+   "regEnd": "2026.12.16 / 18:00",
+   "start": "2026.12.05",
+   "end": "2026.12.05",
+   "time": "토( 11:00 ~11:40 )",
+   "place": "3층 동화구연실",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3206&leCode=119895&cate=&siteCode=ST07&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119896",
+   "title": "체험형 동화구연'아기돼지 삼형제' *12.19.(토)10:00 ~ 10:40",
+   "lib": "금빛",
+   "state": "접수마감",
+   "target": "아동 (유아5-7세)",
+   "ages": [
+    "4"
+   ],
+   "seats": "8 ( 접수 : 8 / 8, 대기자수 : 3/3 )",
+   "regStart": "2026.11.30 / 10:00",
+   "regEnd": "2026.12.16 / 18:00",
+   "start": "2026.12.19",
+   "end": "2026.12.19",
+   "time": "토( 10:00 ~10:40 )",
+   "place": "3층 동화구연실",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3206&leCode=119896&cate=&siteCode=ST07&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119897",
+   "title": "체험형 동화구연'아기돼지 삼형제' *12.19.(토)11:00 ~ 11:40",
+   "lib": "금빛",
+   "state": "접수마감",
+   "target": "아동 (유아5-7세)",
+   "ages": [
+    "4"
+   ],
+   "seats": "8 ( 접수 : 8 / 8, 대기자수 : 3/3 )",
+   "regStart": "2026.11.30 / 10:00",
+   "regEnd": "2026.12.16 / 18:00",
+   "start": "2026.12.19",
+   "end": "2026.12.19",
+   "time": "토( 11:00~11:40 )",
+   "place": "3층 동화구연실",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3206&leCode=119897&cate=&siteCode=ST07&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119898",
+   "title": "크리스마스 머그컵 만들기(유아5-7세및보호자)*12월13일(일요일)",
+   "lib": "금빛",
+   "state": "접수마감",
+   "target": "영유아 (유아5-7세및보호자)",
+   "ages": [
+    "4"
+   ],
+   "seats": "6 ( 접수 : 6 / 6, 대기자수 : 3/3 )",
+   "regStart": "2026.11.30 / 10:00",
+   "regEnd": "2026.12.09 / 18:00",
+   "start": "2026.12.13",
+   "end": "2026.12.13",
+   "time": "일( 10:30~12:00 )",
+   "place": "3층 동화구연실",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3206&leCode=119898&cate=&siteCode=ST07&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119899",
+   "title": "크리스마스 머그컵 만들기(초등1-2학년)*12월13일(일요일)",
+   "lib": "금빛",
+   "state": "접수마감",
+   "target": "아동 (초등1~2)",
+   "ages": [
+    "8"
+   ],
+   "seats": "12 ( 접수 : 12 / 12, 대기자수 : 5/5 )",
+   "regStart": "2026.11.30 / 10:00",
+   "regEnd": "2026.12.09 / 18:00",
+   "start": "2026.12.13",
+   "end": "2026.12.13",
+   "time": "일( 14:00 ~ 15:30 )",
+   "place": "",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3206&leCode=119899&cate=&siteCode=ST07&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119902",
+   "title": "[공연] 크리스마스 가족 인형극 「크리스마스 선물」",
+   "lib": "기적",
+   "state": "접수마감",
+   "target": "기타 (미취학~초등가족)",
+   "ages": [
+    "0",
+    "4",
+    "8"
+   ],
+   "seats": "30 ( 접수 : 30 / 30, 대기자수 : 15/15 )",
+   "regStart": "2026.12.01 / 10:00",
+   "regEnd": "2026.12.18 / 10:00",
+   "start": "2026.12.19",
+   "end": "2026.12.19",
+   "time": "토( 14:00~15:00 )",
+   "place": "1층 다목적홀",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=625&leCode=119902&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119901",
+   "title": "[체험] 기적과 함께 만들고 즐기는 크리스마스 (크리스마스 머그컵 만들기, 산타비누 만들기)",
+   "lib": "기적",
+   "state": "접수마감",
+   "target": "기타 (6세~초등3학년가족)",
+   "ages": [
+    "4",
+    "8"
+   ],
+   "seats": "15 ( 접수 : 15 / 15, 대기자수 : 10/10 )",
+   "regStart": "2026.12.01 / 10:00",
+   "regEnd": "2026.12.18 / 10:00",
+   "start": "2026.12.19",
+   "end": "2026.12.19",
+   "time": "토( 10:00 ~ 12:00 )",
+   "place": "1층 다목적홀",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=625&leCode=119901&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119892",
+   "title": "[오송] 나만의 크리스마스 접시 만들기",
+   "lib": "오송",
+   "state": "접수마감",
+   "target": "아동 (일반시민)",
+   "ages": [
+    "8"
+   ],
+   "seats": "15 ( 접수 : 15 / 15, 대기자수 : 10/10 )",
+   "regStart": "2026.12.01 / 10:00",
+   "regEnd": "2026.12.11 / 18:00",
+   "start": "2026.12.12",
+   "end": "2026.12.12",
+   "time": "토( 10:00~12:00 )",
+   "place": "문화강좌실A",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=173&leCode=119892&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119887",
+   "title": "가족과 함께하는 크리스마스",
+   "lib": "청원",
+   "state": "접수마감",
+   "target": "아동 (초등 1-3학년)",
+   "ages": [
+    "8"
+   ],
+   "seats": "15 ( 접수 : 15 / 15, 대기자수 : 5/5 )",
+   "regStart": "2026.12.01 / 10:00",
+   "regEnd": "2026.12.11 / 18:00",
+   "start": "2026.12.13",
+   "end": "2026.12.13",
+   "time": "14:00~16:00 일",
+   "place": "청원도서관 A동 2층 다목적실",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=65&leCode=119887&cate=&siteCode=ST05&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119903",
+   "title": "[강연] 한유진 작가강연 (초등1~3학년)",
+   "lib": "오송",
+   "state": "대기자신청",
+   "target": "아동",
+   "ages": [
+    "8"
+   ],
+   "seats": "20 ( 접수 : 20 / 20, 대기자수 : 2/5 )",
+   "regStart": "2026.12.02 / 10:00",
+   "regEnd": "2026.12.11 / 18:00",
+   "start": "2026.12.12",
+   "end": "2026.12.12",
+   "time": "토( 14:00~16:00 )",
+   "place": "오송도서관 3층 문화강좌실A",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=325&leCode=119903&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119906",
+   "title": "[체험] 디오라마 석고방향제 (초등1~3학년)",
+   "lib": "오송",
+   "state": "접수마감",
+   "target": "아동",
+   "ages": [
+    "8"
+   ],
+   "seats": "15 ( 접수 : 15 / 15, 대기자수 : 5/5 )",
+   "regStart": "2026.12.02 / 10:00",
+   "regEnd": "2026.12.18 / 18:00",
+   "start": "2026.12.19",
+   "end": "2026.12.19",
+   "time": "토( 14:00~15:00 )",
+   "place": "3층 문화강좌실A",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=325&leCode=119906&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119905",
+   "title": "[체험] 슬랑이 비누 만들기 (6~7세)",
+   "lib": "오송",
+   "state": "접수마감",
+   "target": "아동",
+   "ages": [
+    "4"
+   ],
+   "seats": "15 ( 접수 : 15 / 15, 대기자수 : 5/5 )",
+   "regStart": "2026.12.02 / 10:00",
+   "regEnd": "2026.12.18 / 18:00",
+   "start": "2026.12.19",
+   "end": "2026.12.19",
+   "time": "토( 11:00~12:00 )",
+   "place": "3층 문화강좌실A",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=325&leCode=119905&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119912",
+   "title": "[특강] 아빠랑 생화 미니트리 만들기(아빠+6세이상 자녀)",
+   "lib": "오창호수",
+   "state": "대기중",
+   "target": "아동 (15가족(아빠+자녀, 1가족당 2인))",
+   "ages": [
+    "4"
+   ],
+   "seats": "15 ( 접수 : 0 / 15, 대기자수 : 0/10 )",
+   "regStart": "2026.12.08 / 10:00",
+   "regEnd": "2026.12.18 / 18:00",
+   "start": "2026.12.19",
+   "end": "2026.12.19",
+   "time": "토( 10:00~12:00 )",
+   "place": "문화교실6",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3183&leCode=119912&cate=&siteCode=ST03&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119911",
+   "title": "[특강] 나(가족)에게 쓰는 편지 - 향기주머니(사쉐) 만들기(부모+초등자녀)",
+   "lib": "오창호수",
+   "state": "대기중",
+   "target": "아동 (부모+초등자녀, 1가족당 2인)",
+   "ages": [
+    "8"
+   ],
+   "seats": "15 ( 접수 : 0 / 15, 대기자수 : 0/10 )",
+   "regStart": "2026.12.08 / 10:00",
+   "regEnd": "2026.12.18 / 18:00",
+   "start": "2026.12.19",
+   "end": "2026.12.19",
+   "time": "토( 10:00~12:00 )",
+   "place": "문화교실 5",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3183&leCode=119911&cate=&siteCode=ST03&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119888",
+   "title": "[옥산]크리스마스 별빛트리 만들기",
+   "lib": "옥산",
+   "state": "대기중",
+   "target": "아동 (초등 1~3학년)",
+   "ages": [
+    "8"
+   ],
+   "seats": "10 ( 접수 : 0 / 10, 대기자수 : 0/5 )",
+   "regStart": "2026.12.09 / 10:00",
+   "regEnd": "2026.12.12 / 17:00",
+   "start": "2026.12.13",
+   "end": "2026.12.13",
+   "time": "일요일 10:00~11:30",
+   "place": "2층 문화강좌실",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=520&leCode=119888&cate=&siteCode=ST13&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119916",
+   "title": "우리 모두가 겨울 선물",
    "lib": "오창",
    "state": "대기중",
-   "target": "아동 (초등1~2학년 (2018~2019년생))",
+   "target": "아동 (초등 1~4학년)",
    "ages": [
     "8"
    ],
    "seats": "16 ( 접수 : 0 / 16, 대기자수 : 0/5 )",
-   "regStart": "2026.12.22 / 10:00",
-   "regEnd": "2027.01.06 / 18:00",
-   "start": "2027.01.11",
-   "end": "2027.01.14",
-   "time": "10:00~12:00월,화,수,목4회",
+   "regStart": "2026.12.14 / 10:00",
+   "regEnd": "2026.12.17 / 18:00",
+   "start": "2026.12.20",
+   "end": "2026.12.20",
+   "time": "일( 10:00~12:00 )",
    "place": "오창도서관 2층 다목적실",
-   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=201&leCode=119913&cate=&siteCode=ST06&allLec=&bstart=&lecStatus=all"
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=498&leCode=119916&cate=&siteCode=ST06&allLec=&bstart=&lecStatus=all"
   },
   {
    "id": "lib119920",
@@ -128,169 +711,58 @@
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=330&leCode=119917&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all"
   },
   {
-   "id": "lib119916",
-   "title": "우리 모두가 겨울 선물",
+   "id": "lib119913",
+   "title": "[방학특강] 겨울빛 그림책 여행",
    "lib": "오창",
    "state": "대기중",
-   "target": "아동 (초등 1~4학년)",
+   "target": "아동 (초등1~2학년 (2018~2019년생))",
    "ages": [
     "8"
    ],
    "seats": "16 ( 접수 : 0 / 16, 대기자수 : 0/5 )",
-   "regStart": "2026.12.14 / 10:00",
-   "regEnd": "2026.12.17 / 18:00",
-   "start": "2026.12.20",
-   "end": "2026.12.20",
-   "time": "일( 10:00~12:00 )",
+   "regStart": "2026.12.22 / 10:00",
+   "regEnd": "2027.01.06 / 18:00",
+   "start": "2027.01.11",
+   "end": "2027.01.14",
+   "time": "10:00~12:00월,화,수,목4회",
    "place": "오창도서관 2층 다목적실",
-   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=498&leCode=119916&cate=&siteCode=ST06&allLec=&bstart=&lecStatus=all"
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=201&leCode=119913&cate=&siteCode=ST06&allLec=&bstart=&lecStatus=all"
   },
   {
-   "id": "lib119888",
-   "title": "[옥산]크리스마스 별빛트리 만들기",
-   "lib": "옥산",
+   "id": "lib119915",
+   "title": "[독서교실] 역사를 바꾼 위대한 영웅들의 선택",
+   "lib": "오창",
    "state": "대기중",
-   "target": "아동 (초등 1~3학년)",
+   "target": "아동 (초등3~5학년 (2015~2017년생))",
    "ages": [
     "8"
    ],
-   "seats": "10 ( 접수 : 0 / 10, 대기자수 : 0/5 )",
-   "regStart": "2026.12.09 / 10:00",
-   "regEnd": "2026.12.12 / 17:00",
-   "start": "2026.12.13",
-   "end": "2026.12.13",
-   "time": "일요일 10:00~11:30",
-   "place": "2층 문화강좌실",
-   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=520&leCode=119888&cate=&siteCode=ST13&allLec=&bstart=&lecStatus=all"
+   "seats": "20 ( 접수 : 0 / 20, 대기자수 : 0/5 )",
+   "regStart": "2027.01.05 / 10:00",
+   "regEnd": "2027.01.19 / 18:00",
+   "start": "2027.01.24",
+   "end": "2027.01.28",
+   "time": "09:30 ~ 12:30일,월,화,수,목5회",
+   "place": "오창도서관 2층 다목적실",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=201&leCode=119915&cate=&siteCode=ST06&allLec=&bstart=&lecStatus=all"
   },
   {
-   "id": "lib119912",
-   "title": "[특강] 아빠랑 생화 미니트리 만들기(아빠+6세이상 자녀)",
-   "lib": "오창호수",
+   "id": "lib119914",
+   "title": "[방학특강] 튼튼한 겨울나기",
+   "lib": "오창",
    "state": "대기중",
-   "target": "아동 (15가족(아빠+자녀, 1가족당 2인))",
+   "target": "영유아 (만5~6세 (2020~2021년생))",
    "ages": [
     "4"
    ],
-   "seats": "15 ( 접수 : 0 / 15, 대기자수 : 0/10 )",
-   "regStart": "2026.12.08 / 10:00",
-   "regEnd": "2026.12.18 / 18:00",
-   "start": "2026.12.19",
-   "end": "2026.12.19",
-   "time": "토( 10:00~12:00 )",
-   "place": "문화교실6",
-   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3183&leCode=119912&cate=&siteCode=ST03&allLec=&bstart=&lecStatus=all"
-  },
-  {
-   "id": "lib119911",
-   "title": "[특강] 나(가족)에게 쓰는 편지 - 향기주머니(사쉐) 만들기(부모+초등자녀)",
-   "lib": "오창호수",
-   "state": "대기중",
-   "target": "아동 (부모+초등자녀, 1가족당 2인)",
-   "ages": [
-    "8"
-   ],
-   "seats": "15 ( 접수 : 0 / 15, 대기자수 : 0/10 )",
-   "regStart": "2026.12.08 / 10:00",
-   "regEnd": "2026.12.18 / 18:00",
-   "start": "2026.12.19",
-   "end": "2026.12.19",
-   "time": "토( 10:00~12:00 )",
-   "place": "문화교실 5",
-   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3183&leCode=119911&cate=&siteCode=ST03&allLec=&bstart=&lecStatus=all"
-  },
-  {
-   "id": "lib119903",
-   "title": "[강연] 한유진 작가강연 (초등1~3학년)",
-   "lib": "오송",
-   "state": "대기자신청",
-   "target": "아동",
-   "ages": [
-    "8"
-   ],
-   "seats": "20 ( 접수 : 20 / 20, 대기자수 : 2/5 )",
-   "regStart": "2026.12.02 / 10:00",
-   "regEnd": "2026.12.11 / 18:00",
-   "start": "2026.12.12",
-   "end": "2026.12.12",
-   "time": "토( 14:00~16:00 )",
-   "place": "오송도서관 3층 문화강좌실A",
-   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=325&leCode=119903&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all"
-  },
-  {
-   "id": "lib119906",
-   "title": "[체험] 디오라마 석고방향제 (초등1~3학년)",
-   "lib": "오송",
-   "state": "접수마감",
-   "target": "아동",
-   "ages": [
-    "8"
-   ],
-   "seats": "15 ( 접수 : 15 / 15, 대기자수 : 5/5 )",
-   "regStart": "2026.12.02 / 10:00",
-   "regEnd": "2026.12.18 / 18:00",
-   "start": "2026.12.19",
-   "end": "2026.12.19",
-   "time": "토( 14:00~15:00 )",
-   "place": "3층 문화강좌실A",
-   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=325&leCode=119906&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all"
-  },
-  {
-   "id": "lib119905",
-   "title": "[체험] 슬랑이 비누 만들기 (6~7세)",
-   "lib": "오송",
-   "state": "접수마감",
-   "target": "아동",
-   "ages": [
-    "4"
-   ],
-   "seats": "15 ( 접수 : 15 / 15, 대기자수 : 5/5 )",
-   "regStart": "2026.12.02 / 10:00",
-   "regEnd": "2026.12.18 / 18:00",
-   "start": "2026.12.19",
-   "end": "2026.12.19",
-   "time": "토( 11:00~12:00 )",
-   "place": "3층 문화강좌실A",
-   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=325&leCode=119905&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all"
-  },
-  {
-   "id": "lib119902",
-   "title": "[공연] 크리스마스 가족 인형극 「크리스마스 선물」",
-   "lib": "기적",
-   "state": "접수마감",
-   "target": "기타 (미취학~초등가족)",
-   "ages": [
-    "0",
-    "4",
-    "8"
-   ],
-   "seats": "30 ( 접수 : 30 / 30, 대기자수 : 15/15 )",
-   "regStart": "2026.12.01 / 10:00",
-   "regEnd": "2026.12.18 / 10:00",
-   "start": "2026.12.19",
-   "end": "2026.12.19",
-   "time": "토( 14:00~15:00 )",
-   "place": "1층 다목적홀",
-   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=625&leCode=119902&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all"
-  },
-  {
-   "id": "lib119901",
-   "title": "[체험] 기적과 함께 만들고 즐기는 크리스마스 (크리스마스 머그컵 만들기, 산타비누 만들기)",
-   "lib": "기적",
-   "state": "접수마감",
-   "target": "기타 (6세~초등3학년가족)",
-   "ages": [
-    "4",
-    "8"
-   ],
-   "seats": "15 ( 접수 : 15 / 15, 대기자수 : 10/10 )",
-   "regStart": "2026.12.01 / 10:00",
-   "regEnd": "2026.12.18 / 10:00",
-   "start": "2026.12.19",
-   "end": "2026.12.19",
-   "time": "토( 10:00 ~ 12:00 )",
-   "place": "1층 다목적홀",
-   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=625&leCode=119901&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all"
+   "seats": "12 ( 접수 : 0 / 12, 대기자수 : 0/5 )",
+   "regStart": "2027.01.05 / 10:00",
+   "regEnd": "2027.01.19 / 18:00",
+   "start": "2027.01.25",
+   "end": "2027.01.28",
+   "time": "16:00~18:00월,화,수,목4회",
+   "place": "오창도서관 2층 다목적실",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=201&leCode=119914&cate=&siteCode=ST06&allLec=&bstart=&lecStatus=all"
   }
  ]
 }
