@@ -56,8 +56,7 @@ def detail(url, title, posted):
     if not ds:  # '일시:' 줄이 없을 때: 본문에서 게시일 이후 날짜만 (게시일 자체·과거 날짜 제외)
         bt = re.sub(r"(?:신청|모집|접수|마감)[^\n]{0,25}", " ", body[len(title):2500])
         cand = [d for d in dates_in(bt, year) if d > posted]
-        if posted.month == 12:
-            cand += [date(year + 1, d.month, d.day) for d in dates_in(bt, year) if d.month <= 2]
+        # 본문 보조 인식에서는 연도를 넘기는 추정(1월 등)을 하지 않음: 누리집 공통 문구가 섞이기 쉬움
         ds = sorted(set(cand))[:6]
         if ds:
             info.setdefault("when", "본문 날짜 기준: " + ", ".join(f"{d.month}/{d.day}" for d in ds[:4]) + " (공지 확인)")
@@ -111,10 +110,13 @@ def main():
         rid = "ln" + r["bb"]
         d = old.get(rid, {}).get("_d")
         if d is None or d.get("v") != 3 or d.get("bodyLen", 0) < 150:  # 빈 화면(대기열·오류)으로 읽힌 글은 다시 읽기
+            prev = d
             try:
                 d = detail(r["link"], r["title"], r["posted"])
             except Exception as e:
-                print("detail fail", rid, e); continue
+                print("detail fail", rid, e); d = {"bodyLen": 0}
+            if d.get("bodyLen", 0) < 150 and prev and prev.get("bodyLen", 0) >= 150:
+                d = prev  # 이번에 빈 화면이면 지난번에 읽은 내용 유지
             checked += 1
             time.sleep(0.5)
         if d.get("bodyLen", 0) < 150:
