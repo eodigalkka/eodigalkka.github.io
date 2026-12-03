@@ -169,6 +169,13 @@ def main():
                 it["info"] = dict(v.get("info", it["info"]))
                 it["checked"] = v.get("checked", "")
     items = [it for it in items if it["end"] >= today.isoformat()]
+    # 같은 제목의 공지가 두 번 올라온 경우 최근 글 하나만
+    best = {}
+    for it in items:
+        k = re.sub(r"[^가-힣a-zA-Z0-9]", "", it["title"])
+        if k not in best or it["posted"] > best[k]["posted"]:
+            best[k] = it
+    items = list(best.values())
     items.sort(key=lambda x: (x["start"], x["title"]))
     json.dump({"updated": now.strftime("%Y-%m-%d %H:%M"), "source": "청주시 시립도서관 공지사항", "scanned": len(rows), "checked": checked,
                "count": len(items), "noise": sorted(noise), "dbg": dbg, "skipped": skipped, "items": items}, open("data/libnotice.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
