@@ -24,8 +24,8 @@ def detail(h):
     """상세 페이지의 '상세내용'(운영시간·이용대상·운영방법·이용인원)과 꼭 챙길 것, 달력의 예약마감 날짜."""
     t = flat(h)
     out = {}
-    a = t.find("\n상세내용 ")
-    b = t.find("\n위치안내", a)
+    a = t.find("상세내용", t.find("첨부파일"))
+    b = t.find("위치안내", a)
     body = t[a:b] if a >= 0 and b > a else ""
     info = []
     for line in body.split("\n"):
@@ -45,7 +45,7 @@ def detail(h):
     if must:
         out["must"] = must[:3]
     cal = t[t.find("이전달 달력 보기"):] if "이전달 달력 보기" in t else ""
-    full = [int(d) for d in re.findall(r"\n(\d{1,2}) 예약마감", cal)]
+    full = [int(d) for d in re.findall(r"(?:^|\n)(\d{1,2})\s+예약마감", cal)]
     if full:
         out["fullDays"] = full
     return out
@@ -146,7 +146,10 @@ def main():
         it["firstSeen"] = (prev.get(it["id"], stamp) if prev is not None else "2026-12-01")
     for it in keep:
         try:
-            it.update(detail(get(it["link"])))
+            dh = get(it["link"])
+            dd = detail(dh)
+            print("detail", it["id"], len(dh), list(dd))
+            it.update(dd)
         except Exception as e:
             print("detail fail", it["id"], e)
         time.sleep(1)
