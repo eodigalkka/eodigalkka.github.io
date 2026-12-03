@@ -1,10 +1,94 @@
 {
- "updated": "2026-12-03 16:10",
+ "updated": "2026-12-03 16:14",
  "source": "청주시 시립도서관 공지사항",
- "scanned": 23,
- "checked": 5,
- "count": 3,
+ "scanned": 128,
+ "checked": 26,
+ "count": 5,
  "items": [
+  {
+   "id": "ln703k0eo0jv74a56",
+   "title": "2026년 크리스마스 특별 프로그램",
+   "lib": "상당도서관",
+   "posted": "2026-12-03",
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "time": "",
+   "info": {
+    "when": "12. 5.(토) 10:00~",
+    "place": "아동자료실,종합자료실",
+    "target": "누구나 150명"
+   },
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703k0eo0jv74a56&view=read",
+   "firstSeen": "2026-12-03",
+   "_d": {
+    "info": {
+     "when": "12. 5.(토) 10:00~",
+     "place": "아동자료실,종합자료실",
+     "target": "누구나 150명"
+    },
+    "start": "2026-12-05",
+    "end": "2026-12-05",
+    "time": "",
+    "kid": true,
+    "bodyLen": 528
+   }
+  },
+  {
+   "id": "ln703i03k0kjecc1d",
+   "title": "2026년 오송도서관 '우리들의 크리스마스' 행사 운영",
+   "lib": "오송",
+   "posted": "2026-12-03",
+   "start": "2026-12-12",
+   "end": "2026-12-31",
+   "time": "",
+   "info": {
+    "when": "12.12.(토) ~ 12.31.(목)",
+    "place": "청주오송도서관",
+    "target": "초등 1~3학년, 20명"
+   },
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703i03k0kjecc1d&view=read",
+   "firstSeen": "2026-12-03",
+   "_d": {
+    "info": {
+     "when": "12.12.(토) ~ 12.31.(목)",
+     "place": "청주오송도서관",
+     "target": "초등 1~3학년, 20명"
+    },
+    "start": "2026-12-12",
+    "end": "2026-12-31",
+    "time": "",
+    "kid": true,
+    "bodyLen": 1389
+   }
+  },
+  {
+   "id": "ln703l00s0jq9e925",
+   "title": "문화가 있는 날(12월) - 나만의 크리스마스 접시 만들기",
+   "lib": "오송",
+   "posted": "2026-12-03",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "10:00 ~ 12:00",
+   "info": {
+    "when": "12월 12일(토) 10:00~12:00",
+    "place": "오송도서관 문화강좌실 A",
+    "target": "초등 3~5학년 15명"
+   },
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703l00s0jq9e925&view=read",
+   "firstSeen": "2026-12-03",
+   "_d": {
+    "info": {
+     "when": "12월 12일(토) 10:00~12:00",
+     "place": "오송도서관 문화강좌실 A",
+     "target": "초등 3~5학년 15명"
+    },
+    "start": "2026-12-12",
+    "end": "2026-12-12",
+    "time": "10:00 ~ 12:00",
+    "kid": true,
+    "bodyLen": 445
+   }
+  },
   {
    "id": "ln703f0eo0l9dc891",
    "title": "크리스마스 특별공연 운영!",
@@ -59,34 +143,6 @@
     "time": "10:30 ~ 11:30",
     "kid": true,
     "bodyLen": 299
-   }
-  },
-  {
-   "id": "ln703g0940l1da3bc",
-   "title": "2027 겨울방학 정규프로그램 안내",
-   "lib": "청주기적의도서관",
-   "posted": "2026-12-03",
-   "start": "2027-01-05",
-   "end": "2027-01-30",
-   "time": "",
-   "info": {
-    "when": "2027. 1. 5. ~ 1. 30.",
-    "target": "유아 6~7세/ 15명 (20~21년생)",
-    "how": "12. 15. (화) 10:00 ~ 홈페이지 선착순"
-   },
-   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703g0940l1da3bc&view=read",
-   "firstSeen": "2026-12-03",
-   "_d": {
-    "info": {
-     "when": "2027. 1. 5. ~ 1. 30.",
-     "target": "유아 6~7세/ 15명 (20~21년생)",
-     "how": "12. 15. (화) 10:00 ~ 홈페이지 선착순"
-    },
-    "start": "2027-01-05",
-    "end": "2027-01-30",
-    "time": "",
-    "kid": true,
-    "bodyLen": 913
    }
   }
  ]
