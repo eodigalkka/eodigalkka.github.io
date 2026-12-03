@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-03 23:58",
+ "updated": "2026-12-04 01:15",
  "source": "대전광역시 OK예약서비스",
  "sourceUrl": "https://www.daejeon.go.kr/okr2019/index.do",
  "count": 4,
  "log": {
-  "edu-001": 0,
+  "edu-001": 1,
   "edu-002": 258,
   "edu-005": 0,
   "exp-001": 0,
