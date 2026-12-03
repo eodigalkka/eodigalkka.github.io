@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-02 22:11",
+ "updated": "2026-12-03 13:10",
  "source": "청주시 시립도서관 프로그램 신청",
  "sourceUrl": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03",
- "count": 47,
+ "count": 48,
  "items": [
   {
    "id": "lib119910",
@@ -49,13 +49,13 @@
    "id": "lib119028",
    "title": "12월 천체투영관 특강 (12월19일 토) [2부}15:00~15:50",
    "lib": "기적",
-   "state": "대기자신청",
+   "state": "접수마감",
    "target": "기타 (6세이상어린이가족)",
    "ages": [
     "4",
     "8"
    ],
-   "seats": "7 ( 접수 : 7 / 7, 대기자수 : 4/5 )",
+   "seats": "7 ( 접수 : 7 / 7, 대기자수 : 5/5 )",
    "regStart": "2026.10.20 / 10:00",
    "regEnd": "2026.12.18 / 18:00",
    "start": "2026.12.19",
@@ -91,13 +91,13 @@
    "id": "lib119025",
    "title": "12월 천체투영관 특강 (12월12일 토) [2부}15:00~15:50",
    "lib": "기적",
-   "state": "접수마감",
+   "state": "대기자신청",
    "target": "기타 (6세이상어린이가족)",
    "ages": [
     "4",
     "8"
    ],
-   "seats": "7 ( 접수 : 7 / 7, 대기자수 : 5/5 )",
+   "seats": "7 ( 접수 : 7 / 7, 대기자수 : 4/5 )",
    "regStart": "2026.10.20 / 10:00",
    "regEnd": "2026.12.11 / 18:00",
    "start": "2026.12.12",
@@ -215,12 +215,12 @@
    "id": "lib119824",
    "title": "[특별] 영어 체험형 동화구연(초등1-2학년)",
    "lib": "기적",
-   "state": "접수확인",
+   "state": "대기자신청",
    "target": "아동 (초1~2)",
    "ages": [
     "8"
    ],
-   "seats": "10 ( 접수 : 9 / 10, 대기자수 : 0/4 )",
+   "seats": "10 ( 접수 : 10 / 10, 대기자수 : 0/4 )",
    "regStart": "2026.11.03 / 10:00",
    "regEnd": "2026.12.06 / 18:00",
    "start": "2026.12.08",
@@ -558,12 +558,12 @@
    "id": "lib119903",
    "title": "[강연] 한유진 작가강연 (초등1~3학년)",
    "lib": "오송",
-   "state": "대기자신청",
+   "state": "접수마감",
    "target": "아동",
    "ages": [
     "8"
    ],
-   "seats": "20 ( 접수 : 20 / 20, 대기자수 : 3/5 )",
+   "seats": "20 ( 접수 : 20 / 20, 대기자수 : 5/5 )",
    "regStart": "2026.12.02 / 10:00",
    "regEnd": "2026.12.11 / 18:00",
    "start": "2026.12.12",
@@ -613,6 +613,26 @@
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=325&leCode=119905&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all",
    "fee": "수강료 0원",
    "firstSeen": "2026-12-02"
+  },
+  {
+   "id": "lib119928",
+   "title": "[인형극] 누가누가 진짜 산타",
+   "lib": "신율봉어린이",
+   "state": "대기중",
+   "target": "아동 (2021년생~초등 2학년 어린이 동반 가족)",
+   "ages": [
+    "8"
+   ],
+   "seats": "60 ( 접수 : 0 / 60, 대기자수 : 0/30 )",
+   "regStart": "2026.12.03 / 15:00",
+   "regEnd": "2026.12.12 / 18:00",
+   "start": "2026.12.13",
+   "end": "2026.12.13",
+   "time": "일( 15:00~16:00 )",
+   "place": "2층 어울림터",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3238&leCode=119928&cate=&siteCode=ST11&allLec=&bstart=&lecStatus=all",
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-03"
   },
   {
    "id": "lib119912",
