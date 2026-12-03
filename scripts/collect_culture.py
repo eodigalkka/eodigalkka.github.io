@@ -10,9 +10,14 @@ AREAS = {"충북": "cb", "대전": "djsj", "세종": "djsj"}
 KID = ("어린이", "아동", "유아", "가족", "키즈", "인형극", "동화", "아이", "엄마", "아빠", "초등", "청소년", "패밀리", "그림책", "마술", "버블", "뮤지컬 「", "산타", "개월")
 
 
+T0 = time.time()
+
+
 def get(url):
     for n in range(3):
-        r = subprocess.run(["curl", "-sS", "-L", "--max-time", "40", "-A", UA, url], capture_output=True)
+        if time.time() - T0 > 300:  # 문화포털이 느릴 때 5분 넘게 붙잡지 않기 (지난 데이터 유지)
+            raise RuntimeError("문화포털 응답이 느려 이번 수집은 건너뜀")
+        r = subprocess.run(["curl", "-sS", "-L", "--connect-timeout", "15", "--max-time", "30", "-A", UA, url], capture_output=True)
         if r.returncode == 0 and r.stdout:
             return r.stdout.decode("utf-8", "replace")
         time.sleep(3 * (n + 1))
