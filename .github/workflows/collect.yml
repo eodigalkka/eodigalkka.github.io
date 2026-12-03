@@ -46,7 +46,7 @@ jobs:
         run: PYTHONPATH=scripts python scripts/collect_ulib.py
         continue-on-error: true
       - name: 예방접종 위탁의료기관 수집
-        run: PYTHONPATH=scripts python scripts/collect_vaccine.py; python scripts/probe_libnotice.py || true
+        run: PYTHONPATH=scripts python scripts/collect_vaccine.py
         env:
           DATA_GO_KR_KEY4: ${{ secrets.DATA_GO_KR_KEY4 }}
         continue-on-error: true
