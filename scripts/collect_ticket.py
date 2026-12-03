@@ -106,6 +106,13 @@ def main():
     stamp = datetime.now(KST).strftime("%Y-%m-%d")
     for it in keep:
         it["firstSeen"] = (prev.get(it["id"], stamp) if prev is not None else "2026-12-01")
+    try:
+        dh = get(BASE + "selectExprnWebView.do?exprnNo=744&key=8")
+        i = dh.find("tableProgramTitle")
+        dbg = re.sub(r"<script.*?</script>|<style.*?</style>", "", dh, flags=re.S)
+        open("data/ticket_debug.json", "w", encoding="utf-8").write(json.dumps({"len": len(dh), "html": re.sub(r"\s+", " ", dbg)[:60000]}, ensure_ascii=False))
+    except Exception as e:
+        print("debug fail", e)
     keep.sort(key=lambda x: x["regStart"])
     out = {"updated": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "source": "청주시 통합예약시스템",
            "sourceUrl": BASE + "index.do", "count": len(keep), "items": keep}
