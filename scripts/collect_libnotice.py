@@ -87,9 +87,11 @@ def main():
         if (today - max(r["posted"] for r in rows[-n:])).days > 45:  # 위에 고정된 오래된 공지는 무시하고, 이 쪽의 가장 최근 글 기준
             break
         time.sleep(0.5)
-    items, seen, checked = [], set(), 0
+    items, seen, checked, skipped = [], set(), 0, []
     for r in rows:
         if r["bb"] in seen or not KEEP.search(r["title"]) or DROP.search(r["title"]):
+            if re.search("가로수|테마축제", r["title"]):
+                skipped.append([r["title"][:40], "filtered"])
             continue
         seen.add(r["bb"])
         rid = "ln" + r["bb"]
@@ -102,6 +104,7 @@ def main():
             checked += 1
             time.sleep(0.5)
         if not d.get("kid") or not d.get("start"):
+            skipped.append([r["title"][:40], d.get("kid"), d.get("start"), d.get("info")])
             continue
         if d["end"] < today.isoformat():
             continue
@@ -110,7 +113,7 @@ def main():
                       "firstSeen": old.get(rid, {}).get("firstSeen") or today.isoformat(), "_d": d})
     items.sort(key=lambda x: (x["start"], x["title"]))
     json.dump({"updated": now.strftime("%Y-%m-%d %H:%M"), "source": "청주시 시립도서관 공지사항", "scanned": len(rows), "checked": checked,
-               "count": len(items), "items": items}, open("data/libnotice.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+               "count": len(items), "skipped": skipped, "items": items}, open("data/libnotice.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("scanned", len(rows), "kept", len(items))
 
 
