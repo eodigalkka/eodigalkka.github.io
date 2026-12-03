@@ -170,19 +170,7 @@
     "target": "누구나 150명"
    },
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703k0eo0jv74a56&view=read",
-   "firstSeen": "2026-12-03",
-   "_d": {
-    "info": {
-     "when": "12. 5.(토) 10:00~",
-     "place": "아동자료실,종합자료실",
-     "target": "누구나 150명"
-    },
-    "start": "2026-12-05",
-    "end": "2026-12-05",
-    "time": "",
-    "kid": true,
-    "bodyLen": 528
-   }
+   "firstSeen": "2026-12-03"
   },
   {
    "id": "ln703i03k0kjecc1d",
@@ -198,19 +186,7 @@
     "target": "초등 1~3학년, 20명"
    },
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703i03k0kjecc1d&view=read",
-   "firstSeen": "2026-12-03",
-   "_d": {
-    "info": {
-     "when": "12.12.(토) ~ 12.31.(목)",
-     "place": "청주오송도서관",
-     "target": "초등 1~3학년, 20명"
-    },
-    "start": "2026-12-12",
-    "end": "2026-12-31",
-    "time": "",
-    "kid": true,
-    "bodyLen": 1389
-   }
+   "firstSeen": "2026-12-03"
   },
   {
    "id": "ln703l00s0jq9e925",
@@ -226,19 +202,7 @@
     "target": "초등 3~5학년 15명"
    },
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703l00s0jq9e925&view=read",
-   "firstSeen": "2026-12-03",
-   "_d": {
-    "info": {
-     "when": "12월 12일(토) 10:00~12:00",
-     "place": "오송도서관 문화강좌실 A",
-     "target": "초등 3~5학년 15명"
-    },
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "time": "10:00 ~ 12:00",
-    "kid": true,
-    "bodyLen": 445
-   }
+   "firstSeen": "2026-12-03"
   },
   {
    "id": "ln703f0eo0l9dc891",
@@ -254,19 +218,7 @@
     "target": "2021년생~초등 2학년 어린이 동반 가족"
    },
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703f0eo0l9dc891&view=read",
-   "firstSeen": "2026-12-03",
-   "_d": {
-    "info": {
-     "when": "2026. 12. 13.(일) 15:00~16:00",
-     "place": "신율봉도서관 2층 어울림터",
-     "target": "2021년생~초등 2학년 어린이 동반 가족"
-    },
-    "start": "2026-12-13",
-    "end": "2026-12-13",
-    "time": "15:00 ~ 16:00",
-    "kid": true,
-    "bodyLen": 508
-   }
+   "firstSeen": "2026-12-03"
   },
   {
    "id": "ln703h0940krb7799",
@@ -282,19 +234,7 @@
     "target": "청주시민 50명(5세~초등 저학년 가족)"
    },
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703h0940krb7799&view=read",
-   "firstSeen": "2026-12-03",
-   "_d": {
-    "info": {
-     "when": "2026. 12. 20.(일) 10:30~11:30",
-     "place": "청원도서관 다목적실",
-     "target": "청주시민 50명(5세~초등 저학년 가족)"
-    },
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "time": "10:30 ~ 11:30",
-    "kid": true,
-    "bodyLen": 299
-   }
+   "firstSeen": "2026-12-03"
   }
  ]
 }

@@ -7,7 +7,7 @@ from collect_library import KST, UA
 U = "https://library.cheongju.go.kr/lib/front/index.php"
 LIST = U + "?g_page=community&m_page=community01&page={p}"
 KEEP = re.compile(r"크리스마스|성탄|공연|축제|인형극|마술|매직|전시|영화|음악회|산타|행사|이벤트|체험|어린이날|방학")
-DROP = re.compile(r"채용|강사|수강생|모집|성인|어르신|휴관|공사|결과|당첨|변경|연장|안내문|시스템|홈페이지|회원|좌석|희망도서|자원봉사|정규프로그램|독서교실|특강|교실")
+DROP = re.compile(r"채용|강사|수강생|모집|성인|어르신|휴관|공사|결과|당첨|변경|기간 연장|연장 운영|안내문|시스템|홈페이지|회원|좌석|희망도서|자원봉사|정규프로그램|독서교실|특강|교실")
 KID = re.compile(r"어린이|아동|유아|영유아|가족|초등|아이|키즈|부모|자녀|어린이실|그림책|인형극|매직|마술|산타")
 
 
@@ -50,6 +50,13 @@ def detail(url, title, posted):
             info[key] = m.group(1).strip()
     year = posted.year
     ds = dates_in(info.get("when", ""), year) or dates_in(title, year)
+    if not ds:  # '일시:' 줄이 없을 때: 본문에서 게시일 이후 날짜만 (게시일 자체·과거 날짜 제외)
+        cand = [d for d in dates_in(body[len(title):2500], year) if d > posted]
+        if posted.month == 12:
+            cand += [date(year + 1, d.month, d.day) for d in dates_in(body[len(title):2500], year) if d.month <= 2]
+        ds = sorted(set(cand))[:6]
+        if ds:
+            info.setdefault("when", "본문 날짜 기준: " + ", ".join(f"{d.month}/{d.day}" for d in ds[:4]) + " (공지 확인)")
     if ds and posted.month == 12 and ds[0].month < 6:
         ds = [date(d.year + 1, d.month, d.day) if d.year == year else d for d in ds]
     tm = re.search(r"(\d{1,2}:\d{2})\s*(?:~|-)\s*(\d{1,2}:\d{2})", info.get("when", "") + " " + title) or re.search(r"(\d{1,2})시", info.get("when", "") + " " + title)
