@@ -7,7 +7,7 @@ from collect_library import KST, UA
 U = "https://library.cheongju.go.kr/lib/front/index.php"
 LIST = U + "?g_page=community&m_page=community01&page={p}"
 KEEP = re.compile(r"크리스마스|성탄|공연|축제|인형극|마술|매직|전시|영화|음악회|산타|행사|이벤트|체험|어린이날|방학")
-DROP = re.compile(r"채용|강사|수강생|모집|성인|어르신|휴관|공사|결과|당첨|변경|연장|안내문|시스템|홈페이지|회원|좌석|희망도서|자원봉사")
+DROP = re.compile(r"채용|강사|수강생|모집|성인|어르신|휴관|공사|결과|당첨|변경|연장|안내문|시스템|홈페이지|회원|좌석|희망도서|자원봉사|정규프로그램|독서교실|특강|교실")
 KID = re.compile(r"어린이|아동|유아|영유아|가족|초등|아이|키즈|부모|자녀|어린이실|그림책|인형극|매직|마술|산타")
 
 
@@ -66,7 +66,7 @@ def main():
     except Exception:
         old = {}
     rows = []
-    for p in range(1, 6):
+    for p in range(1, 9):
         h = get(LIST.format(p=p))
         if "WG_StartWebGate" in h:
             print("도서관 누리집 접속 대기열 작동 중: 지난 데이터 유지"); return
@@ -84,7 +84,7 @@ def main():
             n += 1
         if not n:
             break
-        if rows and min(r["posted"] for r in rows[-n:]) < date(today.year, today.month, 1).replace(day=1) and (today - min(r["posted"] for r in rows[-n:])).days > 45:
+        if (today - max(r["posted"] for r in rows[-n:])).days > 45:  # 위에 고정된 오래된 공지는 무시하고, 이 쪽의 가장 최근 글 기준
             break
         time.sleep(0.5)
     items, seen, checked = [], set(), 0
