@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-03 15:14",
+ "updated": "2026-12-03 15:17",
  "source": "청주시 시립도서관 프로그램 신청",
  "sourceUrl": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03",
- "count": 44,
+ "count": 48,
  "items": [
   {
    "id": "lib119910",
@@ -250,6 +250,86 @@
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=60&leCode=119822&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all",
    "fee": "수강료 0원",
    "firstSeen": "2026-12-02"
+  },
+  {
+   "id": "lib119825",
+   "title": "[특별] 책 속에서 꺼낸 겨울",
+   "lib": "기적",
+   "state": "접수마감",
+   "target": "아동 (초1~3)",
+   "ages": [
+    "8"
+   ],
+   "seats": "15 ( 접수 : 5 / 15, 대기자수 : 0/5 )",
+   "regStart": "2026.11.17 / 10:00",
+   "regEnd": "2026.11.29 / 18:00",
+   "start": "2026.12.02",
+   "end": "2026.12.16",
+   "time": "수( 16:30 ~ 18:00 )",
+   "place": "1층 다목적홀",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=60&leCode=119825&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all",
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-03"
+  },
+  {
+   "id": "lib119882",
+   "title": "겨울 공책",
+   "lib": "강내",
+   "state": "접수마감",
+   "target": "아동 (초등1-3학년)",
+   "ages": [
+    "8"
+   ],
+   "seats": "15 ( 접수 : 15 / 15, 대기자수 : 2/5 )",
+   "regStart": "2026.11.19 / 10:00",
+   "regEnd": "2026.11.28 / 18:00",
+   "start": "2026.11.28",
+   "end": "2026.12.19",
+   "time": "14:00~15:40",
+   "place": "2층 문화교실",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=286&leCode=119882&cate=&siteCode=ST12&allLec=&bstart=&lecStatus=all",
+   "fee": "수강료 5,000원",
+   "firstSeen": "2026-12-03"
+  },
+  {
+   "id": "lib119893",
+   "title": "AI로 바꾸는 우리 마을",
+   "lib": "흥덕",
+   "state": "접수마감",
+   "target": "아동 (*교육복지학교 초등5~6)",
+   "ages": [
+    "8"
+   ],
+   "seats": "15 ( 접수 : 2 / 15, 대기자수 : 0/5 )",
+   "regStart": "2026.11.25 / 10:00",
+   "regEnd": "2026.12.05 / 18:00",
+   "start": "2026.12.05",
+   "end": "2026.12.06",
+   "time": "토( 09:30~12:20 )일( 09:30~12:20 )",
+   "place": "1층 행복IT존",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3237&leCode=119893&cate=&siteCode=ST10&allLec=&bstart=&lecStatus=all",
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-03"
+  },
+  {
+   "id": "lib119891",
+   "title": "AI농부의 하루",
+   "lib": "흥덕",
+   "state": "접수마감",
+   "target": "아동 (*교육복지학교 초등5~6)",
+   "ages": [
+    "8"
+   ],
+   "seats": "15 ( 접수 : 1 / 15, 대기자수 : 0/5 )",
+   "regStart": "2026.11.25 / 10:00",
+   "regEnd": "2026.12.05 / 18:00",
+   "start": "2026.12.12",
+   "end": "2026.12.13",
+   "time": "토( 09:30~12:20 )일( 09:30~12:20 )",
+   "place": "1층 행복IT존",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3237&leCode=119891&cate=&siteCode=ST10&allLec=&bstart=&lecStatus=all",
+   "fee": "",
+   "firstSeen": "2026-12-03"
   },
   {
    "id": "lib119900",
