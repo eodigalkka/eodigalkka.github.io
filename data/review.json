@@ -1,6 +1,30 @@
 {
- "updated": "2026-12-03 14:22",
+ "updated": "2026-12-03 14:31",
  "items": [
+  {
+   "id": "lib119028",
+   "title": "12월 천체투영관 특강 (12월19일 토) [2부}15:00~15:50",
+   "issues": [
+    "제목 괄호 짝이 안 맞음"
+   ],
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=659&leCode=119028&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119025",
+   "title": "12월 천체투영관 특강 (12월12일 토) [2부}15:00~15:50",
+   "issues": [
+    "제목 괄호 짝이 안 맞음"
+   ],
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=659&leCode=119025&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all"
+  },
+  {
+   "id": "lib119023",
+   "title": "12월 천체투영관 특강 (12월05일 토) [2부}15:00~15:50",
+   "issues": [
+    "제목 괄호 짝이 안 맞음"
+   ],
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=659&leCode=119023&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all"
+  },
   {
    "id": "lib119910",
    "title": "[마술] 로니의 크리스마스 매직쇼!",
