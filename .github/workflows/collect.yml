@@ -9,6 +9,7 @@ on:
     paths: ['scripts/*.py', '.github/workflows/collect.yml']
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: collect
   cancel-in-progress: false
@@ -74,3 +75,15 @@ jobs:
           done
           exit 1
           
+      - name: 보조 장치(ticker) 살아 있는지 점검
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=0
+          for s in in_progress queued pending waiting requested; do
+            c=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ticker.yml/runs?status=$s&per_page=5" --jq '.total_count' || echo 1)
+            n=$((n+c))
+          done
+          echo "살아 있는 ticker: $n"
+          if [ "$n" -eq 0 ]; then gh workflow run ticker.yml -R "$GITHUB_REPOSITORY" --ref main && echo "ticker 다시 켬"; fi
