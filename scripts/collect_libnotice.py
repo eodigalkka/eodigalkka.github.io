@@ -66,7 +66,7 @@ def detail(url, title, posted):
     tm = re.search(r"(\d{1,2}:\d{2})\s*(?:~|-)\s*(\d{1,2}:\d{2})", info.get("when", "") + " " + title) or re.search(r"(\d{1,2})시", info.get("when", "") + " " + title)
     return {"info": info, "start": ds[0].isoformat() if ds else "", "end": (max(ds) if ds else None).isoformat() if ds else "",
             "time": (tm.group(1) + (" ~ " + tm.group(2) if tm.lastindex and tm.lastindex > 1 else "") if tm and ":" in tm.group(0) else (tm.group(1) + "시" if tm else "")),
-            "kid": bool(KID.search(title + " " + body[:1500])), "bodyLen": len(body), "posted": posted.isoformat(), "v": 2,
+            "kid": bool(KID.search(title + " " + body[:1500])), "bodyLen": len(body), "posted": posted.isoformat(), "v": 3,
             "fb": [d.isoformat() for d in ds] if info.get("when", "").startswith("본문 날짜") else []}
 
 
@@ -110,7 +110,7 @@ def main():
         seen.add(r["bb"])
         rid = "ln" + r["bb"]
         d = old.get(rid, {}).get("_d")
-        if d is None or d.get("v") != 2 or d.get("bodyLen", 0) < 150:  # 빈 화면(대기열·오류)으로 읽힌 글은 다시 읽기
+        if d is None or d.get("v") != 3 or d.get("bodyLen", 0) < 150:  # 빈 화면(대기열·오류)으로 읽힌 글은 다시 읽기
             try:
                 d = detail(r["link"], r["title"], r["posted"])
             except Exception as e:
