@@ -1,30 +1,9 @@
 {
- "updated": "2026-12-03 16:01",
+ "updated": "2026-12-03 16:06",
  "source": "청주시 시립도서관 프로그램 신청",
  "sourceUrl": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03",
- "count": 39,
+ "count": 35,
  "items": [
-  {
-   "id": "lib119910",
-   "title": "[마술] 로니의 크리스마스 매직쇼!",
-   "lib": "청원",
-   "state": "접수마감",
-   "target": "기타 (청주시민(5세~초등 저학년))",
-   "ages": [
-    "4",
-    "8"
-   ],
-   "seats": "50 ( 접수 : 50 / 50, 대기자수 : 10/10 )",
-   "regStart": "2025.12.02 / 10:00",
-   "regEnd": "2026.12.19 / 10:00",
-   "start": "2026.12.20",
-   "end": "2026.12.20",
-   "time": "일( 10:30~11:30 )",
-   "place": "다목적실(A동 2층)",
-   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3157&leCode=119910&cate=&siteCode=ST05&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원",
-   "firstSeen": "2026-12-01"
-  },
   {
    "id": "lib118726",
    "title": "과학을 발견하다(2기)",
@@ -170,66 +149,6 @@
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=659&leCode=119022&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all",
    "fee": "수강료 0원",
    "firstSeen": "2026-12-03"
-  },
-  {
-   "id": "lib119638",
-   "title": "질문하고 토론하는 어린이 독서리더(초등3~5학년 / 아이이름으로 신청)",
-   "lib": "오창호수",
-   "state": "접수마감",
-   "target": "아동 (초등학생)",
-   "ages": [
-    "8"
-   ],
-   "seats": "15 ( 접수 : 15 / 15, 대기자수 : 5/5 )",
-   "regStart": "2026.10.27 / 10:00",
-   "regEnd": "2026.11.06 / 18:00",
-   "start": "2026.11.07",
-   "end": "2026.12.12",
-   "time": "10:00~12:00",
-   "place": "오창호수도서관 1층 E.N.J.O.Y",
-   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=650&leCode=119638&cate=&siteCode=ST03&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원",
-   "firstSeen": "2026-12-02"
-  },
-  {
-   "id": "lib119830",
-   "title": "일리아드, 오디세이 탐험대(초등2~4학년)",
-   "lib": "내수",
-   "state": "접수마감",
-   "target": "아동 (초등 2~4 12명)",
-   "ages": [
-    "8"
-   ],
-   "seats": "12 ( 접수 : 12 / 12, 대기자수 : 0/8 )",
-   "regStart": "2026.10.28 / 10:00",
-   "regEnd": "2026.11.27 / 18:00",
-   "start": "2026.11.28",
-   "end": "2026.12.05",
-   "time": "토( 10:00~12:00 )",
-   "place": "내수도서관 2층 슬기샘",
-   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=290&leCode=119830&cate=&siteCode=ST15&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 5,000원 · 재료비 5,000원",
-   "firstSeen": "2026-12-02"
-  },
-  {
-   "id": "lib119824",
-   "title": "[특별] 영어 체험형 동화구연(초등1-2학년)",
-   "lib": "기적",
-   "state": "대기자신청",
-   "target": "아동 (초1~2)",
-   "ages": [
-    "8"
-   ],
-   "seats": "10 ( 접수 : 10 / 10, 대기자수 : 0/4 )",
-   "regStart": "2026.11.03 / 10:00",
-   "regEnd": "2026.12.06 / 18:00",
-   "start": "2026.12.08",
-   "end": "2026.12.22",
-   "time": "화( 16:30 ~ 18:00 )",
-   "place": "1층 동아리실",
-   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=60&leCode=119824&cate=&siteCode=ST14&allLec=&bstart=&lecStatus=all",
-   "fee": "수강료 0원",
-   "firstSeen": "2026-12-02"
   },
   {
    "id": "lib119882",

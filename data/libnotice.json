@@ -1,0 +1,93 @@
+{
+ "updated": "2026-12-03 16:06",
+ "source": "청주시 시립도서관 공지사항",
+ "scanned": 23,
+ "checked": 8,
+ "count": 3,
+ "items": [
+  {
+   "id": "ln703f0eo0l9dc891",
+   "title": "크리스마스 특별공연 운영!",
+   "lib": "신율봉",
+   "posted": "2026-12-03",
+   "start": "2026-12-13",
+   "end": "2026-12-13",
+   "time": "15:00 ~ 16:00",
+   "info": {
+    "when": "2026. 12. 13.(일) 15:00~16:00",
+    "place": "신율봉도서관 2층 어울림터",
+    "target": "2021년생~초등 2학년 어린이 동반 가족"
+   },
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703f0eo0l9dc891&view=read",
+   "firstSeen": "2026-12-03",
+   "_d": {
+    "info": {
+     "when": "2026. 12. 13.(일) 15:00~16:00",
+     "place": "신율봉도서관 2층 어울림터",
+     "target": "2021년생~초등 2학년 어린이 동반 가족"
+    },
+    "start": "2026-12-13",
+    "end": "2026-12-13",
+    "time": "15:00 ~ 16:00",
+    "kid": true,
+    "bodyLen": 508
+   }
+  },
+  {
+   "id": "ln703h0940krb7799",
+   "title": "로니의 크리스마스 매직쇼 공연(5세~초등 저학년 가족)!!",
+   "lib": "청원",
+   "posted": "2026-12-03",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "time": "10:30 ~ 11:30",
+   "info": {
+    "when": "2026. 12. 20.(일) 10:30~11:30",
+    "place": "청원도서관 다목적실",
+    "target": "청주시민 50명(5세~초등 저학년 가족)"
+   },
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703h0940krb7799&view=read",
+   "firstSeen": "2026-12-03",
+   "_d": {
+    "info": {
+     "when": "2026. 12. 20.(일) 10:30~11:30",
+     "place": "청원도서관 다목적실",
+     "target": "청주시민 50명(5세~초등 저학년 가족)"
+    },
+    "start": "2026-12-20",
+    "end": "2026-12-20",
+    "time": "10:30 ~ 11:30",
+    "kid": true,
+    "bodyLen": 299
+   }
+  },
+  {
+   "id": "ln703g0940l1da3bc",
+   "title": "2027 겨울방학 정규프로그램 안내",
+   "lib": "청주기적의도서관",
+   "posted": "2026-12-03",
+   "start": "2027-01-05",
+   "end": "2027-01-30",
+   "time": "",
+   "info": {
+    "when": "2027. 1. 5. ~ 1. 30.",
+    "target": "유아 6~7세/ 15명 (20~21년생)",
+    "how": "12. 15. (화) 10:00 ~ 홈페이지 선착순"
+   },
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703g0940l1da3bc&view=read",
+   "firstSeen": "2026-12-03",
+   "_d": {
+    "info": {
+     "when": "2027. 1. 5. ~ 1. 30.",
+     "target": "유아 6~7세/ 15명 (20~21년생)",
+     "how": "12. 15. (화) 10:00 ~ 홈페이지 선착순"
+    },
+    "start": "2027-01-05",
+    "end": "2027-01-30",
+    "time": "",
+    "kid": true,
+    "bodyLen": 913
+   }
+  }
+ ]
+}
