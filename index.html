@@ -141,6 +141,7 @@ footer{color:var(--sub);font-size:13px;line-height:1.7;padding:8px 0 40px}footer
 .vcinfo{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}
 .filters.q .chip{opacity:.4}
 .regcta[hidden]{display:none}
+.giftbar{display:block;margin:10px 0 0;padding:10px 14px;border-radius:12px;background:#a8262f;color:#fff;text-decoration:none;font-size:14.5px}.giftbar b{font-weight:900}
 .regcta{display:block;text-decoration:none;background:#fff4e5;border:1.5px solid #f3c27a;border-radius:14px;padding:12px 14px;margin:4px 0 12px;color:#6b3d00}
 .regcta b{display:block;font-size:15px;margin-bottom:3px}.regcta span{font-size:13px;color:#7a5a2a}
 .vcq{width:100%;box-sizing:border-box;min-height:44px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;font:inherit;margin:6px 0}
@@ -171,6 +172,7 @@ footer{color:var(--sub);font-size:13px;line-height:1.7;padding:8px 0 40px}footer
   <a href="#" data-q="reg"><b id="qReg">·</b><span>접수 중·예정</span></a>
   <a href="#sick" data-q="sick" class="sick"><b id="qSick">·</b><span id="qSickL">지금 진료 소아과</span></a>
  </nav>
+ <a class="giftbar" id="giftbar" href="/gift/" data-ev="click-gift">🎁 <b>아이 크리스마스 선물</b>, 나이별로 골라 보기 ›</a>
  <div class="cal">
   <div class="calhead"><h2 id="mtitle">2026년 12월</h2><div class="mnav"><button id="today" class="todaybtn">오늘</button><button id="prev" aria-label="이전 달">‹</button><button id="next" aria-label="다음 달">›</button></div></div>
   <div class="month" id="month"></div>
@@ -637,6 +639,7 @@ Promise.all([getJ('data/library.json'),getJ('data/ticket.json'),getJ('data/kopis
  tidyRegions();staleCheck([lb&&lb.updated,tk&&tk.updated].filter(Boolean).sort().pop());sync();render();openFromHash();
 });
 
+try{if(new Date()>new Date(2026,11,26))document.getElementById('giftbar').hidden=true}catch(_){}
 // ---------- 방문 통계 (GoatCounter, 쿠키 없음) ----------
 document.addEventListener('click',e=>{
  const a=e.target.closest('a,button');if(!a||!window.goatcounter||!window.goatcounter.count)return;
