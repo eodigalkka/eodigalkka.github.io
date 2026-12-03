@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-03 19:07",
+ "updated": "2026-12-03 19:25",
  "source": "청주시 시립도서관 프로그램 신청",
  "sourceUrl": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03",
- "count": 43,
+ "count": 48,
  "items": [
   {
    "id": "lib119910",
@@ -512,6 +512,106 @@
    "place": "청원도서관 A동 2층 다목적실",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=65&leCode=119887&cate=&siteCode=ST05&allLec=&bstart=&lecStatus=all",
    "fee": "수강료 0원 · 재료비 없음",
+   "firstSeen": "2026-12-03"
+  },
+  {
+   "id": "lib119903",
+   "title": "[강연] 한유진 작가강연 (초등1~3학년)",
+   "lib": "오송",
+   "state": "접수마감",
+   "target": "아동",
+   "ages": [
+    "8"
+   ],
+   "seats": "20 ( 접수 : 20 / 20, 대기자수 : 5/5 )",
+   "regStart": "2026.12.02 / 10:00",
+   "regEnd": "2026.12.11 / 18:00",
+   "start": "2026.12.12",
+   "end": "2026.12.12",
+   "time": "토( 14:00~16:00 )",
+   "place": "오송도서관 3층 문화강좌실A",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=325&leCode=119903&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all",
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-03"
+  },
+  {
+   "id": "lib119906",
+   "title": "[체험] 디오라마 석고방향제 (초등1~3학년)",
+   "lib": "오송",
+   "state": "접수마감",
+   "target": "아동",
+   "ages": [
+    "8"
+   ],
+   "seats": "15 ( 접수 : 15 / 15, 대기자수 : 5/5 )",
+   "regStart": "2026.12.02 / 10:00",
+   "regEnd": "2026.12.18 / 18:00",
+   "start": "2026.12.19",
+   "end": "2026.12.19",
+   "time": "토( 14:00~15:00 )",
+   "place": "3층 문화강좌실A",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=325&leCode=119906&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all",
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-03"
+  },
+  {
+   "id": "lib119905",
+   "title": "[체험] 슬랑이 비누 만들기 (6~7세)",
+   "lib": "오송",
+   "state": "접수마감",
+   "target": "아동",
+   "ages": [
+    "4"
+   ],
+   "seats": "15 ( 접수 : 15 / 15, 대기자수 : 5/5 )",
+   "regStart": "2026.12.02 / 10:00",
+   "regEnd": "2026.12.18 / 18:00",
+   "start": "2026.12.19",
+   "end": "2026.12.19",
+   "time": "토( 11:00~12:00 )",
+   "place": "3층 문화강좌실A",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=325&leCode=119905&cate=&siteCode=ST08&allLec=&bstart=&lecStatus=all",
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-03"
+  },
+  {
+   "id": "lib119928",
+   "title": "[인형극] 누가누가 진짜 산타",
+   "lib": "신율봉어린이",
+   "state": "접수확인",
+   "target": "아동 (2021년생~초등 2학년 어린이 동반 가족)",
+   "ages": [
+    "8"
+   ],
+   "seats": "60 ( 접수 : 14 / 60, 대기자수 : 0/30 )",
+   "regStart": "2026.12.03 / 15:00",
+   "regEnd": "2026.12.12 / 18:00",
+   "start": "2026.12.13",
+   "end": "2026.12.13",
+   "time": "일( 15:00~16:00 )",
+   "place": "2층 어울림터",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=3238&leCode=119928&cate=&siteCode=ST11&allLec=&bstart=&lecStatus=all",
+   "fee": "수강료 0원",
+   "firstSeen": "2026-12-03"
+  },
+  {
+   "id": "lib119931",
+   "title": "알록달록 소원 초롱등 만들기(20~22년생)",
+   "lib": "내수",
+   "state": "대기중",
+   "target": "아동 (20~22년생 어린이 동반 가족 10팀)",
+   "ages": [
+    "8"
+   ],
+   "seats": "10 ( 접수 : 0 / 10, 대기자수 : 0/10 )",
+   "regStart": "2026.12.04 / 10:00",
+   "regEnd": "2026.12.17 / 18:00",
+   "start": "2026.12.19",
+   "end": "2026.12.19",
+   "time": "토( 10:00~11:00 )",
+   "place": "내수도서관 2층 슬기샘",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=336&leCode=119931&cate=&siteCode=ST15&allLec=&bstart=&lecStatus=all",
+   "fee": "수강료 1,000원 · 재료비 1,000원",
    "firstSeen": "2026-12-03"
   },
   {
