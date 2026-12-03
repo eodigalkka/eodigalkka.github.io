@@ -17,17 +17,21 @@ def call(base, op, **p):
         return -1, str(e)[:300]
 
 
+B = "https://apis.data.go.kr/1790387/orglist3"
+
+
 def main():
     if not KEY:
         print("DATA_GO_KR_KEY4 없음"); return
     out = {}
-    for b in BASES:
-        st, body = call(b, "getCondBrtcCd3")
-        out[b + "/getCondBrtcCd3"] = [st, body]
-        if st == 200 and "<" in body and "SERVICE" not in body[:400].upper():
-            out[b + "/getCondSggCd3"] = call(b, "getCondSggCd3", brtcCd="4300000")
-            out[b + "/getOrgList3"] = call(b, "getOrgList3", pageNo=1, numOfRows=5)
-            break
+    for name, op, p in [
+        ("sgg_brtcCd", "getCondSggCd3", {"brtcCd": "4300000000"}),
+        ("sgg_brtc_cd", "getCondSggCd3", {"brtc_cd": "4300000000"}),
+        ("org_plain", "getOrgList3", {"pageNo": 1, "numOfRows": 3}),
+        ("org_brtc", "getOrgList3", {"brtcCd": "4300000000", "pageNo": 1, "numOfRows": 3}),
+        ("org_word", "getOrgList3", {"brtcCd": "4300000000", "searchTpcd": "ADDR", "searchWord": "청주", "pageNo": 1, "numOfRows": 3}),
+    ]:
+        out[name] = call(B, op, **p)
     json.dump(out, open("data/vaccine_probe.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print({k: v[0] for k, v in out.items()})
 
