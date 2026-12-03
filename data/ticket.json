@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 15:21",
+ "updated": "2026-12-03 15:25",
  "source": "청주시 통합예약시스템",
  "sourceUrl": "https://ticket.cheongju.go.kr/www/index.do",
  "count": 6,
@@ -162,7 +162,7 @@
     "0",
     "4"
    ],
-   "seats": "377 /380",
+   "seats": "379 /380",
    "regStart": "2026-11-23 00:00",
    "regEnd": "2026-12-31 00:00",
    "start": "2026-12-07",
