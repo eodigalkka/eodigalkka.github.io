@@ -1,0 +1,118 @@
+"""청주시 시립도서관 '공지사항'에서 신청 없이 참여하는 아이·가족 행사(공연·축제·전시 등)를 모아 data/libnotice.json 에 저장합니다.
+프로그램 신청 게시판에 없는 현장 참여 행사를 채우는 용도입니다. 새 글만 상세를 읽습니다."""
+import json, re, subprocess, time, html as H
+from datetime import datetime, date
+from collect_library import KST, UA
+
+U = "https://library.cheongju.go.kr/lib/front/index.php"
+LIST = U + "?g_page=community&m_page=community01&page={p}"
+KEEP = re.compile(r"크리스마스|성탄|공연|축제|인형극|마술|매직|전시|영화|음악회|산타|행사|이벤트|체험|어린이날|방학")
+DROP = re.compile(r"채용|강사|수강생|모집|성인|어르신|휴관|공사|결과|당첨|변경|연장|안내문|시스템|홈페이지|회원|좌석|희망도서|자원봉사")
+KID = re.compile(r"어린이|아동|유아|영유아|가족|초등|아이|키즈|부모|자녀|어린이실|그림책|인형극|매직|마술|산타")
+
+
+def get(url):
+    r = subprocess.run(["curl", "-sL", "-m", "40", "-A", UA, url], capture_output=True)
+    return r.stdout.decode("utf-8", "replace")
+
+
+def flat(h):
+    h = re.sub(r"<script.*?</script>|<style.*?</style>", " ", h, flags=re.S)
+    h = re.sub(r"<br\s*/?>|</p>|</li>|</div>|</td>|</tr>|</h\d>", "\n", h)
+    t = H.unescape(re.sub(r"<[^>]+>", " ", h)).replace("\xa0", " ")
+    return "\n".join(l for l in (re.sub(r"[ \t]+", " ", x).strip() for x in t.split("\n")) if l)
+
+
+def dates_in(s, year):
+    out = []
+    for m in re.finditer(r"(?:(20\d\d)\s*[.\-년]\s*)?(1[0-2]|0?[1-9])\s*[.\-월/]\s*(3[01]|[12]\d|0?[1-9])\s*일?", s):
+        y = int(m.group(1) or year)
+        try:
+            out.append(date(y, int(m.group(2)), int(m.group(3))))
+        except ValueError:
+            pass
+    return out
+
+
+def detail(url, title, posted):
+    t = flat(get(url))
+    a = t.find(title[:12]) if title[:12] in t else 0
+    body = t[a:a + 4000]
+    for stop in ("이전글", "다음글", "목록"):
+        k = body.find("\n" + stop)
+        if k > 200:
+            body = body[:k]
+    info = {}
+    for key, pat in (("when", r"(?:일\s*시|일\s*자|기\s*간|날\s*짜|운영\s*일|공연\s*일)"), ("place", r"(?:장\s*소|위\s*치)"),
+                     ("target", r"(?:대\s*상|참여\s*대상)"), ("how", r"(?:참여\s*방법|신청\s*방법|접\s*수|참\s*여)"), ("fee", r"(?:참가비|관람료|비\s*용)")):
+        m = re.search(r"(?:^|\n)\s*[-○●■□▶◆·※*]?\s*" + pat + r"\s*[:：]\s*([^\n]{2,100})", body)
+        if m:
+            info[key] = m.group(1).strip()
+    year = posted.year
+    ds = dates_in(info.get("when", ""), year) or dates_in(title, year)
+    if ds and posted.month == 12 and ds[0].month < 6:
+        ds = [date(d.year + 1, d.month, d.day) if d.year == year else d for d in ds]
+    tm = re.search(r"(\d{1,2}:\d{2})\s*(?:~|-)\s*(\d{1,2}:\d{2})", info.get("when", "") + " " + title) or re.search(r"(\d{1,2})시", info.get("when", "") + " " + title)
+    return {"info": info, "start": ds[0].isoformat() if ds else "", "end": (max(ds) if ds else None).isoformat() if ds else "",
+            "time": (tm.group(1) + (" ~ " + tm.group(2) if tm.lastindex and tm.lastindex > 1 else "") if tm and ":" in tm.group(0) else (tm.group(1) + "시" if tm else "")),
+            "kid": bool(KID.search(title + " " + body[:1500])), "bodyLen": len(body)}
+
+
+def main():
+    now = datetime.now(KST).replace(tzinfo=None)
+    today = now.date()
+    try:
+        old = {x["id"]: x for x in json.load(open("data/libnotice.json", encoding="utf-8")).get("items", [])}
+    except Exception:
+        old = {}
+    rows = []
+    for p in range(1, 6):
+        h = get(LIST.format(p=p))
+        if "WG_StartWebGate" in h:
+            print("도서관 누리집 접속 대기열 작동 중: 지난 데이터 유지"); return
+        n = 0
+        for m in re.finditer(r'<a[^>]+href="(\./index\.php\?g_page=community&(?:amp;)?m_page=community01[^"]*?bb_code=([^"&]+)[^"]*)"[^>]*>(.*?)</a>', h, re.S):
+            title = re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", m.group(3)))).replace("NEW", "").strip()
+            if not title:
+                continue
+            seg = h[m.end():m.end() + 600]
+            dm = re.search(r"(20\d\d)[.\-](\d\d)[.\-](\d\d)", seg)
+            posted = date(int(dm.group(1)), int(dm.group(2)), int(dm.group(3))) if dm else today
+            tag = re.search(r"^\[([^\]]+)\]", title)
+            rows.append({"bb": m.group(2), "title": title, "posted": posted, "lib": tag.group(1) if tag else "",
+                         "link": U + "?g_page=community&m_page=community01&bb_code=" + m.group(2) + "&view=read"})
+            n += 1
+        if not n:
+            break
+        if rows and min(r["posted"] for r in rows[-n:]) < date(today.year, today.month, 1).replace(day=1) and (today - min(r["posted"] for r in rows[-n:])).days > 45:
+            break
+        time.sleep(0.5)
+    items, seen, checked = [], set(), 0
+    for r in rows:
+        if r["bb"] in seen or not KEEP.search(r["title"]) or DROP.search(r["title"]):
+            continue
+        seen.add(r["bb"])
+        rid = "ln" + r["bb"]
+        d = old.get(rid, {}).get("_d")
+        if d is None:
+            try:
+                d = detail(r["link"], r["title"], r["posted"])
+            except Exception as e:
+                print("detail fail", rid, e); continue
+            checked += 1
+            time.sleep(0.5)
+        if not d.get("kid") or not d.get("start"):
+            continue
+        if d["end"] < today.isoformat():
+            continue
+        items.append({"id": rid, "title": re.sub(r"^\[[^\]]+\]\s*", "", r["title"]), "lib": r["lib"], "posted": r["posted"].isoformat(),
+                      "start": d["start"], "end": d["end"], "time": d["time"], "info": d["info"], "link": r["link"],
+                      "firstSeen": old.get(rid, {}).get("firstSeen") or today.isoformat(), "_d": d})
+    items.sort(key=lambda x: (x["start"], x["title"]))
+    json.dump({"updated": now.strftime("%Y-%m-%d %H:%M"), "source": "청주시 시립도서관 공지사항", "scanned": len(rows), "checked": checked,
+               "count": len(items), "items": items}, open("data/libnotice.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("scanned", len(rows), "kept", len(items))
+
+
+if __name__ == "__main__":
+    main()

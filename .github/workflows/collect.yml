@@ -23,6 +23,9 @@ jobs:
       - name: 도서관 프로그램 수집
         run: python scripts/collect_library.py
         continue-on-error: true
+      - name: 도서관 공지 행사 수집
+        run: PYTHONPATH=scripts python scripts/collect_libnotice.py
+        continue-on-error: true
       - name: 통합예약 체험 수집
         run: PYTHONPATH=scripts python scripts/collect_ticket.py
         continue-on-error: true
