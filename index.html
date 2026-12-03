@@ -9,7 +9,7 @@
 <meta name="naver-site-verification" content="a66095658bdd045bd7f3f918e915f9aa0bc65bb3" />
 <meta property="og:type" content="website">
 <meta property="og:title" content="어디갈까청주 · 청주 아이랑 언제 어디 갈까요">
-<meta property="og:description" content="오늘 갈 수 있는 곳, 도서관·체험 접수 일정, 지금 진료하는 소아과와 여는 약국까지. 공식 자료로 자동 업데이트.">
+<meta property="og:description" content="오늘 갈 수 있는 곳, 도서관·체험 접수 일정, 지금 진료하는 소아과, 여는 약국, 무료 예방접종 병원까지. 공식 자료로 자동 업데이트.">
 <meta property="og:url" content="https://eodigalkka.github.io/">
 <meta property="og:image" content="https://eodigalkka.github.io/og3.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -530,7 +530,7 @@ function fromLib(x,upd,tk){
   const lbl=tk?'이용':'수업';
  return {id:x.id,region:'cj',kind:'prog',libName,title:x.title,where:tk?(x.place||libName):(x.place&&x.place.includes('도서관')?x.place:libName+(x.place?' '+x.place:'')),q:'청주 '+libName,
   regStart:rs,regEnd:re,sess:one?[s]:[],classEnd:e,sessText:one?lbl+' '+mdw(s)+' '+time:(s&&e?lbl+' '+md(s)+' ~ '+md(e)+' '+time:time),indoor:true,free,feeText,ages:x.ages&&x.ages.length?x.ages:null,resv:true,state:x.state,
-  rows:[...(typeof tkRows!=='undefined'?[]:[['대상',x.target]]),...(typeof tkRows!=='undefined'?tkRows:[]),[tk?'신청/정원':'모집 정원',x.seats+(upd?' · '+upd.slice(11)+' 기준':'')],['비용',x.fee?(feeInfo(x.fee)[0]===true?'무료 ('+x.fee+')':x.fee):'신청 페이지 확인'],['접수',md(rs)+' '+hm(rs)+' ~ '+md(re)+' '+hm(re)],[tk?'이용 기간':'수업',(s?mdw(s):'')+(e&&!one?' ~ '+mdw(e):'')+' '+time],['장소',x.place||libName]].concat((x.fixes||[]).map(f=>['원문 수정',({regStart:'접수 시작',regEnd:'접수 마감',start:'수업 시작',end:'수업 끝',title:'제목'}[f.field]||f.field)+' \''+f.from+'\' → \''+f.to+'\' · '+f.why])),
+  rows:[...(typeof tkRows!=='undefined'?[]:[['대상',x.target]]),...(typeof tkRows!=='undefined'?tkRows:[]),[tk?'신청/정원':'모집 정원',x.seats+(upd?' · '+upd.slice(11)+' 기준':'')],['비용',x.fee?(feeInfo(x.fee)[0]===true?(/^\s*무료\s*$/.test(x.fee)?'무료':'무료 ('+x.fee+')'):x.fee):'신청 페이지 확인'],['접수',md(rs)+' '+hm(rs)+' ~ '+md(re)+' '+hm(re)],[tk?'이용 기간':'수업',(s?mdw(s):'')+(e&&!one?' ~ '+mdw(e):'')+' '+time],['장소',x.place||libName]].concat((x.fixes||[]).map(f=>['원문 수정',({regStart:'접수 시작',regEnd:'접수 마감',start:'수업 시작',end:'수업 끝',title:'제목'}[f.field]||f.field)+' \''+f.from+'\' → \''+f.to+'\' · '+f.why])),
   src:(tk?'청주시 통합예약시스템':'청주시 시립도서관 프로그램 신청')+' (자동 수집 '+upd+')',link:x.link,tk:!!tk,firstSeen:x.firstSeen||'',left:seatsLeft(x.seats),asOf:upd.slice(11)};
 }
 function fromDj(x,upd){

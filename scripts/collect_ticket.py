@@ -7,10 +7,10 @@ from collect_library import UA, text, ages, KST
 def get(url):
     """이 사이트는 파이썬 SSL과 맞지 않아 curl로 읽습니다. 실패하면 두 번 더 시도."""
     for n in range(3):
-        r = subprocess.run(["curl", "-sS", "-L", "--max-time", "40", "-A", UA, url], capture_output=True)
+        r = subprocess.run(["curl", "-sS", "-L", "--connect-timeout", "20", "--max-time", "60", "-A", UA, url], capture_output=True)
         if r.returncode == 0 and r.stdout:
             return r.stdout.decode("utf-8", "replace")
-        time.sleep(3 * (n + 1))
+        time.sleep(10 * (n + 1))
     raise RuntimeError("curl 실패: " + url + " " + r.stderr.decode(errors='replace')[:200])
 
 def flat(h):
