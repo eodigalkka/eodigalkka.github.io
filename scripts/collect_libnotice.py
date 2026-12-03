@@ -109,13 +109,15 @@ def main():
         seen.add(r["bb"])
         rid = "ln" + r["bb"]
         d = old.get(rid, {}).get("_d")
-        if d is None or d.get("v") != 2:
+        if d is None or d.get("v") != 2 or d.get("bodyLen", 0) < 150:  # 빈 화면(대기열·오류)으로 읽힌 글은 다시 읽기
             try:
                 d = detail(r["link"], r["title"], r["posted"])
             except Exception as e:
                 print("detail fail", rid, e); continue
             checked += 1
             time.sleep(0.5)
+        if d.get("bodyLen", 0) < 150:
+            skipped.append([r["title"][:40], "empty-page", d.get("bodyLen")]); continue
         if not d.get("kid") or not d.get("start"):
             skipped.append([r["title"][:40], d.get("kid"), d.get("start"), d.get("info")])
             continue
@@ -123,7 +125,7 @@ def main():
             continue
         lib = r["lib"] if "도서관" in r["lib"] or len(r["lib"]) <= 6 and "월" not in r["lib"] else ""
         if not lib:
-            pm = re.search(r"([가-힣]+도서관)", d["info"].get("place", ""))
+            pm = re.search(r"([가-힣]+도서관)", d["info"].get("place", "") + " " + r["title"])
             lib = pm.group(1) if pm else ""
         items.append({"id": rid, "title": re.sub(r"^\[[^\]]+\]\s*", "", r["title"]), "lib": lib, "posted": d.get("posted") or r["posted"].isoformat(),
                       "start": d["start"], "end": d["end"], "time": d["time"], "info": d["info"], "link": r["link"],
