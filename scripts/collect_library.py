@@ -182,9 +182,20 @@ def main():
     m = re.search(r'class="red">\d+</strong>\s*/\s*(\d+)', first)
     pages = min(int(m.group(1)), 30) if m else 1
     found = parse(first)
+    bad = []
     for p in range(2, pages + 1):
         time.sleep(1.5)
-        found += parse(get(LIST.format(p=p)))
+        h = get(LIST.format(p=p))
+        rows = parse(h)
+        if not rows or "WG_StartWebGate" in h:  # 중간에 대기열이 켜지거나 빈 쪽이 오면 한 번 더
+            time.sleep(8)
+            h = get(LIST.format(p=p))
+            rows = parse(h)
+        if not rows:
+            bad.append(p)
+        found += rows
+    if bad:
+        print("목록을 못 읽은 쪽:", bad, file=sys.stderr)
     today = datetime.now(KST).replace(tzinfo=None, hour=0, minute=0, second=0, microsecond=0)
     keep = []
     for it in found:
@@ -192,6 +203,21 @@ def main():
         if end and end < today:
             continue
         keep.append(it)
+    # 이번에 목록 일부를 못 읽어 빠진 프로그램은 36시간 동안 지난 정보로 유지 (갑자기 사라지는 것 방지)
+    now_s = datetime.now(KST).strftime("%Y-%m-%d %H:%M")
+    seen_ids = {it["id"] for it in keep}
+    for it in keep:
+        it["lastSeen"] = now_s
+    try:
+        for x in json.load(open("data/library.json", encoding="utf-8")).get("items", []):
+            if x["id"] in seen_ids:
+                continue
+            end = dt(x.get("end", "")) or dt(x.get("regEnd", ""))
+            ls = x.get("lastSeen") or ""
+            if end and end >= today and ls and datetime.strptime(ls, "%Y-%m-%d %H:%M") > datetime.strptime(now_s, "%Y-%m-%d %H:%M") - timedelta(hours=36):
+                keep.append(x)
+    except Exception as e:
+        print("carry fail", e, file=sys.stderr)
     try:
         prev_fee = {x["id"]: x.get("fee", "") for x in json.load(open("data/library.json", encoding="utf-8")).get("items", []) if "fee" in x}
     except Exception:

@@ -11,11 +11,12 @@ KID = ("어린이", "아동", "유아", "가족", "키즈", "인형극", "동화
 
 
 T0 = time.time()
+LIMIT = 420
 
 
 def get(url):
     for n in range(3):
-        if time.time() - T0 > 300:  # 문화포털이 느릴 때 5분 넘게 붙잡지 않기 (지난 데이터 유지)
+        if time.time() - T0 > LIMIT:  # 문화포털이 느릴 때 5분 넘게 붙잡지 않기 (지난 데이터 유지)
             raise RuntimeError("문화포털 응답이 느려 이번 수집은 건너뜀")
         r = subprocess.run(["curl", "-sS", "-L", "--connect-timeout", "15", "--max-time", "30", "-A", UA, url], capture_output=True)
         if r.returncode == 0 and r.stdout:
@@ -46,8 +47,9 @@ def main():
             print("최근에 수집함: 건너뜀")
             return
         prev = {x["id"]: x.get("firstSeen", "2026-12-02") for x in old.get("items", [])}
+        oldi = {x["id"]: x for x in old.get("items", [])}
     except Exception:
-        prev = None
+        prev, oldi = None, {}
     today = now.replace(hour=0, minute=0, second=0, microsecond=0)
     stamp = now.strftime("%Y-%m-%d")
     out, total = [], 0
@@ -64,6 +66,9 @@ def main():
                 end = d(per[-1]) if per else None
                 if end and end < today:
                     continue
+                if "mc" + seq in oldi:  # 이미 상세를 읽은 공연은 다시 읽지 않음 (문화포털이 느려서)
+                    x = dict(oldi["mc" + seq]); x["title"] = re.sub(r"^\[[^\]]+\]\s*", "", text(title)).strip()
+                    out.append(x); continue
                 time.sleep(1.5)
                 try:
                     v = get(BASE + "cultureView.jsp?pSeq=" + seq)
