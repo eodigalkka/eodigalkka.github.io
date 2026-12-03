@@ -548,14 +548,14 @@ function fromKopis(x,upd){
 }
 Promise.all([getJ('data/library.json'),getJ('data/ticket.json'),getJ('data/kopis.json'),getJ('data/daejeon.json'),getJ('data/ulib.json')]).then(([lb,tk,kp,dj,ul])=>{
  const msg=[];
- if(lb&&Array.isArray(lb.items)){items=items.concat(groupProgs(lb.items.map(x=>fromLib(x,String(lb.updated||''))).filter(Boolean)));msg.push('도서관 '+lb.items.length+'건')}
+ if(lb&&Array.isArray(lb.items)){items=items.concat(groupProgs(lb.items.map(x=>fromLib(x,String(lb.updated||''))).filter(Boolean)));msg.push('도서관 '+lb.items.length+'건'+(lb.gated?' (도서관 누리집 접속 대기열로 '+String(lb.updated).slice(5)+' 기준)':''))}
  if(tk&&Array.isArray(tk.items)){items=items.concat(tk.items.map(x=>fromLib(x,String(tk.updated||''),true)).filter(Boolean));msg.push('통합예약 체험 '+tk.items.length+'건')}
  if(dj&&Array.isArray(dj.items)){items=items.concat(dj.items.map(x=>fromDj(x,String(dj.updated||''))).filter(Boolean));msg.push('대전 OK예약 '+dj.items.length+'건')}
  if(ul&&Array.isArray(ul.items)){items=items.concat(ul.items.map(x=>fromUlib(x,String(ul.updated||''))).filter(Boolean));msg.push('대전 도서관 행사 '+ul.items.length+'건')}
  if(kp&&Array.isArray(kp.items)){items=items.concat(kp.items.map(x=>fromKopis(x,String(kp.updated||''))).filter(Boolean));msg.push('공연 '+kp.items.length+'건')}
  const up=(lb&&lb.updated)||(tk&&tk.updated)||'';
  document.getElementById('upd').innerHTML=msg.length?'<span class="n">자동 업데이트: '+esc(up)+'</span> · '+msg.map(x=>'<span class="n">'+esc(x)+'</span>').join(', '):'프로그램 정보를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.';
- tidyRegions();staleCheck((lb&&lb.updated)||(tk&&tk.updated));sync();render();openFromHash();
+ tidyRegions();staleCheck([lb&&lb.updated,tk&&tk.updated].filter(Boolean).sort().pop());sync();render();openFromHash();
 });
 
 // ---------- 방문 통계 (GoatCounter, 쿠키 없음) ----------

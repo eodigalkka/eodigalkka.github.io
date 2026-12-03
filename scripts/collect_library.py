@@ -168,6 +168,17 @@ def apply_overrides(items):
 
 def main():
     first = get(LIST.format(p=1))
+    if "WG_StartWebGate" in first or "webgate.js" in first:
+        # 도서관 누리집이 접속 대기열(웹게이트)을 켠 상태: 우회하지 않고 지난 데이터를 그대로 둔다
+        try:
+            old = json.load(open("data/library.json", encoding="utf-8"))
+        except Exception:
+            old = {"items": []}
+        old["gated"] = datetime.now(KST).strftime("%Y-%m-%d %H:%M")
+        with open("data/library.json", "w", encoding="utf-8") as f:
+            json.dump(old, f, ensure_ascii=False, indent=1)
+        print("도서관 누리집 접속 대기열 작동 중: 지난 데이터 유지", old.get("updated"))
+        return
     m = re.search(r'class="red">\d+</strong>\s*/\s*(\d+)', first)
     pages = min(int(m.group(1)), 30) if m else 1
     found = parse(first)
@@ -230,7 +241,6 @@ def main():
         "items": keep,
     }
     if not keep and not found:
-        open("data/library_debug.html", "w", encoding="utf-8").write(first[:200000])
         print("목록을 하나도 읽지 못했습니다. 페이지 구조가 바뀌었을 수 있어요.", file=sys.stderr)
         sys.exit(1)
     with open("data/library.json", "w", encoding="utf-8") as f:
