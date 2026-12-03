@@ -553,7 +553,7 @@ function fromNotice(x,upd){
  const rows=[['일시',(same(s,e)?mdw(s):mdw(s)+' ~ '+mdw(e))+(x.time?' '+x.time:'')],['대상',i.target],['장소',i.place],['참여 방법',i.how||'도서관 공지 확인'],['비용',i.fee]].filter(r=>r[1]);
  return {id:x.id,region:'cj',kind:'event',c:'N',nolegend:true,title:x.title,where:i.place||lib,q:'청주 '+lib,start:s,end:e,indoor:true,
   free:/무료/.test(i.fee||'')?true:null,ages:null,resv:/현장|선착순 입장|별도 접수 ?없/.test(i.how||'')?false:null,rows,link:x.link,linkLabel:'도서관 공지 보기 ↗',
-  src:'청주시 시립도서관 공지사항 (자동 수집 '+upd+')',firstSeen:x.firstSeen||''};
+  src:'청주시 시립도서관 공지사항 (자동 수집 '+upd+(x.checked?', 날짜는 공지 포스터로 확인':'')+')',firstSeen:x.firstSeen||''};
 }
 function fromUlib(x,upd){
  const s=pd(x.start),e=pd(x.end);if(!s||!e)return null;const i=x.info||{};
@@ -603,8 +603,12 @@ Promise.all([getJ('data/library.json'),getJ('data/ticket.json'),getJ('data/kopis
  if(lb&&Array.isArray(lb.items)){items=items.concat(groupProgs(lb.items.map(x=>fromLib(x,String(lb.updated||''))).filter(Boolean)));msg.push('도서관 '+lb.items.length+'건'+(lb.gated?' (도서관 누리집 접속 대기열로 '+String(lb.updated).slice(5)+' 기준)':''))}
  if(tk&&Array.isArray(tk.items)){items=items.concat(tk.items.map(x=>fromLib(x,String(tk.updated||''),true)).filter(Boolean));msg.push('통합예약 체험 '+tk.items.length+'건')}
  if(dj&&Array.isArray(dj.items)){items=items.concat(dj.items.map(x=>fromDj(x,String(dj.updated||''))).filter(Boolean));msg.push('대전 OK예약 '+dj.items.length+'건')}
- if(ln&&Array.isArray(ln.items)){const norm=t=>String(t).replace(/[^가-힣a-z0-9]/gi,'');const have=items.map(i=>norm(i.title));const dup=t=>{const k=norm(t).slice(0,8);return k.length>=6&&have.some(x=>x.includes(k))};
-  const add=ln.items.map(x=>fromNotice(x,String(ln.updated||''))).filter(i=>i&&!dup(i.title));items=items.concat(add);msg.push('도서관 공지 행사 '+add.length+'건')}
+ if(ln&&Array.isArray(ln.items)){const norm=t=>String(t).replace(/[^가-힣a-z0-9]/gi,'');const have=items.map(i=>norm(i.title));
+  // 같은 행사가 프로그램 목록에 이미 있으면 빼기: 제목 앞부분이 같거나, 같은 날 + 핵심 낱말(4글자)이 겹칠 때
+  const core=t=>norm(t).replace(/20\d\d년?|\d+월|초등\d*~?\d*학년|초등|학년|크리스마스|행사|운영|안내|특별|프로그램|독서이벤트|이벤트|만들기/g,'');
+  const dup=n=>{const k=norm(n.title).slice(0,8);if(k.length>=6&&have.some(x=>x.includes(k)))return true;const c=core(n.title);if(c.length<4)return false;
+   return items.some(i=>{const d=i.start||(i.sess&&i.sess[0]);return d&&same(d,n.start)})&&items.some(i=>{const d=i.start||(i.sess&&i.sess[0]);return d&&same(d,n.start)&&[...Array(c.length-3).keys()].some(j=>core(i.title).includes(c.slice(j,j+4)))})};
+  const add=ln.items.map(x=>fromNotice(x,String(ln.updated||''))).filter(i=>i&&!dup(i));items=items.concat(add);msg.push('도서관 공지 행사 '+add.length+'건')}
  if(ul&&Array.isArray(ul.items)){items=items.concat(ul.items.map(x=>fromUlib(x,String(ul.updated||''))).filter(Boolean));msg.push('대전 도서관 행사 '+ul.items.length+'건')}
  if(kp&&Array.isArray(kp.items)){items=items.concat(kp.items.map(x=>fromKopis(x,String(kp.updated||''))).filter(Boolean));msg.push('공연 '+kp.items.length+'건')}
  const up=(lb&&lb.updated)||(tk&&tk.updated)||'';

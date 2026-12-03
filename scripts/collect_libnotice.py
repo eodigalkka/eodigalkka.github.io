@@ -48,15 +48,16 @@ def detail(url, title, posted):
     info = {}
     for key, pat in (("when", r"(?:일\s*시|일\s*자|기\s*간|날\s*짜|운영\s*일|공연\s*일)"), ("place", r"(?:장\s*소|위\s*치)"),
                      ("target", r"(?:대\s*상|참여\s*대상)"), ("how", r"(?:참여\s*방법|신청\s*방법|접\s*수|참\s*여)"), ("fee", r"(?:참가비|관람료|비\s*용)")):
-        m = re.search(r"(?:^|\n)\s*[-○●■□▶◆·※*]?\s*" + pat + r"\s*[:：]\s*([^\n]{2,100})", body)
+        m = re.search(r"(?:^|\n)\s*[-○●■□▶◆·※*]?\s*(?:운영|행사|공연|전시|교육|체험)?\s*" + pat + r"\s*[:：]\s*([^\n]{2,100})", body)
         if m:
             info[key] = m.group(1).strip()
     year = posted.year
     ds = dates_in(info.get("when", ""), year) or dates_in(title, year)
     if not ds:  # '일시:' 줄이 없을 때: 본문에서 게시일 이후 날짜만 (게시일 자체·과거 날짜 제외)
-        cand = [d for d in dates_in(body[len(title):2500], year) if d > posted]
+        bt = re.sub(r"(?:신청|모집|접수|마감)[^\n]{0,25}", " ", body[len(title):2500])
+        cand = [d for d in dates_in(bt, year) if d > posted]
         if posted.month == 12:
-            cand += [date(year + 1, d.month, d.day) for d in dates_in(body[len(title):2500], year) if d.month <= 2]
+            cand += [date(year + 1, d.month, d.day) for d in dates_in(bt, year) if d.month <= 2]
         ds = sorted(set(cand))[:6]
         if ds:
             info.setdefault("when", "본문 날짜 기준: " + ", ".join(f"{d.month}/{d.day}" for d in ds[:4]) + " (공지 확인)")
@@ -147,6 +148,20 @@ def main():
                 continue
         keep.append(it)
     items = keep
+    # 공지 포스터로 직접 확인한 값 덮어쓰기 (data/notice_fix.json)
+    try:
+        fix = {k: v for k, v in json.load(open("data/notice_fix.json", encoding="utf-8")).items() if not k.startswith("_")}
+    except Exception:
+        fix = {}
+    for it in items:
+        for k, v in fix.items():
+            if k in it["title"]:
+                for f in ("start", "end", "time"):
+                    if f in v:
+                        it[f] = v[f]
+                it["info"] = dict(v.get("info", it["info"]))
+                it["checked"] = v.get("checked", "")
+    items = [it for it in items if it["end"] >= today.isoformat()]
     items.sort(key=lambda x: (x["start"], x["title"]))
     json.dump({"updated": now.strftime("%Y-%m-%d %H:%M"), "source": "청주시 시립도서관 공지사항", "scanned": len(rows), "checked": checked,
                "count": len(items), "noise": sorted(noise), "dbg": dbg, "skipped": skipped, "items": items}, open("data/libnotice.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
