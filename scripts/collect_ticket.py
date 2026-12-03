@@ -13,6 +13,44 @@ def get(url):
         time.sleep(3 * (n + 1))
     raise RuntimeError("curl 실패: " + url + " " + r.stderr.decode(errors='replace')[:200])
 
+def flat(h):
+    h = re.sub(r"<script.*?</script>|<style.*?</style>", " ", h, flags=re.S)
+    h = re.sub(r"<br\s*/?>|</p>|</li>|</div>|</td>|</th>", "\n", h)
+    t = re.sub(r"<[^>]+>", " ", h).replace("&nbsp;", " ").replace("&gt;", ">").replace("&lt;", "<").replace("&amp;", "&")
+    return "\n".join(l for l in (re.sub(r"[ \t]+", " ", x).strip() for x in t.split("\n")) if l)
+
+
+def detail(h):
+    """상세 페이지의 '상세내용'(운영시간·이용대상·운영방법·이용인원)과 꼭 챙길 것, 달력의 예약마감 날짜."""
+    t = flat(h)
+    out = {}
+    a = t.find("\n상세내용 ")
+    b = t.find("\n위치안내", a)
+    body = t[a:b] if a >= 0 and b > a else ""
+    info = []
+    for line in body.split("\n"):
+        m = re.match(r"^[-·∙]\s*([^:：]{2,8}?)\s*[:：]\s*(.+)$", line)
+        if m and m.group(1).strip() not in ("유의사항",):
+            info.append([m.group(1).strip(), m.group(2).strip()])
+        elif info and re.match(r"^(주말|평일|공휴일|토요일|일요일|※)", line) and len(line) < 80:
+            info[-1][1] += " / " + line.lstrip("※ ").strip()
+    if info:
+        out["info"] = info[:6]
+    must = []
+    for line in t[a:].split("\n")[:120]:
+        if re.search(r"양말|신청서|음식|복장|지참|준비물", line) and len(line) < 120:
+            line = re.sub(r"^[∘·\-※\s]+", "", re.sub(r"^유의사항\s*-\s*", "", line))
+            if line not in must:
+                must.append(line)
+    if must:
+        out["must"] = must[:3]
+    cal = t[t.find("이전달 달력 보기"):] if "이전달 달력 보기" in t else ""
+    full = [int(d) for d in re.findall(r"\n(\d{1,2}) 예약마감", cal)]
+    if full:
+        out["fullDays"] = full
+    return out
+
+
 BASE = "https://ticket.cheongju.go.kr/www/"
 LIST = BASE + "selectExprnWebList.do?pageUnit=50&searchCnd=all&key={key}&viewMode=list&pageIndex={p}"
 KEYS = ["8", "62"]  # 관광·체험(전체), 기타
@@ -106,13 +144,12 @@ def main():
     stamp = datetime.now(KST).strftime("%Y-%m-%d")
     for it in keep:
         it["firstSeen"] = (prev.get(it["id"], stamp) if prev is not None else "2026-12-01")
-    try:
-        dh = get(BASE + "selectExprnWebView.do?exprnNo=744&key=8")
-        i = dh.find("tableProgramTitle")
-        dbg = re.sub(r"<script.*?</script>|<style.*?</style>", "", dh, flags=re.S)
-        open("data/ticket_debug.json", "w", encoding="utf-8").write(json.dumps({"len": len(dh), "html": re.sub(r"\s+", " ", dbg)[:60000]}, ensure_ascii=False))
-    except Exception as e:
-        print("debug fail", e)
+    for it in keep:
+        try:
+            it.update(detail(get(it["link"])))
+        except Exception as e:
+            print("detail fail", it["id"], e)
+        time.sleep(1)
     keep.sort(key=lambda x: x["regStart"])
     out = {"updated": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "source": "청주시 통합예약시스템",
            "sourceUrl": BASE + "index.do", "count": len(keep), "items": keep}
