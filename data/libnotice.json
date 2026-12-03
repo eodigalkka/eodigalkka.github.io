@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-03 16:18",
+ "updated": "2026-12-03 16:39",
  "source": "청주시 시립도서관 공지사항",
  "scanned": 128,
- "checked": 23,
- "count": 5,
+ "checked": 29,
+ "count": 13,
  "skipped": [
   [
    "[청주기적의도서관] 12월 온라인 원화전시 <나와 티라노와 크리스마스>",
@@ -15,46 +15,12 @@
    }
   ],
   [
-   "[옥산]크리스마스 별빛트리 만들기",
-   true,
-   "",
-   {
-    "place": "옥산도서관 2층 문화강좌실",
-    "target": "초등1~3학년 10명",
-    "how": "청주시립도서관-참여마당-프로그램 신청-옥산"
-   }
-  ],
-  [
-   "[오창호수] 겨울 테마축제 <겨울,책으로 채우는 온기> 행사 운영 안내",
-   true,
-   "",
-   {}
-  ],
-  [
    "2027년 청주시립도서관 시민예술마당 전시 운영 신청 안내",
    false,
-   "",
+   "2026-12-31",
    {
-    "how": "방문 또는 이메일 접수(yongsan0207@korea.kr)"
-   }
-  ],
-  [
-   "가로수도서관 크리스마스 공연 [산타 LED 매직 공연] 운영 / 12.1",
-   "filtered"
-  ],
-  [
-   "[청주기적의도서관] 2026년 크리스마스 행사 '기적과 함께 만들고 즐기",
-   true,
-   "",
-   {}
-  ],
-  [
-   "[12월 독서이벤트] 초등1~6학년 모루 크리스마스 도어벨 만들기",
-   true,
-   "",
-   {
-    "place": "오창호수도서관 3층 문화교실 5",
-    "target": "초등 어린이 16명(2014~2019년생)"
+    "how": "방문 또는 이메일 접수(yongsan0207@korea.kr)",
+    "when": "본문 날짜 기준: 12/31, 1/4, 2/2, 12/9 (공지 확인)"
    }
   ],
   [
@@ -76,26 +42,19 @@
   [
    "[오송] 12월 체험형 동화구연(VR) '팥죽할멈과 호랑이' 참여자 신청",
    false,
-   "",
-   {}
-  ],
-  [
-   "[청주기적의도서관] 2026 우주배달프로젝트 전시회 <별빛아카이브>",
-   true,
-   "",
-   {}
-  ],
-  [
-   "[청주기적의도서관] 12월 체험형 동화구연(VR) 가족 프로그램 안내",
-   true,
-   "",
-   {}
+   "2026-12-12",
+   {
+    "how": "도서관 홈페이지 > 참여마당 > 프로그램 안내·신청 > 체험형동화구연(VR) >",
+    "when": "본문 날짜 기준: 12/12, 12/19, 1/4 (공지 확인)"
+   }
   ],
   [
    "2026년 서원도서관 <도서관 음악회> 안내",
    false,
-   "",
-   {}
+   "2027-01-04",
+   {
+    "when": "본문 날짜 기준: 1/4 (공지 확인)"
+   }
   ],
   [
    "[청주기적의도서관] 11월 온라인 원화전시 <달걀 후라이>",
@@ -109,17 +68,19 @@
   [
    "[금빛] 11월 문화가 있는 날 '아기공룡 둘리: 얼음별 대모험 리마스터",
    false,
-   "",
+   "2027-01-04",
    {
-    "how": "도서관 홈페이지-참여마당-프로그램 안내, 신청-프로그램 신청-금빛-금빛 영화 상영"
+    "how": "도서관 홈페이지-참여마당-프로그램 안내, 신청-프로그램 신청-금빛-금빛 영화 상영",
+    "when": "본문 날짜 기준: 1/4 (공지 확인)"
    }
   ],
   [
    "[오송] 11월 체험형 동화구연(VR) '엄마잃은 북극곰' 참여자 신청안",
    false,
-   "",
+   "2027-01-04",
    {
-    "how": "도서관 홈페이지 > 참여마당 > 프로그램 안내·신청 > 체험형동화구연(VR) >"
+    "how": "도서관 홈페이지 > 참여마당 > 프로그램 안내·신청 > 체험형동화구연(VR) >",
+    "when": "본문 날짜 기준: 1/4 (공지 확인)"
    }
   ],
   [
@@ -139,23 +100,38 @@
   [
    "[금빛] 10월 문화가 있는 날 '좀비딸' 영화 상영 안내",
    false,
-   "",
+   "2027-01-04",
    {
-    "how": "도서관 홈페이지-참여마당-프로그램 안내, 신청-프로그램 신청-금빛-금빛 영화 상영"
-   }
-  ],
-  [
-   "[신율봉] 한글 조각, 태극기 바람개비 체험 안내",
-   true,
-   "",
-   {
-    "when": "10월",
-    "place": "신율봉도서관 1층 자료실",
-    "target": "도서관 이용자 선착순 100명"
+    "how": "도서관 홈페이지-참여마당-프로그램 안내, 신청-프로그램 신청-금빛-금빛 영화 상영",
+    "when": "본문 날짜 기준: 1/4 (공지 확인)"
    }
   ]
  ],
  "items": [
+  {
+   "id": "ln703p0n00iefdccd",
+   "title": "12월 체험형 동화구연(VR) 가족 프로그램 안내",
+   "lib": "청주기적의도서관",
+   "posted": "2026-12-03",
+   "start": "2026-12-05",
+   "end": "2026-12-19",
+   "time": "",
+   "info": {
+    "when": "본문 날짜 기준: 12/5, 12/19 (공지 확인)"
+   },
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703p0n00iefdccd&view=read",
+   "firstSeen": "2026-12-03",
+   "_d": {
+    "info": {
+     "when": "본문 날짜 기준: 12/5, 12/19 (공지 확인)"
+    },
+    "start": "2026-12-05",
+    "end": "2026-12-19",
+    "time": "",
+    "kid": true,
+    "bodyLen": 390
+   }
+  },
   {
    "id": "ln703k0eo0jv74a56",
    "title": "2026년 크리스마스 특별 프로그램",
@@ -170,7 +146,125 @@
     "target": "누구나 150명"
    },
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703k0eo0jv74a56&view=read",
-   "firstSeen": "2026-12-03"
+   "firstSeen": "2026-12-03",
+   "_d": {
+    "info": {
+     "when": "12. 5.(토) 10:00~",
+     "place": "아동자료실,종합자료실",
+     "target": "누구나 150명"
+    },
+    "start": "2026-12-05",
+    "end": "2026-12-05",
+    "time": "",
+    "kid": true,
+    "bodyLen": 528
+   }
+  },
+  {
+   "id": "ln703j0ps0k1d5bb9",
+   "title": "초등1~6학년 모루 크리스마스 도어벨 만들기",
+   "lib": "12월 독서이벤트",
+   "posted": "2026-12-03",
+   "start": "2026-12-06",
+   "end": "2027-01-04",
+   "time": "",
+   "info": {
+    "place": "오창호수도서관 3층 문화교실 5",
+    "target": "초등 어린이 16명(2014~2019년생)",
+    "when": "본문 날짜 기준: 12/6, 1/4 (공지 확인)"
+   },
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703j0ps0k1d5bb9&view=read",
+   "firstSeen": "2026-12-03",
+   "_d": {
+    "info": {
+     "place": "오창호수도서관 3층 문화교실 5",
+     "target": "초등 어린이 16명(2014~2019년생)",
+     "when": "본문 날짜 기준: 12/6, 1/4 (공지 확인)"
+    },
+    "start": "2026-12-06",
+    "end": "2027-01-04",
+    "time": "",
+    "kid": true,
+    "bodyLen": 373
+   }
+  },
+  {
+   "id": "ln703p06c0ik2ef13",
+   "title": "2026 우주배달프로젝트 전시회 <별빛아카이브>",
+   "lib": "청주기적의도서관",
+   "posted": "2026-12-03",
+   "start": "2026-12-08",
+   "end": "2026-12-08",
+   "time": "",
+   "info": {
+    "when": "본문 날짜 기준: 12/8 (공지 확인)"
+   },
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703p06c0ik2ef13&view=read",
+   "firstSeen": "2026-12-03",
+   "_d": {
+    "info": {
+     "when": "본문 날짜 기준: 12/8 (공지 확인)"
+    },
+    "start": "2026-12-08",
+    "end": "2026-12-08",
+    "time": "",
+    "kid": true,
+    "bodyLen": 278
+   }
+  },
+  {
+   "id": "ln703g0ps0kv7b061",
+   "title": "겨울 테마축제 <겨울,책으로 채우는 온기> 행사 운영 안내",
+   "lib": "오창호수",
+   "posted": "2026-12-03",
+   "start": "2026-12-08",
+   "end": "2027-01-04",
+   "time": "",
+   "info": {
+    "when": "본문 날짜 기준: 12/8, 12/19, 12/31, 1/4 (공지 확인)"
+   },
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703g0ps0kv7b061&view=read",
+   "firstSeen": "2026-12-03",
+   "_d": {
+    "info": {
+     "when": "본문 날짜 기준: 12/8, 12/19, 12/31, 1/4 (공지 확인)"
+    },
+    "start": "2026-12-08",
+    "end": "2027-01-04",
+    "time": "",
+    "kid": true,
+    "bodyLen": 871
+   }
+  },
+  {
+   "id": "ln703g0n00kw57b9c",
+   "title": "크리스마스 별빛트리 만들기",
+   "lib": "옥산",
+   "posted": "2026-12-03",
+   "start": "2026-12-09",
+   "end": "2027-01-04",
+   "time": "",
+   "info": {
+    "place": "옥산도서관 2층 문화강좌실",
+    "target": "초등1~3학년 10명",
+    "how": "청주시립도서관-참여마당-프로그램 신청-옥산",
+    "when": "본문 날짜 기준: 12/9, 12/13, 1/4 (공지 확인)"
+   },
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703g0n00kw57b9c&view=read",
+   "firstSeen": "2026-12-03",
+   "_d": {
+    "info": {
+     "place": "옥산도서관 2층 문화강좌실",
+     "target": "초등1~3학년 10명",
+     "how": "청주시립도서관-참여마당-프로그램 신청-옥산",
+     "when": "본문 날짜 기준: 12/9, 12/13, 1/4 (공지 확인)"
+    },
+    "start": "2026-12-09",
+    "end": "2027-01-04",
+    "time": "",
+    "kid": true,
+    "bodyLen": 251
+   }
   },
   {
    "id": "ln703i03k0kjecc1d",
@@ -186,7 +280,19 @@
     "target": "초등 1~3학년, 20명"
    },
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703i03k0kjecc1d&view=read",
-   "firstSeen": "2026-12-03"
+   "firstSeen": "2026-12-03",
+   "_d": {
+    "info": {
+     "when": "12.12.(토) ~ 12.31.(목)",
+     "place": "청주오송도서관",
+     "target": "초등 1~3학년, 20명"
+    },
+    "start": "2026-12-12",
+    "end": "2026-12-31",
+    "time": "",
+    "kid": true,
+    "bodyLen": 1389
+   }
   },
   {
    "id": "ln703l00s0jq9e925",
@@ -202,7 +308,39 @@
     "target": "초등 3~5학년 15명"
    },
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703l00s0jq9e925&view=read",
-   "firstSeen": "2026-12-03"
+   "firstSeen": "2026-12-03",
+   "_d": {
+    "info": {
+     "when": "12월 12일(토) 10:00~12:00",
+     "place": "오송도서관 문화강좌실 A",
+     "target": "초등 3~5학년 15명"
+    },
+    "start": "2026-12-12",
+    "end": "2026-12-12",
+    "time": "10:00 ~ 12:00",
+    "kid": true,
+    "bodyLen": 445
+   }
+  },
+  {
+   "id": "ln703h0bw0kq0460c",
+   "title": "가로수도서관 크리스마스 공연 [산타 LED 매직 공연] 운영 / 12.13.(일)15시, 2층 공연장 /현장참여",
+   "lib": "",
+   "posted": "2026-12-03",
+   "start": "2026-12-13",
+   "end": "2026-12-13",
+   "time": "15시",
+   "info": {},
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703h0bw0kq0460c&view=read",
+   "firstSeen": "2026-12-03",
+   "_d": {
+    "info": {},
+    "start": "2026-12-13",
+    "end": "2026-12-13",
+    "time": "15시",
+    "kid": true,
+    "bodyLen": 283
+   }
   },
   {
    "id": "ln703f0eo0l9dc891",
@@ -218,7 +356,43 @@
     "target": "2021년생~초등 2학년 어린이 동반 가족"
    },
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703f0eo0l9dc891&view=read",
-   "firstSeen": "2026-12-03"
+   "firstSeen": "2026-12-03",
+   "_d": {
+    "info": {
+     "when": "2026. 12. 13.(일) 15:00~16:00",
+     "place": "신율봉도서관 2층 어울림터",
+     "target": "2021년생~초등 2학년 어린이 동반 가족"
+    },
+    "start": "2026-12-13",
+    "end": "2026-12-13",
+    "time": "15:00 ~ 16:00",
+    "kid": true,
+    "bodyLen": 508
+   }
+  },
+  {
+   "id": "ln703j0940k7baec4",
+   "title": "2026년 크리스마스 행사 '기적과 함께 만들고 즐기는 크리스마스' 안내",
+   "lib": "청주기적의도서관",
+   "posted": "2026-12-03",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "time": "",
+   "info": {
+    "when": "본문 날짜 기준: 12/19 (공지 확인)"
+   },
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703j0940k7baec4&view=read",
+   "firstSeen": "2026-12-03",
+   "_d": {
+    "info": {
+     "when": "본문 날짜 기준: 12/19 (공지 확인)"
+    },
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "time": "",
+    "kid": true,
+    "bodyLen": 629
+   }
   },
   {
    "id": "ln703h0940krb7799",
@@ -234,7 +408,47 @@
     "target": "청주시민 50명(5세~초등 저학년 가족)"
    },
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703h0940krb7799&view=read",
-   "firstSeen": "2026-12-03"
+   "firstSeen": "2026-12-03",
+   "_d": {
+    "info": {
+     "when": "2026. 12. 20.(일) 10:30~11:30",
+     "place": "청원도서관 다목적실",
+     "target": "청주시민 50명(5세~초등 저학년 가족)"
+    },
+    "start": "2026-12-20",
+    "end": "2026-12-20",
+    "time": "10:30 ~ 11:30",
+    "kid": true,
+    "bodyLen": 299
+   }
+  },
+  {
+   "id": "ln70490n00cu001d9",
+   "title": "한글 조각, 태극기 바람개비 체험 안내",
+   "lib": "신율봉",
+   "posted": "2026-12-03",
+   "start": "2027-01-04",
+   "end": "2027-01-04",
+   "time": "",
+   "info": {
+    "when": "10월",
+    "place": "신율봉도서관 1층 자료실",
+    "target": "도서관 이용자 선착순 100명"
+   },
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=70490n00cu001d9&view=read",
+   "firstSeen": "2026-12-03",
+   "_d": {
+    "info": {
+     "when": "10월",
+     "place": "신율봉도서관 1층 자료실",
+     "target": "도서관 이용자 선착순 100명"
+    },
+    "start": "2027-01-04",
+    "end": "2027-01-04",
+    "time": "",
+    "kid": true,
+    "bodyLen": 423
+   }
   }
  ]
 }
