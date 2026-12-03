@@ -65,7 +65,7 @@ def detail(url, title, posted):
     tm = re.search(r"(\d{1,2}:\d{2})\s*(?:~|-)\s*(\d{1,2}:\d{2})", info.get("when", "") + " " + title) or re.search(r"(\d{1,2})시", info.get("when", "") + " " + title)
     return {"info": info, "start": ds[0].isoformat() if ds else "", "end": (max(ds) if ds else None).isoformat() if ds else "",
             "time": (tm.group(1) + (" ~ " + tm.group(2) if tm.lastindex and tm.lastindex > 1 else "") if tm and ":" in tm.group(0) else (tm.group(1) + "시" if tm else "")),
-            "kid": bool(KID.search(title + " " + body[:1500])), "bodyLen": len(body), "posted": posted.isoformat(), "v": 3,
+            "kid": bool(KID.search(title + " " + body[:1500])), "bodyLen": len(body), "posted": posted.isoformat(), "v": 4,
             "fb": [d.isoformat() for d in ds] if info.get("when", "").startswith("본문 날짜") else []}
 
 
@@ -100,6 +100,10 @@ def main():
         if (today - max(r["posted"] for r in rows[-n:])).days > 45:  # 위에 고정된 오래된 공지는 무시하고, 이 쪽의 가장 최근 글 기준
             break
         time.sleep(0.5)
+    try:
+        fix = {k: v for k, v in json.load(open("data/notice_fix.json", encoding="utf-8")).items() if not k.startswith("_")}
+    except Exception:
+        fix = {}
     items, seen, checked, skipped = [], set(), 0, []
     for r in rows:
         if r["bb"] in seen or not KEEP.search(r["title"]) or DROP.search(r["title"]):
@@ -109,7 +113,7 @@ def main():
         seen.add(r["bb"])
         rid = "ln" + r["bb"]
         d = old.get(rid, {}).get("_d")
-        if d is None or d.get("v") != 3 or d.get("bodyLen", 0) < 150:  # 빈 화면(대기열·오류)으로 읽힌 글은 다시 읽기
+        if d is None or d.get("v") != 4 or d.get("bodyLen", 0) < 150:  # 빈 화면(대기열·오류)으로 읽힌 글은 다시 읽기
             prev = d
             try:
                 d = detail(r["link"], r["title"], r["posted"])
@@ -117,9 +121,14 @@ def main():
                 print("detail fail", rid, e); d = {"bodyLen": 0}
             if d.get("bodyLen", 0) < 150 and prev and prev.get("bodyLen", 0) >= 150:
                 d = prev  # 이번에 빈 화면이면 지난번에 읽은 내용 유지
+            fk = next((k for k in fix if k in r["title"]), None)
+            if d.get("bodyLen", 0) < 150 and fk:  # 포스터로 확인해 둔 행사는 빈 화면이어도 유지
+                v = fix[fk]
+                d = {"info": v.get("info", {}), "start": v["start"], "end": v["end"], "time": v.get("time", ""), "kid": True,
+                     "bodyLen": 0, "fromFix": True, "posted": r["posted"].isoformat(), "v": 4, "fb": []}
             checked += 1
             time.sleep(0.5)
-        if d.get("bodyLen", 0) < 150:
+        if d.get("bodyLen", 0) < 150 and not d.get("fromFix"):
             skipped.append([r["title"][:40], "empty-page", d.get("bodyLen")]); continue
         if not d.get("kid") or not d.get("start"):
             skipped.append([r["title"][:40], d.get("kid"), d.get("start"), d.get("info")])
@@ -151,10 +160,6 @@ def main():
         keep.append(it)
     items = keep
     # 공지 포스터로 직접 확인한 값 덮어쓰기 (data/notice_fix.json)
-    try:
-        fix = {k: v for k, v in json.load(open("data/notice_fix.json", encoding="utf-8")).items() if not k.startswith("_")}
-    except Exception:
-        fix = {}
     for it in items:
         for k, v in fix.items():
             if k in it["title"]:
