@@ -230,6 +230,7 @@ def main():
         "items": keep,
     }
     if not keep and not found:
+        open("data/library_debug.html", "w", encoding="utf-8").write(first[:200000])
         print("목록을 하나도 읽지 못했습니다. 페이지 구조가 바뀌었을 수 있어요.", file=sys.stderr)
         sys.exit(1)
     with open("data/library.json", "w", encoding="utf-8") as f:
