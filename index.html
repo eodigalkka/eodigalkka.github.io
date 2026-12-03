@@ -139,6 +139,7 @@ footer{color:var(--sub);font-size:13px;line-height:1.7;padding:8px 0 40px}footer
 .subtabs button{min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font:inherit;font-weight:900;font-size:15px;color:var(--ink)}
 .subtabs button[aria-selected=true]{background:#174e3c;border-color:#174e3c;color:#fff}
 .vcinfo{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}
+.filters.q .chip{opacity:.4}
 .vcq{width:100%;box-sizing:border-box;min-height:44px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;font:inherit;margin:6px 0}
 .pane[hidden]{display:none}
 .sickband{padding-top:16px}
@@ -220,6 +221,7 @@ footer{color:var(--sub);font-size:13px;line-height:1.7;padding:8px 0 40px}footer
   <button class="chip" data-cl="hol" aria-pressed="false">공휴일</button>
   <button class="chip" id="clAll" aria-pressed="false">소아과 함께 보는 의원도</button>
  </div>
+ <input class="vcq" id="clQ" type="search" placeholder="병원 이름·동으로 찾기">
  <div class="dtitle"><h2 id="clT"></h2><span id="clC"></span></div>
  <div class="list" id="clL"></div>
  <div id="clS"></div>
@@ -233,6 +235,7 @@ footer{color:var(--sub);font-size:13px;line-height:1.7;padding:8px 0 40px}footer
   <button class="chip" data-ph="sun" aria-pressed="false">일요일</button>
   <button class="chip" data-ph="hol" aria-pressed="false">공휴일</button>
  </div>
+ <input class="vcq" id="phQ" type="search" placeholder="약국 이름·동으로 찾기">
  <div class="dtitle"><h2 id="phT"></h2><span id="phC"></span></div>
  <div class="list" id="phL"></div>
  <div id="phS"></div>
@@ -623,7 +626,8 @@ function staleCheck(up){const m=String(up||'').match(/(\d{4})-(\d{2})-(\d{2}) (\
 tidyRegions();
 
 // ---------- 아플 때: 약국 ----------
-let ph=null;const phSt={gu:'',mode:'now'};
+let ph=null;const phSt={gu:'',mode:'now',q:''};
+const qHit=(p,q)=>(p.name+p.addr).replace(/\s/g,'').includes(q.replace(/\s/g,''));
 const PD=['월','화','수','목','금','토','일','공휴일'];
 const di=d=>(d.getDay()+6)%7; // 월=0
 const nowHM=()=>String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
@@ -631,28 +635,29 @@ function openNow(p){const h=p.hours[di(now)];if(!h)return false;const t=nowHM();
 function drawPh(){
  if(!ph)return;
  let L=ph.items.filter(p=>!phSt.gu||p.gu===phSt.gu);
- if(phSt.mode==='now')L=L.filter(openNow);else L=L.filter(p=>p[phSt.mode]);
- const lab={now:'지금('+nowHM()+') 여는 곳',late:'평일 밤 9시 이후까지 여는 곳',sun:'일요일에 여는 곳',hol:'공휴일 운영 시간이 등록된 곳'}[phSt.mode];
+ if(phSt.q)L=L.filter(p=>qHit(p,phSt.q));else if(phSt.mode==='now')L=L.filter(openNow);else L=L.filter(p=>p[phSt.mode]);
+ const lab=phSt.q?'"'+phSt.q+'" 찾기 결과':{now:'지금('+nowHM()+') 여는 곳',late:'평일 밤 9시 이후까지 여는 곳',sun:'일요일에 여는 곳',hol:'공휴일 운영 시간이 등록된 곳'}[phSt.mode];
  document.getElementById('phT').textContent=(phSt.gu||'청주')+' · '+lab;document.getElementById('phC').textContent=L.length+'곳';
  const td=di(now);
  document.getElementById('phL').innerHTML=L.length?L.map(p=>'<div class="ph"><div class="t">'+esc(p.name)+(openNow(p)?' <span class="badge" style="background:var(--green)">지금 영업</span>':'')+'</div><div class="m"><b>오늘('+PD[td]+')</b> '+(p.hours[td]?(p.hours[td][0]==='00:00'&&p.hours[td][1]==='24:00'?'24시간':p.hours[td][0]+' ~ '+p.hours[td][1]):'휴무')+'</div>'+
   '<details><summary class="m">요일별 운영 시간</summary><table>'+p.hours.map((h,i)=>'<tr'+(i===td?' class="today"':'')+'><td>'+PD[i]+'</td><td>'+(h?h[0]+' ~ '+h[1]:'휴무')+'</td></tr>').join('')+'</table></details>'+
   '<div class="m">'+addrH(p.addr)+'</div><div class="m">전화 <span class="n">'+esc(p.tel)+'</span></div>'+
-  '<div class="links"><a href="tel:'+esc(p.tel.replace(/[^\d]/g,''))+'">전화</a><a href="'+MAP_N(p.name+' '+p.addr.split(' ').slice(0,4).join(' '))+'" target="_blank" rel="noopener">네이버 지도</a><a href="'+MAP_K(p.name)+'" target="_blank" rel="noopener">카카오맵</a></div></div>').join(''):'<div class="empty">조건에 맞는 약국이 없어요. 다른 조건을 골라 보세요.</div>';
+  '<div class="links"><a href="tel:'+esc(p.tel.replace(/[^\d]/g,''))+'">전화</a><a href="'+MAP_N(p.name+' '+p.addr.split(' ').slice(0,4).join(' '))+'" target="_blank" rel="noopener">네이버 지도</a><a href="'+MAP_K(p.name)+'" target="_blank" rel="noopener">카카오맵</a></div></div>').join(''):'<div class="empty">'+(phSt.q?'이름이나 동으로 찾은 약국이 없어요. 철자를 확인하거나 구를 "청주 전체"로 바꿔 보세요.':'조건에 맞는 약국이 없어요. 다른 조건을 골라 보세요.')+'</div>';
  document.getElementById('phS').innerHTML='<ul class="srcl"><li>출처: 국립중앙의료원 전국 약국 정보 (공공데이터포털)</li><li>'+esc(ph.updated)+' 기준 · 등록된 정규 운영 시간</li><li>휴무·변경이 있을 수 있어 <span class="n">가기 전 전화 확인</span></li><li>명절 당번 약국은 <span class="n">E-Gen에서 확인</span></li></ul>';
 }
+document.getElementById('phQ').addEventListener('input',e=>{phSt.q=e.target.value.trim();document.getElementById('phF').classList.toggle('q',!!phSt.q);drawPh()});
 document.getElementById('phGu').addEventListener('change',e=>{phSt.gu=e.target.value;drawPh()});
 document.querySelectorAll('[data-ph]').forEach(b=>b.addEventListener('click',()=>{phSt.mode=b.dataset.ph;document.querySelectorAll('[data-ph]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawPh()}));
 // ---------- 아플 때: 소아과 ----------
 const addrH=a=>addrC(a).replace(/^충청북도\s*/,'').split(/,\s+/).map(x=>'<span class="n">'+esc(x)+'</span>').join(', ');
 const addrC=a=>String(a||'').replace(/-0(?=[,\s]|$)/g,'').replace(/,\s*\(/g,' (').replace(/\s+/g,' ').trim();
-let cl=null;const clSt={gu:'',mode:'now',all:false};
+let cl=null;const clSt={gu:'',mode:'now',all:false,q:''};
 const odd=p=>p.hours.some(x=>x&&x[0]==='00:00'&&x[1]==='24:00');
 function drawCl(){
  if(!cl)return;
- let L=cl.items.filter(p=>(clSt.all||p.ped)&&(!clSt.gu||p.gu===clSt.gu));
- if(clSt.mode==='now')L=L.filter(p=>!odd(p)&&openNow(p));else L=L.filter(p=>p[clSt.mode]);
- const lab={now:'지금('+nowHM()+') 진료 중',late:'평일 저녁 8시 이후까지',sat:'토요일 진료',sun:'일요일 진료',hol:'공휴일 진료 시간이 등록된 곳'}[clSt.mode];
+ let L=cl.items.filter(p=>(clSt.all||clSt.q||p.ped)&&(!clSt.gu||p.gu===clSt.gu));
+ if(clSt.q)L=L.filter(p=>qHit(p,clSt.q)).sort((a,b)=>b.ped-a.ped);else if(clSt.mode==='now')L=L.filter(p=>!odd(p)&&openNow(p));else L=L.filter(p=>p[clSt.mode]);
+ const lab=clSt.q?'"'+clSt.q+'" 찾기 결과':{now:'지금('+nowHM()+') 진료 중',late:'평일 저녁 8시 이후까지',sat:'토요일 진료',sun:'일요일 진료',hol:'공휴일 진료 시간이 등록된 곳'}[clSt.mode];
  document.getElementById('clT').textContent=(clSt.gu||'청주')+' · '+lab;document.getElementById('clC').textContent=L.length+'곳';
  const td=di(now);
  document.getElementById('clL').innerHTML=L.length?L.map(p=>{const t=p.hours[td];
@@ -661,9 +666,10 @@ function drawCl(){
   '<div class="m"><b>오늘('+PD[td]+')</b> '+(odd(p)?'등록 시간이 0시~24시로 되어 있어 확인 필요':t?t[0]+' ~ '+t[1]:'휴진')+'</div>'+
   '<details><summary class="m">요일별 진료시간</summary><table>'+p.hours.map((x,i)=>'<tr'+(i===td?' class="today"':'')+'><td>'+PD[i]+'</td><td>'+(x?x[0]+' ~ '+x[1]:'휴진')+'</td></tr>').join('')+'</table></details>'+
   '<div class="m">'+addrH(p.addr)+'</div><div class="m">전화 <span class="n">'+esc(p.tel)+'</span></div>'+
-  '<div class="links"><a href="tel:'+esc(String(p.tel).replace(/[^\d]/g,''))+'">전화</a><a href="'+MAP_N(p.name+' '+p.addr.split(' ').slice(0,4).join(' '))+'" target="_blank" rel="noopener">네이버 지도</a><a href="'+MAP_K(p.name)+'" target="_blank" rel="noopener">카카오맵</a></div></div>'}).join(''):'<div class="empty">조건에 맞는 곳이 없어요. 다른 조건을 골라 보세요.'+(clSt.mode==='now'?' 지금 문 연 소아과가 없으면 위의 E-Gen에서 달빛어린이병원·응급실을 확인해 주세요.':'')+'</div>';
+  '<div class="links"><a href="tel:'+esc(String(p.tel).replace(/[^\d]/g,''))+'">전화</a><a href="'+MAP_N(p.name+' '+p.addr.split(' ').slice(0,4).join(' '))+'" target="_blank" rel="noopener">네이버 지도</a><a href="'+MAP_K(p.name)+'" target="_blank" rel="noopener">카카오맵</a></div></div>'}).join(''):'<div class="empty">'+(clSt.q?'이름이나 동으로 찾은 곳이 없어요. 철자를 확인하거나 구를 "청주 전체"로 바꿔 보세요.':'조건에 맞는 곳이 없어요. 다른 조건을 골라 보세요.')+(!clSt.q&&clSt.mode==='now'?' 지금 문 연 소아과가 없으면 위의 E-Gen에서 달빛어린이병원·응급실을 확인해 주세요.':'')+'</div>';
  document.getElementById('clS').innerHTML='<ul class="srcl"><li>출처: 건강보험심사평가원(진료과목) + 국립중앙의료원(진료시간), 공공데이터포털</li><li>'+esc(cl.updated)+' 기준 · 등록된 정규 진료시간</li><li>점심시간·임시 휴진은 <span class="n">반영되지 않아요</span></li><li>접수는 보통 <span class="n">마감 30분 전</span> 끝나요 · <span class="n">가기 전 전화 확인</span></li></ul>';
 }
+document.getElementById('clQ').addEventListener('input',e=>{clSt.q=e.target.value.trim();document.getElementById('clF').classList.toggle('q',!!clSt.q);drawCl()});
 document.getElementById('clGu').addEventListener('change',e=>{clSt.gu=e.target.value;drawCl()});
 document.querySelectorAll('[data-cl]').forEach(b=>b.addEventListener('click',()=>{clSt.mode=b.dataset.cl;document.querySelectorAll('[data-cl]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawCl()}));
 document.getElementById('clAll').addEventListener('click',e=>{clSt.all=!clSt.all;e.currentTarget.setAttribute('aria-pressed',String(clSt.all));drawCl()});
