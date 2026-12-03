@@ -135,6 +135,12 @@ footer{color:var(--sub);font-size:13px;line-height:1.7;padding:8px 0 40px}footer
 .vw{flex:1;text-align:center;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-weight:900;font-size:16px;text-decoration:none;color:var(--sub)}
 .vw[aria-current=page]{background:var(--greenbg);border-color:var(--greenbg);color:#fff}
 .band-s{padding:14px 0 8px}
+.subtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0}
+.subtabs button{min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font:inherit;font-weight:900;font-size:15px;color:var(--ink)}
+.subtabs button[aria-selected=true]{background:#174e3c;border-color:#174e3c;color:#fff}
+.vcinfo{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}
+.vcq{width:100%;box-sizing:border-box;min-height:44px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;font:inherit;margin:6px 0}
+.pane[hidden]{display:none}
 .sickband{padding-top:16px}
 .secthead{display:flex;gap:12px;align-items:center;margin-bottom:14px}.secthead span{font-size:30px}
 .secthead h2{margin:0;font-size:24px;font-weight:900}.secthead p{margin:0;color:var(--sub);font-size:14px}
@@ -155,7 +161,7 @@ footer{color:var(--sub);font-size:13px;line-height:1.7;padding:8px 0 40px}footer
  <div class="brand"><svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><circle cx="22" cy="24" r="16" fill="#b07046"/><circle cx="78" cy="24" r="16" fill="#b07046"/><circle cx="50" cy="55" r="40" fill="#c98b5a"/><ellipse cx="50" cy="68" rx="17" ry="13" fill="#f3d9b8"/><circle cx="37" cy="50" r="4.5" fill="#3c281e"/><circle cx="63" cy="50" r="4.5" fill="#3c281e"/><ellipse cx="50" cy="62" rx="5.5" ry="4" fill="#462d23"/></svg>어디갈까청주</div>
  <h1>청주 아이랑 언제 어디 갈까요</h1>
  <p class="lead">날짜를 누르면 그날 갈 수 있는 곳과 접수 중인 프로그램이 나와요. 모든 정보에 출처와 확인 날짜를 적어 두었어요.</p>
- <div class="seg" role="tablist" aria-label="화면 선택"><a href="#" data-view="play" role="tab">🎈 놀러 가기</a><a href="#sick" data-view="sick" role="tab">🩺 아플 때</a></div>
+ <div class="seg" role="tablist" aria-label="화면 선택"><a href="#" data-view="play" role="tab">🎈 놀러 가기</a><a href="#sick" data-view="sick" role="tab">🩺 아이 건강</a></div>
  <nav class="quick" aria-label="바로 보기">
   <a href="#" data-q="day"><b id="qDay">·</b><span>오늘 진행 중</span></a>
   <a href="#" data-q="reg"><b id="qReg">·</b><span>접수 중·예정</span></a>
@@ -196,8 +202,10 @@ footer{color:var(--sub);font-size:13px;line-height:1.7;padding:8px 0 40px}footer
  </section>
 </div></main>
 <section id="sickView" class="band-s sickband" hidden><div class="wrap">
- <div class="secthead"><span>🩺</span><div><h2>아플 때</h2><p>지금 진료하는 소아과, 밤·휴일에 여는 약국</p></div></div>
+ <div class="secthead"><span>🩺</span><div><h2>아이 건강</h2><p>지금 진료하는 소아과 · 여는 약국 · 무료 예방접종</p></div></div>
  <div class="alert"><b>응급 상황이면 바로 119</b><span><span class="n">숨쉬기 힘들어하거나</span> <span class="n">경련·의식 저하가 있으면</span><br><span class="n">약국·의원보다 119가 먼저예요.</span></span></div>
+ <div class="subtabs" role="tablist"><button data-sub="cl" aria-selected="true">🏥 소아과</button><button data-sub="ph" aria-selected="false">💊 약국</button><button data-sub="vc" aria-selected="false">💉 예방접종</button></div>
+ <div class="pane" id="pane-cl">
  <h2 class="sh">밤·휴일 소아 진료 (달빛어린이병원)</h2>
  <p class="sp"><span class="n">평일 밤·주말·공휴일에</span> <span class="n">아이 경증 진료를 하는</span> <span class="n">보건복지부 지정 병원이에요.</span><br><span class="n">지정 병원이 바뀔 수 있어</span> <span class="n">공식 조회로 안내해요.</span></p>
  <div class="links"><a class="apply" href="https://www.e-gen.or.kr/" target="_blank" rel="noopener">응급의료포털 E-Gen에서 조회 ↗</a></div>
@@ -215,6 +223,8 @@ footer{color:var(--sub);font-size:13px;line-height:1.7;padding:8px 0 40px}footer
  <div class="dtitle"><h2 id="clT"></h2><span id="clC"></span></div>
  <div class="list" id="clL"></div>
  <div id="clS"></div>
+ </div>
+ <div class="pane" id="pane-ph" hidden>
  <h2 class="sh">밤늦게·휴일에 여는 청주 약국</h2>
  <div class="filters" id="phF">
   <select class="sel-chip" id="phGu" aria-label="구"><option value="">청주 전체</option><option>상당구</option><option>서원구</option><option>흥덕구</option><option>청원구</option></select>
@@ -226,6 +236,29 @@ footer{color:var(--sub);font-size:13px;line-height:1.7;padding:8px 0 40px}footer
  <div class="dtitle"><h2 id="phT"></h2><span id="phC"></span></div>
  <div class="list" id="phL"></div>
  <div id="phS"></div>
+ </div>
+ <div class="pane" id="pane-vc" hidden>
+ <div class="vcinfo">
+  <b>지금 무료로 맞을 수 있어요</b>
+  <ul class="srcl">
+   <li><b>독감</b> <span class="n">생후 6개월 ~ 14세</span> <span class="n">(2012.1.1. ~ 2026.8.31. 출생)</span> · <span class="n">2027년 4월 30일까지</span></li>
+   <li><b>초등 입학 전</b> <span class="n">DTaP 5차 · IPV 4차 · MMR 2차 · 일본뇌염</span> <span class="n">(만 4~6세 추가접종)</span></li>
+   <li>주소지와 관계없이 <span class="n">가까운 위탁의료기관·보건소</span></li>
+  </ul>
+  <div class="links"><a class="apply" href="https://nip.kdca.go.kr" target="_blank" rel="noopener">예방접종도우미에서 우리 아이 접종 내역 보기 ↗</a></div>
+  <p class="src">출처: 질병관리청 보도자료(2026.8.25., 9.16., 2.10.) · 접종 시기는 아이마다 달라서 예방접종도우미·소아청소년과에서 확인해 주세요.</p>
+ </div>
+ <h2 class="sh">청주 어린이 국가예방접종 위탁의료기관</h2>
+ <div class="filters" id="vcF">
+  <select class="sel-chip" id="vcGu" aria-label="구"><option value="">청주 전체</option><option>상당구</option><option>서원구</option><option>흥덕구</option><option>청원구</option></select>
+  <button class="chip" id="vcFlu" aria-pressed="false">독감 접종하는 곳</button>
+  <button class="chip" id="vcPed" aria-pressed="true">소아과·아동병원만</button>
+ </div>
+ <input class="vcq" id="vcQ" type="search" placeholder="병원 이름·동 이름으로 찾기">
+ <div class="dtitle"><h2 id="vcT"></h2><span id="vcC"></span></div>
+ <div class="list" id="vcL"></div>
+ <div id="vcS"></div>
+ </div>
 </div></section>
 <footer><div class="wrap">
  <ul class="srcl">
@@ -629,15 +662,46 @@ function regList(){return items.filter(it=>it.regStart&&kids(it).some(s=>{const 
 function updateQuick(){
  document.getElementById('qDay').textContent=items.filter(it=>it.kind==='event'?(today>=it.start&&today<=it.end):it.kind==='prog'&&hasClass(it,today)).length+'건';
  document.getElementById('qReg').textContent=regList().length+'건';
- if(cl){const n=cl.items.filter(p=>p.ped&&!odd(p)&&openNow(p)).length;document.getElementById('qSick').textContent=n?n+'곳':'약국';document.getElementById('qSickL').textContent=n?'지금 진료 소아과':'여는 약국 보기'}
+ if(cl){const n=cl.items.filter(p=>p.ped&&!odd(p)&&openNow(p)).length;document.getElementById('qSick').textContent=n?n+'곳':'약국';document.querySelector('.quick a.sick').setAttribute('href',n?'#sick':'#sick-ph');document.getElementById('qSickL').textContent=n?'지금 진료 소아과':'여는 약국 보기'}
  document.querySelectorAll('.quick a').forEach(a=>a.setAttribute('aria-current',a.dataset.q===st.scope&&(st.scope!=='day'||same(st.sel,today))?'page':'false'));
 }
 document.querySelectorAll('.quick a[data-q=day],.quick a[data-q=reg]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
- if(location.hash==='#sick'){history.pushState('',document.title,location.pathname+location.search);setView()}
+ if(location.hash.startsWith('#sick')){history.pushState('',document.title,location.pathname+location.search);setView()}
  st.scope=a.dataset.q;if(st.scope==='day')st.sel=today;sync();render();
  const L=document.querySelector('.bar-sticky');if(L)L.scrollIntoView({behavior:'smooth',block:'start'})}));
+// ---------- 아이 건강: 하위 탭 ----------
+let curSub='cl';
+function setSub(k){curSub=k;['cl','ph','vc'].forEach(x=>{document.getElementById('pane-'+x).hidden=x!==k});
+ document.querySelectorAll('.subtabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sub===k)));
+ if(k==='vc'&&!vc)getJ('data/vaccine.json').then(d=>{vc=d&&Array.isArray(d.items)?d:{items:[],updated:'-'};drawVc()});}
+document.querySelectorAll('.subtabs button').forEach(b=>b.addEventListener('click',()=>{setSub(b.dataset.sub);const t=b.dataset.sub==='cl'?'#sick':'#sick-'+b.dataset.sub;history.replaceState('',document.title,location.pathname+location.search+t)}));
+// ---------- 예방접종 ----------
+let vc=null;const vcSt={gu:'',flu:false,ped:true,q:''};
+const digitsOnly=s=>String(s||'').replace(/\D/g,'');
+function drawVc(){
+ if(!vc)return;
+ const clByTel={};if(cl)cl.items.forEach(p=>{clByTel[digitsOnly(p.tel)]=p});
+ let L=vc.items.filter(p=>(!vcSt.gu||p.gu===vcSt.gu)&&(!vcSt.flu||p.flu)&&(!vcSt.ped||/소아|아동|어린이|키즈/.test(p.name)));
+ if(vcSt.q){const q=vcSt.q.replace(/\s/g,'');L=L.filter(p=>(p.name+p.addr).replace(/\s/g,'').includes(q))}
+ document.getElementById('vcT').textContent=(vcSt.gu||'청주')+(vcSt.ped?' · 소아과·아동병원':' · 전체 위탁의료기관')+(vcSt.flu?' · 독감 접종':'');
+ document.getElementById('vcC').textContent=L.length+'곳';
+ const td=di(now);
+ document.getElementById('vcL').innerHTML=L.length?L.slice(0,80).map(p=>{const c=clByTel[digitsOnly(p.tel)];const t=c&&c.hours[td];
+  return '<div class="ph"><div class="t">'+esc(p.name)+(p.flu?' <span class="badge" style="background:#2a7fb8">독감</span>':'')+'</div>'+
+  '<div class="m">'+esc(p.gu)+' · 국가예방접종 '+p.vcn.length+'종</div>'+
+  (c?'<div class="m"><b>오늘('+PD[td]+')</b> '+(t?t[0]+' ~ '+t[1]:'휴진')+' <span class="n">(등록 진료시간)</span></div>':'')+
+  '<details><summary class="m">접종 가능한 백신 보기</summary><p class="m">'+p.vcn.map(esc).join(' · ')+'</p></details>'+
+  '<div class="m">'+addrH(p.addr)+'</div>'+(p.tel?'<div class="m">전화 <span class="n">'+esc(p.tel)+'</span></div>':'')+
+  '<div class="links">'+(p.tel?'<a href="tel:'+digitsOnly(p.tel)+'">전화</a>':'')+'<a href="'+MAP_N(p.name+' '+p.addr.split(' ').slice(0,4).join(' '))+'" target="_blank" rel="noopener">네이버 지도</a><a href="'+MAP_K(p.name)+'" target="_blank" rel="noopener">카카오맵</a></div></div>'}).join('')+(L.length>80?'<div class="empty">'+(L.length-80)+'곳 더 있어요. 구나 이름으로 좁혀 보세요.</div>':''):'<div class="empty">조건에 맞는 곳이 없어요.'+(vcSt.ped?' "소아과·아동병원만"을 끄면 내과·가정의학과 등 다른 위탁의료기관도 보여요.':'')+'</div>';
+ document.getElementById('vcS').innerHTML='<ul class="srcl"><li>출처: '+esc(vc.source||'질병관리청')+'</li><li>'+esc(vc.updated)+' 기준 · 백신 재고는 병원마다 달라요</li><li>가기 전에 <span class="n">전화로 접종 가능 여부 확인</span></li></ul>';
+}
+document.getElementById('vcGu').addEventListener('change',e=>{vcSt.gu=e.target.value;drawVc()});
+document.getElementById('vcFlu').addEventListener('click',e=>{vcSt.flu=!vcSt.flu;e.currentTarget.setAttribute('aria-pressed',String(vcSt.flu));drawVc()});
+document.getElementById('vcPed').addEventListener('click',e=>{vcSt.ped=!vcSt.ped;e.currentTarget.setAttribute('aria-pressed',String(vcSt.ped));drawVc()});
+document.getElementById('vcQ').addEventListener('input',e=>{vcSt.q=e.target.value.trim();drawVc()});
 function setView(){
- const sick=location.hash==='#sick';
+ const sick=location.hash.startsWith('#sick');
+ if(sick)setSub({'#sick-ph':'ph','#sick-vc':'vc'}[location.hash]||curSub);
  document.getElementById("sickView").hidden=!sick;document.getElementById('playView').hidden=sick;
  document.querySelector('header .cal').hidden=sick;document.querySelector('header .quick').hidden=sick;
  document.querySelectorAll('.seg a').forEach(a=>a.setAttribute('aria-selected',String((a.dataset.view==='sick')===sick)));
