@@ -408,7 +408,8 @@ function meta(it){ // 확인된 정보만 짧게 보여 줌
 }
 function unknowns(it){ // 공식 안내에 없어서 확인이 필요한 것
  const u=[];if(it.free==null)u.push('비용');if(!it.ages)u.push('대상 나이');if(it.resv==null)u.push('예약 여부');
- return u.length?u.join(', ')+'는 아래 \'공식 안내\' 버튼에서 확인해 주세요.':'';
+ if(!u.length)return '';const w=u[u.length-1],c=w.charCodeAt(w.length-1);const jo=(c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'은':'는';
+ return u.join(', ')+jo+' 아래 버튼을 눌러 공식 페이지에서 확인해 주세요.';
 }
 const color=it=>it.kind==='event'?'c'+it.c:it.kind==='prog'?(it.tk?'ct':'cg'):'cp';
 function sessList(g){
@@ -521,7 +522,7 @@ function feeInfo(f){if(!f)return[null,''];const am=(f.match(/\d[\d,]*(?=원)/g)|
 function seatsLeft(t){const m=String(t||'').match(/접수\s*:\s*(\d+)\s*\/\s*(\d+)/)||String(t||'').match(/^\s*(\d+)\s*\/\s*(\d+)/);return m?(+m[2])-(+m[1]):null}
 function fromLib(x,upd,tk){
  const rs=pd(x.regStart),re=pd(x.regEnd),s=pd(x.start),e=pd(x.end);if(!rs||!re)return null;
- const libName=tk?(x.lib||'청주시'):(x.lib?x.lib+'도서관':'시립도서관'),one=s&&e&&same(s,e);
+ const LIBN={'기적':'청주기적의도서관','청주시립':'청주시립도서관'};const libName=tk?(x.lib||'청주시'):(x.lib?(LIBN[x.lib]||x.lib+'도서관'):'시립도서관'),one=s&&e&&same(s,e);
  let time=String(x.time||'').replace(/\s+/g,' ').trim();
  const parts=[...time.matchAll(/([월화수목금토일,]+)\s*\(\s*(.*?)\s*\)/g)];
  if(parts.length===1&&parts[0][0].length===time.length)time=one?parts[0][2]:parts[0][2]+' ('+parts[0][1]+')';
