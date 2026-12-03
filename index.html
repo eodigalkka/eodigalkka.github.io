@@ -140,6 +140,8 @@ footer{color:var(--sub);font-size:13px;line-height:1.7;padding:8px 0 40px}footer
 .subtabs button[aria-selected=true]{background:#174e3c;border-color:#174e3c;color:#fff}
 .vcinfo{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}
 .filters.q .chip{opacity:.4}
+.regcta{display:block;text-decoration:none;background:#fff4e5;border:1.5px solid #f3c27a;border-radius:14px;padding:12px 14px;margin:4px 0 12px;color:#6b3d00}
+.regcta b{display:block;font-size:15px;margin-bottom:3px}.regcta span{font-size:13px;color:#7a5a2a}
 .vcq{width:100%;box-sizing:border-box;min-height:44px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;font:inherit;margin:6px 0}
 .pane[hidden]{display:none}
 .sickband{padding-top:16px}
@@ -194,6 +196,7 @@ footer{color:var(--sub);font-size:13px;line-height:1.7;padding:8px 0 40px}footer
  <p class="fnote"><span id="fcount"></span><button class="linkbtn" id="reset" hidden>조건 모두 풀기</button></p>
  <p class="stale" id="stale" hidden></p>
  <div class="dtitle"><h2 id="dtitle"></h2><span id="count"></span></div>
+ <a class="regcta" id="regCta" hidden data-ev="click-cafe-reg" href="https://cafe.daangn.com/eodigalkkacheon" target="_blank" rel="noopener"><b>⏰ 접수 열리기 전날, 카페에서 먼저 알려 드려요</b><span><span class="n">이번 주 접수 일정은</span> <span class="n">당근 카페 공지에 매주 정리해요</span> · <span class="n"><u>가입하기 ↗</u></span></span></a>
  <div class="list" id="list"></div>
  <section class="tip">
   <h2><span class="n">예매 오픈·새 행사 소식은</span> <span class="n">카페에 먼저 올라와요</span></h2>
@@ -268,7 +271,7 @@ footer{color:var(--sub);font-size:13px;line-height:1.7;padding:8px 0 40px}footer
   <li>공식 안내에 없는 나이·비용·예약 정보는 <span class="n">카드에 "확인 필요"로</span> 표시해요.</li>
   <li><span class="n">"무료" 필터에는</span> <span class="n">무료로 확인된 곳만 나와요.</span></li>
   <li><span class="n">일정은 기관 사정으로 바뀔 수 있어요.</span> <span class="n">방문 전 공식 안내를 확인해 주세요.</span></li>
-  <li><span class="n">공연 정보 출처:</span> <span class="n">(재)예술경영지원센터</span> <span class="n">공연예술통합전산망(www.kopis.or.kr)</span></li>
+  <li id="kopisSrc" hidden><span class="n">공연 정보 출처:</span> <span class="n">(재)예술경영지원센터</span> <span class="n">공연예술통합전산망(www.kopis.or.kr)</span></li>
   <li><span class="n">행사·장소 정보 확인일:</span> <span class="n">2026년 12월 2일</span></li>
  </ul>
  <p id="upd">도서관 프로그램을 불러오는 중이에요.</p>
@@ -419,7 +422,7 @@ function card(it,day){
   '<div class="st '+cls+'">'+nw(txt)+'</div><div class="m meta">'+nw(meta(it))+'</div></div><span class="chev" aria-hidden="true">⌄</span></summary>'+
   '<div class="more">'+(it.sessions?sessList(it):'')+'<ul class="rows">'+(unknowns(it)?'<li><b>확인 필요</b><span>'+esc(unknowns(it))+'</span></li>':'')+it.rows.map(r=>'<li><b>'+esc(r[0])+'</b><span>'+nw(r[1])+'</span></li>').join('')+'</ul>'+
   '<div class="links">'+(it.link&&!it.sessions?'<a class="apply" href="'+esc(it.link)+'" target="_blank" rel="noopener">'+(it.linkLabel||(it.kind==='event'?'예매 페이지 ↗':'신청 페이지 ↗'))+'</a>':'')+(!it.link||it.sessions?'':'')+(!it.link?'<a class="apply" href="'+esc(it.official||("https://search.naver.com/search.naver?query="+encodeURIComponent(tt(it.title)+" "+(it.q||""))))+'" target="_blank" rel="noopener">'+(it.officialLabel||(it.official?'공식 안내 확인 ↗':'공식 안내 찾기 ↗'))+'</a>':'')+'<a href="'+MAP_N(it.q)+'" target="_blank" rel="noopener">네이버 지도</a><a href="'+MAP_K(it.q)+'" target="_blank" rel="noopener">카카오맵</a><button class="share" data-share="'+esc(it.id)+'">공유</button>'+(icsFor(it)?'<button class="share" data-ics="'+esc(it.id)+'">'+(kids(it).some(s=>s.regStart&&now<s.regStart)?'⏰ 접수 알림 저장':'📅 캘린더 저장')+'</button>':'')+'</div>'+
-  '<a class="cafe-ask" data-ev="click-cafe-card" href="https://cafe.daangn.com/eodigalkkacheon" target="_blank" rel="noopener">방문 후기·궁금한 점은 카페에서 나눠요 ↗</a>'+
+  '<a class="cafe-ask" data-ev="click-cafe-card" href="https://cafe.daangn.com/eodigalkkacheon" target="_blank" rel="noopener">'+(kids(it).some(s=>s.regStart&&now<s.regStart)?'⏰ 접수 전날 당근 카페에서 먼저 알려 드려요 ↗':'방문 후기·궁금한 점은 카페에서 나눠요 ↗')+'</a>'+
   (it.state&&!it.sessions?'<p class="q">'+(it.region==='djsj'?'OK예약 표시':it.tk?'통합예약 표시':'도서관 사이트 표시')+': '+esc(it.state)+'</p>':'')+
   '<p class="src">출처: '+esc(it.src)+'</p></div></details>';
 }
@@ -482,7 +485,7 @@ function render(){
   shown.sort((a,b)=>{const x=key(a),y=key(b);return x[0]-y[0]||x[1]-y[1]})}
  else{shown=base.filter(it=>!finished(it));t='전체'}
  if(st.scope!=='reg')shown.sort((a,b)=>rank(a)-rank(b));
- document.getElementById('dtitle').textContent=t;updateQuick();
+ document.getElementById('dtitle').textContent=t;updateQuick();document.getElementById('regCta').hidden=st.scope!=='reg';
  document.getElementById('count').textContent=shown.length+'건';
  const L=document.getElementById('list');
  if(shown.length){L.innerHTML=shown.map(it=>card(it,ref)).join('')}
@@ -610,7 +613,7 @@ Promise.all([getJ('data/library.json'),getJ('data/ticket.json'),getJ('data/kopis
    return items.some(i=>{const d=i.start||(i.sess&&i.sess[0]);return d&&same(d,n.start)})&&items.some(i=>{const d=i.start||(i.sess&&i.sess[0]);return d&&same(d,n.start)&&[...Array(c.length-3).keys()].some(j=>core(i.title).includes(c.slice(j,j+4)))})};
   const add=ln.items.map(x=>fromNotice(x,String(ln.updated||''))).filter(i=>i&&!dup(i));items=items.concat(add);msg.push('도서관 공지 행사 '+add.length+'건')}
  if(ul&&Array.isArray(ul.items)){items=items.concat(ul.items.map(x=>fromUlib(x,String(ul.updated||''))).filter(Boolean));msg.push('대전 도서관 행사 '+ul.items.length+'건')}
- if(kp&&Array.isArray(kp.items)){items=items.concat(kp.items.map(x=>fromKopis(x,String(kp.updated||''))).filter(Boolean));msg.push('공연 '+kp.items.length+'건')}
+ if(kp&&Array.isArray(kp.items)){document.getElementById('kopisSrc').hidden=false;items=items.concat(kp.items.map(x=>fromKopis(x,String(kp.updated||''))).filter(Boolean));msg.push('공연 '+kp.items.length+'건')}
  const up=(lb&&lb.updated)||(tk&&tk.updated)||'';
  document.getElementById('upd').innerHTML=msg.length?'<span class="n">자동 업데이트: '+esc(up)+'</span> · '+msg.map(x=>'<span class="n">'+esc(x)+'</span>').join(', '):'프로그램 정보를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.';
  tidyRegions();staleCheck([lb&&lb.updated,tk&&tk.updated].filter(Boolean).sort().pop());sync();render();openFromHash();
