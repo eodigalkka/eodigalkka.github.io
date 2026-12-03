@@ -22,39 +22,49 @@ jobs:
         with:
           python-version: '3.12'
       - name: 도서관 프로그램 수집
+        timeout-minutes: 8
         run: python scripts/collect_library.py
         continue-on-error: true
       - name: 도서관 공지 행사 수집
+        timeout-minutes: 8
         run: PYTHONPATH=scripts python scripts/collect_libnotice.py
         continue-on-error: true
       - name: 통합예약 체험 수집
+        timeout-minutes: 8
         run: PYTHONPATH=scripts python scripts/collect_ticket.py
         continue-on-error: true
       - name: 공연(KOPIS) 수집
+        timeout-minutes: 8
         run: PYTHONPATH=scripts python scripts/collect_kopis.py
         env:
           KOPIS_KEY: ${{ secrets.KOPIS_KEY }}
         continue-on-error: true
       - name: 문화포털 공연 수집
+        timeout-minutes: 8
         run: PYTHONPATH=scripts python scripts/collect_culture.py
         continue-on-error: true
       - name: 약국(국립중앙의료원) 수집
+        timeout-minutes: 8
         run: PYTHONPATH=scripts python scripts/collect_pharmacy.py
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
         continue-on-error: true
       - name: 대전 OK예약 수집
+        timeout-minutes: 8
         run: PYTHONPATH=scripts python scripts/collect_daejeon.py
         continue-on-error: true
       - name: 대전 공공도서관 행사 수집
+        timeout-minutes: 8
         run: PYTHONPATH=scripts python scripts/collect_ulib.py
         continue-on-error: true
       - name: 예방접종 위탁의료기관 수집
+        timeout-minutes: 8
         run: PYTHONPATH=scripts python scripts/collect_vaccine.py
         env:
           DATA_GO_KR_KEY4: ${{ secrets.DATA_GO_KR_KEY4 }}
         continue-on-error: true
       - name: 소아과 진료시간 수집
+        timeout-minutes: 8
         run: PYTHONPATH=scripts python scripts/collect_clinic.py
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
