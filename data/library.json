@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-03 15:24",
+ "updated": "2026-12-03 15:40",
  "source": "청주시 시립도서관 프로그램 신청",
  "sourceUrl": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03",
- "count": 48,
+ "count": 49,
  "items": [
   {
    "id": "lib119910",
@@ -834,6 +834,26 @@
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=201&leCode=119913&cate=&siteCode=ST06&allLec=&bstart=&lecStatus=all",
    "fee": "수강료 0원",
    "firstSeen": "2026-12-01"
+  },
+  {
+   "id": "lib119930",
+   "title": "[겨울독서교실] 그림책 하브루타",
+   "lib": "청주시립",
+   "state": "대기중",
+   "target": "아동 (초등3~5힉년)",
+   "ages": [
+    "8"
+   ],
+   "seats": "15 ( 접수 : 0 / 15, 대기자수 : 0/10 )",
+   "regStart": "2026.12.22 / 10:00",
+   "regEnd": "2027.01.12 / 23:00",
+   "start": "2027.01.19",
+   "end": "2027.01.23",
+   "time": "화,수,목,금,토(09:30~12:30)",
+   "place": "3층 문화강좌실2",
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=210&leCode=119930&cate=&siteCode=ST02&allLec=&bstart=&lecStatus=all",
+   "fee": "수강료 0원 · 수강료 무료",
+   "firstSeen": "2026-12-03"
   },
   {
    "id": "lib119927",
