@@ -199,13 +199,16 @@ def main():
 
     for gu, slug in GU.items():
         L = sorted([c for c in cl["items"] if c.get("gu") == gu], key=lambda c: (not c.get("ped"), c["name"]))
-        items = "".join(li(f"/p/h/{c['id']}.html", c["name"], e(dong(c["addr"])) + " · " + e(today_txt(c["hours"])) +
-                           (" · 💉예방접종" if c["id"] in vc_by_clinic else "")) for c in L)
-        sat = sum(1 for c in L if c.get("sat")); sun = sum(1 for c in L if c.get("sun"))
-        page(f"./p/ped-{slug}.html", f"청주 {gu} 소아과 진료시간 {len(L)}곳 (토요일 {sat}곳·일요일 {sun}곳) | 어디갈까청주",
-             f"청주 {gu} 소아청소년과와 소아과 진료 병·의원 {len(L)}곳의 요일별 진료시간. 토요일 진료 {sat}곳, 일요일 진료 {sun}곳. 공공데이터 기준.",
-             f'<h1>청주 {e(gu)} 소아과 진료시간</h1><p class="sub">{len(L)}곳 · 토요일 진료 {sat}곳 · 일요일 진료 {sun}곳 · {day(cl.get("updated"))} 기준</p>'
-             f'<div class="card"><ul class="l">{items}</ul></div><div class="btns"><a class="main" href="/#sick">지금 진료 중인 곳만 보기</a></div>',
+        mk = lambda A: "".join(li(f"/p/h/{c['id']}.html", c["name"], e(dong(c["addr"])) + " · " + e(today_txt(c["hours"])) +
+                                  (" · 💉예방접종" if c["id"] in vc_by_clinic else "")) for c in A)
+        Pd = [c for c in L if c.get("ped")]; Ot = [c for c in L if not c.get("ped")]
+        sat = sum(1 for c in Pd if c.get("sat")); sun = sum(1 for c in Pd if c.get("sun"))
+        page(f"./p/ped-{slug}.html", f"청주 {gu} 소아청소년과 진료시간 {len(Pd)}곳 (토요일 {sat}곳·일요일 {sun}곳) | 어디갈까청주",
+             f"청주 {gu} 소아청소년과 {len(Pd)}곳의 요일별 진료시간. 토요일 진료 {sat}곳, 일요일 진료 {sun}곳. 소아청소년과 진료과목이 있는 다른 병·의원 {len(Ot)}곳도 함께 정리. 공공데이터 기준.",
+             f'<h1>청주 {e(gu)} 소아청소년과 진료시간</h1><p class="sub">소아청소년과 {len(Pd)}곳 · 토요일 {sat}곳 · 일요일 {sun}곳 · {day(cl.get("updated"))} 기준</p>'
+             f'<div class="card"><h2>🏥 소아청소년과·아동병원</h2><ul class="l">{mk(Pd)}</ul></div>'
+             f'<div class="card"><h2>소아청소년과 진료과목이 등록된 다른 병·의원 {len(Ot)}곳</h2><p class="m">내과·가정의학과 등이에요. 아이 진료 가능 여부는 전화로 확인해 주세요.</p><ul class="l">{mk(Ot)}</ul></div>'
+             f'<div class="btns"><a class="main" href="/#sick">지금 진료 중인 곳만 보기</a></div>',
              f"/p/ped-{slug}.html")
         urls.append(f"/p/ped-{slug}.html")
         P = sorted([p for p in ph["items"] if p.get("gu") == gu], key=lambda p: (not p.get("sun"), not p.get("late"), p["name"]))
