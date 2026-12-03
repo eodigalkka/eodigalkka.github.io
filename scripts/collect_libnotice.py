@@ -36,6 +36,9 @@ def dates_in(s, year):
 
 def detail(url, title, posted):
     t = flat(get(url))
+    pm = re.search(r"(?:작성일|등록일|게시일|작성일자|등록일자)\s*[:：]?\s*(20\d\d)[.\-/]\s*(\d{1,2})[.\-/]\s*(\d{1,2})", t)
+    if pm:
+        posted = date(int(pm.group(1)), int(pm.group(2)), int(pm.group(3)))
     a = t.find(title[:12]) if title[:12] in t else 0
     body = t[a:a + 4000]
     for stop in ("이전글", "다음글", "목록"):
@@ -62,7 +65,8 @@ def detail(url, title, posted):
     tm = re.search(r"(\d{1,2}:\d{2})\s*(?:~|-)\s*(\d{1,2}:\d{2})", info.get("when", "") + " " + title) or re.search(r"(\d{1,2})시", info.get("when", "") + " " + title)
     return {"info": info, "start": ds[0].isoformat() if ds else "", "end": (max(ds) if ds else None).isoformat() if ds else "",
             "time": (tm.group(1) + (" ~ " + tm.group(2) if tm.lastindex and tm.lastindex > 1 else "") if tm and ":" in tm.group(0) else (tm.group(1) + "시" if tm else "")),
-            "kid": bool(KID.search(title + " " + body[:1500])), "bodyLen": len(body)}
+            "kid": bool(KID.search(title + " " + body[:1500])), "bodyLen": len(body), "posted": posted.isoformat(), "v": 2,
+            "fb": [d.isoformat() for d in ds] if info.get("when", "").startswith("본문 날짜") else []}
 
 
 def main():
@@ -72,7 +76,7 @@ def main():
         old = {x["id"]: x for x in json.load(open("data/libnotice.json", encoding="utf-8")).get("items", [])}
     except Exception:
         old = {}
-    rows = []
+    rows, dbg = [], []
     for p in range(1, 9):
         h = get(LIST.format(p=p))
         if "WG_StartWebGate" in h:
@@ -83,8 +87,10 @@ def main():
             if not title:
                 continue
             seg = h[m.end():m.end() + 600]
-            dm = re.search(r"(20\d\d)[.\-](\d\d)[.\-](\d\d)", seg)
-            posted = date(int(dm.group(1)), int(dm.group(2)), int(dm.group(3))) if dm else today
+            dm = re.search(r"(20\d\d|\d\d)[.\-/](\d\d)[.\-/](\d\d)", seg)
+            posted = date(int(dm.group(1)) % 100 + 2000, int(dm.group(2)), int(dm.group(3))) if dm else today
+            if not rows and not dm:
+                dbg.append(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "|", seg))[:400])
             tag = re.search(r"^\[([^\]]+)\]", title)
             rows.append({"bb": m.group(2), "title": title, "posted": posted, "lib": tag.group(1) if tag else "",
                          "link": U + "?g_page=community&m_page=community01&bb_code=" + m.group(2) + "&view=read"})
@@ -103,7 +109,7 @@ def main():
         seen.add(r["bb"])
         rid = "ln" + r["bb"]
         d = old.get(rid, {}).get("_d")
-        if d is None:
+        if d is None or d.get("v") != 2:
             try:
                 d = detail(r["link"], r["title"], r["posted"])
             except Exception as e:
@@ -115,12 +121,33 @@ def main():
             continue
         if d["end"] < today.isoformat():
             continue
-        items.append({"id": rid, "title": re.sub(r"^\[[^\]]+\]\s*", "", r["title"]), "lib": r["lib"], "posted": r["posted"].isoformat(),
+        lib = r["lib"] if "도서관" in r["lib"] or len(r["lib"]) <= 6 and "월" not in r["lib"] else ""
+        if not lib:
+            pm = re.search(r"([가-힣]+도서관)", d["info"].get("place", ""))
+            lib = pm.group(1) if pm else ""
+        items.append({"id": rid, "title": re.sub(r"^\[[^\]]+\]\s*", "", r["title"]), "lib": lib, "posted": d.get("posted") or r["posted"].isoformat(),
                       "start": d["start"], "end": d["end"], "time": d["time"], "info": d["info"], "link": r["link"],
                       "firstSeen": old.get(rid, {}).get("firstSeen") or today.isoformat(), "_d": d})
+    # 본문 날짜 보조 인식: 여러 공지에 똑같이 나오는 날짜는 누리집 공통 문구(휴관일 등)로 보고 뺍니다
+    from collections import Counter
+    cnt = Counter(x for it in items for x in set(it["_d"].get("fb", [])))
+    noise = {x for x, c in cnt.items() if c >= 3}
+    keep = []
+    for it in items:
+        fb = it["_d"].get("fb", [])
+        if fb:
+            ds = [x for x in fb if x not in noise]
+            if not ds:
+                skipped.append([it["title"][:40], "noise-dates", fb]); continue
+            it["start"], it["end"] = ds[0], max(ds)
+            it["info"] = dict(it["info"], when="본문 날짜 기준: " + ", ".join(f"{int(x[5:7])}/{int(x[8:])}" for x in ds[:4]) + " (공지 확인)")
+            if it["end"] < today.isoformat():
+                continue
+        keep.append(it)
+    items = keep
     items.sort(key=lambda x: (x["start"], x["title"]))
     json.dump({"updated": now.strftime("%Y-%m-%d %H:%M"), "source": "청주시 시립도서관 공지사항", "scanned": len(rows), "checked": checked,
-               "count": len(items), "skipped": skipped, "items": items}, open("data/libnotice.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+               "count": len(items), "noise": sorted(noise), "dbg": dbg, "skipped": skipped, "items": items}, open("data/libnotice.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("scanned", len(rows), "kept", len(items))
 
 
