@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-03 20:45",
+ "updated": "2026-12-04 05:40",
  "source": "문화체육관광부 문화포털 문화예술공연",
- "count": 62,
+ "count": 60,
  "kidCount": 6,
  "items": [
   {
@@ -560,42 +560,6 @@
    "kid": false,
    "link": "https://www.daejeon.go.kr/djseoye/djseoye/index.do",
    "view": "https://www.mcst.go.kr/site/s_culture/culture/cultureView.jsp?pSeq=79008",
-   "firstSeen": "2026-12-02"
-  },
-  {
-   "id": "mc79078",
-   "title": "[음성] 꽃, 별이 지나",
-   "genre": "연극",
-   "region": "cb",
-   "area": "충북",
-   "place": "음성문화예술회관 대공연장",
-   "start": "2026.12.03.",
-   "end": "2026.12.03.",
-   "times": "목요일(19:30)",
-   "price": "전석 30,000원",
-   "age": "",
-   "ages": null,
-   "kid": false,
-   "link": "https://nol.yanolja.com/ticket/products/26015754",
-   "view": "https://www.mcst.go.kr/site/s_culture/culture/cultureView.jsp?pSeq=79078",
-   "firstSeen": "2026-12-02"
-  },
-  {
-   "id": "mc77459",
-   "title": "청주시립합창단 제88회 정기공연",
-   "genre": "음악",
-   "region": "cj",
-   "area": "충북",
-   "place": "청주예술의전당 대공연장",
-   "start": "2026.12.03.",
-   "end": "2026.12.03.",
-   "times": "목요일 19:30",
-   "price": "R석 10,000원 S석 5,000원 A석 3,000원",
-   "age": "",
-   "ages": null,
-   "kid": false,
-   "link": "http://www.concertcho.com/showworld/?r=home&c=1%2F5&page=view&concert=2060",
-   "view": "https://www.mcst.go.kr/site/s_culture/culture/cultureView.jsp?pSeq=77459",
    "firstSeen": "2026-12-02"
   },
   {
