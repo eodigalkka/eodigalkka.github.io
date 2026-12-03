@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 19:55",
+ "updated": "2026-12-03 20:06",
  "source": "청주시 시립도서관 프로그램 신청",
  "sourceUrl": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03",
  "count": 48,
@@ -308,7 +308,7 @@
    "time": "일( 14:00~16:00 )",
    "place": "3층 문화교실 5",
    "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community03&act=lecture_view&lgCode=698&leCode=119900&cate=&siteCode=ST03&allLec=&bstart=&lecStatus=all",
-   "fee": "",
+   "fee": "수강료 0원",
    "firstSeen": "2026-12-03"
   },
   {
@@ -975,6 +975,5 @@
    "fee": "수강료 0원 · 재료비 12,000원",
    "firstSeen": "2026-12-01"
   }
- ],
- "gated": "2026-12-03 19:45"
+ ]
 }
