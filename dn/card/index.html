@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>청주댕냥 오늘의 보호소 카드</title>
+<link rel="icon" href="/favicon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff4e2;color:#2b1b12;font:15px/1.55 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all}
+main{max-width:520px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:19px;margin:0 0 4px}
+.meta{font-size:13px;color:#78604f;margin-bottom:14px}
+.box{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px}
+.box b{display:block;font-size:13px;color:#e8682a;margin-bottom:6px}
+pre{white-space:pre-wrap;margin:0 0 10px;font:inherit}
+button{border:0;background:#e8682a;color:#fff;font:inherit;font-weight:700;border-radius:10px;padding:8px 14px}
+img{width:100%;border-radius:12px;display:block;margin-bottom:10px}
+.tip{font-size:13px;color:#78604f}
+.empty{text-align:center;color:#78604f;padding:30px 0}
+</style></head><body><main>
+<h1>오늘의 보호소 카드</h1>
+<div class="meta" id="meta">불러오는 중…</div>
+<div id="out"></div>
+<p class="tip">· 사진은 길게 눌러 저장한 뒤 카페 글에 올려 주세요.<br>· 카페 글을 올릴 때 '동네생활에도 공유'는 꺼 주세요.<br>· 동네생활에는 카페 이름·주소·링크를 넣지 않아요.</p>
+</main>
+<script>
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function copy(id,btn){const t=document.getElementById(id).textContent;
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{btn.textContent='복사했어요'},()=>{
+  const r=document.createRange();r.selectNodeContents(document.getElementById(id));const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='길게 눌러 복사하세요'})}
+fetch('card.json?'+Date.now()).then(r=>r.json()).then(c=>{
+ document.getElementById('meta').textContent=`${c.updated} 기준 · ${c.count}마리 · 카드 ${c.files.length}장`;
+ if(!c.count){document.getElementById('out').innerHTML='<div class="empty">오늘은 새로 공고된 아이가 없어요.</div>';return}
+ let h=`<div class="box"><b>제목 (45자 이내)</b><pre id="t">${esc(c.title)}</pre><button onclick="copy('t',this)">제목 복사</button></div>`;
+ h+=`<div class="box"><b>본문</b><pre id="b">${esc(c.body)}</pre><button onclick="copy('b',this)">본문 복사</button></div>`;
+ h+=c.files.map(f=>`<img src="${f}?${encodeURIComponent(c.updated)}" alt="보호소 카드">`).join('');
+ document.getElementById('out').innerHTML=h;
+}).catch(()=>{document.getElementById('meta').textContent='카드를 불러오지 못했어요.'});
+</script>
+</body></html>
