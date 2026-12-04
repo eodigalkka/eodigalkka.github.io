@@ -6,6 +6,7 @@ on:
     - cron: '30 20 * * *'        # 한국 시간 05:30
   workflow_dispatch:
   push:
+    branches: [main]
     paths: ['scripts/*.py', '.github/workflows/collect.yml']
 permissions:
   contents: write
