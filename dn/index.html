@@ -68,15 +68,28 @@ const ymd=s=>s&&s.length>=8?`${+s.slice(4,6)}/${+s.slice(6,8)}`:'';
 const dday=s=>{if(!s||s.length<8)return null;const d=new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8)),t=new Date();t.setHours(0,0,0,0);return Math.round((d-t)/864e5)};
 async function load(n){if(D[n]!==undefined)return D[n];try{const r=await fetch('/data/pet_'+n+'.json?'+Date.now().toString().slice(0,-5));D[n]=r.ok?await r.json():null}catch(_){D[n]=null}return D[n]}
 const upd=d=>d&&d.updated?`<div class="meta">${esc(d.updated)} 기준 · 자동 업데이트</div>`:'';
-const S={res:{area:'cj',sp:'all',n:30},hos:{gu:'all',q:''},hotel:{kind:'boarding',gu:'all',q:''},go:{area:'all'}};
+const S={res:{area:'cj',sp:'all',n:30,sido:''},hos:{gu:'all',q:''},hotel:{kind:'boarding',gu:'all',q:''},go:{area:'all'}};
 function chips(id,opts,cur){return `<div class="chips" data-c="${id}">${opts.map(([v,l])=>`<button data-v="${v}" class="${v===cur?'on':''}">${l}</button>`).join('')}</div>`}
 function bindChips(st,rerender){$m.querySelectorAll('.chips').forEach(c=>c.querySelectorAll('button').forEach(b=>b.onclick=()=>{st[c.dataset.c]=b.dataset.v;if('n' in st)st.n=30;rerender()}))}
 
-async function res(){const d=await load('rescue'),st=S.res;
+const RD={};async function loadR(p){if(RD[p]!==undefined)return RD[p];try{const r=await fetch('/data/rescue/'+p+'.json?'+Date.now().toString().slice(0,-5));RD[p]=r.ok?await r.json():null}catch(_){RD[p]=null}return RD[p]}
+const SH={'충청북도':'충북','충청남도':'충남','전라남도':'전남','경상북도':'경북','경상남도':'경남','전북특별자치도':'전북','전라북도':'전북','강원특별자치도':'강원','강원도':'강원','제주특별자치도':'제주','세종특별자치시':'세종'};
+const sh=n=>SH[n]||String(n||'').replace(/특별시|광역시|도$/,'');
+async function res(){const st=S.res,sp=x=>st.sp==='all'||(st.sp==='dog'?/개/.test(x.up+x.kind):/고양이/.test(x.up+x.kind));
  let h=`<div class="tip">🔎 <b>아이를 잃어버렸나요?</b> 보호소에 들어온 아이는 공고 기간이 지나기 전에 연락해야 해요. 사진·발견 장소를 확인하고 보호소로 바로 전화하세요.</div>`;
- if(!d||!d.items){$m.innerHTML=h+`<div class="box empty">구조동물 정보를 준비하고 있어요.<br>잠시 후 다시 확인해 주세요.</div>`;return}
- let L=d.items.filter(x=>(st.area==='all'||x.cj)&&(st.sp==='all'||(st.sp==='dog'?/개/.test(x.up+x.kind):/고양이/.test(x.up+x.kind))));
- h+=chips('area',[['cj','청주'],['all','충북 전체']],st.area)+chips('sp',[['all','전체'],['dog','🐶 강아지'],['cat','🐱 고양이']],st.sp)+upd(d)+`<div class="meta">보호 중 ${L.length}마리 · 최근 발견 순</div>`;
+ const areaC=chips('area',[['cj','청주'],['all','충북 전체'],['nat','전국']],st.area),spC=chips('sp',[['all','전체'],['dog','🐶 강아지'],['cat','🐱 고양이']],st.sp);
+ let d,L,note='최근 발견 순';
+ if(st.area==='nat'){const ix=await loadR('index');
+  if(!ix||!ix.sido){$m.innerHTML=h+areaC+`<div class="box empty">전국 구조동물 정보를 준비하고 있어요.<br>잠시 후 다시 확인해 주세요.</div>`;bindChips(st,res);return}
+  if(!ix.sido.some(x=>x.code===st.sido))st.sido=ix.sido[0].code;
+  d=await loadR(st.sido);L=(d&&d.items||[]).filter(sp);note='최근 30일 발견 · 최근 발견 순';
+  h+=areaC+chips('sido',ix.sido.map(x=>[x.code,`${sh(x.name)} ${x.n}`]),st.sido)+spC+upd(d)+`<div class="meta">전국 보호 중 ${ix.total}마리 중 ${esc(sh(d&&d.name))} ${L.length}마리 · ${note}</div>`;
+  if(!d){$m.innerHTML=h+`<div class="box empty">이 지역 정보를 불러오지 못했어요.</div>`;bindChips(st,res);return}
+ }else{d=await load('rescue');
+  if(!d||!d.items){$m.innerHTML=h+`<div class="box empty">구조동물 정보를 준비하고 있어요.<br>잠시 후 다시 확인해 주세요.</div>`;return}
+  L=d.items.filter(x=>(st.area==='all'||x.cj)&&sp(x));
+  h+=areaC+spC+upd(d)+`<div class="meta">보호 중 ${L.length}마리 · ${note}</div>`;
+ }
  if(!L.length)h+=`<div class="box empty">조건에 맞는 아이가 없어요.</div>`;
  h+=L.slice(0,st.n).map(x=>{const dd=dday(x.ne),cat=/고양이/.test(x.up+x.kind),sex={M:'수컷',F:'암컷',Q:'성별 미상'}[x.sex]||'';
   return `<div class="ani">${x.img?`<img loading="lazy" src="${esc(x.img.replace(/^http:/,'https:'))}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'noimg',textContent:'${cat?'🐱':'🐶'}'}))">`:`<div class="noimg">${cat?'🐱':'🐶'}</div>`}
