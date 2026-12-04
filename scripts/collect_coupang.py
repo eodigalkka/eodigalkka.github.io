@@ -97,31 +97,43 @@ def do_search(old, now):
 
 DEAL = "data/deal.json"
 TRACK = {
-    "baby": ["하기스 네이처메이드 기저귀", "하기스 맥스드라이 기저귀", "팸퍼스 하이브리드 기저귀", "보솜이 천연코튼 기저귀",
-             "마미포코 기저귀", "몽드드 물티슈", "베베숲 물티슈", "순수한면 물티슈", "매일 앱솔루트 명작 분유",
-             "일동후디스 산양분유", "남양 아이엠마더 분유", "아토팜 로션"],
-    "pet": ["로얄캐닌 미니 인도어 어덜트", "로얄캐닌 인도어 고양이 사료", "ANF 6free 강아지 사료", "나우 그레인프리 강아지 사료",
-            "캐츠랑 고양이 사료", "이나바 츄르", "그리니즈 덴탈껌", "강아지 배변패드 대용량", "두부모래 고양이",
-            "벤토나이트 고양이 모래", "하림펫푸드 더리얼", "캣잎 고양이 장난감"],
+    "baby": ["신생아 기저귀", "밴드형 기저귀", "팬티형 기저귀", "하기스 기저귀", "팸퍼스 기저귀", "보솜이 기저귀", "마미포코 기저귀",
+             "아기 물티슈", "엠보싱 아기물티슈", "캡형 물티슈", "분유", "산양분유", "액상분유", "젖병", "젖꼭지",
+             "젖병세정제", "유아세제", "유아 섬유유연제", "아기 로션", "아기 바디워시", "유아 샴푸", "아기 선크림",
+             "이유식 용기", "아기 떡뻥", "유아 치약", "아기 손톱깎이", "턱받이", "아기 수유패드", "모유저장팩", "유아 비타민"],
+    "life": ["생수 2L", "생수 500ml", "두루마리 휴지", "키친타월", "미용티슈", "세탁세제 액체", "캡슐세제", "섬유유연제",
+             "주방세제", "식기세척기 세제", "샴푸", "린스 트리트먼트", "바디워시", "치약", "칫솔", "손세정제",
+             "물티슈 대용량", "지퍼백", "위생장갑", "종량제 쓰레기봉투", "랩", "알카라인 건전지", "생리대", "면도기",
+             "섬유탈취제", "제습제", "핫팩", "즉석밥", "라면", "커피믹스", "캡슐커피", "견과류 하루견과", "계란", "우유 멸균",
+             "탄산수", "주방 수세미", "화장실 세정제", "곰팡이 제거제", "방향제", "고무장갑"],
+    "pet": ["강아지 사료", "소형견 사료", "퍼피 사료", "고양이 사료", "키튼 사료", "고양이 습식캔", "츄르", "강아지 간식",
+            "강아지 덴탈껌", "강아지 배변패드", "두부모래", "벤토나이트 모래", "고양이 스크래쳐", "강아지 샴푸",
+            "고양이 장난감", "강아지 영양제", "고양이 영양제", "강아지 하네스", "펫 물티슈", "고양이 화장실"],
 }
-TRACK_PER_RUN = 4
+TRACK_PER_RUN = 7
+
+
+def yymmdd(now):
+    return int(now[2:4] + now[5:7] + now[8:10])
 
 
 def deals(now):
     try:
         D = json.load(open(DEAL, encoding="utf-8"))
+        if "kw" not in D:
+            D = {}
     except Exception:
-        D = {"items": {}}
-    I = D.setdefault("items", {})
+        D = {}
+    K, P = D.setdefault("kw", {}), D.setdefault("p", {})
     gift = sorted(set(re.findall(r'data-q="([^"]+)"', open("gift/index.html", encoding="utf-8").read())))
     want = [(c, k) for c in TRACK for k in TRACK[c]] + [("gift", k) for k in gift]
     keys = {f"{c}|{k}" for c, k in want}
-    for key in list(I):
+    for key in list(K):
         if key not in keys:
-            del I[key]
-    today = now[:10]
-    todo = [(c, k) for c, k in want if I.get(f"{c}|{k}", {}).get("day") != today]
-    todo.sort(key=lambda ck: I.get(f"{ck[0]}|{ck[1]}", {}).get("day", ""))
+            del K[key]
+    today = yymmdd(now)
+    todo = [(c, k) for c, k in want if K.get(f"{c}|{k}", {}).get("d") != today]
+    todo.sort(key=lambda ck: K.get(f"{ck[0]}|{ck[1]}", {}).get("d", 0))
     err, n = "", 0
     for c, k in todo[:TRACK_PER_RUN]:
         try:
@@ -133,28 +145,34 @@ def deals(now):
         if str(res.get("rCode")) != "0":
             err = f"deal {res.get('rCode')} {res.get('rMessage')}"; break
         rows = (res.get("data") or {}).get("productData", []) or []
-        it = I.setdefault(f"{c}|{k}", {"cat": c, "kw": k, "hist": [], "miss": 0})
-        hit = next((d for d in rows if str(d.get("productId")) == str(it.get("pid"))), None) if it.get("pid") else None
-        if not hit and rows and (not it.get("pid") or it.get("miss", 0) >= 3):
-            hit = rows[0]
-            if it.get("pid") and str(hit.get("productId")) != str(it.get("pid")):
-                it["hist"] = []  # 다른 상품으로 바뀌면 기록 새로
-            it["pid"] = hit.get("productId")
-        if hit:
-            it.update({"name": hit.get("productName", ""), "img": hit.get("productImage", ""), "url": hit.get("productUrl", ""),
-                       "rocket": bool(hit.get("isRocket")), "miss": 0})
-            p = hit.get("productPrice")
-            if p:
-                h = [x for x in it["hist"] if x[0] != today] + [[today, int(p)]]
-                it["hist"] = h[-90:]
-        else:
-            it["miss"] = it.get("miss", 0) + 1
-        it["day"] = today
+        ids = []
+        for d in rows:
+            pid = str(d.get("productId") or "")
+            pr = d.get("productPrice")
+            if not pid or not pr:
+                continue
+            ids.append(pid)
+            it = P.setdefault(pid, {"c": c, "k": k, "h": []})
+            it.update({"n": d.get("productName", ""), "i": d.get("productImage", ""), "u": d.get("productUrl", ""),
+                       "r": 1 if d.get("isRocket") else 0, "s": today})
+            if it.get("c") == "gift" and c != "gift":
+                it["c"], it["k"] = c, k
+            h = [x for x in it["h"] if x[0] != today] + [[today, int(pr)]]
+            it["h"] = h[-60:]
+        K[f"{c}|{k}"] = {"d": today, "ids": ids}
         n += 1
         time.sleep(2)
+    # 3주 넘게 안 보인 상품은 정리
+    td = datetime.strptime(str(today), "%y%m%d")
+    for pid in list(P):
+        try:
+            if (td - datetime.strptime(str(P[pid].get("s", today)), "%y%m%d")).days > 21:
+                del P[pid]
+        except Exception:
+            pass
     D["updated"] = now
-    json.dump(D, open(DEAL, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-    print("deal", n, "tracked", len(I), err or "-")
+    json.dump(D, open(DEAL, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print("deal", n, "keywords", len(K), "products", len(P), err or "-")
     return err
 
 
