@@ -72,6 +72,17 @@ jobs:
           DATA_GO_KR_KEY2: ${{ secrets.DATA_GO_KR_KEY2 }}
           DATA_GO_KR_KEY3: ${{ secrets.DATA_GO_KR_KEY3 }}
         continue-on-error: true
+      - name: 반려동물(청주댕냥) 수집
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          pip install -q pyproj || true
+          PYTHONPATH=scripts python scripts/collect_pet.py
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          DATA_GO_KR_KEY2: ${{ secrets.DATA_GO_KR_KEY2 }}
+          DATA_GO_KR_KEY3: ${{ secrets.DATA_GO_KR_KEY3 }}
+          DATA_GO_KR_KEY4: ${{ secrets.DATA_GO_KR_KEY4 }}
       - name: 쿠팡 파트너스 링크 만들기
         timeout-minutes: 3
         continue-on-error: true
