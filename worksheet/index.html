@@ -25,6 +25,11 @@ input,select{width:100%;box-sizing:border-box;font:inherit;font-size:18px;paddin
 <h1>🐻 우리 아이 이름이 들어간<br>맞춤 학습지</h1>
 <p class="lead">이름과 나이만 넣으면 아이 수준에 맞춘 <b>7일치 학습지(하루 2장)</b>를 A4 PDF로 바로 만들어 드려요. 주차마다 내용이 바뀌어요.</p>
 <div class="card">
+ <div id="gate" style="background:#fff7ec;border:1.5px dashed #e8b57f;border-radius:14px;padding:14px;margin-bottom:16px">
+  <label for="code" style="margin-top:0">🔑 카페 회원 코드</label>
+  <input id="code" placeholder="카페 공지에 있는 코드를 넣어 주세요" autocomplete="off">
+  <p style="font-size:13px;color:#8a6d4f;margin:8px 0 0;line-height:1.5">지금은 <b>당근 카페 '어디갈까청주'</b> 회원에게만 무료로 열려 있어요. 코드는 카페 공지에서 확인할 수 있어요.</p>
+ </div>
  <label for="nm">아이 이름 (한글 2~4자)</label>
  <input id="nm" maxlength="4" placeholder="예: 지우" autocomplete="off">
  <div class="err" id="err"></div>
@@ -57,8 +62,13 @@ document.querySelectorAll('#weeks button').forEach(b=>b.onclick=()=>{document.qu
 document.querySelectorAll('#ages button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#ages button').forEach(x=>x.classList.remove('on'));b.classList.add('on');age=+b.dataset.a;inc()});
 inc();
 const fr=WS.fontsReady();
+const CODE_H=['e8b893d96afa87d857df4bade13d29f0ad0f1499d2bd3093e9bac8455554abd4'];
+const okSaved=(()=>{try{return CODE_H.includes(localStorage.getItem('wsc'))}catch(_){return false}})();
+if(okSaved)$('gate').style.display='none';
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 $('go').onclick=async()=>{
  const nm=$('nm').value.trim();$('err').textContent='';
+ if(!okSaved){const h=await sha($('code').value.replace(/\s/g,''));if(!CODE_H.includes(h)){$('err').textContent='카페 회원 코드가 맞지 않아요. 카페 공지에서 확인해 주세요.';$('code').focus();return}try{localStorage.setItem('wsc',h)}catch(_){}}
  if(!/^[가-힣]{2,4}$/.test(nm)){$('err').textContent='이름을 한글 2~4자로 넣어 주세요.';return}
  const b=$('go');b.disabled=true;b.textContent='글꼴 준비 중…';$('dl').style.display='none';$('prev').innerHTML='';
  try{await fr;
