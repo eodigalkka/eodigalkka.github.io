@@ -164,10 +164,12 @@ def rescue():
 # ---------------- 인허가(행정안전부) ----------------
 MOIS = "https://apis.data.go.kr/1741000/"
 SERVICES = {
-    "hospital": ["animal_hospitals", "animal_hospital", "pet_hospitals"],
-    "boarding": ["animal_consignment", "pet_consignment", "animal_consignment_management", "pet_entrustment", "animal_entrustment",
-                 "pet_care", "animal_care", "pet_hotel", "animal_custody", "pet_custody"],
-    "cafe": ["animal_exhibition", "pet_exhibition", "animal_display", "pet_display", "animal_exhibitions"],
+    "hospital": ["animal_hospitals"],
+    "boarding": ["pet_boarding", "animal_boarding", "animal_trust", "pet_trust", "animal_commission", "pet_commission",
+                 "animal_entrust", "pet_entrust", "animal_consign", "pet_consign", "animal_daycare", "pet_daycare",
+                 "animal_keeping", "pet_keeping", "pet_sitting", "animal_lodging", "pet_lodging", "animal_care_service",
+                 "animal_consignment_care", "pet_consignment_management", "animal_custodial", "animal_foster"],
+    "cafe": ["animal_exhibition"],
 }
 
 
@@ -188,7 +190,7 @@ def mois(kind):
     found = None
     base = {"pageNo": 1, "numOfRows": 100, "returnType": "json", "cond[ROAD_NM_ADDR::LIKE]": "청주"}
     for nm in SERVICES[kind]:
-        for suf in ("/info", ""):
+        for suf in ("/info",):
             js, e = call("mois", MOIS + nm + suf, base)
             it = items_of(js) if js else []
             log(step="mois-" + kind, path=nm + suf, err=e, total=total_of(js) if js else None, n=len(it),
@@ -196,6 +198,9 @@ def mois(kind):
             if it:
                 found = nm + suf
                 break
+            if e and e.startswith("30"):
+                log(step="mois-" + kind, note="주소 확인됨, 활용신청 필요", path=nm + suf)
+                return None
         if found:
             break
     if not found:
@@ -228,8 +233,7 @@ def mois(kind):
 
 
 # ---------------- 반려동물 동반여행 ----------------
-TOUR = ["https://apis.data.go.kr/B551011/KorPetTourService/areaBasedList", "https://apis.data.go.kr/B551011/KorPetTourService2/areaBasedList2",
-        "https://apis.data.go.kr/B551011/KorPetTourService2/areaBasedList"]
+TOUR = ["https://apis.data.go.kr/B551011/KorPetTourService2/areaBasedList2"]
 CT = {"12": "관광지", "14": "문화시설", "15": "축제·행사", "25": "여행코스", "28": "레포츠", "32": "숙박", "38": "쇼핑", "39": "음식점·카페"}
 
 
