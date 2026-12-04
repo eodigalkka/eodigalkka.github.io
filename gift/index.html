@@ -99,7 +99,7 @@ ol.rl img{flex:none;width:64px;height:64px;border-radius:10px;object-fit:cover;b
 fetch('/data/coupang.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
  if(!d||!d.links)return;let n=0;
  const S=d.search||{};document.querySelectorAll('.sx').forEach(box=>{let any=0;box.querySelectorAll('ol.rl').forEach(ol=>{const r=S[ol.dataset.kw];if(!r||!r.items.length)return;any=1;
-  ol.innerHTML=r.items.map((x,i)=>`<li><a href="${x.url}" target="_blank" rel="sponsored noopener"><span class="rk">${i+1}</span><img loading="lazy" src="${(x.img||'').replace(/^http:/,'https:')}" alt=""><span><span class="nm">${x.name.replace(/[<>&]/g,'')}</span><span class="pr">${x.price?Number(x.price).toLocaleString()+'원':''}${x.rocket?'<small>로켓배송</small>':''}</span></span></a></li>`).join('');
+  const seen=new Set(),its=r.items.filter(x=>{const k=x.name.replace(/\s/g,'').slice(0,12);if(seen.has(k))return false;seen.add(k);return true});ol.innerHTML=its.map((x,i)=>`<li><a href="${x.url}" target="_blank" rel="sponsored noopener"><span class="rk">${i+1}</span><img loading="lazy" src="${(x.img||'').replace(/^http:/,'https:')}" alt="" onerror="this.style.visibility='hidden'"><span><span class="nm">${x.name.replace(/[<>&]/g,'')}</span><span class="pr">${x.price?Number(x.price).toLocaleString()+'원':''}${x.rocket?'<small>로켓배송</small>':''}</span></span></a></li>`).join('');
   ol.dataset.t=r.t});
   if(!any)return;box.hidden=false;const note=box.querySelector('.kwnote');
   const setNote=ol=>{note.textContent=`쿠팡에서 '${ol.dataset.kw}'를 검색했을 때 위에 나오는 상품이에요 (${ol.dataset.t||''} 기준, 매일 갱신). 가격은 바뀔 수 있어요.`};

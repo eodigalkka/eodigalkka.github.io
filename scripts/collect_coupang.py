@@ -32,7 +32,7 @@ SPATH = "/v2/providers/affiliate_open_api/apis/openapi/v1/products/search"
 
 
 def search(kw):
-    q = "keyword=" + urllib.parse.quote(kw) + "&limit=10"
+    q = "keyword=" + urllib.parse.quote(kw) + "&limit=10"  # API 최대 10개
     req = urllib.request.Request(HOST + SPATH + "?" + q, headers={"Authorization": auth("GET", SPATH, q), "Content-Type": "application/json;charset=UTF-8"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read().decode())
