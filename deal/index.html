@@ -15,7 +15,7 @@ h1{font-size:22px;margin:0 0 4px}header p{margin:0;font-size:13.5px;opacity:.8}
 nav{display:flex;gap:2px;margin-top:12px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 nav button{flex:1 0 auto;border:0;background:transparent;color:#c7ced6;font:inherit;font-weight:700;padding:11px 12px;border-radius:12px 12px 0 0;cursor:pointer;font-size:14.5px}
 nav button.on{background:#f6f7f9;color:#1c2632}
-main{max-width:640px;margin:0 auto;padding:12px 14px 30px}
+main{max-width:640px;margin:0 auto;padding:10px 14px 30px}
 .disc{font-size:12.5px;color:#6b7480;background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:10px}
 .chips{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;border:1.5px solid #dde2e8;background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;color:#4b5563;cursor:pointer}
@@ -32,12 +32,14 @@ main{max-width:640px;margin:0 auto;padding:12px 14px 30px}
 .log{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}.log td{padding:6px 4px;border-bottom:1px solid #f1f3f6}.log td:last-child{text-align:right;font-weight:700}
 .buy{display:block;text-align:center;margin-top:10px;background:#1c2632;color:#fff;border-radius:10px;padding:11px;text-decoration:none;font-weight:700}
 .more{display:block;width:100%;padding:12px;border:1.5px solid #dde2e8;background:#fff;border-radius:12px;font:inherit;font-weight:700;cursor:pointer}
+.allq{background:#fff;border-radius:12px;padding:10px 12px 12px;box-shadow:0 2px 8px rgba(0,0,0,.04)}.allq b{font-size:14px}.allq span{display:block;font-size:12px;color:#8a94a0;margin:1px 0 7px}.allq iframe{display:block;border-radius:8px}
 .empty{text-align:center;color:#6b7480;padding:26px 0}.empty a{color:#1c2632;font-weight:700}
 footer{text-align:center;font-size:12px;color:#9aa3ad;padding:0 16px 30px}footer a{color:#9aa3ad}
 </style></head><body>
 <header><div class="w"><h1>📉 오늘 사도 될까? 쿠팡 가격 추적</h1><p>자주 사는 상품의 쿠팡 가격을 매일 기록해요. 상품을 누르면 가격 추이와 바뀐 금액이 나와요.</p>
 <div class="sb"><input id="q" type="search" placeholder="상품 검색 (예: 기저귀, 휴지, 츄르)" autocomplete="off"></div>
 <nav id="tabs"><button data-c="baby" class="on">👶 육아용품</button><button data-c="life">🏠 생활용품</button><button data-c="pet">🐾 반려동물</button><button data-c="gift">🎁 선물</button></nav></div></header>
+<div class="w" style="padding:12px 14px 0"><div class="allq"><b>🛒 쿠팡 전체 상품 검색</b><span>기록에 없는 상품은 여기서 찾아보세요</span><iframe src="https://coupa.ng/crDNJ3" width="100%" height="36" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" title="쿠팡 검색"></iframe></div></div>
 <main id="m"><div class="empty">불러오는 중…</div></main>
 <footer>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
 가격은 쿠팡 파트너스 API로 하루 1번 확인한 값이라 실제 결제 가격·쿠폰·옵션과 다를 수 있어요. 다른 쇼핑몰과 비교한 '최저가'는 아니에요.<br>
@@ -86,7 +88,7 @@ function render(){
  if(!q){const kws=[...new Set(L.filter(x=>x.c===cat).map(x=>x.k))];
   h+=`<div class="chips" id="kws"><button data-k="all" class="${kw==='all'?'on':''}">전체</button>${kws.map(k=>`<button data-k="${esc(k)}" class="${kw===k?'on':''}">${esc(k)}</button>`).join('')}</div>`}
  h+=`<div class="chips" id="srt"><button data-s="low" class="${sort==='low'?'on':''}">지금 싼 순</button><button data-s="drop" class="${sort==='drop'?'on':''}">최근 많이 내린 순</button><button data-s="price" class="${sort==='price'?'on':''}">가격 낮은 순</button></div>`;
- if(!A.length)h+=`<div class="empty">${q?`찾는 상품이 아직 기록에 없어요.<br><a href="https://www.coupang.com/np/search?q=${encodeURIComponent(q)}" target="_blank" rel="noopener">쿠팡에서 '${esc(q)}' 검색하기 ↗</a>`:'아직 기록된 상품이 없어요. 하루 안에 채워져요.'}</div>`;
+ if(!A.length)h+=`<div class="empty">${q?`'${esc(q)}'은(는) 아직 가격 기록에 없어요.<br>위의 <b>쿠팡 전체 상품 검색</b>에 '${esc(q)}'를 입력해 찾아보세요.`:'아직 기록된 상품이 없어요. 하루 안에 채워져요.'}</div>`;
  h+=A.slice(0,lim).map(card).join('');
  if(A.length>lim)h+=`<button class="more" id="more">더 보기 (${A.length-lim}개 더)</button>`;
  $m.innerHTML=h;
