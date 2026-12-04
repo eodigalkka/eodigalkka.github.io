@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-04 18:11",
+ "updated": "2026-12-04 18:16",
  "source": "청주시 시립도서관 공지사항",
  "scanned": 128,
  "checked": 18,
- "count": 11,
+ "count": 12,
  "noise": [
   "2026-12-19"
  ],
@@ -424,6 +424,37 @@
     ]
    },
    "checked": "2026-12-03 공지 포스터"
+  },
+  {
+   "id": "ln703f03k0ld801eb",
+   "title": "크리스마스 특별 프로그램 안내",
+   "lib": "강내",
+   "posted": "2026-12-04",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "time": "10:00 ~ 11:40",
+   "info": {
+    "when": "12. 19.(토) 10:00~11:40",
+    "place": "문화교실 (2층)",
+    "target": "어린이 15명"
+   },
+   "link": "https://library.cheongju.go.kr/lib/front/index.php?g_page=community&m_page=community01&bb_code=703f03k0ld801eb&view=read",
+   "firstSeen": "2026-12-04",
+   "_d": {
+    "info": {
+     "when": "12. 19.(토) 10:00~11:40",
+     "place": "문화교실 (2층)",
+     "target": "어린이 15명"
+    },
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "time": "10:00 ~ 11:40",
+    "kid": true,
+    "bodyLen": 820,
+    "posted": "2026-12-04",
+    "v": 4,
+    "fb": []
+   }
   },
   {
    "id": "ln703h0940krb7799",
