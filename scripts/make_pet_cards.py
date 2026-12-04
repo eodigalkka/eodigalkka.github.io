@@ -1,13 +1,13 @@
 """청주댕냥: '오늘 새로 공고된 청주 보호소 아이들' 카드 이미지 만들기
 - 입력: data/pet_rescue.json (collect_pet.py 가 모은 구조동물)
 - 출력: dn/card/card1.jpg 한 장 (가로 900px, 세로는 마릿수에 맞춤), , dn/card/card.json (제목·본문 초안)
-- 고르는 순서: ① 오늘 공고 시작된 청주 아이 → ② 없으면 최근 7일 청주 → ③ 그래도 없으면 오늘 충북 전체
+- 고르는 순서: ① 청주에서 가장 최근 공고일(7일 안)의 아이들 → ② 없으면 오늘 충북 전체
 - 카드에는 카페 이름·사이트 주소·전화번호를 넣지 않습니다(동네생활 규칙과 당근 제재 트리거 회피).
 - 같은 아이들로 이미 만들었으면 다시 만들지 않습니다(커밋이 30분마다 쌓이지 않게).
 """
 import io, json, os, sys, urllib.request
 from datetime import datetime, timedelta, timezone
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 KST = timezone(timedelta(hours=9))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -31,19 +31,19 @@ def ymd(s):
 
 
 def pick(items, today):
-    live = [i for i in items if i.get("state") == "보호중"]
-    cj = [i for i in live if i.get("cj")]
-    a = [i for i in cj if ymd(i.get("ns")) == today]
-    if a:
-        return a, "오늘 새로 공고된 청주 보호소 아이들", "today"
-    week = [i for i in cj if ymd(i.get("ns")) and today - timedelta(days=6) <= ymd(i["ns"]) <= today]
-    if week:
-        week.sort(key=lambda i: i["ns"], reverse=True)
-        return week, "이번 주 새로 공고된 청주 보호소 아이들", "week"
+    """청주에서 가장 최근에 새로 공고된 날(최근 7일 안)의 아이들. 없으면 오늘 충북 전체."""
+    live = [i for i in items if i.get("state", "보호중").startswith(("보호", "공고"))]
+    cj = [i for i in live if i.get("cj") and ymd(i.get("ns")) and today - timedelta(days=6) <= ymd(i["ns"]) <= today]
+    if cj:
+        last = max(ymd(i["ns"]) for i in cj)
+        grp = [i for i in cj if ymd(i["ns"]) == last]
+        if last == today:
+            return grp, "오늘 새로 공고된 청주 보호소 아이들", "today", last
+        return grp, f"{last.month}월 {last.day}일 새로 공고된 청주 보호소 아이들", "recent", last
     b = [i for i in live if ymd(i.get("ns")) == today]
     if b:
-        return b, "오늘 새로 공고된 충북 보호소 아이들", "chungbuk"
-    return [], "", "none"
+        return b, "오늘 새로 공고된 충북 보호소 아이들", "chungbuk", today
+    return [], "", "none", today
 
 
 def clean_age(s):
@@ -78,7 +78,7 @@ def md(s):
     return f"{d.month}/{d.day}" if d else "-"
 
 
-def photo(url, size):
+def photo(url):
     if url:
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "eodigalkka.github.io"})
@@ -87,13 +87,23 @@ def photo(url, size):
             return ImageOps.exif_transpose(im)
         except Exception as e:
             print("사진 실패", url, str(e)[:80])
-    im = Image.new("RGB", (size, size), (225, 214, 200))
-    d = ImageDraw.Draw(im)
-    f = font(MED, 28)
-    t = "사진 준비 중"
-    w = d.textlength(t, font=f)
-    d.text(((size - w) / 2, size / 2 - 18), t, font=f, fill=SUB)
-    return im
+    return None
+
+
+def whole(im, w, h):
+    """사진을 자르지 않고 칸 안에 통째로 넣는다. 남는 곳은 같은 사진을 흐리게 채운다."""
+    if im is None:
+        ph = Image.new("RGB", (w, h), (225, 214, 200))
+        d = ImageDraw.Draw(ph)
+        f = font(MED, 28)
+        t = "사진 준비 중"
+        d.text(((w - d.textlength(t, font=f)) / 2, h / 2 - 18), t, font=f, fill=SUB)
+        return ph
+    back = ImageOps.fit(im, (w, h)).filter(ImageFilter.GaussianBlur(18))
+    back = Image.blend(back, Image.new("RGB", (w, h), (255, 255, 255)), 0.35)
+    fg = ImageOps.contain(im, (w, h))
+    back.paste(fg, ((w - fg.width) // 2, (h - fg.height) // 2))
+    return back
 
 
 def fit(d, text, f, maxw):
@@ -104,8 +114,8 @@ def fit(d, text, f, maxw):
     return text + "…"
 
 
-def draw_card(group, title, today):
-    ph, info, gap, top = 250, 172, 20, 180
+def draw_card(group, title, day):
+    ph, info, gap, top = 330, 172, 20, 180
     rows = (len(group) + 1) // 2
     H = top + rows * (ph + info + gap) - gap + 90
     im = Image.new("RGB", (W, H), BG)
@@ -113,7 +123,7 @@ def draw_card(group, title, today):
     # 머리
     d.rectangle([0, 0, W, 150], fill=ACC)
     d.text((40, 28), title, font=font(BOLD, 40), fill=(255, 255, 255))
-    sub = f"{today.month}월 {today.day}일 기준 · 국가동물보호정보시스템 공고"
+    sub = f"{day.month}월 {day.day}일 공고 · 국가동물보호정보시스템"
     d.text((40, 92), sub, font=font(MED, 24), fill=(255, 236, 220))
     # 2x2
     cw = 400
@@ -121,8 +131,7 @@ def draw_card(group, title, today):
         x = 40 + (k % 2) * (cw + gap)
         y = top + (k // 2) * (ph + info + gap)
         d.rounded_rectangle([x, y, x + cw, y + ph + info], radius=22, fill=(255, 255, 255))
-        p = photo(i.get("img"), cw)
-        p = ImageOps.fit(p, (cw, ph), centering=(0.5, 0.3))
+        p = whole(photo(i.get("img")), cw, ph)
         mask = Image.new("L", (cw, ph), 0)
         ImageDraw.Draw(mask).rounded_rectangle([0, 0, cw, ph + 30], radius=22, fill=255)
         im.paste(p, (x, y), mask)
@@ -141,10 +150,10 @@ def draw_card(group, title, today):
     return im
 
 
-def caption(picked, mode, today):
+def caption(picked, mode, day):
     n = len(picked)
     where = "충북" if mode == "chungbuk" else "청주"
-    when = "이번 주" if mode == "week" else f"{today.month}/{today.day}"
+    when = f"{day.month}/{day.day}"
     ends = sorted(ymd(i["ne"]) for i in picked if ymd(i.get("ne")))
     last = f" · 공고 마감 {ends[0].month}/{ends[0].day}부터" if ends else ""
     title = f"{when} {where} 보호소 새 공고 {n}마리{last}"[:45]
@@ -170,9 +179,9 @@ def caption(picked, mode, today):
 def main():
     today = datetime.now(KST).date()
     items = json.load(open(os.path.join(ROOT, "data", "pet_rescue.json"), encoding="utf-8"))["items"]
-    picked, title, mode = pick(items, today)
+    picked, title, mode, day = pick(items, today)
     picked = picked[:MAXN]
-    ids = [i["id"] for i in picked] + ["v2"]
+    ids = [i["id"] for i in picked] + ["v3"]
     os.makedirs(OUT, exist_ok=True)
     meta_path = os.path.join(OUT, "card.json")
     try:
@@ -188,12 +197,16 @@ def main():
     files = []
     if picked:
         name = "card1.jpg"
-        draw_card(picked, title, today).save(os.path.join(OUT, name), "JPEG", quality=78, optimize=True)
+        im = draw_card(picked, title, day)
+        for q in (80, 72, 64, 56, 48):  # PDF 기준 200KB 이하로
+            im.save(os.path.join(OUT, name), "JPEG", quality=q, optimize=True)
+            if os.path.getsize(os.path.join(OUT, name)) <= 200 * 1024:
+                break
         files.append(name)
-    meta = {"date": today.isoformat(), "mode": mode, "title_card": title, "ids": ids, "files": files,
+    meta = {"date": today.isoformat(), "day": day.isoformat(), "mode": mode, "title_card": title, "ids": ids, "files": files,
             "count": len(picked), "updated": datetime.now(KST).strftime("%Y-%m-%d %H:%M")}
     if picked:
-        meta.update(caption(picked, mode, today))
+        meta.update(caption(picked, mode, day))
     with open(meta_path, "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, indent=1)
     print("카드", len(files), "장 ·", mode, "·", len(picked), "마리")
