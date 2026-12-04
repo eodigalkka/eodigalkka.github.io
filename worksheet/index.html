@@ -12,6 +12,7 @@ h1{font-size:25px;line-height:1.35;margin:8px 0 6px}.lead{color:#5d6873;margin:0
 label{display:block;font-weight:700;margin:4px 0 6px}
 input,select{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:12px 14px;border:1.5px solid #e4d9cb;border-radius:12px;background:#fff}
 .ages{display:flex;gap:8px}.ages button{flex:1;padding:12px 0;border-radius:12px;border:1.5px solid #e4d9cb;background:#fff;font:inherit;font-weight:700;font-size:17px}
+.chars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.chars button{padding:6px 0 8px;border-radius:12px;border:1.5px solid #e4d9cb;background:#fff;font:inherit;font-size:13px;font-weight:700;color:#4a4a4a}.chars button canvas{width:56px;height:56px;display:block;margin:0 auto 2px}.chars button.on{border-color:#1f6f54;background:#eef7f2;box-shadow:0 0 0 2px #1f6f54 inset}
 .ages button.on{background:#1f6f54;color:#fff;border-color:#1f6f54}
 .inc{color:#5d6873;font-size:14px;margin:10px 0 0}
 .go{width:100%;padding:15px;border:0;border-radius:14px;background:#e8833a;color:#fff;font:inherit;font-size:18px;font-weight:700;margin-top:6px}
@@ -31,6 +32,9 @@ input,select{width:100%;box-sizing:border-box;font:inherit;font-size:18px;paddin
  <div class="ages" id="ages"><button data-a="3">3살</button><button data-a="4">4살</button><button data-a="5" class="on">5살</button><button data-a="6">6살</button><button data-a="7">7살</button></div>
  <label style="margin-top:14px">몇 주차 학습지인가요?</label>
  <div class="ages" id="weeks"><button data-w="1" class="on">1주차</button><button data-w="2">2주차</button><button data-w="3">3주차</button><button data-w="4">4주차</button></div>
+ <label style="margin-top:14px">함께할 캐릭터를 골라 주세요</label>
+ <div class="chars" id="chars"></div>
+ <p class="hint" style="font-size:13px;color:#8a8f96;margin:6px 0 0">고른 캐릭터가 표지·테두리·칭찬 도장판에 들어가고, 마지막 장은 그 캐릭터 색칠 놀이예요.</p>
  <p class="inc" id="inc"></p>
 </div>
 <button class="go" id="go">학습지 만들기</button>
@@ -39,12 +43,16 @@ input,select{width:100%;box-sizing:border-box;font:inherit;font-size:18px;paddin
 <p class="note" style="margin-top:18px">🔒 입력한 이름은 이 휴대폰(컴퓨터) 안에서만 학습지를 만드는 데 쓰이고, 어디에도 저장되거나 전송되지 않아요.<br>글꼴: Noto Sans CJK (SIL Open Font License)</p>
 </main>
 <script src="/lib/pdf-lib.min.js"></script>
+<script src="/worksheet/chars.js"></script>
 <script src="/worksheet/ws.js"></script>
 <script>
 const NAMES={lines1:'선 긋기',lines2:'곡선 긋기',lines3:'여러 선 긋기',lines4:'선 복습',shapes1:'도형',shapes2:'도형',shapes3:'도형',maze:'미로',name:'이름 쓰기',name2:'큰 이름 쓰기',cons1:'자음',cons2:'자음',vowel:'모음',num5:'숫자 1~5',num10:'숫자 1~10',num20:'숫자 11~20',count5:'수 세기',count10:'수 세기',wEasy:'쉬운 낱말',wAnimal:'동물 낱말',wFruit:'과일 낱말',wRide:'탈것 낱말',wFamily:'가족 낱말',dotsA:'점 잇기',dotsB:'점 잇기',dotsC:'점 잇기',gana1:'가갸거겨',gana2:'가갸거겨',add:'더하기',sub:'빼기',sent1:'이름 문장',sent2:'예쁜 말'};
-let age=5,week=1;const $=id=>document.getElementById(id);
+let age=5,week=1,char='bear';const $=id=>document.getElementById(id);
 function inc(){const l=WS.plan(age,week),d={};l.forEach(([k,day])=>{if(day)(d[day]=d[day]||[]).push(NAMES[k])});
- $('inc').innerHTML=`<b>${age}살 ${week}주차 · 7일 × 하루 2장 (표지·칭찬 도장판 포함 ${l.length}장)</b><br>`+Object.keys(d).map(k=>`${k}일차: ${d[k].join(' + ')}`).join('<br>')}
+ $('inc').innerHTML=`<b>${age}살 ${week}주차 · 7일 × 하루 2장 (표지·칭찬 도장판·색칠 놀이 포함 ${l.length}장)</b><br>`+Object.keys(d).map(k=>`${k}일차: ${d[k].join(' + ')}`).join('<br>')}
+(function(){const box=document.getElementById('chars');WSCHAR.LIST.forEach((c,i)=>{const b=document.createElement('button');b.type='button';if(!i)b.className='on';
+ const cv=document.createElement('canvas');cv.width=168;cv.height=168;WSCHAR.draw(cv.getContext('2d'),c.id,84,80,140,'color');b.append(cv,c.name);
+ b.onclick=()=>{box.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');char=c.id};box.append(b)})})();
 document.querySelectorAll('#weeks button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#weeks button').forEach(x=>x.classList.remove('on'));b.classList.add('on');week=+b.dataset.w;inc()});
 document.querySelectorAll('#ages button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#ages button').forEach(x=>x.classList.remove('on'));b.classList.add('on');age=+b.dataset.a;inc()});
 inc();
@@ -54,7 +62,7 @@ $('go').onclick=async()=>{
  if(!/^[가-힣]{2,4}$/.test(nm)){$('err').textContent='이름을 한글 2~4자로 넣어 주세요.';return}
  const b=$('go');b.disabled=true;b.textContent='글꼴 준비 중…';$('dl').style.display='none';$('prev').innerHTML='';
  try{await fr;
-  const r=await WS.render(nm,age,(i,n)=>{b.textContent=`만드는 중… ${i}/${n}`},week);
+  const r=await WS.render(nm,age,(i,n)=>{b.textContent=`만드는 중… ${i}/${n}`},week,char);
   const url=URL.createObjectURL(new Blob([r.bytes],{type:'application/pdf'}));
   $('dla').href=url;$('dla').download=`${nm}_맞춤학습지_${age}살_${week}주차.pdf`;$('dl').style.display='block';
   $('prev').innerHTML=r.previews.map(s=>`<img src="${s}" alt="미리보기">`).join('');

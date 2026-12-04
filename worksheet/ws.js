@@ -18,10 +18,21 @@ function bear(g,cx,cy,s){g.save();g.translate(cx,cy);g.scale(s/100,s/100);
  g.beginPath();g.ellipse(0,18,17,13,0,0,7);g.fillStyle='#f3d9b8';g.fill();c(-13,0,4.5,'#3c281e');c(13,0,4.5,'#3c281e');
  g.beginPath();g.ellipse(0,12,5.5,4,0,0,7);g.fillStyle='#462d23';g.fill();c(-24,14,6,'rgba(242,140,130,.45)');c(24,14,6,'rgba(242,140,130,.45)');g.restore()}
 function star(g,cx,cy,r,fill){g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;g.lineTo(cx+rr*Math.cos(a),cy+rr*Math.sin(a))}g.closePath();g.fillStyle=fill;g.fill()}
+const CHR=()=>window.WSCHAR;
+// 캐릭터 테두리: 얇은 틀 + 무늬, 오른쪽 아래에 캐릭터
+function frame(g,o){const ch=CHR().get(o.char),ins=6.5*MM;
+ g.save();g.strokeStyle=ch.frame;g.lineWidth=.7*MM;rr.call(g,ins,ins,W-2*ins,H-2*ins,6*MM);g.stroke();
+ const pts=[],step=24*MM;
+ for(let x=ins+18*MM;x<W-ins-14*MM;x+=step)pts.push([x,ins]);
+ for(let y=ins+20*MM;y<H-ins-30*MM;y+=step){pts.push([ins,y]);pts.push([W-ins,y])}
+ for(let x=ins+18*MM;x<W-ins-34*MM;x+=step)if(Math.abs(x-W/2)>52*MM)pts.push([x,H-ins]);
+ pts.forEach(([x,y],i)=>{g.fillStyle='#fff';g.beginPath();g.arc(x,y,3.6*MM,0,7);g.fill();CHR().motif(g,ch.motif[i%2],x,y,5.2*MM,ch.frame)});
+ g.fillStyle='#fff';g.beginPath();g.arc(W-17*MM,H-16*MM,12*MM,0,7);g.fill();
+ CHR().draw(g,o.char,W-17*MM,H-17*MM,19*MM,'color');g.restore()}
 function header(g,o,title,sub){
- g.fillStyle='#fff';g.fillRect(0,0,W,H);
+ g.fillStyle='#fff';g.fillRect(0,0,W,H);frame(g,o);
  g.fillStyle=C.soft;rr.call(g,15*MM,12*MM,W-30*MM,22*MM,6*MM);g.fill();
- bear(g,27*MM,23*MM,12*MM);
+ CHR().draw(g,o.char,27*MM,22.5*MM,15*MM,'color');
  g.fillStyle=C.ink;let fs=9*MM;g.font=F('b',fs);while(g.measureText(title).width>W-92*MM&&fs>5*MM){fs-=.3*MM;g.font=F('b',fs)}g.textBaseline='middle';g.textAlign='left';g.fillText(title,37*MM,21*MM);
  if(sub){g.fillStyle=C.sub;let ss=4.6*MM;g.font=F('m',ss);while(g.measureText(sub).width>W-92*MM&&ss>3.2*MM){ss-=.2*MM;g.font=F('m',ss)}g.fillText(sub,37*MM,29.2*MM)}
  if(o.day){const bx=W-50*MM;g.fillStyle='#fff';rr.call(g,bx,16*MM,30*MM,14*MM,7*MM);g.fill();g.strokeStyle='#e6d3bd';g.lineWidth=.4*MM;g.stroke();
@@ -49,7 +60,7 @@ P.cover=(g,o)=>{
  g.strokeStyle=C.warm;g.lineWidth=2.2*MM;rr.call(g,14*MM,14*MM,W-28*MM,H-28*MM,14*MM);g.stroke();
  g.setLineDash([3*MM,3*MM]);g.lineWidth=.8*MM;g.strokeStyle='#f3c08f';rr.call(g,20*MM,20*MM,W-40*MM,H-40*MM,10*MM);g.stroke();g.setLineDash([]);
  [[45,48,7,'#ffd166'],[165,60,5,'#f7a1b5'],[38,230,5,'#9ad1c0'],[172,250,7,'#ffd166'],[60,120,4,'#9ad1c0'],[155,135,4,'#f7a1b5']].forEach(([x,y,r,c])=>star(g,x*MM,y*MM,r*MM,c));
- bear(g,W/2,95*MM,62*MM);
+ CHR().draw(g,o.char,W/2,90*MM,72*MM,'color');
  g.textAlign='center';g.textBaseline='middle';g.fillStyle=C.ink;
  const nm=o.name.length>3?14:17;g.font=F('b',nm*MM);g.fillText(`${o.name}의`,W/2,150*MM);
  g.font=F('b',13*MM);g.fillText(o.title,W/2,172*MM);
@@ -154,6 +165,23 @@ function sentPage(g,o,sents,title){
 }
 P.sent1=(g,o)=>{const N=callName(o.name);sentPage(g,o,o.age<=5?[`나는 ${o.name}`,`${N}는 멋져요`,`${N} 최고`]:[`나는 ${o.name}`,`${N}는 멋져요`,`${N}는 할 수 있어`],'내 이름으로 문장 쓰기')};
 P.sent2=(g,o)=>{const N=callName(o.name);sentPage(g,o,[`사랑해요 ${N}`,`오늘도 즐거운 하루`,`${N}는 잘 웃어요`],'예쁜 말 따라 쓰기')};
+P.color=(g,o)=>{const ch=CHR().get(o.char),O='#3b2f2a';
+ g.fillStyle='#fff';g.fillRect(0,0,W,H);
+ g.strokeStyle=ch.frame;g.lineWidth=1.6*MM;rr.call(g,14*MM,14*MM,W-28*MM,H-28*MM,12*MM);g.stroke();
+ g.textAlign='center';g.textBaseline='middle';g.fillStyle=C.ink;g.font=F('b',11*MM);g.fillText(`${callName(o.name)}의 색칠 놀이`,W/2,34*MM);
+ g.font=F('m',5.2*MM);g.fillStyle=C.sub;g.fillText('7일 동안 정말 잘했어요! 좋아하는 색으로 칠해 봐요',W/2,46*MM);
+ CHR().motif(g,'sun',W-42*MM,70*MM,30*MM,'#ffd166','line');
+ CHR().motif(g,'cloud',40*MM,68*MM,34*MM,'#fff','line');CHR().motif(g,'cloud',W/2+30*MM,62*MM,22*MM,'#fff','line');
+ CHR().draw(g,o.char,W/2,150*MM,118*MM,'line');
+ g.strokeStyle=O;g.lineWidth=.9*MM;g.lineCap='round';g.beginPath();g.moveTo(22*MM,214*MM);
+ for(let x=22;x<=W/MM-22;x+=2){g.lineTo(x*MM,(214+Math.sin(x/9)*2.2)*MM)}g.stroke();
+ [30,58,W/MM-58,W/MM-30].forEach((x,i)=>CHR().motif(g,ch.motif[i%2],x*MM,(226+(i%2)*4)*MM,15*MM,ch.frame,'line'));
+ [[44,200],[W/MM-44,198]].forEach(([x,y])=>CHR().motif(g,'flower',x*MM,y*MM,13*MM,'#fff','line'));
+ let fs=30*MM;g.font=F('b',fs);while(g.measureText(o.name).width>110*MM){fs-=MM;g.font=F('b',fs)}
+ g.lineJoin='round';g.lineWidth=.9*MM;g.strokeStyle=O;g.strokeText(o.name,W/2,252*MM);
+ g.font=F('m',5*MM);g.fillStyle=C.sub;g.fillText('색칠한 날:      월      일',W/2,274*MM);
+ g.font=F('m',3.6*MM);g.fillStyle='#a5acb5';g.fillText(`${o.name} 맞춤 학습지 · ${o.page}쪽 · eodigalkka.github.io`,W/2,H-9*MM);g.textAlign='left';
+};
 P.reward=(g,o)=>{
  g.fillStyle='#fffaf3';g.fillRect(0,0,W,H);
  g.strokeStyle=C.warm;g.lineWidth=1.6*MM;rr.call(g,16*MM,16*MM,W-32*MM,H-32*MM,12*MM);g.stroke();
@@ -163,7 +191,7 @@ P.reward=(g,o)=>{
  for(let i=0;i<n;i++){const cx=28*MM+(i%cols)*(2*r+gx)+r+(i>=4?(2*r+gx)/2:0),cy=95*MM+Math.floor(i/cols)*(2*r+12*MM);
   g.save();g.setLineDash([2*MM,1.6*MM]);g.strokeStyle='#f3c08f';g.lineWidth=.8*MM;g.beginPath();g.arc(cx,cy,r,0,7);g.stroke();g.restore();
   g.fillStyle='#d8b48d';g.font=F('b',6.5*MM);g.fillText(`${i+1}일`,cx,cy)}
- bear(g,W/2,228*MM,40*MM);
+ CHR().draw(g,o.char,W/2,226*MM,44*MM,'color');
  g.fillStyle=C.ink;g.font=F('b',7.5*MM);g.fillText(`${voc(o.name)}, 정말 멋지게 해냈어!`,W/2,262*MM);
  g.font=F('m',4.4*MM);g.fillStyle='#a5acb5';g.fillText('어디갈까청주 맞춤 학습지',W/2,H-24*MM);g.textAlign='left';
 };
@@ -202,7 +230,7 @@ P.shapes1=(g,o)=>P.shapes(g,o,1);P.shapes2=(g,o)=>P.shapes(g,o,2);P.shapes3=(g,o
 // ---------- 미로 ----------
 P.maze=(g,o)=>{
  const rnd=rng(o.name+'maze'+o.page+'w'+o.week);const sz={3:[5,7],4:[6,8],5:[8,10],6:[9,12],7:[11,14]}[o.age],up=Math.min(o.week-1,3);const cw=sz[0]+up,chh=sz[1]+up;
- header(g,o,'미로 찾기','곰돌이가 별까지 가는 길을 손가락으로 먼저 찾고, 연필로 그려요');
+ header(g,o,'미로 찾기',`${CHR().get(o.char).name}${(()=>{const n=CHR().get(o.char).name;const c=n.charCodeAt(n.length-1);return (c-0xAC00)%28?'이':'가'})()} 별까지 가는 길을 손가락으로 먼저 찾고, 연필로 그려요`);
  const areaW=W-44*MM,areaH=H-80*MM,cs=Math.min(areaW/cw,areaH/chh),x0=(W-cs*cw)/2,y0=52*MM;
  const N=cw*chh,vis=new Array(N).fill(false),wall=[];for(let i=0;i<N;i++)wall.push([1,1,1,1]); // 위 오른 아래 왼
  const st=[0];vis[0]=true;
@@ -215,7 +243,7 @@ P.maze=(g,o)=>{
   if(w[0]&&c!==0){g.moveTo(x,y);g.lineTo(x+cs,y)}if(w[3]){g.moveTo(x,y);g.lineTo(x,y+cs)}
   if(w[1]&&c!==N-1||(c===N-1&&false)){g.moveTo(x+cs,y);g.lineTo(x+cs,y+cs)}if(w[2]&&c!==N-1){g.moveTo(x,y+cs);g.lineTo(x+cs,y+cs)}}
  g.stroke();
- bear(g,x0+cs*.5,y0-cs*.15,Math.min(cs*.9,16*MM));star(g,x0+cs*(cw-.5),y0+cs*chh+cs*.25,Math.min(cs*.45,7*MM),'#ffc43d');
+ CHR().draw(g,o.char,x0+cs*.5,y0-cs*.3,Math.min(cs*1.1,17*MM),'color');star(g,x0+cs*(cw-.5),y0+cs*chh+cs*.25,Math.min(cs*.45,7*MM),'#ffc43d');
  g.fillStyle=C.main;g.font=F('b',4.2*MM);g.textAlign='left';g.textBaseline='alphabetic';g.fillText('출발',x0+cs*1.05,y0-1.5*MM);
  g.textAlign='right';g.fillText('도착',x0+cs*(cw-1)-1*MM,y0+cs*chh+5.5*MM);g.textAlign='left';
 };
@@ -315,7 +343,7 @@ function plan(age,week){
   6:[['name',G1],['vowel','add'],[th,'maze'],[G2,'count10'],['sent1','sub'],[th2,'num20'],['sent2',dt(0)]],
   7:[['name2',G1],['add',th],['sub',G2],['sent1','maze'],['add',th2],['sub','num20'],['sent2',dt(0)]]
  }[age];
- const out=[['cover',0]];days.forEach((d,i)=>d.forEach(k=>out.push([k,i+1])));out.push(['reward',0]);return out;
+ const out=[['cover',0]];days.forEach((d,i)=>d.forEach(k=>out.push([k,i+1])));out.push(['reward',0]);out.push(['color',0]);return out;
 }
 const PLAN={};[3,4,5,6,7].forEach(a=>PLAN[a]={title:TITLE[a],cell:CELL[a],pages:plan(a,1).map(x=>x[0])});
 P.lines1=(g,o)=>P.lines(g,o,1);P.lines2=(g,o)=>P.lines(g,o,2);
@@ -324,8 +352,8 @@ async function fontsReady(){
  const a=new FontFace('KRWS','url(/fonts/kr-medium.woff)',{weight:'500'}),b=new FontFace('KRWS','url(/fonts/kr-bold.woff)',{weight:'700'});
  await Promise.all([a.load(),b.load()]);document.fonts.add(a);document.fonts.add(b);
 }
-async function render(name,age,onProg,week){
- week=week||1;const list=plan(age,week);const o={name,age,week,title:TITLE[age],cell:CELL[age],pages:list.length};
+async function render(name,age,onProg,week,char){
+ week=week||1;const list=plan(age,week);const o={name,age,week,char:char||'bear',title:TITLE[age],cell:CELL[age],pages:list.length};
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
  const pdf=await PDFLib.PDFDocument.create();pdf.setTitle(`${name} 맞춤 학습지 ${week}주차`);pdf.setCreator('어디갈까청주');
  const previews=[];
