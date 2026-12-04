@@ -68,7 +68,7 @@ const ymd=s=>s&&s.length>=8?`${+s.slice(4,6)}/${+s.slice(6,8)}`:'';
 const dday=s=>{if(!s||s.length<8)return null;const d=new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8)),t=new Date();t.setHours(0,0,0,0);return Math.round((d-t)/864e5)};
 async function load(n){if(D[n]!==undefined)return D[n];try{const r=await fetch('/data/pet_'+n+'.json?'+Date.now().toString().slice(0,-5));D[n]=r.ok?await r.json():null}catch(_){D[n]=null}return D[n]}
 const upd=d=>d&&d.updated?`<div class="meta">${esc(d.updated)} 기준 · 자동 업데이트</div>`:'';
-const S={res:{area:'cj',sp:'all',n:30},hos:{gu:'all',q:''},hotel:{kind:'boarding',gu:'all',q:''},go:{area:'cj'}};
+const S={res:{area:'cj',sp:'all',n:30},hos:{gu:'all',q:''},hotel:{kind:'boarding',gu:'all',q:''},go:{area:'all'}};
 function chips(id,opts,cur){return `<div class="chips" data-c="${id}">${opts.map(([v,l])=>`<button data-v="${v}" class="${v===cur?'on':''}">${l}</button>`).join('')}</div>`}
 function bindChips(st,rerender){$m.querySelectorAll('.chips').forEach(c=>c.querySelectorAll('button').forEach(b=>b.onclick=()=>{st[c.dataset.c]=b.dataset.v;if('n' in st)st.n=30;rerender()}))}
 
