@@ -83,6 +83,12 @@ jobs:
           DATA_GO_KR_KEY2: ${{ secrets.DATA_GO_KR_KEY2 }}
           DATA_GO_KR_KEY3: ${{ secrets.DATA_GO_KR_KEY3 }}
           DATA_GO_KR_KEY4: ${{ secrets.DATA_GO_KR_KEY4 }}
+      - name: 청주댕냥 보호소 카드 만들기
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          pip install -q pillow
+          python scripts/make_pet_cards.py
       - name: 쿠팡 파트너스 링크 만들기
         timeout-minutes: 3
         continue-on-error: true
@@ -98,7 +104,7 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add data/*.json p sitemap.xml
+          git add data/*.json p sitemap.xml dn/card
           git diff --cached --quiet && echo "변경 없음" && exit 0
           git commit -m "data: 프로그램 자동 업데이트"
           for i in 1 2 3; do

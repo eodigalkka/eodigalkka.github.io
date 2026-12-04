@@ -1,0 +1,205 @@
+"""청주댕냥: '오늘 새로 공고된 청주 보호소 아이들' 카드 이미지 만들기
+- 입력: data/pet_rescue.json (collect_pet.py 가 모은 구조동물)
+- 출력: dn/card/card1.jpg ~ card3.jpg (가로 900px, JPEG 80%), dn/card/card.json (제목·본문 초안)
+- 고르는 순서: ① 오늘 공고 시작된 청주 아이 → ② 없으면 최근 7일 청주 → ③ 그래도 없으면 오늘 충북 전체
+- 카드에는 카페 이름·사이트 주소·전화번호를 넣지 않습니다(동네생활 규칙과 당근 제재 트리거 회피).
+- 같은 아이들로 이미 만들었으면 다시 만들지 않습니다(커밋이 30분마다 쌓이지 않게).
+"""
+import io, json, os, sys, urllib.request
+from datetime import datetime, timedelta, timezone
+from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+KST = timezone(timedelta(hours=9))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "dn", "card")
+BOLD = os.path.join(ROOT, "fonts", "kr-bold.woff")
+MED = os.path.join(ROOT, "fonts", "kr-medium.woff")
+W, H = 900, 1125
+PER = 4          # 카드 1장에 4마리 (2x2)
+MAXCARDS = 3     # 하루 최대 12마리
+BG, INK, SUB, ACC = (255, 244, 226), (43, 27, 18), (120, 96, 80), (232, 104, 42)
+
+
+def font(path, size):
+    return ImageFont.truetype(path, size)
+
+
+def ymd(s):
+    try:
+        return datetime.strptime(s, "%Y%m%d").date()
+    except Exception:
+        return None
+
+
+def pick(items, today):
+    live = [i for i in items if i.get("state") == "보호중"]
+    cj = [i for i in live if i.get("cj")]
+    a = [i for i in cj if ymd(i.get("ns")) == today]
+    if a:
+        return a, "오늘 새로 공고된 청주 보호소 아이들", "today"
+    week = [i for i in cj if ymd(i.get("ns")) and today - timedelta(days=6) <= ymd(i["ns"]) <= today]
+    if week:
+        week.sort(key=lambda i: i["ns"], reverse=True)
+        return week, "이번 주 새로 공고된 청주 보호소 아이들", "week"
+    b = [i for i in live if ymd(i.get("ns")) == today]
+    if b:
+        return b, "오늘 새로 공고된 충북 보호소 아이들", "chungbuk"
+    return [], "", "none"
+
+
+def clean_age(s):
+    s = s or ""
+    y = "".join(c for c in s[:4] if c.isdigit())
+    if len(y) == 4:
+        return f"{y}년생(60일 미만)" if "60일" in s else f"{y}년생"
+    return s.replace("(년생)", "년생")
+
+
+def label(i):
+    sex = {"M": "수컷", "F": "암컷"}.get(i.get("sex"), "성별 미상")
+    neu = {"Y": "중성화 O", "N": "중성화 X"}.get(i.get("neu"), "중성화 미상")
+    kg = (i.get("kg") or "").replace("(Kg)", "kg").replace("(kg)", "kg")
+    up = "개" if i.get("up") == "개" else i.get("up") or ""
+    return {
+        "l1": f"{up} · {i.get('kind','')}",
+        "l2": f"{sex} · {neu}",
+        "l3": " · ".join(x for x in (clean_age(i.get("age")), kg) if x),
+        "l4": f"발견 {short(i.get('org',''))} {i.get('place','')}".strip(),
+        "l5": f"공고 ~{md(i.get('ne'))} · {i.get('care','')}",
+        "l6": i.get("notice", ""),
+    }
+
+
+def short(org):
+    return org.replace("충청북도 ", "")
+
+
+def md(s):
+    d = ymd(s or "")
+    return f"{d.month}/{d.day}" if d else "-"
+
+
+def photo(url, size):
+    if url:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "eodigalkka.github.io"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                im = Image.open(io.BytesIO(r.read())).convert("RGB")
+            return ImageOps.fit(ImageOps.exif_transpose(im), (size, size))
+        except Exception as e:
+            print("사진 실패", url, str(e)[:80])
+    im = Image.new("RGB", (size, size), (225, 214, 200))
+    d = ImageDraw.Draw(im)
+    f = font(MED, 28)
+    t = "사진 준비 중"
+    w = d.textlength(t, font=f)
+    d.text(((size - w) / 2, size / 2 - 18), t, font=f, fill=SUB)
+    return im
+
+
+def fit(d, text, f, maxw):
+    if d.textlength(text, font=f) <= maxw:
+        return text
+    while text and d.textlength(text + "…", font=f) > maxw:
+        text = text[:-1]
+    return text + "…"
+
+
+def draw_card(group, title, today, n, total):
+    im = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(im)
+    # 머리
+    d.rectangle([0, 0, W, 150], fill=ACC)
+    d.text((40, 28), title, font=font(BOLD, 40), fill=(255, 255, 255))
+    sub = f"{today.month}월 {today.day}일 기준 · 국가동물보호정보시스템 공고"
+    if total > 1:
+        sub += f" · {n}/{total}"
+    d.text((40, 92), sub, font=font(MED, 24), fill=(255, 236, 220))
+    # 2x2
+    cw, gap, top = 400, 20, 180
+    ph, info = 250, 172
+    for k, i in enumerate(group):
+        x = 40 + (k % 2) * (cw + gap)
+        y = top + (k // 2) * (ph + info + gap)
+        d.rounded_rectangle([x, y, x + cw, y + ph + info], radius=22, fill=(255, 255, 255))
+        p = photo(i.get("img"), cw)
+        p = ImageOps.fit(p, (cw, ph))
+        mask = Image.new("L", (cw, ph), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, cw, ph + 30], radius=22, fill=255)
+        im.paste(p, (x, y), mask)
+        L = label(i)
+        fb, fm, fs = font(BOLD, 26), font(MED, 21), font(MED, 18)
+        ty = y + ph + 10
+        d.text((x + 16, ty), fit(d, L["l1"], fb, cw - 32), font=fb, fill=INK)
+        d.text((x + 16, ty + 36), fit(d, L["l2"] + " · " + L["l3"], fm, cw - 32), font=fm, fill=INK)
+        d.text((x + 16, ty + 66), fit(d, L["l4"], fm, cw - 32), font=fm, fill=SUB)
+        d.text((x + 16, ty + 94), fit(d, L["l5"], fm, cw - 32), font=fm, fill=SUB)
+        d.text((x + 16, ty + 122), fit(d, L["l6"], fs, cw - 32), font=fs, fill=(170, 150, 135))
+    # 꼬리
+    foot = "잃어버린 아이와 닮았다면 공고번호로 국가동물보호정보시스템에서 확인하세요"
+    f = font(MED, 21)
+    d.text(((W - d.textlength(foot, font=f)) / 2, H - 50), foot, font=f, fill=SUB)
+    return im
+
+
+def caption(picked, mode, today):
+    n = len(picked)
+    where = "충북" if mode == "chungbuk" else "청주"
+    when = "이번 주" if mode == "week" else f"{today.month}/{today.day}"
+    ends = sorted(ymd(i["ne"]) for i in picked if ymd(i.get("ne")))
+    last = f" · 공고 마감 {ends[0].month}/{ends[0].day}부터" if ends else ""
+    title = f"{when} {where} 보호소 새 공고 {n}마리{last}"[:45]
+    dogs = sum(1 for i in picked if i.get("up") == "개")
+    cats = sum(1 for i in picked if i.get("up") == "고양이")
+    kinds = " · ".join(x for x in (f"강아지 {dogs}마리" if dogs else "", f"고양이 {cats}마리" if cats else "") if x)
+    body = [
+        f"{when} {where} 보호소에",
+        f"새로 공고된 아이들이에요.",
+        f"{kinds}예요." if kinds else "",
+        "",
+        "잃어버린 아이와 닮았다면",
+        "카드 아래 공고번호로",
+        "국가동물보호정보시스템에서",
+        "확인해 보세요.",
+        "",
+        "주변에 아이를 찾는 분이 있다면",
+        "이 글을 알려 주세요.",
+    ]
+    return {"title": title, "body": "\n".join(body)}
+
+
+def main():
+    today = datetime.now(KST).date()
+    items = json.load(open(os.path.join(ROOT, "data", "pet_rescue.json"), encoding="utf-8"))["items"]
+    picked, title, mode = pick(items, today)
+    picked = picked[: PER * MAXCARDS]
+    ids = [i["id"] for i in picked]
+    os.makedirs(OUT, exist_ok=True)
+    meta_path = os.path.join(OUT, "card.json")
+    try:
+        old = json.load(open(meta_path, encoding="utf-8"))
+    except Exception:
+        old = {}
+    if old.get("date") == today.isoformat() and old.get("ids") == ids and "--force" not in sys.argv:
+        print("같은 아이들로 이미 만든 카드가 있어요. 건너뜁니다.")
+        return
+    for f in os.listdir(OUT):
+        if f.startswith("card") and f.endswith(".jpg"):
+            os.remove(os.path.join(OUT, f))
+    files = []
+    groups = [picked[k:k + PER] for k in range(0, len(picked), PER)]
+    for n, g in enumerate(groups, 1):
+        name = f"card{n}.jpg"
+        draw_card(g, title, today, n, len(groups)).save(os.path.join(OUT, name), "JPEG", quality=80, optimize=True)
+        files.append(name)
+    meta = {"date": today.isoformat(), "mode": mode, "title_card": title, "ids": ids, "files": files,
+            "count": len(picked), "updated": datetime.now(KST).strftime("%Y-%m-%d %H:%M")}
+    if picked:
+        meta.update(caption(picked, mode, today))
+    with open(meta_path, "w", encoding="utf-8") as f:
+        json.dump(meta, f, ensure_ascii=False, indent=1)
+    print("카드", len(files), "장 ·", mode, "·", len(picked), "마리")
+
+
+if __name__ == "__main__":
+    main()
