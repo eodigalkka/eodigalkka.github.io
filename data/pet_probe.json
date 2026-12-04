@@ -1,0 +1,406 @@
+{
+ "time": "2026-12-04 17:16",
+ "steps": [
+  {
+   "step": "rescue-sido",
+   "err": "30 등록되지 않은 서비스키",
+   "n": 0,
+   "sample": []
+  },
+  {
+   "step": "rescue-list",
+   "err": "30 등록되지 않은 서비스키",
+   "code": "4330000",
+   "total": null,
+   "keys": [],
+   "sample": []
+  },
+  {
+   "step": "mois-hospital",
+   "path": "animal_hospitals/info",
+   "err": "ERR <urlopen error _ssl.c:994: The handshake operation timed out>",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-hospital",
+   "path": "animal_hospitals",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-hospital",
+   "path": "animal_hospital/info",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-hospital",
+   "path": "animal_hospital",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-hospital",
+   "path": "pet_hospitals/info",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-hospital",
+   "path": "pet_hospitals",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-boarding",
+   "path": "animal_consignment/info",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-boarding",
+   "path": "animal_consignment",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-boarding",
+   "path": "pet_consignment/info",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-boarding",
+   "path": "pet_consignment",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-boarding",
+   "path": "animal_consignment_management/info",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-boarding",
+   "path": "animal_consignment_management",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-boarding",
+   "path": "pet_entrustment/info",
+   "err": "ERR <urlopen error _ssl.c:994: The handshake operation timed out>",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-boarding",
+   "path": "pet_entrustment",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-boarding",
+   "path": "animal_entrustment/info",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-boarding",
+   "path": "animal_entrustment",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-boarding",
+   "path": "pet_care/info",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-boarding",
+   "path": "pet_care",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-boarding",
+   "path": "animal_care/info",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-boarding",
+   "path": "animal_care",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-boarding",
+   "path": "pet_hotel/info",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-boarding",
+   "path": "pet_hotel",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-boarding",
+   "path": "animal_custody/info",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-boarding",
+   "path": "animal_custody",
+   "err": "ERR <urlopen error _ssl.c:994: The handshake operation timed out>",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-boarding",
+   "path": "pet_custody/info",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-boarding",
+   "path": "pet_custody",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-cafe",
+   "path": "animal_exhibition/info",
+   "err": "30 등록되지 않은 서비스키",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-cafe",
+   "path": "animal_exhibition",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-cafe",
+   "path": "pet_exhibition/info",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-cafe",
+   "path": "pet_exhibition",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-cafe",
+   "path": "animal_display/info",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-cafe",
+   "path": "animal_display",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-cafe",
+   "path": "pet_display/info",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-cafe",
+   "path": "pet_display",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-cafe",
+   "path": "animal_exhibitions/info",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "mois-cafe",
+   "path": "animal_exhibitions",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": [],
+   "raw": null
+  },
+  {
+   "step": "tour",
+   "url": "https://apis.data.go.kr/B551011/KorPetTourService/areaBasedList",
+   "err": "12 해당 오픈API 서비스가 없거나 폐기됨",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": []
+  },
+  {
+   "step": "tour",
+   "url": "https://apis.data.go.kr/B551011/KorPetTourService2/areaBasedList2",
+   "err": "30 등록되지 않은 서비스키",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": []
+  },
+  {
+   "step": "tour",
+   "url": "https://apis.data.go.kr/B551011/KorPetTourService2/areaBasedList",
+   "err": "ERR <urlopen error _ssl.c:994: The handshake operation timed out>",
+   "total": null,
+   "n": 0,
+   "keys": [],
+   "sample": []
+  }
+ ]
+}
