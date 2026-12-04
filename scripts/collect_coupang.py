@@ -28,6 +28,46 @@ def deeplink(urls):
         return json.loads(r.read().decode())
 
 
+SPATH = "/v2/providers/affiliate_open_api/apis/openapi/v1/products/search"
+
+
+def search(kw):
+    q = "keyword=" + urllib.parse.quote(kw) + "&limit=10"
+    req = urllib.request.Request(HOST + SPATH + "?" + q, headers={"Authorization": auth("GET", SPATH, q), "Content-Type": "application/json;charset=UTF-8"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode())
+
+
+def do_search(old, now):
+    """선물 페이지의 data-kw 검색어마다 쿠팡 검색 상위 10개(하루 1번)."""
+    S = old.get("search", {})
+    kws = sorted(set(re.findall(r'data-kw="([^"]+)"', open("gift/index.html", encoding="utf-8").read())))
+    t = datetime.now(KST)
+    todo = [k for k in kws if k not in S or (t - datetime.strptime(S[k]["t"], "%Y-%m-%d %H:%M").replace(tzinfo=KST)).total_seconds() > 20 * 3600]
+    err = ""
+    for k in todo[:8]:  # 검색 API는 시간당 호출 수가 적음
+        try:
+            res = search(k)
+        except urllib.error.HTTPError as e:
+            err = f"search HTTP {e.code} {e.read().decode(errors='ignore')[:200]}"; break
+        except Exception as e:
+            err = "search " + str(e)[:200]; break
+        if str(res.get("rCode")) != "0":
+            err = f"search {res.get('rCode')} {res.get('rMessage')}"; break
+        items = []
+        for d in (res.get("data") or {}).get("productData", [])[:10]:
+            items.append({"name": d.get("productName", ""), "price": d.get("productPrice"), "img": d.get("productImage", ""),
+                          "url": d.get("productUrl", ""), "rocket": bool(d.get("isRocket")), "free": bool(d.get("isFreeShipping"))})
+        if items:
+            S[k] = {"t": now, "items": items}
+        print("search", k, len(items))
+        time.sleep(2)
+    for k in list(S):
+        if k not in kws:
+            del S[k]
+    return S, err
+
+
 def main():
     try:
         old = json.load(open(OUT, encoding="utf-8"))
@@ -39,8 +79,6 @@ def main():
     now = datetime.now(KST).strftime("%Y-%m-%d %H:%M")
     if not AK or not SK:
         print("COUPANG 키가 없어 건너뜀"); return
-    if not need:
-        print("새로 만들 링크 없음"); return
     made, err = 0, ""
     for i in range(0, len(need), 10):
         part = need[i:i + 10]
@@ -57,7 +95,8 @@ def main():
             if d.get("shortenUrl"):
                 links[q] = d["shortenUrl"]; made += 1
         time.sleep(1)
-    out = {"updated": now, "source": "쿠팡 파트너스 Open API", "links": links, "error": err}
+    S, serr = do_search(old, now)
+    out = {"updated": now, "source": "쿠팡 파트너스 Open API", "links": links, "search": S, "error": (err + " " + serr).strip()}
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("made", made, "total", len(links), "error", err or "-")
 
