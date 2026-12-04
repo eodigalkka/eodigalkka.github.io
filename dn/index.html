@@ -47,6 +47,11 @@ main{max-width:640px;margin:0 auto;padding:12px 14px 40px}
 footer{max-width:640px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:#8a94a0;text-align:center}
 footer a{color:#8a94a0}
 .more{display:block;width:100%;padding:12px;border:1.5px solid var(--line);background:#fff;border-radius:12px;font:inherit;font-weight:700;color:var(--gd);cursor:pointer}
+.row.r2{display:flex;gap:12px;align-items:flex-start}.row .b{min-width:0;flex:1}
+.ico{width:52px;height:52px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center}.ico svg{width:34px;height:34px}
+#bmap{height:240px;border-radius:16px;margin:4px 0 12px;overflow:hidden;background:#e8efe9;z-index:0}
+.banner{display:flex;align-items:center;gap:12px;border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.banner canvas{width:66px;height:66px;flex:none}.banner b{display:block;font-size:16px}.banner span{font-size:13px;color:#4b5563}
 </style></head><body>
 <header><div class="top">
  <div class="brand"><canvas id="logo" width="132" height="132"></canvas><div><b>청주댕냥</b><small>청주 반려견·반려묘 생활 정보, 매일 자동 업데이트</small></div></div>
@@ -107,22 +112,38 @@ async function res(){const st=S.res,sp=x=>st.sp==='all'||(st.sp==='dog'?/개/.te
  $m.innerHTML=h;bindChips(st,res);const mo=document.getElementById('more');if(mo)mo.onclick=()=>{st.n+=30;res()};
 }
 const GU=[['all','전체'],['상당구','상당구'],['서원구','서원구'],['흥덕구','흥덕구'],['청원구','청원구']];
-function bizList(list,st,note){
- const q=st.q.trim();let L=(list||[]).filter(x=>(st.gu==='all'||x.gu===st.gu)&&(!q||(x.name+x.addr).includes(q)));
+const ICO={
+ hos:x=>`<div class="ico" style="background:${/24/.test(x.name)?'#fde8e4':'#e2f4ea'}"><svg viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="9" fill="${/24/.test(x.name)?'#e0533d':'#2fa36b'}"/><path d="M16 10h8v6h6v8h-6v6h-8v-6h-6v-8h6z" fill="#fff"/></svg></div>`,
+ boarding:x=>`<div class="ico" style="background:#fff0e3"><svg viewBox="0 0 40 40"><path d="M5 19 20 6l15 13v15a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" fill="#e8682a"/><g fill="#fff"><ellipse cx="20" cy="27" rx="5" ry="4"/><circle cx="14" cy="21" r="2.2"/><circle cx="18" cy="18.5" r="2.2"/><circle cx="22" cy="18.5" r="2.2"/><circle cx="26" cy="21" r="2.2"/></g></svg></div>`,
+ cafe:x=>`<div class="ico" style="background:#f4ece6"><svg viewBox="0 0 40 40"><path d="M9 14l3-6 4 5h8l4-5 3 6" fill="#8a5a3b"/><rect x="8" y="13" width="22" height="20" rx="6" fill="#8a5a3b"/><path d="M30 18h2a4 4 0 0 1 0 8h-2" stroke="#8a5a3b" stroke-width="3" fill="none"/><circle cx="15" cy="21" r="1.8" fill="#fff"/><circle cx="23" cy="21" r="1.8" fill="#fff"/><path d="M17 26q2 2 4 0" stroke="#fff" stroke-width="1.6" fill="none"/></svg></div>`};
+const MC={hos:'#2fa36b',boarding:'#e8682a',cafe:'#8a5a3b'};
+function bizList(list,st,note,kind){
+ const q=st.q.trim();let L=(list||[]).filter(x=>(st.gu==='all'||x.gu===st.gu)&&(!q||(x.name+x.addr).includes(q)));window._bl=L;window._bk=kind;
  let h=`<input class="q" id="q" placeholder="이름이나 동네로 찾기 (예: 복대, 24시)" value="${esc(st.q)}">`+chips('gu',GU,st.gu)+`<div class="meta">${L.length}곳${note?' · '+note:''}</div>`;
  if(!list)return h+`<div class="box empty">정보를 준비하고 있어요.<br>잠시 후 다시 확인해 주세요.</div>`;
- if(!L.length)h+=`<div class="box empty">찾는 곳이 없어요.</div>`;
- return h+L.slice(0,200).map(x=>`<div class="row"><div class="t">${esc(x.name)} ${/24/.test(x.name)?'<span class="tag dd">이름에 24시</span>':''}</div><div class="d">${esc(x.addr)}</div><div class="acts">${tel(x.tel)}${map(x.name,x.addr)}</div></div>`).join('');
+ if(!L.length)return h+`<div class="box empty">찾는 곳이 없어요.</div>`;
+ h+=`<div id="bmap"></div>`;
+ return h+L.slice(0,200).map(x=>`<div class="row r2">${ICO[kind](x)}<div class="b"><div class="t">${esc(x.name)} ${/24/.test(x.name)?'<span class="tag dd">이름에 24시</span>':''}</div><div class="d">${esc(x.addr)}</div><div class="acts">${tel(x.tel)}${map(x.name,x.addr)}</div></div></div>`).join('');
 }
+let LP;function leaflet(){return LP||(LP=new Promise((ok,no)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(c);
+ const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';s.onload=()=>ok(window.L);s.onerror=()=>{LP=null;no()};document.head.appendChild(s)}))}
+async function mountMap(){const el=document.getElementById('bmap');if(!el)return;const kind=window._bk,pts=(window._bl||[]).filter(x=>x.lat&&x.lon).slice(0,300);if(!pts.length){el.remove();return}
+ try{const Lf=await leaflet();if(!document.body.contains(el))return;
+  const m=Lf.map(el,{scrollWheelZoom:false});Lf.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(m);
+  const g=Lf.featureGroup(pts.map(x=>Lf.circleMarker([x.lat,x.lon],{radius:8,color:'#fff',weight:2,fillColor:kind==='hos'&&/24/.test(x.name)?'#e0533d':MC[kind],fillOpacity:.95})
+   .bindPopup(`<b>${esc(x.name)}</b><br><span style="font-size:12px">${esc(x.addr)}</span><br>${x.tel?`<a href="tel:${esc(x.tel.replace(/[^0-9]/g,''))}">📞 전화</a> · `:''}<a href="https://map.kakao.com/link/map/${encodeURIComponent(x.name)},${x.lat},${x.lon}" target="_blank" rel="noopener">카카오맵 ↗</a>`))).addTo(m);
+  m.fitBounds(g.getBounds(),{padding:[24,24],maxZoom:15})}catch(_){el.remove()}}
+function banner(id,title,sub,bg){return `<div class="banner" style="background:${bg}"><canvas width="132" height="132" data-ch="${id}"></canvas><div><b>${title}</b><span>${sub}</span></div></div>`}
+function drawBanners(){$m.querySelectorAll('canvas[data-ch]').forEach(c=>{try{WSCHAR.draw(c.getContext('2d'),c.dataset.ch,66,66,118,'color')}catch(_){}})}
 function bindQ(st,fn){const q=document.getElementById('q');if(q){q.oninput=()=>{st.q=q.value;const p=q.selectionStart;fn();const n=document.getElementById('q');n.focus();n.setSelectionRange(p,p)}}}
 async function hos(){const d=await load('biz'),st=S.hos;
- $m.innerHTML=`<div class="tip">🚑 밤·주말 응급이면 이름에 '24시'가 들어간 병원부터 전화로 확인하세요. 실제 진료 시간은 자료에 없어 병원마다 달라요.</div>`+upd(d)+bizList(d&&d.hospital,st,'영업 중인 동물병원 인허가 기준');
- bindChips(st,hos);bindQ(st,hos)}
+ $m.innerHTML=banner('puppy','청주 동물병원 한눈에','지도에서 가까운 병원을 찾고 바로 전화해요','#e2f4ea')+`<div class="tip">🚑 밤·주말 응급이면 이름에 '24시'가 들어간 병원부터 전화로 확인하세요. 실제 진료 시간은 자료에 없어 병원마다 달라요.</div>`+upd(d)+bizList(d&&d.hospital,st,'영업 중인 동물병원 인허가 기준','hos');
+ bindChips(st,hos);bindQ(st,hos);drawBanners();mountMap()}
 async function hotel(){const d=await load('biz'),st=S.hotel;
- $m.innerHTML=chips('kind',[['boarding','🏨 호텔·유치원'],['cafe','☕ 애견·고양이 카페']],st.kind)+upd(d)+
- bizList(d&&d[st.kind],st,st.kind==='boarding'?'동물위탁관리업(호텔·유치원·펫시터 업체) 등록 기준':'동물전시업(동물을 보여 주는 카페) 등록 기준')+
+ $m.innerHTML=(st.kind==='boarding'?banner('puppy','맡길 곳 찾을 때','청주 동물위탁관리업(호텔·유치원·펫시터) 등록 업체','#fff0e3'):banner('cat','애견·고양이 카페','청주 동물전시업 등록 카페를 지도로 봐요','#f4ece6'))+chips('kind',[['boarding','🏨 호텔·유치원'],['cafe','☕ 애견·고양이 카페']],st.kind)+upd(d)+
+ bizList(d&&d[st.kind],st,st.kind==='boarding'?'동물위탁관리업(호텔·유치원·펫시터 업체) 등록 기준':'동물전시업(동물을 보여 주는 카페) 등록 기준',st.kind)+
  `<div class="meta">등록된 업체만 나와요. 맡기기 전에 CCTV·돌봄 인원·응급 시 연계 병원을 꼭 물어보세요.</div>`;
- bindChips(st,hotel);bindQ(st,hotel)}
+ bindChips(st,hotel);bindQ(st,hotel);drawBanners();mountMap()}
 async function go(){const d=await load('tour'),st=S.go;
  let h=`<div class="tip">🐕 한국관광공사가 확인한 반려동물 동반 가능 장소예요. 동반 조건(크기·목줄·실내 여부)은 곳마다 달라요.</div>`;
  if(!d||!d.items){$m.innerHTML=h+`<div class="box empty">장소 정보를 준비하고 있어요.</div>`;return}
