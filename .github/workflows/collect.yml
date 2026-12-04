@@ -72,6 +72,13 @@ jobs:
           DATA_GO_KR_KEY2: ${{ secrets.DATA_GO_KR_KEY2 }}
           DATA_GO_KR_KEY3: ${{ secrets.DATA_GO_KR_KEY3 }}
         continue-on-error: true
+      - name: 쿠팡 파트너스 링크 만들기
+        timeout-minutes: 3
+        continue-on-error: true
+        env:
+          COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
+          COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
+        run: python scripts/collect_coupang.py
       - name: 검색용 페이지 만들기
         timeout-minutes: 5
         run: python scripts/build_pages.py
