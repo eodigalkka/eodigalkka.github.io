@@ -158,12 +158,6 @@ def rescue():
     out.sort(key=lambda x: x["date"], reverse=True)
     if rows:
         save("data/pet_rescue.json", {"items": out})
-    try:
-        u = next(x["img"] for x in out if x["img"]).replace("http:", "https:", 1)
-        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as r:
-            log(step="rescue-img-https", ok=r.status, type=r.headers.get("Content-Type"))
-    except Exception as e:
-        log(step="rescue-img-https", ok=False, err=str(e)[:200])
     print("구조동물", len(rows), "→", len(out), "청주", sum(1 for x in out if x["cj"]))
 
 
@@ -260,6 +254,16 @@ def tour():
     return None
 
 
+def imgcheck():
+    try:
+        out = json.load(open("data/pet_rescue.json", encoding="utf-8"))["items"]
+        u = next(x["img"] for x in out if x["img"]).replace("http:", "https:", 1)
+        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as r:
+            log(step="rescue-img-https", ok=r.status, type=r.headers.get("Content-Type"), url=u)
+    except Exception as e:
+        log(step="rescue-img-https", ok=False, err=str(e)[:200])
+
+
 def main():
     if not KEYS:
         print("인증키 없음: 건너뜀")
@@ -268,6 +272,7 @@ def main():
         rescue()
     except Exception as e:
         log(step="rescue-fail", err=str(e)[:300])
+    imgcheck()
     if not old("data/pet_biz.json", 20):
         biz = {}
         for k in SERVICES:
