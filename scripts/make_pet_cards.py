@@ -15,7 +15,8 @@ OUT = os.path.join(ROOT, "dn", "card")
 BOLD = os.path.join(ROOT, "fonts", "kr-bold.woff")
 MED = os.path.join(ROOT, "fonts", "kr-medium.woff")
 W = 900
-MAXN = 12        # 카드 한 장에 최대 12마리 (2열)
+MAXN = 12        # 하루 최대 12마리
+PER = 6          # 카드 한 장(900x1200, 3:4)에 최대 6마리 — 더 많으면 두 장
 BG, INK, SUB, ACC = (255, 244, 226), (43, 27, 18), (120, 96, 80), (232, 104, 42)
 
 
@@ -115,38 +116,43 @@ def fit(d, text, f, maxw):
 
 
 def draw_card(group, title, day):
-    ph, info, gap, top = 330, 172, 20, 180
-    rows = (len(group) + 1) // 2
-    H = top + rows * (ph + info + gap) - gap + 90
+    """당근 글쓰기 화면은 세로가 가로의 4/3을 넘으면 잘라 보여 준다 → 항상 900x1200(3:4) 한 장."""
+    H, top, foot, gap, side = 1200, 165, 70, 16, 30
+    n = len(group)
+    cols = 1 if n == 1 else (2 if n <= 4 else 3)
+    rows = (n + cols - 1) // cols
+    cw = (W - side * 2 - gap * (cols - 1)) // cols
+    ch = (H - top - foot - gap * (rows - 1)) // rows
+    small = cols == 3
+    info = 172 if small else 190
+    ph = min(ch - info, int(cw * 1.25))
+    used = rows * (ph + info) + gap * (rows - 1)
+    y0 = top + (H - top - foot - used) // 2
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
-    # 머리
-    d.rectangle([0, 0, W, 150], fill=ACC)
-    d.text((40, 28), title, font=font(BOLD, 40), fill=(255, 255, 255))
-    sub = f"{day.month}월 {day.day}일 공고 · 국가동물보호정보시스템"
-    d.text((40, 92), sub, font=font(MED, 24), fill=(255, 236, 220))
-    # 2x2
-    cw = 400
+    d.rectangle([0, 0, W, 140], fill=ACC)
+    d.text((side + 10, 24), title, font=font(BOLD, 40), fill=(255, 255, 255))
+    d.text((side + 10, 86), f"{day.month}월 {day.day}일 공고 · 국가동물보호정보시스템", font=font(MED, 24), fill=(255, 236, 220))
+    fb, fm, fs = (font(BOLD, 22), font(MED, 18), font(MED, 15)) if small else (font(BOLD, 26), font(MED, 21), font(MED, 17))
+    lh = 24 if small else 28
     for k, i in enumerate(group):
-        x = 40 + (k % 2) * (cw + gap)
-        y = top + (k // 2) * (ph + info + gap)
-        d.rounded_rectangle([x, y, x + cw, y + ph + info], radius=22, fill=(255, 255, 255))
+        x = side + (k % cols) * (cw + gap)
+        y = y0 + (k // cols) * (ph + info + gap)
+        d.rounded_rectangle([x, y, x + cw, y + ph + info], radius=18, fill=(255, 255, 255))
         p = whole(photo(i.get("img")), cw, ph)
         mask = Image.new("L", (cw, ph), 0)
-        ImageDraw.Draw(mask).rounded_rectangle([0, 0, cw, ph + 30], radius=22, fill=255)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, cw, ph + 30], radius=18, fill=255)
         im.paste(p, (x, y), mask)
         L = label(i)
-        fb, fm, fs = font(BOLD, 26), font(MED, 21), font(MED, 18)
-        ty = y + ph + 10
-        d.text((x + 16, ty), fit(d, L["l1"], fb, cw - 32), font=fb, fill=INK)
-        d.text((x + 16, ty + 36), fit(d, L["l2"] + " · " + L["l3"], fm, cw - 32), font=fm, fill=INK)
-        d.text((x + 16, ty + 66), fit(d, L["l4"], fm, cw - 32), font=fm, fill=SUB)
-        d.text((x + 16, ty + 94), fit(d, L["l5"], fm, cw - 32), font=fm, fill=SUB)
-        d.text((x + 16, ty + 122), fit(d, L["l6"], fs, cw - 32), font=fs, fill=(170, 150, 135))
-    # 꼬리
-    foot = "잃어버린 아이와 닮았다면 공고번호로 국가동물보호정보시스템에서 확인하세요"
+        tx, ty, mw = x + 12, y + ph + 10, cw - 24
+        lines = [(L["l1"], fb, INK), (L["l2"], fm, INK), (L["l3"], fm, INK),
+                 (L["l4"].replace("청주시 ", ""), fm, SUB), ((f"공고 ~{md(i.get('ne'))}" if small else f"공고 ~{md(i.get('ne'))} · {i.get('care', '')}"), fm, SUB), (L["l6"], fs, (170, 150, 135))]
+        for t, f, c in lines:
+            d.text((tx, ty), fit(d, t, f, mw), font=f, fill=c)
+            ty += lh + (6 if f is fb else 0)
+    t = "잃어버린 아이와 닮았다면 공고번호로 국가동물보호정보시스템에서 확인하세요"
     f = font(MED, 21)
-    d.text(((W - d.textlength(foot, font=f)) / 2, H - 50), foot, font=f, fill=SUB)
+    d.text(((W - d.textlength(t, font=f)) / 2, H - 48), t, font=f, fill=SUB)
     return im
 
 
@@ -181,7 +187,7 @@ def main():
     items = json.load(open(os.path.join(ROOT, "data", "pet_rescue.json"), encoding="utf-8"))["items"]
     picked, title, mode, day = pick(items, today)
     picked = picked[:MAXN]
-    ids = [i["id"] for i in picked] + ["v3"]
+    ids = [i["id"] for i in picked] + ["v4"]
     os.makedirs(OUT, exist_ok=True)
     meta_path = os.path.join(OUT, "card.json")
     try:
@@ -195,10 +201,10 @@ def main():
         if f.startswith("card") and f.endswith(".jpg"):
             os.remove(os.path.join(OUT, f))
     files = []
-    if picked:
-        name = "card1.jpg"
-        im = draw_card(picked, title, day)
-        for q in (80, 72, 64, 56, 48):  # PDF 기준 200KB 이하로
+    for k in range(0, len(picked), PER):
+        name = f"card{k // PER + 1}.jpg"
+        im = draw_card(picked[k:k + PER], title, day)
+        for q in (85, 80, 72, 64):  # PDF 기준 200KB 이하로
             im.save(os.path.join(OUT, name), "JPEG", quality=q, optimize=True)
             if os.path.getsize(os.path.join(OUT, name)) <= 200 * 1024:
                 break
