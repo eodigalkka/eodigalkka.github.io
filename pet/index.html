@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 댕냥이 성격 유형 테스트 | 청주댕냥</title>
+<meta name="description" content="질문 12개로 알아보는 우리 강아지·고양이 성격 유형 8가지. 잘 맞는 놀이와 산책 팁까지 1분이면 끝나요.">
+<meta property="og:title" content="우리 댕냥이 성격 유형 테스트 🐶🐱">
+<meta property="og:description" content="동네 인싸 응원단장? 자기만의 성 주인? 1분 만에 우리 아이 성격 알아보기">
+<meta property="og:image" content="https://eodigalkka.github.io/pet/og.png">
+<meta property="og:url" content="https://eodigalkka.github.io/pet/">
+<link rel="icon" href="/favicon.png">
+<style>
+body{margin:0;background:#f3f8f1;color:#1c2632;font:16px/1.6 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all}
+main{max-width:520px;margin:0 auto;padding:18px 16px 48px}
+.card{background:#fff;border-radius:20px;padding:22px 18px;box-shadow:0 4px 18px rgba(60,110,70,.08);margin-bottom:12px}
+h1{font-size:25px;line-height:1.35;margin:4px 0 10px}.muted{color:#6b7480;font-size:14px}
+.btn{display:block;width:100%;box-sizing:border-box;text-align:center;padding:15px;border:0;border-radius:14px;background:#2f8f5b;color:#fff;font:inherit;font-size:18px;font-weight:700;text-decoration:none;margin-top:10px;cursor:pointer}
+.btn.sub{background:#fff;color:#2f8f5b;border:1.5px solid #2f8f5b}
+.pick{display:flex;gap:10px;margin-top:14px}.pick button{flex:1;border:1.5px solid #d6e6d6;background:#fff;border-radius:16px;padding:10px 0 12px;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.pick canvas{width:96px;height:96px;display:block;margin:0 auto}
+.bar{height:8px;background:#e1eedf;border-radius:8px;overflow:hidden;margin:6px 0 16px}.bar i{display:block;height:100%;background:#2f8f5b;width:0;transition:width .25s}
+.q{font-size:21px;font-weight:700;line-height:1.4;margin:6px 0 18px}
+.opt{display:block;width:100%;text-align:left;padding:16px;margin:0 0 10px;border:1.5px solid #dfe9dc;border-radius:14px;background:#fff;font:inherit;font-size:17px;line-height:1.45;cursor:pointer}
+.opt:active{background:#eef7ec}
+.res{text-align:center}.res canvas{width:150px;height:150px}.res .e{font-size:30px}.res .n{font-size:26px;font-weight:800;margin:2px 0 8px}
+.lab{font-size:13px;font-weight:700;color:#8a94a0}
+.ax{display:flex;align-items:center;gap:8px;font-size:14px;margin:8px 0}.ax span{width:62px;flex:none}.ax span:last-child{text-align:right}
+.ax .t{flex:1;height:10px;background:#e7efe5;border-radius:10px;position:relative}.ax .t i{position:absolute;top:0;bottom:0;left:0;background:#2f8f5b;border-radius:10px}
+.tip{background:#f1f8ef;border-radius:12px;padding:12px;margin:8px 0;font-size:15px}.tip b{color:#2f7a4f}
+.share{display:flex;gap:8px}.share .btn{font-size:16px}
+footer{font-size:12px;color:#9aa3ad;text-align:center;margin-top:16px}
+</style></head><body><main id="app"></main>
+<script src="/worksheet/chars.js"></script>
+<script src="/pet/data.js"></script>
+<script>
+const CAFE=''; // 청주댕냥 카페 주소
+const app=document.getElementById('app'),q=new URLSearchParams(location.search);
+let sp='dog',i=0,picks=[];
+const ga=p=>{try{window.goatcounter&&goatcounter.count({path:p,event:true})}catch(_){}};
+const pic=(id,px)=>{const c=document.createElement('canvas');c.width=px*2;c.height=px*2;WSCHAR.draw(c.getContext('2d'),id,px,px*.98,px*1.75,'color');return c};
+function intro(fr){
+ app.innerHTML=`<div class="card" style="text-align:center"><div class="lab">청주댕냥 · 1분 테스트</div>
+ <h1>우리 댕냥이는<br>어떤 성격일까요?</h1>
+ <p>질문 12개에 답하면 8가지 성격 유형 중 하나와<br>잘 맞는 놀이·산책 팁을 알려 드려요.</p>
+ ${fr?`<p class="tip">친구네 ${PET[fr.sp].label}는 <b>${fr.t.e} ${fr.t.n}</b>이래요. 우리 아이는요?</p>`:''}
+ <div class="pick"><button data-s="dog">강아지</button><button data-s="cat">고양이</button></div>
+ <p class="muted" style="margin-top:14px">재미로 보는 테스트예요. 행동이 걱정되면 수의사·행동 전문가와 상담해 주세요.</p></div>`;
+ app.querySelectorAll('.pick button').forEach(b=>{b.prepend(pic(b.dataset.s==='dog'?'puppy':'cat',48));b.onclick=()=>{sp=b.dataset.s;i=0;picks=[];ga('pet-start-'+sp);ask()}});
+}
+function ask(){
+ const Q=PET[sp].qs,x=Q[i];
+ app.innerHTML=`<div class="card"><div class="muted">${i+1} / ${Q.length}</div><div class="bar"><i style="width:${i/Q.length*100}%"></i></div>
+ <div class="lab">${PET[sp].call}는</div><div class="q">${x.q}</div>
+ ${x.a.map((t,k)=>`<button class="opt" data-k="${k}">${t}</button>`).join('')}
+ ${i>0?'<button class="opt" style="text-align:center;color:#8a94a0;border:0" id="bk">← 이전 질문</button>':''}</div>`;
+ app.querySelectorAll('.opt[data-k]').forEach(b=>b.onclick=()=>{picks[i]=+b.dataset.k;i++;i<Q.length?ask():done()});
+ const bk=document.getElementById('bk');if(bk)bk.onclick=()=>{i--;ask()};
+}
+function done(){
+ const Q=PET[sp].qs,cnt={S:0,E:0,L:0},first={};
+ Q.forEach((x,k)=>{if(picks[k]===0)cnt[x.ax]++;if(!(x.ax in first))first[x.ax]=picks[k]});
+ const code=['S','E','L'].map(a=>cnt[a]>2||(cnt[a]===2&&first[a]===0)?'A':'B').join('');
+ ga('pet-done-'+sp+'-'+code);render(code,cnt);
+}
+function render(code,cnt){
+ const T=PET.types[code],F=PET.types[T.friend],url=location.origin+'/pet/?p='+sp+'&r='+code;
+ const ax=(l,r,v)=>`<div class="ax"><span>${l}</span><div class="t"><i style="width:${v*25}%"></i></div><span>${r}</span></div>`;
+ app.innerHTML=`<div class="card res"><div class="lab">${PET[sp].call}의 성격 유형</div><div id="pc"></div>
+ <div class="e">${T.e}</div><div class="n">${T.n}</div><p style="text-align:left;margin:0">${T.d}</p>
+ ${cnt?`<div style="margin-top:14px">${ax('사교적',' 신중함',cnt.S)}${ax('활발함','느긋함',cnt.E)}${ax('껌딱지','독립적',cnt.L)}</div>`:''}</div>
+ <div class="card"><b>${sp==='dog'?'🦮 이렇게 놀고 산책하면 좋아요':'🧶 이렇게 놀아 주면 좋아요'}</b><div class="tip">${T[sp]}</div></div>
+ <div class="card"><b>💞 케미 좋은 친구 유형</b><p style="margin:8px 0 0">${F.e} <b>${F.n}</b> — ${F.d}</p></div>
+ <div class="card"><div class="share"><button class="btn" id="sh">결과 공유하기</button><button class="btn sub" id="re">다시 하기</button></div>
+ ${CAFE?`<a class="btn sub" href="${CAFE}" target="_blank" rel="noopener" data-ev="pet-cafe">청주 이웃 댕냥이들 결과 보러 가기 (당근 카페 청주댕냥) ↗</a>`:''}</div>
+ <footer>재미로 보는 테스트예요. 진단이 아니며, 행동이 걱정되면 수의사·행동 전문가와 상담해 주세요.<br>청주댕냥 · eodigalkka.github.io/pet</footer>`;
+ document.getElementById('pc').append(pic(sp==='dog'?'puppy':'cat',75));
+ document.getElementById('re').onclick=()=>intro();
+ document.getElementById('sh').onclick=async()=>{ga('pet-share');const text=`우리 ${PET[sp].label}는 ${T.e} ${T.n} 유형이래요! 댕냥이 성격 테스트 해 보세요`;
+  if(navigator.share){try{await navigator.share({title:'우리 댕냥이 성격 유형 테스트',text,url})}catch(_){}}
+  else{try{await navigator.clipboard.writeText(text+' '+url);alert('링크를 복사했어요')}catch(_){prompt('복사해서 보내세요',url)}}};
+ app.querySelectorAll('a[data-ev]').forEach(a=>a.addEventListener('click',()=>ga(a.dataset.ev)));
+ window.scrollTo(0,0);
+}
+const rp=q.get('p'),rc=q.get('r');
+if((rp==='dog'||rp==='cat')&&/^[AB]{3}$/.test(rc||''))intro({sp:rp,t:PET.types[rc]});else intro();
+</script>
+<script data-goatcounter="https://eodigalkka.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
