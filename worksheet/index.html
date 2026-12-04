@@ -22,13 +22,15 @@ input,select{width:100%;box-sizing:border-box;font:inherit;font-size:18px;paddin
 .err{color:#c0392b;font-size:14px;margin-top:6px}
 </style></head><body><main>
 <h1>🐻 우리 아이 이름이 들어간<br>맞춤 학습지</h1>
-<p class="lead">이름과 나이만 넣으면 아이 수준에 맞는 따라 쓰기 학습지를 A4 PDF로 바로 만들어 드려요. 집에서 프린트해서 쓰세요.</p>
+<p class="lead">이름과 나이만 넣으면 아이 수준에 맞춘 <b>7일치 학습지(하루 2장)</b>를 A4 PDF로 바로 만들어 드려요. 주차마다 내용이 바뀌어요.</p>
 <div class="card">
  <label for="nm">아이 이름 (한글 2~4자)</label>
  <input id="nm" maxlength="4" placeholder="예: 지우" autocomplete="off">
  <div class="err" id="err"></div>
  <label style="margin-top:14px">나이</label>
  <div class="ages" id="ages"><button data-a="3">3살</button><button data-a="4">4살</button><button data-a="5" class="on">5살</button><button data-a="6">6살</button><button data-a="7">7살</button></div>
+ <label style="margin-top:14px">몇 주차 학습지인가요?</label>
+ <div class="ages" id="weeks"><button data-w="1" class="on">1주차</button><button data-w="2">2주차</button><button data-w="3">3주차</button><button data-w="4">4주차</button></div>
  <p class="inc" id="inc"></p>
 </div>
 <button class="go" id="go">학습지 만들기</button>
@@ -39,9 +41,11 @@ input,select{width:100%;box-sizing:border-box;font:inherit;font-size:18px;paddin
 <script src="/lib/pdf-lib.min.js"></script>
 <script src="/worksheet/ws.js"></script>
 <script>
-const NAMES={cover:'표지',lines1:'선 긋기 ①',lines2:'선 긋기 ②',name:'이름 쓰기',cons1:'자음 ①',cons2:'자음 ②',vowel:'모음',num5:'숫자 1~5',num10:'숫자 1~10',num20:'숫자 11~20',sent1:'이름 문장',sent2:'예쁜 말',reward:'칭찬 도장판'};
-let age=5;const $=id=>document.getElementById(id);
-function inc(){const p=WS.PLAN[age].pages;$('inc').textContent=`${age}살 구성 (${p.length}장): `+p.map(k=>NAMES[k]).join(' · ')}
+const NAMES={lines1:'선 긋기',lines2:'곡선 긋기',lines3:'여러 선 긋기',lines4:'선 복습',shapes1:'도형',shapes2:'도형',shapes3:'도형',maze:'미로',name:'이름 쓰기',name2:'큰 이름 쓰기',cons1:'자음',cons2:'자음',vowel:'모음',num5:'숫자 1~5',num10:'숫자 1~10',num20:'숫자 11~20',count5:'수 세기',count10:'수 세기',wEasy:'쉬운 낱말',wAnimal:'동물 낱말',wFruit:'과일 낱말',wRide:'탈것 낱말',wFamily:'가족 낱말',dotsA:'점 잇기',dotsB:'점 잇기',dotsC:'점 잇기',gana1:'가갸거겨',gana2:'가갸거겨',add:'더하기',sub:'빼기',sent1:'이름 문장',sent2:'예쁜 말'};
+let age=5,week=1;const $=id=>document.getElementById(id);
+function inc(){const l=WS.plan(age,week),d={};l.forEach(([k,day])=>{if(day)(d[day]=d[day]||[]).push(NAMES[k])});
+ $('inc').innerHTML=`<b>${age}살 ${week}주차 · 7일 × 하루 2장 (표지·칭찬 도장판 포함 ${l.length}장)</b><br>`+Object.keys(d).map(k=>`${k}일차: ${d[k].join(' + ')}`).join('<br>')}
+document.querySelectorAll('#weeks button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#weeks button').forEach(x=>x.classList.remove('on'));b.classList.add('on');week=+b.dataset.w;inc()});
 document.querySelectorAll('#ages button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#ages button').forEach(x=>x.classList.remove('on'));b.classList.add('on');age=+b.dataset.a;inc()});
 inc();
 const fr=WS.fontsReady();
@@ -50,9 +54,9 @@ $('go').onclick=async()=>{
  if(!/^[가-힣]{2,4}$/.test(nm)){$('err').textContent='이름을 한글 2~4자로 넣어 주세요.';return}
  const b=$('go');b.disabled=true;b.textContent='글꼴 준비 중…';$('dl').style.display='none';$('prev').innerHTML='';
  try{await fr;
-  const r=await WS.render(nm,age,(i,n)=>{b.textContent=`만드는 중… ${i}/${n}`});
+  const r=await WS.render(nm,age,(i,n)=>{b.textContent=`만드는 중… ${i}/${n}`},week);
   const url=URL.createObjectURL(new Blob([r.bytes],{type:'application/pdf'}));
-  $('dla').href=url;$('dla').download=`${nm}_맞춤학습지_${age}살.pdf`;$('dl').style.display='block';
+  $('dla').href=url;$('dla').download=`${nm}_맞춤학습지_${age}살_${week}주차.pdf`;$('dl').style.display='block';
   $('prev').innerHTML=r.previews.map(s=>`<img src="${s}" alt="미리보기">`).join('');
   b.textContent='다시 만들기';
   try{window.goatcounter&&goatcounter.count({path:'worksheet-made-'+age,event:true})}catch(_){}
