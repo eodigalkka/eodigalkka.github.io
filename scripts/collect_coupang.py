@@ -126,14 +126,17 @@ def deals(now):
         D = {}
     K, P = D.setdefault("kw", {}), D.setdefault("p", {})
     gift = sorted(set(re.findall(r'data-q="([^"]+)"', open("gift/index.html", encoding="utf-8").read())))
-    want = [(c, k) for c in TRACK for k in TRACK[c]] + [("gift", k) for k in gift]
+    # 분야를 번갈아 가며(육아→생활→반려→선물) 채워서 모든 칸이 빨리 차게
+    groups = [[(c, k) for k in TRACK[c]] for c in TRACK] + [[("gift", k) for k in gift]]
+    want = [g[i] for i in range(max(len(g) for g in groups)) for g in groups if i < len(g)]
     keys = {f"{c}|{k}" for c, k in want}
     for key in list(K):
         if key not in keys:
             del K[key]
     today = yymmdd(now)
     todo = [(c, k) for c, k in want if K.get(f"{c}|{k}", {}).get("d") != today]
-    todo.sort(key=lambda ck: K.get(f"{ck[0]}|{ck[1]}", {}).get("d", 0))
+    order = {ck: i for i, ck in enumerate(want)}
+    todo.sort(key=lambda ck: (K.get(f"{ck[0]}|{ck[1]}", {}).get("d", 0), order[ck]))
     err, n = "", 0
     for c, k in todo[:TRACK_PER_RUN]:
         try:
