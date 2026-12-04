@@ -1,0 +1,96 @@
+{
+ "updated": "2026-12-04 20:50",
+ "_설명": "공연 정보(KOPIS)를 못 써서 손으로 확인해 넣는 청주 아이·가족 공연. 출처는 각 항목 src/link.",
+ "items": [
+  {
+   "id": "sh1215a",
+   "title": "피아노할머니 - 산타를 찾아서",
+   "place": "청주아트홀",
+   "start": "2026-12-15",
+   "end": "2026-12-15",
+   "time": "",
+   "link": "https://www.cheongju.go.kr/ac/selectTnAhPblprfrListU3.do?key=16202",
+   "src": "청주예술의전당 연간공연정보"
+  },
+  {
+   "id": "sh1215b",
+   "title": "크리스마스 뮤지컬 '루피의 크리스마스' (극단 님비곰비)",
+   "place": "청주아트홀",
+   "start": "2026-12-15",
+   "end": "2026-12-16",
+   "time": "",
+   "link": "https://www.ccdn.co.kr/news/articleView.html?idxno=1114960",
+   "src": "충청매일 12/1 보도"
+  },
+  {
+   "id": "sh1217",
+   "title": "어린이창작오페라 '혹부리영감이 되고싶은 도깨비' (알리오페라단)",
+   "place": "청주아트홀",
+   "start": "2026-12-17",
+   "end": "2026-12-17",
+   "time": "",
+   "link": "https://www.cheongju.go.kr/ac/selectTnAhPblprfrListU3.do?key=16202",
+   "src": "청주예술의전당 연간공연정보"
+  },
+  {
+   "id": "sh1218a",
+   "title": "대형 라이브 가족뮤지컬 '크리스마스캐롤 - 스쿠루지' (극단 놀이터)",
+   "place": "청주예술의전당 대공연장",
+   "start": "2026-12-18",
+   "end": "2026-12-18",
+   "time": "",
+   "link": "https://www.cheongju.go.kr/ac/selectTnAhPblprfrListU3.do?key=16202",
+   "src": "청주예술의전당 연간공연정보·충청매일 보도"
+  },
+  {
+   "id": "sh1218b",
+   "title": "청주시립무용단 크리스마스판타지 '짠돌이 구두쇠 스크루지'",
+   "place": "청주예술의전당 소공연장",
+   "start": "2026-12-18",
+   "end": "2026-12-20",
+   "time": "",
+   "link": "https://www.ccdn.co.kr/news/articleView.html?idxno=1114961",
+   "src": "충청매일 보도"
+  },
+  {
+   "id": "sh1220",
+   "title": "가족 뮤지컬 '겨울왕국'",
+   "place": "청주아트홀",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "time": "",
+   "link": "https://www.cheongju.go.kr/ac/selectTnAhPblprfrListU3.do?key=16202",
+   "src": "청주예술의전당 연간공연정보"
+  },
+  {
+   "id": "sh1225a",
+   "title": "바람을 타고 온 소리 '아리'와 '버나도깨비' Ⅱ",
+   "place": "청주예술의전당 소공연장",
+   "start": "2026-12-25",
+   "end": "2026-12-25",
+   "time": "",
+   "link": "https://www.cheongju.go.kr/ac/selectTnAhPblprfrListU3.do?key=16202",
+   "src": "청주예술의전당 연간공연정보"
+  },
+  {
+   "id": "sh1225b",
+   "title": "반짝반짝 빛나는 마술사의 방: 크리스마스의 비밀",
+   "place": "청주예술의전당 소공연장",
+   "start": "2026-12-25",
+   "end": "2026-12-25",
+   "time": "",
+   "link": "https://www.cheongju.go.kr/ac/selectTnAhPblprfrListU3.do?key=16202",
+   "src": "청주예술의전당 연간공연정보"
+  },
+  {
+   "id": "sh1230",
+   "title": "온가족 함께 즐기는 송년음악회",
+   "place": "청주아트홀",
+   "start": "2026-12-30",
+   "end": "2026-12-30",
+   "time": "",
+   "link": "https://www.ccdn.co.kr/news/articleView.html?idxno=1115489",
+   "src": "충청매일 보도"
+  }
+ ]
+}

@@ -620,7 +620,10 @@ function fromCulture(x,upd){
   rows:[['공연 기간',md(s)+(same(s,e)?'':' ~ '+md(e))],['시간',x.times||'예매처 확인'],['장르',x.genre||''],['관람 연령',x.age||'예매처 확인'],['가격',x.price||'예매처 확인']].filter(r=>r[1]),
   src:'문화체육관광부 문화포털 문화예술공연 · 자동 수집 '+upd};
 }
-Promise.all([getJ('data/library.json'),getJ('data/ticket.json'),getJ('data/kopis.json'),getJ('data/daejeon.json'),getJ('data/ulib.json'),getJ('data/libnotice.json'),getJ('data/culture.json')]).then(([lb,tk,kp,dj,ul,ln,cu])=>{
+function fromShow(x){const s=pd(x.start),e=pd(x.end);if(!s||!e)return null;
+ return {id:x.id,region:'cj',kind:'event',c:4,short:'공연',title:x.title,where:x.place,q:'청주 '+x.place,start:s,end:e,indoor:true,free:null,ages:null,resv:true,link:x.link,linkLabel:'공연 안내 ↗',
+  rows:[['공연 날짜',md(s)+(same(s,e)?'':' ~ '+md(e))],['장소',x.place],['시간·관람 연령·가격','공연장·예매처에서 확인']],src:x.src+' (직접 확인해 넣은 공연)'}}
+Promise.all([getJ('data/library.json'),getJ('data/ticket.json'),getJ('data/kopis.json'),getJ('data/daejeon.json'),getJ('data/ulib.json'),getJ('data/libnotice.json'),getJ('data/culture.json'),getJ('data/shows.json')]).then(([lb,tk,kp,dj,ul,ln,cu,sh])=>{
  const msg=[];
  if(lb&&Array.isArray(lb.items)){items=items.concat(groupProgs(lb.items.map(x=>fromLib(x,String(lb.updated||''))).filter(Boolean)));msg.push('도서관 '+lb.items.length+'건'+(lb.gated?' (도서관 누리집 접속 대기열로 '+String(lb.updated).slice(5)+' 기준)':''))}
  if(tk&&Array.isArray(tk.items)){items=items.concat(tk.items.map(x=>fromLib(x,String(tk.updated||''),true)).filter(Boolean));msg.push('통합예약 체험 '+tk.items.length+'건')}
@@ -634,6 +637,7 @@ Promise.all([getJ('data/library.json'),getJ('data/ticket.json'),getJ('data/kopis
  if(ul&&Array.isArray(ul.items)){items=items.concat(ul.items.map(x=>fromUlib(x,String(ul.updated||''))).filter(Boolean));msg.push('대전 도서관 행사 '+ul.items.length+'건')}
  if(kp&&Array.isArray(kp.items)){document.getElementById('kopisSrc').hidden=false;items=items.concat(kp.items.map(x=>fromKopis(x,String(kp.updated||''))).filter(Boolean));msg.push('공연 '+kp.items.length+'건')}
  if(cu&&Array.isArray(cu.items)){const add=cu.items.map(x=>fromCulture(x,String(cu.updated||''))).filter(Boolean);items=items.concat(add);if(add.length)msg.push('문화포털 공연 '+add.length+'건')}
+ if(sh&&Array.isArray(sh.items)){const add=sh.items.map(fromShow).filter(Boolean);items=items.concat(add);if(add.length)msg.push('아이·가족 공연 '+add.length+'건')}
  const up=(lb&&lb.updated)||(tk&&tk.updated)||'';
  document.getElementById('upd').innerHTML=msg.length?'<span class="n">자동 업데이트: '+esc(up)+'</span> · '+msg.map(x=>'<span class="n">'+esc(x)+'</span>').join(', '):'프로그램 정보를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.';
  tidyRegions();staleCheck([lb&&lb.updated,tk&&tk.updated].filter(Boolean).sort().pop());sync();render();openFromHash();
