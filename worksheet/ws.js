@@ -6,7 +6,8 @@ const F=(w,px)=>`${w==='b'?700:500} ${px}px KRWS`;
 
 // ---------- 한글 처리 ----------
 const hasBatchim=s=>{const c=s.charCodeAt(s.length-1);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28!==0};
-const callName=n=>hasBatchim(n)?n+'이':n;          // 민준 → 민준이, 지우 → 지우
+const callName=n=>hasBatchim(n)?n+'이':n;
+const voc=n=>n+(hasBatchim(n)?'아':'야');          // 민준 → 민준이, 지우 → 지우
 const josa=(w,a,b)=>w+(hasBatchim(w)?a:b);
 
 // ---------- 그리기 도구 ----------
@@ -114,7 +115,7 @@ const VOW=[['ㅏ','아기'],['ㅑ','야구'],['ㅓ','어묵'],['ㅕ','여우'],[
 function jamoPage(g,o,list,title,sub){
  header(g,o,title,sub);
  const lab=34*MM,s0=Math.min(o.cell,list.length>7?19:23)*MM,gap=list.length>7?3.2*MM:5*MM,top=48*MM;
- const cols=Math.floor((W-40*MM-lab)/s0),s=Math.min((W-40*MM-lab)/cols,s0*1.12);const xl=20*MM+lab;
+ const cols=Math.floor((W-40*MM-lab)/s0),s=Math.min((W-40*MM-lab)/cols,s0*1.12,(H-top-28*MM)/list.length-gap);const xl=20*MM+lab;
  list.forEach(([j,wd],i)=>{const y=top+i*(s+gap);
   g.fillStyle=C.soft;rr.call(g,20*MM,y,lab-4*MM,s,3*MM);g.fill();
   g.fillStyle=C.main;g.font=F('b',s*.42);g.textAlign='center';g.textBaseline='middle';g.fillText(j,20*MM+(lab-4*MM)/2,y+s*.36);
@@ -129,7 +130,7 @@ function numPage(g,o,from,to,title){
  header(g,o,title,'점을 세어 보고 숫자를 따라 써요');
  const list=[];for(let n=from;n<=to;n++)list.push(n);
  const lab=44*MM,s0=Math.min(o.cell,list.length>5?20:24)*MM,gap=list.length>5?3*MM:6*MM,top=48*MM,xl=20*MM+lab;
- const cols=Math.floor((W-40*MM-lab)/s0),s=Math.min((W-40*MM-lab)/cols,s0*1.12);
+ const cols=Math.floor((W-40*MM-lab)/s0),s=Math.min((W-40*MM-lab)/cols,s0*1.12,(H-top-28*MM)/list.length-gap);
  list.forEach((n,i)=>{const y=top+i*(s+gap);
   g.fillStyle=C.soft;rr.call(g,20*MM,y,lab-4*MM,s,3*MM);g.fill();
   const dots=n<=10?n:n-10,dr=Math.min(1.9*MM,s*.09),per=5,ox=24*MM,oy=y+s*.3;
@@ -162,7 +163,7 @@ P.reward=(g,o)=>{
   g.save();g.setLineDash([2*MM,1.6*MM]);g.strokeStyle='#f3c08f';g.lineWidth=.8*MM;g.beginPath();g.arc(cx,cy,r,0,7);g.stroke();g.restore();
   g.fillStyle='#d8b48d';g.font=F('b',7*MM);g.fillText(String(i+1),cx,cy)}
  bear(g,W/2,228*MM,40*MM);
- g.fillStyle=C.ink;g.font=F('b',7.5*MM);g.fillText(`${o.name}, 정말 멋지게 해냈어!`,W/2,262*MM);
+ g.fillStyle=C.ink;g.font=F('b',7.5*MM);g.fillText(`${voc(o.name)}, 정말 멋지게 해냈어!`,W/2,262*MM);
  g.font=F('m',4.4*MM);g.fillStyle='#a5acb5';g.fillText('어디갈까청주 맞춤 학습지',W/2,H-24*MM);g.textAlign='left';
 };
 const PLAN={
