@@ -1,6 +1,11 @@
 {
- "time": "2026-12-05 01:34",
+ "time": "2026-12-05 01:38",
  "steps": [
+  {
+   "step": "nation-fail",
+   "code": "6410000",
+   "err": "ERR <urlopen error _ssl.c:994: The handshake operation timed out>"
+  },
   {
    "step": "rescue-img-https",
    "ok": 200,
