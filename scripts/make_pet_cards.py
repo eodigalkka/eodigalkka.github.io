@@ -1,6 +1,6 @@
 """청주댕냥: '오늘 새로 공고된 청주 보호소 아이들' 카드 이미지 만들기
 - 입력: data/pet_rescue.json (collect_pet.py 가 모은 구조동물)
-- 출력: dn/card/card1.jpg ~ card3.jpg (가로 900px, JPEG 80%), dn/card/card.json (제목·본문 초안)
+- 출력: dn/card/card1.jpg 한 장 (가로 900px, 세로는 마릿수에 맞춤), , dn/card/card.json (제목·본문 초안)
 - 고르는 순서: ① 오늘 공고 시작된 청주 아이 → ② 없으면 최근 7일 청주 → ③ 그래도 없으면 오늘 충북 전체
 - 카드에는 카페 이름·사이트 주소·전화번호를 넣지 않습니다(동네생활 규칙과 당근 제재 트리거 회피).
 - 같은 아이들로 이미 만들었으면 다시 만들지 않습니다(커밋이 30분마다 쌓이지 않게).
@@ -14,9 +14,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "dn", "card")
 BOLD = os.path.join(ROOT, "fonts", "kr-bold.woff")
 MED = os.path.join(ROOT, "fonts", "kr-medium.woff")
-W, H = 900, 1125
-PER = 4          # 카드 1장에 4마리 (2x2)
-MAXCARDS = 3     # 하루 최대 12마리
+W = 900
+MAXN = 12        # 카드 한 장에 최대 12마리 (2열)
 BG, INK, SUB, ACC = (255, 244, 226), (43, 27, 18), (120, 96, 80), (232, 104, 42)
 
 
@@ -85,7 +84,7 @@ def photo(url, size):
             req = urllib.request.Request(url, headers={"User-Agent": "eodigalkka.github.io"})
             with urllib.request.urlopen(req, timeout=20) as r:
                 im = Image.open(io.BytesIO(r.read())).convert("RGB")
-            return ImageOps.fit(ImageOps.exif_transpose(im), (size, size))
+            return ImageOps.exif_transpose(im)
         except Exception as e:
             print("사진 실패", url, str(e)[:80])
     im = Image.new("RGB", (size, size), (225, 214, 200))
@@ -105,25 +104,25 @@ def fit(d, text, f, maxw):
     return text + "…"
 
 
-def draw_card(group, title, today, n, total):
+def draw_card(group, title, today):
+    ph, info, gap, top = 250, 172, 20, 180
+    rows = (len(group) + 1) // 2
+    H = top + rows * (ph + info + gap) - gap + 90
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
     # 머리
     d.rectangle([0, 0, W, 150], fill=ACC)
     d.text((40, 28), title, font=font(BOLD, 40), fill=(255, 255, 255))
     sub = f"{today.month}월 {today.day}일 기준 · 국가동물보호정보시스템 공고"
-    if total > 1:
-        sub += f" · {n}/{total}"
     d.text((40, 92), sub, font=font(MED, 24), fill=(255, 236, 220))
     # 2x2
-    cw, gap, top = 400, 20, 180
-    ph, info = 250, 172
+    cw = 400
     for k, i in enumerate(group):
         x = 40 + (k % 2) * (cw + gap)
         y = top + (k // 2) * (ph + info + gap)
         d.rounded_rectangle([x, y, x + cw, y + ph + info], radius=22, fill=(255, 255, 255))
         p = photo(i.get("img"), cw)
-        p = ImageOps.fit(p, (cw, ph))
+        p = ImageOps.fit(p, (cw, ph), centering=(0.5, 0.3))
         mask = Image.new("L", (cw, ph), 0)
         ImageDraw.Draw(mask).rounded_rectangle([0, 0, cw, ph + 30], radius=22, fill=255)
         im.paste(p, (x, y), mask)
@@ -172,8 +171,8 @@ def main():
     today = datetime.now(KST).date()
     items = json.load(open(os.path.join(ROOT, "data", "pet_rescue.json"), encoding="utf-8"))["items"]
     picked, title, mode = pick(items, today)
-    picked = picked[: PER * MAXCARDS]
-    ids = [i["id"] for i in picked]
+    picked = picked[:MAXN]
+    ids = [i["id"] for i in picked] + ["v2"]
     os.makedirs(OUT, exist_ok=True)
     meta_path = os.path.join(OUT, "card.json")
     try:
@@ -187,10 +186,9 @@ def main():
         if f.startswith("card") and f.endswith(".jpg"):
             os.remove(os.path.join(OUT, f))
     files = []
-    groups = [picked[k:k + PER] for k in range(0, len(picked), PER)]
-    for n, g in enumerate(groups, 1):
-        name = f"card{n}.jpg"
-        draw_card(g, title, today, n, len(groups)).save(os.path.join(OUT, name), "JPEG", quality=80, optimize=True)
+    if picked:
+        name = "card1.jpg"
+        draw_card(picked, title, today).save(os.path.join(OUT, name), "JPEG", quality=78, optimize=True)
         files.append(name)
     meta = {"date": today.isoformat(), "mode": mode, "title_card": title, "ids": ids, "files": files,
             "count": len(picked), "updated": datetime.now(KST).strftime("%Y-%m-%d %H:%M")}
