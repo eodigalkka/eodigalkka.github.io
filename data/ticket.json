@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 20:57",
+ "updated": "2026-12-04 21:22",
  "source": "청주시 통합예약시스템",
  "sourceUrl": "https://ticket.cheongju.go.kr/www/index.do",
  "count": 7,
@@ -58,7 +58,7 @@
     "4",
     "8"
    ],
-   "seats": "123 /360",
+   "seats": "126 /360",
    "regStart": "2026-11-16 10:00",
    "regEnd": "2026-12-31 16:00",
    "start": "2026-12-07",
@@ -246,7 +246,15 @@
    "place": "청주랜드",
    "fee": "무료",
    "link": "https://ticket.cheongju.go.kr/www/selectExprnWebView.do?exprnNo=748&key=8",
-   "firstSeen": "2026-12-01"
+   "firstSeen": "2026-12-01",
+   "fullDays": [
+    12,
+    13,
+    19,
+    20,
+    26,
+    27
+   ]
   },
   {
    "id": "tk750",
