@@ -73,7 +73,9 @@ function chips(id,opts,cur){return `<div class="chips" data-c="${id}">${opts.map
 function bindChips(st,rerender){$m.querySelectorAll('.chips').forEach(c=>c.querySelectorAll('button').forEach(b=>b.onclick=()=>{st[c.dataset.c]=b.dataset.v;if('n' in st)st.n=30;rerender()}))}
 
 async function res(){const d=await load('rescue'),st=S.res;
- let h=`<div class="tip">🔎 <b>아이를 잃어버렸나요?</b> 보호소에 들어온 아이는 공고 기간이 지나기 전에 연락해야 해요. 사진·발견 장소를 확인하고 보호소로 바로 전화하세요.</div>`;
+ let card='';try{const c=await (await fetch('/dn/card/card.json?'+Date.now().toString().slice(0,-5))).json();
+  if(c&&c.count&&c.files&&c.files.length)card=`<div class="box" style="padding:12px">${c.files.map(f=>`<img src="/dn/card/${esc(f)}?${encodeURIComponent(c.updated)}" alt="청주 보호소 새 공고 카드" style="width:100%;border-radius:12px;display:block;margin-bottom:6px">`).join('')}<div class="meta">${esc(c.updated)} 기준 · 공고번호로 국가동물보호정보시스템에서 확인할 수 있어요</div></div>`}catch(_){}
+ let h=card+`<div class="tip">🔎 <b>아이를 잃어버렸나요?</b> 보호소에 들어온 아이는 공고 기간이 지나기 전에 연락해야 해요. 사진·발견 장소를 확인하고 보호소로 바로 전화하세요.</div>`;
  if(!d||!d.items){$m.innerHTML=h+`<div class="box empty">구조동물 정보를 준비하고 있어요.<br>잠시 후 다시 확인해 주세요.</div>`;return}
  let L=d.items.filter(x=>(st.area==='all'||x.cj)&&(st.sp==='all'||(st.sp==='dog'?/개/.test(x.up+x.kind):/고양이/.test(x.up+x.kind))));
  h+=chips('area',[['cj','청주'],['all','충북 전체']],st.area)+chips('sp',[['all','전체'],['dog','🐶 강아지'],['cat','🐱 고양이']],st.sp)+upd(d)+`<div class="meta">보호 중 ${L.length}마리 · 최근 발견 순</div>`;
