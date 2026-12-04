@@ -161,6 +161,61 @@ def rescue():
     print("구조동물", len(rows), "→", len(out), "청주", sum(1 for x in out if x["cj"]))
 
 
+# ---------------- 전국 구조동물 (시도별 파일) ----------------
+SIDO_FALLBACK = [("6110000", "서울특별시"), ("6260000", "부산광역시"), ("6270000", "대구광역시"), ("6280000", "인천광역시"),
+                 ("6290000", "광주광역시"), ("5690000", "세종특별자치시"), ("6300000", "대전광역시"), ("6310000", "울산광역시"),
+                 ("6410000", "경기도"), ("6530000", "강원특별자치도"), ("6430000", "충청북도"), ("6440000", "충청남도"),
+                 ("6540000", "전북특별자치도"), ("6460000", "전라남도"), ("6470000", "경상북도"), ("6480000", "경상남도"),
+                 ("6500000", "제주특별자치도")]
+
+
+def slim(r):
+    return {
+        "id": g(r, "desertionNo"),
+        "up": g(r, "upKindNm") or ("개" if "[개]" in g(r, "kindCd") else ("고양이" if "고양이" in g(r, "kindCd") else "")),
+        "kind": g(r, "kindNm", "kindFullNm", "kindCd"), "color": g(r, "colorCd"), "age": g(r, "age"), "kg": g(r, "weight"),
+        "sex": g(r, "sexCd"), "neu": g(r, "neuterYn"), "mark": g(r, "specialMark")[:80], "place": g(r, "happenPlace"),
+        "date": g(r, "happenDt"), "ne": g(r, "noticeEdt"), "img": g(r, "popfile1", "filename"),
+        "care": g(r, "careNm"), "tel": g(r, "careTel"), "caddr": g(r, "careAddr"), "org": g(r, "orgNm"),
+    }
+
+
+def rescue_nation():
+    """전국 보호 중인 아이(최근 30일 발견)를 시도별로 data/rescue/<코드>.json 에 나눠 저장 (6시간마다)."""
+    if old("data/rescue/index.json", 6):
+        print("전국 구조동물: 최근에 수집함")
+        return
+    os.makedirs("data/rescue", exist_ok=True)
+    js, e = call("res", RES + "sido_v2", {"_type": "json", "numOfRows": 100, "pageNo": 1})
+    sido = [(g(s, "orgCd", "orgcd"), g(s, "orgdownNm", "orgNm")) for s in (items_of(js) if js else [])]
+    sido = [x for x in sido if x[0] and x[1]] or SIDO_FALLBACK
+    idx = []
+    for code, name in sido:
+        rows, page = [], 1
+        while page <= 10:
+            js, e = call("res", RES + "abandonmentPublic_v2", {"_type": "json", "upr_cd": code, "numOfRows": 1000, "pageNo": page,
+                                                             "bgnde": (NOW - timedelta(days=30)).strftime("%Y%m%d"), "endde": NOW.strftime("%Y%m%d")})
+            it = items_of(js) if js else []
+            if e and not it:
+                log(step="nation-fail", code=code, err=e)
+            rows += it
+            if len(it) < 1000:
+                break
+            page += 1
+            time.sleep(0.3)
+        out = [slim(r) for r in rows if (g(r, "processState") or "보호").startswith(("보호", "공고"))]
+        out.sort(key=lambda x: x["date"], reverse=True)
+        if rows:
+            save(f"data/rescue/{code}.json", {"name": name, "items": out})
+        elif os.path.exists(f"data/rescue/{code}.json"):
+            out = json.load(open(f"data/rescue/{code}.json", encoding="utf-8")).get("items", [])
+        idx.append({"code": code, "name": name, "n": len(out)})
+        time.sleep(0.3)
+    if any(x["n"] for x in idx):
+        save("data/rescue/index.json", {"sido": idx, "total": sum(x["n"] for x in idx)})
+    print("전국 구조동물", sum(x["n"] for x in idx), "마리,", len(idx), "개 시도")
+
+
 # ---------------- 인허가(행정안전부) ----------------
 MOIS = "https://apis.data.go.kr/1741000/"
 SERVICES = {
@@ -272,6 +327,10 @@ def main():
         rescue()
     except Exception as e:
         log(step="rescue-fail", err=str(e)[:300])
+    try:
+        rescue_nation()
+    except Exception as e:
+        log(step="nation-fail", err=str(e)[:300])
     imgcheck()
     if not old("data/pet_biz.json", 20):
         biz = {}
