@@ -52,11 +52,16 @@ footer a{color:#8a94a0}
 #bmap{height:240px;border-radius:16px;margin:4px 0 12px;overflow:hidden;background:#e8efe9;z-index:0}
 .banner{display:flex;align-items:center;gap:12px;border-radius:16px;padding:12px 14px;margin-bottom:10px}
 .banner canvas{width:66px;height:66px;flex:none}.banner b{display:block;font-size:16px}.banner span{font-size:13px;color:#4b5563}
+.fm label{display:block;font-weight:800;font-size:14px;margin:12px 0 6px}.fm input[type=text],.fm input[type=date],.fm select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;box-sizing:border-box}
+.fm .opt{font-weight:500;color:var(--sub);font-size:12.5px}.fm .chips{margin:0}
+.go-btn{display:block;width:100%;margin-top:16px;padding:14px;border:0;border-radius:14px;background:var(--gd);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.why{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;background:#fff1d6;color:#9a5b00;margin:2px 4px 0 0}
+.steps{counter-reset:st;padding-left:0;list-style:none}.steps li{counter-increment:st;position:relative;padding:6px 0 6px 34px}.steps li:before{content:counter(st);position:absolute;left:0;top:6px;width:24px;height:24px;border-radius:50%;background:var(--gd);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
 </style></head><body>
 <header><div class="top">
  <div class="brand"><canvas id="logo" width="132" height="132"></canvas><div><b>청주댕냥</b><small>청주 반려견·반려묘 생활 정보, 매일 자동 업데이트</small></div></div>
  <a class="join" href="https://cafe.daangn.com/cheongjudaengny" target="_blank" rel="noopener" data-ev="dn-join"><b>🐾 실종·발견 제보는 당근 카페 청주댕냥에서</b><span>가입 ↗</span></a>
- <nav id="tabs"><button data-t="res" class="on">🚨 구조동물</button><button data-t="hos">🏥 동물병원</button><button data-t="hotel">🏨 호텔·유치원</button><button data-t="go">☕ 가 볼 곳</button><button data-t="info">📘 반려생활</button></nav>
+ <nav id="tabs"><button data-t="find">🔎 우리 애 찾기</button><button data-t="res" class="on">🚨 구조동물</button><button data-t="hos">🏥 동물병원</button><button data-t="hotel">🏨 호텔·유치원</button><button data-t="go">☕ 가 볼 곳</button><button data-t="info">📘 반려생활</button></nav>
 </div></header>
 <main id="m"></main>
 <footer>자료: 농림축산검역본부 국가동물보호정보시스템 구조동물 · 행정안전부 동물병원·동물위탁관리업·동물전시업 인허가 · 한국관광공사 반려동물 동반여행 (공공데이터포털)<br>
@@ -174,11 +179,76 @@ function info(){
  <li>청주댕냥 카페 '발견했어요' 글도 큰 도움이 돼요.</li></ul></div>`;
  $m.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();setTab(a.dataset.go)});
 }
-const R={res,hos,hotel,go,info};
+
+// ---------------- 우리 애 찾기 (보호소 공고에서 비슷한 아이 고르기) ----------------
+const CT={white:/흰|하얀|백색|화이트/,black:/검|블랙|흑/,brown:/갈|브라운|황토|초코|밤색/,cream:/크림|레몬|살구|베이지|노란|노랑|금색|아이보리|치즈|오렌지|주황/,gray:/회색|은색|그레이|실버|쥐색/,pattern:/얼룩|삼색|태비|줄무늬|고등어|점박이|턱시도|기타\(/};
+const CN=[['white','흰색'],['black','검정'],['brown','갈색'],['cream','크림·노랑'],['gray','회색'],['pattern','얼룩·줄무늬']];
+const colorSet=c=>new Set(Object.keys(CT).filter(k=>CT[k].test(c||'')));
+let FD;try{FD=JSON.parse(localStorage.getItem('dn-find')||'null')}catch(_){FD=null}
+FD=FD||{sp:'dog',date:'',area:'cj',sido:'',town:'',breed:'',colors:[],sex:'',kw:'',go:false};
+const saveFD=()=>{try{localStorage.setItem('dn-find',JSON.stringify(FD))}catch(_){}};
+function scoreOf(x,f){let s=0;const why=[];
+ if(f.breed){const b=f.breed.replace(/\s/g,''),k=(x.kind||'').replace(/\s|^\[[^\]]+\]/g,'');
+  if(k&&(k.includes(b)||b.includes(k))){s+=3;why.push('품종')}else if(/믹스|잡종|한국/.test(b)&&/믹스|한국/.test(k)){s+=2;why.push('품종')}else s-=1}
+ if(f.colors.length){const cs=colorSet(x.color),hit=f.colors.filter(c=>cs.has(c)).length;if(hit){s+=2*Math.min(hit,2);why.push('색')}else s-=2}
+ if(f.sex){if(x.sex===f.sex){s+=1;why.push('성별')}else if(x.sex==='M'||x.sex==='F')s-=3}
+ if(f.town){const t=f.town.trim().replace(/(동|읍|면|리|구)$/,'');if(t.length>=2&&((x.place||'')+(x.org||'')).includes(t)){s+=3;why.push('동네')}}
+ if(f.kw){const ws=f.kw.split(/[\s,]+/).filter(w=>w.length>=2);const n=ws.filter(w=>((x.mark||'')+(x.color||'')).includes(w)).length;if(n){s+=2*n;why.push('특징')}}
+ if(f.date&&x.date){const lost=new Date(f.date),fd=new Date(+x.date.slice(0,4),+x.date.slice(4,6)-1,+x.date.slice(6,8));const g=(fd-lost)/864e5;if(g>=-1&&g<=3){s+=1;why.push('날짜')}}
+ return {s,why}}
+async function findData(f){
+ if(f.area==='nat'){const ix=await loadR('index');if(!ix||!ix.sido)return {ix:null,items:[]};if(!ix.sido.some(x=>x.code===f.sido))f.sido=ix.sido[0].code;const d=await loadR(f.sido);return {ix,items:(d&&d.items)||[]}}
+ const d=await load('rescue');let it=(d&&d.items)||[];if(f.area==='cj')it=it.filter(x=>x.cj);return {ix:await loadR('index'),items:it}}
+async function find(){const f=FD;
+ const {ix,items}=await findData(f);
+ const sido=ix&&ix.sido?`<select id="f-sido" style="margin-top:8px">${ix.sido.map(x=>`<option value="${x.code}" ${x.code===f.sido?'selected':''}>${esc(sh(x.name))} (${x.n}마리)</option>`).join('')}</select>`:'';
+ const kinds=[...new Set(items.filter(x=>f.sp==='cat'?/고양이/.test(x.up+x.kind):/개/.test(x.up+x.kind)).map(x=>(x.kind||'').replace(/^\[[^\]]+\]\s*/,'')))].filter(Boolean).slice(0,60);
+ let h=`<div class="tip">🔎 <b>잃어버린 아이의 특징을 적으면</b> 보호소 공고 중 비슷한 아이를 먼저 보여 드려요. 공고에 적힌 품종·색 표기로 비교하는 거라 <b>후보</b>로만 봐 주시고, 사진을 꼭 직접 확인하세요.</div>
+ <div class="box fm">
+ <label>어떤 아이인가요?</label>${chips('f-sp',[['dog','🐶 강아지'],['cat','🐱 고양이']],f.sp)}
+ <label>잃어버린 날</label><input type="date" id="f-date" value="${esc(f.date)}">
+ <label>찾을 지역</label>${chips('f-area',[['cj','청주'],['cb','충북 전체'],['nat','다른 지역']],f.area)}${f.area==='nat'?sido:''}
+ <label>잃어버린 동네 <span class="opt">(선택 · 예: 복대동, 오송)</span></label><input type="text" id="f-town" value="${esc(f.town)}" placeholder="동·읍·면 이름">
+ <label>품종 <span class="opt">(선택 · 모르면 비워 두세요)</span></label><input type="text" id="f-breed" list="f-kinds" value="${esc(f.breed)}" placeholder="${f.sp==='cat'?'예: 코리안숏헤어, 믹스묘':'예: 말티즈, 푸들, 믹스견'}"><datalist id="f-kinds">${kinds.map(k=>`<option value="${esc(k)}">`).join('')}</datalist>
+ <label>털 색 <span class="opt">(여러 개 골라도 돼요)</span></label><div class="chips" data-multi="1">${CN.map(([v,l])=>`<button data-v="${v}" class="${f.colors.includes(v)?'on':''}">${l}</button>`).join('')}</div>
+ <label>성별</label>${chips('f-sex',[['','모름'],['M','수컷'],['F','암컷']],f.sex)}
+ <label>특징 <span class="opt">(선택 · 예: 빨간 목줄, 옷, 꼬리 짧음)</span></label><input type="text" id="f-kw" value="${esc(f.kw)}" placeholder="공고의 특징 설명에서 찾아요">
+ <button class="go-btn" id="f-go">비슷한 아이 찾기</button></div><div id="f-out"></div>`;
+ $m.innerHTML=h;
+ const rd=()=>{FD.date=document.getElementById('f-date').value;FD.town=document.getElementById('f-town').value;FD.breed=document.getElementById('f-breed').value;FD.kw=document.getElementById('f-kw').value;const sd=document.getElementById('f-sido');if(sd)FD.sido=sd.value};
+ $m.querySelectorAll('.chips[data-c]').forEach(c=>c.querySelectorAll('button').forEach(b=>b.onclick=()=>{rd();const k=c.dataset.c.slice(2);FD[k]=b.dataset.v;if(k==='sp')FD.breed='';saveFD();find()}));
+ $m.querySelectorAll('.chips[data-multi] button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;FD.colors=FD.colors.includes(v)?FD.colors.filter(x=>x!==v):[...FD.colors,v];b.classList.toggle('on')});
+ const sd=document.getElementById('f-sido');if(sd)sd.onchange=()=>{rd();saveFD();find()};
+ document.getElementById('f-go').onclick=()=>{rd();FD.go=true;saveFD();ga('dn-find');results(items);document.getElementById('f-out').scrollIntoView({behavior:'smooth'})};
+ if(FD.go)results(items);
+}
+function results(items){const f=FD,o=document.getElementById('f-out');
+ let L=items.filter(x=>f.sp==='cat'?/고양이/.test(x.up+x.kind):/개/.test(x.up+x.kind));
+ if(f.date){const lost=f.date.replace(/-/g,'');L=L.filter(x=>!x.date||x.date>=String(+lost-1))}
+ L=L.map(x=>Object.assign({},x,scoreOf(x,f))).sort((a,b)=>b.s-a.s||(b.date||'').localeCompare(a.date||''));
+ const good=L.filter(x=>x.s>=4).length;
+ let h=`<div class="meta" style="margin-top:6px">조건에 맞는 공고 ${L.length}마리${good?` · 비슷한 점이 많은 아이 ${good}마리`:''} · 비슷한 순</div>`;
+ if(!L.length)h+=`<div class="box empty">아직 맞는 공고가 없어요.<br>공고는 매일 새로 올라오니 내일 다시 확인해 주세요.</div>`;
+ h+=L.slice(0,40).map(x=>{const dd=dday(x.ne),cat=/고양이/.test(x.up+x.kind),sex={M:'수컷',F:'암컷',Q:'성별 미상'}[x.sex]||'';
+  return `<div class="ani">${x.img?`<img loading="lazy" src="${esc(x.img.replace(/^http:/,'https:'))}" alt="">`:`<div class="noimg">${cat?'🐱':'🐶'}</div>`}
+  <div style="min-width:0"><div>${x.s>=4?'<span class="tag dd">비슷해요</span>':''}${dd!==null&&dd>=0?`<span class="tag">공고 D-${dd}</span>`:''}${x.why.map(w=>`<span class="why">✓ ${w}</span>`).join('')}</div>
+  <div class="t">${esc((x.kind||'').replace(/^\[[^\]]+\]\s*/,''))} · ${esc(x.color)}</div>
+  <div class="d">${[sex,esc(x.age),x.kg?esc(x.kg):''].filter(Boolean).join(' · ')}</div>
+  <div class="d">📍 ${esc(x.place)} · ${ymd(x.date)} 발견</div>${x.mark?`<div class="d">✏️ ${esc(x.mark)}</div>`:''}
+  <div class="d">🏠 ${esc(x.care)}${x.ne?` · 공고 ~${ymd(x.ne)}`:''}</div><div class="acts">${tel(x.tel)}${map(x.care,x.caddr)}</div></div></div>`}).join('');
+ h+=`<div class="box guide" style="margin-top:12px"><h3>📋 지금 바로 할 일</h3><ol class="steps">
+ <li><b>보호소 공고는 매일 확인</b> — 공고 기간이 지나면 지자체가 소유권을 가질 수 있어요. 닮은 아이가 있으면 기간이 남아도 바로 전화하세요.</li>
+ <li><b>동물등록이 된 아이라면 10일 안에 분실 신고</b> — 정부24, 시·군·구청, 국가동물보호정보시스템에서 할 수 있어요.</li>
+ <li><b>국가동물보호정보시스템 '분실' 게시판에도 등록</b> — 법정 분실 신고와는 별개예요.</li>
+ <li><b>잃어버린 곳 근처부터 다시 찾기</b> — 이웃 동네, 동물병원에도 알려 주세요.</li>
+ <li><b>당근 카페 청주댕냥 '실종제보'에 사진·장소·시간 올리기</b></li></ol>
+ <div class="src">기준: 동물보호법 제15조(등록동물 분실 시 10일 이내 신고) · <a href="https://www.animal.go.kr" target="_blank" rel="noopener">국가동물보호정보시스템</a> · <a href="https://www.gov.kr" target="_blank" rel="noopener">정부24</a></div></div>`;
+ o.innerHTML=h}
+const R={find,res,hos,hotel,go,info};
 function setTab(t){tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));history.replaceState(null,'','#'+t);ga('dn-tab-'+t);R[t]();window.scrollTo(0,0)}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 document.querySelector('.join').addEventListener('click',()=>ga('dn-join'));
-setTab(R[location.hash.slice(1)]?location.hash.slice(1):'res');
+setTab(R[location.hash.slice(1)]?location.hash.slice(1):'find');
 </script>
 <script data-goatcounter="https://eodigalkka.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
