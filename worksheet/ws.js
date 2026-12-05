@@ -51,6 +51,7 @@ function cell(g,x,y,s,ch,kind,size){
  g.fillStyle=kind==='sample'?C.ink:C.trace;g.font=F('m',s*(size||.78));g.textAlign='center';g.textBaseline='middle';
  g.fillText(ch,x+s/2,y+s*.53);g.textAlign='left';
 }
+const solo=o=>o.age>=7,E=o=>solo(o)?'empty':'trace';
 function startDot(g,x,y){g.beginPath();g.arc(x,y,3.8*MM,0,7);g.fillStyle=C.main;g.fill();g.fillStyle='#fff';g.font=F('b',2.9*MM);g.textAlign='center';g.textBaseline='middle';g.fillText('시작',x,y+.2*MM);g.textAlign='left'}
 
 // ---------- 쪽 종류 ----------
@@ -114,12 +115,12 @@ P.name=(g,o)=>{
  const cols=Math.floor((W-40*MM)/s),per=chars.length+1,reps=Math.max(1,Math.floor((cols+1)/per));
  const seq=[];for(let r=0;r<reps;r++){seq.push(...chars);if(r<reps-1)seq.push('')}
  const rowsN=Math.min(9,Math.floor((H-75*MM)/(s+7*MM)));
- const kinds=[];for(let i=0;i<rowsN;i++)kinds.push(i===0?'sample':i<rowsN-2?'trace':'empty');
+ const kinds=[];for(let i=0;i<rowsN;i++)kinds.push(i===0?'sample':i<rowsN-2?'trace':E(o));
  const xl=20*MM+((W-40*MM)-seq.length*s)/2;
  const rg=7*MM;kinds.forEach((kd,i)=>{const y=52*MM+i*(s+rg);seq.forEach((ch,j)=>{if(ch)cell(g,xl+j*s,y,s,ch,kd)});
   if(i===0){g.fillStyle=C.main;g.font=F('b',4*MM);g.fillText('보고 쓰기',xl,y-2*MM)}
   if(i===1){g.fillStyle=C.sub;g.font=F('b',4*MM);g.fillText('따라 쓰기',xl,y-2*MM)}
-  if(i===rowsN-2){g.fillStyle=C.warm;g.font=F('b',4*MM);g.fillText('혼자 써 보기',xl,y-2*MM)}
+  if(i===rowsN-2&&solo(o)){g.fillStyle=C.warm;g.font=F('b',4*MM);g.fillText('혼자 써 보기',xl,y-2*MM)}
  });
 };
 const CONS=[['ㄱ','기차'],['ㄴ','나비'],['ㄷ','다리'],['ㄹ','라면'],['ㅁ','모자'],['ㅂ','바나나'],['ㅅ','사과'],['ㅇ','우유'],['ㅈ','자동차'],['ㅊ','치마'],['ㅋ','코끼리'],['ㅌ','토끼'],['ㅍ','포도'],['ㅎ','하마']];
@@ -132,7 +133,7 @@ function jamoPage(g,o,list,title,sub){
   g.fillStyle=C.soft;rr.call(g,20*MM,y,lab-4*MM,s,3*MM);g.fill();
   g.fillStyle=C.main;g.font=F('b',s*.42);g.textAlign='center';g.textBaseline='middle';g.fillText(j,20*MM+(lab-4*MM)/2,y+s*.36);
   g.fillStyle=C.sub;g.font=F('m',Math.min(s*.2,4.2*MM));g.fillText(wd,20*MM+(lab-4*MM)/2,y+s*.76);g.textAlign='left';
-  for(let c=0;c<cols;c++)cell(g,xl+c*s,y,s,j,c===0?'sample':c<cols-2?'trace':'empty',.72);
+  for(let c=0;c<cols;c++)cell(g,xl+c*s,y,s,j,c===0?'sample':c<cols-2?'trace':E(o),.72);
  });
 }
 P.cons1=(g,o)=>jamoPage(g,o,CONS.slice(0,7),'자음 따라 쓰기 ①','ㄱ부터 ㅅ까지, 그림 낱말을 소리 내어 읽으며 써요');
@@ -149,7 +150,7 @@ function numPage(g,o,from,to,title){
   if(n>10){g.fillStyle='#f6c453';rr.call(g,ox-1*MM,y+2*MM,8*MM,s-4*MM,2*MM);g.fill();g.fillStyle='#8a6a10';g.font=F('b',3.2*MM);g.textAlign='center';g.fillText('10',ox+3*MM,y+s/2);g.textAlign='left'}
   const bx=n>10?ox+10*MM:ox;
   for(let d=0;d<dots;d++){const cx=bx+(d%per)*dr*3.1+dr,cy=oy+Math.floor(d/per)*dr*3.1;g.beginPath();g.arc(cx,cy,dr,0,7);g.fillStyle=d<5?C.warm:C.pink;g.fill()}
-  for(let c=0;c<cols;c++)cell(g,xl+c*s,y,s,String(n),c===0?'sample':c<cols-2?'trace':'empty',n>=10?.62:.74);
+  for(let c=0;c<cols;c++)cell(g,xl+c*s,y,s,String(n),c===0?'sample':c<cols-2?'trace':E(o),n>=10?.62:.74);
  });
 }
 P.num5=(g,o)=>numPage(g,o,1,5,'숫자 1~5 따라 쓰기');
@@ -160,7 +161,7 @@ function sentPage(g,o,sents,title){
  const longest=Math.max(...sents.map(t=>[...t].length)),s=Math.min(o.cell*MM,(W-40*MM)/longest),cols=Math.floor((W-40*MM)/s+1e-6),xl=20*MM+((W-40*MM)-cols*s)/2;let y=52*MM;
  sents.forEach(st=>{const ch=[...st];
   g.fillStyle=C.main;g.font=F('b',5*MM);g.textBaseline='alphabetic';g.fillText('“'+st+'”',xl,y+1*MM);y+=5*MM;
-  ['sample','trace','empty'].forEach(kd=>{for(let c=0;c<cols;c++){const t=ch[c]||'';cell(g,xl+c*s,y,s,t===' '?'':t,kd,.7)}y+=s+2*MM});
+  ['sample','trace',E(o)].forEach(kd=>{for(let c=0;c<cols;c++){const t=ch[c]||'';cell(g,xl+c*s,y,s,t===' '?'':t,kd,.7)}y+=s+2*MM});
   y+=12*MM;});
 }
 P.sent1=(g,o)=>{const N=callName(o.name);sentPage(g,o,o.age<=5?[`나는 ${o.name}`,`${N}는 멋져요`,`${N} 최고`]:[`나는 ${o.name}`,`${N}는 멋져요`,`${N}는 할 수 있어`],'내 이름으로 문장 쓰기')};
@@ -229,7 +230,7 @@ P.shapes=(g,o,set)=>{
 P.shapes1=(g,o)=>P.shapes(g,o,1);P.shapes2=(g,o)=>P.shapes(g,o,2);P.shapes3=(g,o)=>P.shapes(g,o,3);
 // ---------- 미로 ----------
 P.maze=(g,o)=>{
- const rnd=rng(o.name+'maze'+o.page+'w'+o.week);const sz={3:[5,7],4:[6,8],5:[8,10],6:[9,12],7:[11,14]}[o.age],up=Math.min(o.week-1,3);const cw=sz[0]+up,chh=sz[1]+up;
+ const rnd=rng(o.name+'maze'+o.page+'w'+o.week);const sz={3:[3,4],4:[4,5],5:[5,7],6:[6,8],7:[8,10]}[o.age],up=Math.min(o.week-1,2);const cw=sz[0]+up,chh=sz[1]+up;
  header(g,o,'미로 찾기',`${CHR().get(o.char).name}${(()=>{const n=CHR().get(o.char).name;const c=n.charCodeAt(n.length-1);return (c-0xAC00)%28?'이':'가'})()} 별까지 가는 길을 손가락으로 먼저 찾고, 연필로 그려요`);
  const areaW=W-44*MM,areaH=H-80*MM,cs=Math.min(areaW/cw,areaH/chh),x0=(W-cs*cw)/2,y0=52*MM;
  const N=cw*chh,vis=new Array(N).fill(false),wall=[];for(let i=0;i<N;i++)wall.push([1,1,1,1]); // 위 오른 아래 왼
@@ -278,7 +279,7 @@ P.gana=(g,o,part)=>{
  VV.forEach((v,j)=>{g.fillStyle=C.soft;g.fillRect(x0+(j+1)*s,y0,s,s);g.fillStyle=C.main;g.font=F('b',s*.5);g.textAlign='center';g.textBaseline='middle';g.fillText(v,x0+(j+1.5)*s,y0+s*.53)});
  cons.forEach((c,i)=>{const y=y0+s+i*2*s;
   g.fillStyle=C.soft;g.fillRect(x0,y,s,s*2);g.fillStyle=C.main;g.font=F('b',s*.5);g.textAlign='center';g.textBaseline='middle';g.fillText(c,x0+s/2,y+s);
-  VV.forEach((v,j)=>{cell(g,x0+(j+1)*s,y,s,syl(c,j),j===0?'sample':'trace',.72);cell(g,x0+(j+1)*s,y+s,s,'', 'empty')});
+  VV.forEach((v,j)=>{cell(g,x0+(j+1)*s,y,s,syl(c,j),j===0?'sample':'trace',.72);solo(o)?cell(g,x0+(j+1)*s,y+s,s,'','empty'):cell(g,x0+(j+1)*s,y+s,s,syl(c,j),'trace',.72)});
  });g.textAlign='left';
 };
 P.gana1=(g,o)=>P.gana(g,o,1);P.gana2=(g,o)=>P.gana(g,o,2);
@@ -286,42 +287,49 @@ P.gana1=(g,o)=>P.gana(g,o,1);P.gana2=(g,o)=>P.gana(g,o,2);
 const WORDS={easy:['우유','나비','모자','오이','아기'],animal:['사자','토끼','기린','코끼리','거북이'],fruit:['사과','포도','딸기','바나나','수박'],ride:['버스','기차','자동차','비행기','자전거'],family:['엄마','아빠','할머니','할아버지','동생']};
 const WT={easy:'쉬운 낱말',animal:'동물 이름',fruit:'과일 이름',ride:'탈것 이름',family:'가족 부르는 말'};
 P.words=(g,o,k)=>{
- header(g,o,`낱말 따라 쓰기 · ${WT[k]}`,'첫 칸은 보고, 다음 칸은 따라, 마지막은 혼자 써요');
+ header(g,o,`낱말 따라 쓰기 · ${WT[k]}`,solo(o)?'첫 칸은 보고, 다음 칸은 따라, 마지막 줄은 혼자 써요':'첫 칸은 보고, 연한 글씨를 따라 써요');
  const ws=WORDS[k],s=Math.min(o.cell,20)*MM,cols=Math.floor((W-40*MM)/s),xl=20*MM+((W-40*MM)-cols*s)/2;let y=50*MM;
  const gapW=Math.min(9*MM,(H-60*MM-ws.length*2*s)/ws.length);
  ws.forEach(w=>{const ch=[...w],L=ch.length;let c=0;const seq=[];
   while(c+L<=cols){ch.forEach((t,j)=>seq.push([t,seq.filter(x=>x).length<L?'sample':'trace']));c+=L;if(c<cols){seq.push(null);c++}}
   seq.forEach((it,j)=>{if(it)cell(g,xl+j*s,y,s,it[0],it[1],.7)});
-  let k2=0;for(let j=0;j<seq.length;j++){if(seq[j])cell(g,xl+j*s,y+s,s,'','empty')}
+  let k2=0;for(let j=0;j<seq.length;j++){if(seq[j])solo(o)?cell(g,xl+j*s,y+s,s,'','empty'):cell(g,xl+j*s,y+s,s,seq[j][0],'trace',.7)}
   y+=2*s+gapW;});
 };
 P.wEasy=(g,o)=>P.words(g,o,'easy');P.wAnimal=(g,o)=>P.words(g,o,'animal');P.wFruit=(g,o)=>P.words(g,o,'fruit');P.wRide=(g,o)=>P.words(g,o,'ride');P.wFamily=(g,o)=>P.words(g,o,'family');
+// 7살 미만: 답을 쓰지 않고 보기 3개 중 동그라미
+function choices(g,ans,max,xr,cy,rnd,r){const set=[ans];while(set.length<3){const n=Math.max(1,Math.min(Math.max(max,ans+2),ans+((rnd()*5)|0)-2));if(!set.includes(n))set.push(n)}
+ set.sort((a,b)=>a-b);set.forEach((n,i)=>{const cx=xr-(2-i)*r*2.6-r;g.beginPath();g.arc(cx,cy,r,0,7);g.fillStyle='#fff';g.fill();g.strokeStyle=C.cell;g.lineWidth=.45*MM;g.stroke();
+ g.fillStyle=C.ink;g.font=F('b',r*1.05);g.textAlign='center';g.textBaseline='middle';g.fillText(String(n),cx,cy+r*.06)});g.textAlign='left'}
 // ---------- 수 세기 ----------
 function item(g,k,cx,cy,R){shapePath(g,k,cx,cy,R);g.fillStyle={circle:'#f6a04d',star:'#ffc43d',heart:'#f08da0',tri:'#7cc4a9',square:'#8fb6e8',diamond:'#b49be0'}[k]||'#f6a04d';g.fill()}
 P.count=(g,o,max)=>{
- const rnd=rng(o.name+'count'+o.page+'w'+o.week);header(g,o,`몇 개일까요? (1~${max})`,'하나씩 손가락으로 세어 보고, 칸에 숫자를 써요');
+ const rnd=rng(o.name+'count'+o.page+'w'+o.week);header(g,o,`몇 개일까요? (1~${max})`,solo(o)?'하나씩 손가락으로 세어 보고, 칸에 숫자를 써요':'하나씩 손가락으로 세어 보고, 맞는 숫자에 동그라미 해요');
  const rows=6,top=48*MM,rh=(H-top-26*MM)/rows,ks=['circle','star','heart','tri','square','diamond'];
  const ns=[];while(ns.length<rows){const n=1+((rnd()*max)|0);if(!ns.includes(n)||ns.length>=max)ns.push(n)}
  ns.forEach((n,i)=>{const y=top+i*rh,k=ks[i%ks.length],R=Math.min(5.2*MM,rh*.16),per=5;
   g.fillStyle=C.soft;rr.call(g,20*MM,y+2*MM,W-40*MM,rh-4*MM,4*MM);g.fill();
   for(let d=0;d<n;d++){const cx=30*MM+(d%per)*R*2.8+R,cy=y+rh/2+(n>per?(d<per?-R*1.4:R*1.4):0);item(g,k,cx,cy,R)}
+  if(!solo(o)){choices(g,n,max,W-24*MM,y+rh/2,rnd,Math.min(rh*.2,7.5*MM));return}
   const s=Math.min(rh-10*MM,24*MM);cell(g,W-22*MM-s,y+(rh-s)/2,s,'','empty');
   g.fillStyle=C.sub;g.font=F('b',5*MM);g.textAlign='right';g.textBaseline='middle';g.fillText('개',W-24*MM-s-2*MM,y+rh/2);g.textAlign='left'});
 };
 P.count5=(g,o)=>P.count(g,o,5);P.count10=(g,o)=>P.count(g,o,10);
 // ---------- 더하기·빼기 ----------
 P.calc=(g,o,op)=>{
- const rnd=rng(o.name+op+o.page+'w'+o.week);const hard=o.age>=7;header(g,o,op==='+'?(hard?'더하기':'더하기 (점을 세어 봐요)'):(hard?'빼기':'빼기 (지운 점은 빼요)'),op==='+'?(hard?'머릿속으로 계산하고, 어려우면 손가락을 써도 좋아요':'두 묶음을 합치면 모두 몇 개일까요?'):(hard?'처음 수에서 빼는 만큼 덜어 내요':'처음 개수에서 X 표시한 만큼 빼요'));
+ const rnd=rng(o.name+op+o.page+'w'+o.week);const hard=false;header(g,o,op==='+'?(hard?'더하기':'더하기 (점을 세어 봐요)'):(hard?'빼기':'빼기 (지운 점은 빼요)'),(op==='+'?'두 묶음을 합치면 모두 몇 개일까요?':'처음 개수에서 X 표시한 만큼 빼요')+(solo(o)?'':' 맞는 숫자에 동그라미!'));
  const rows=7,top=48*MM,rh=(H-top-26*MM)/rows;
- const lv=o.age<=5?1:o.age===6?2:3,noDots=lv===3;
- for(let i=0;i<rows;i++){let a,b;if(op==='+'){if(lv===1){a=1+((rnd()*3)|0);b=1+((rnd()*2)|0)}else{a=1+((rnd()*(lv===3?8:5))|0);b=1+((rnd()*Math.min(lv===3?9:5,10-a))|0)}}else{a=(lv===2?3:4)+((rnd()*(lv===2?4:7))|0);b=1+((rnd()*(a-1))|0)}
+ const lv=o.age<=6?1:2,noDots=false;
+ for(let i=0;i<rows;i++){let a,b;if(op==='+'){if(lv===1){a=1+((rnd()*3)|0);b=1+((rnd()*2)|0)}else{a=1+((rnd()*(lv===3?8:5))|0);b=1+((rnd()*Math.min(lv===3?9:5,10-a))|0)}}else{a=(lv===2?3:2)+((rnd()*4)|0);b=1+((rnd()*(a-1))|0)}
   const y=top+i*rh,cy=y+rh/2,R=Math.min(2.6*MM,rh*.09);
   g.fillStyle=i%2?'#fff':C.soft;g.fillRect(20*MM,y+1*MM,W-40*MM,rh-2*MM);
   const dots=(n,x,cross)=>{for(let d=0;d<n;d++){const cx=x+(d%5)*R*2.7,cy2=cy-R*1.5+Math.floor(d/5)*R*3;g.beginPath();g.arc(cx,cy2,R,0,7);g.fillStyle=op==='-'&&d>=n-cross?'#c9ccd1':(op==='+'&&x>60*MM?C.pink:C.warm);g.fill();
     if(op==='-'&&d>=n-cross){g.strokeStyle=C.ink;g.lineWidth=.5*MM;g.beginPath();g.moveTo(cx-R,cy2-R);g.lineTo(cx+R,cy2+R);g.moveTo(cx+R,cy2-R);g.lineTo(cx-R,cy2+R);g.stroke()}}};
   if(!noDots){if(op==='+'){dots(a,26*MM,0);dots(b,66*MM,0)}else dots(a,26*MM,b)}else{g.fillStyle=C.sub;g.font=F('m',4.2*MM);g.textAlign='left';g.textBaseline='middle';g.fillText(`${i+1}.`,26*MM,cy)}
   g.fillStyle=C.ink;g.font=F('b',8*MM);g.textBaseline='middle';g.textAlign='center';
-  const eq=op==='+'?`${a} + ${b} =`:`${a} - ${b} =`;g.fillText(eq,W*.66,cy);
+  const eq=op==='+'?`${a} + ${b} =`:`${a} - ${b} =`;
+  if(!solo(o)){g.fillText(eq,W*.52,cy);choices(g,op==='+'?a+b:a-b,10,W-22*MM,cy,rnd,Math.min(rh*.22,6.5*MM));g.textAlign='left';continue}
+  g.fillText(eq,W*.66,cy);
   const s=Math.min(rh-8*MM,20*MM);cell(g,W-24*MM-s,cy-s/2,s,'','empty');g.textAlign='left'}
 };
 P.add=(g,o)=>P.calc(g,o,'+');P.sub=(g,o)=>P.calc(g,o,'-');
@@ -331,17 +339,17 @@ P.name2=(g,o)=>{const c=o.cell;o.cell=Math.round(c*1.35);P.name(g,o);o.cell=c};
 
 // 7일 × 하루 2장. 주차(1~4)에 따라 낱말 주제·선·점 잇기·문제가 바뀝니다.
 const TITLE={3:'선 긋기·이름 놀이책',4:'한글·숫자 놀이책',5:'한글·숫자 놀이책',6:'한글·숫자 공부책',7:'한글·숫자 공부책'};
-const CELL={3:30,4:27,5:24,6:21,7:19};
+const CELL={3:30,4:28,5:26,6:24,7:21};
 function plan(age,week){
  const w=(week-1)%4,TH=['wAnimal','wFruit','wRide','wFamily'],th=TH[w],th2=TH[(w+1)%4];
  const L=['lines1','lines2','lines3','lines4'],ln=i=>L[(w+i)%4],SH=['shapes1','shapes2','shapes3'],sh=i=>SH[(w+i)%3],DT=['dotsA','dotsB','dotsC'],dt=i=>DT[(w+i)%3];
  const G1=w%2?'gana2':'gana1',G2=w%2?'gana1':'gana2',C1=w%2?'cons2':'cons1',C2=w%2?'cons1':'cons2';
  const days={
-  3:[[ln(0),sh(0)],['maze','name'],[ln(1),'count5'],[dt(0),sh(1)],[ln(2),'maze'],['name2','count5'],[dt(1),sh(2)]],
-  4:[[ln(0),'name'],[C1,'maze'],['count5','wEasy'],[sh(0),C2],[w<2?'num5':'num10',dt(0)],['name2','maze'],['count10',th]],
-  5:[['name',C1],['maze','num10'],[C2,th],['count10','vowel'],[dt(0),th2],[G1,'add'],['sent1','maze']],
-  6:[['name',G1],['vowel','add'],[th,'maze'],[G2,'count10'],['sent1','sub'],[th2,'num20'],['sent2',dt(0)]],
-  7:[['name2',G1],['add',th],['sub',G2],['sent1','maze'],['add',th2],['sub','num20'],['sent2',dt(0)]]
+  3:[[ln(0),sh(0)],['maze','count5'],[ln(1),'name'],[sh(1),'maze'],[ln(2),'count5'],['name2',sh(2)],[ln(3),'maze']],
+  4:[[ln(0),'name'],[sh(0),'maze'],['count5','num5'],[ln(1),'name2'],[ln(2),'maze'],['num5','count5'],[sh(1),sh(2)]],
+  5:[['name','count5'],[C1,'maze'],['num5',sh(0)],[C2,'count10'],['num10',dt(0)],['vowel','maze'],['wEasy','add']],
+  6:[['name',C1],['num10','maze'],[C2,'count10'],['vowel','add'],['wEasy',dt(0)],[G1,'maze'],[th,'add']],
+  7:[['name2',G1],['add','wEasy'],[G2,'maze'],['sub',th],['num20','count10'],['add',th2],['sent1','sub']]
  }[age];
  const out=[['cover',0]];days.forEach((d,i)=>d.forEach(k=>out.push([k,i+1])));out.push(['reward',0]);out.push(['color',0]);return out;
 }
