@@ -1,6 +1,83 @@
 {
- "time": "2026-12-05 21:44",
+ "time": "2026-12-05 22:12",
  "steps": [
+  {
+   "step": "rescue-sido",
+   "err": null,
+   "n": 16,
+   "sample": [
+    {
+     "orgCd": "6110000",
+     "orgdownNm": "서울특별시"
+    }
+   ]
+  },
+  {
+   "step": "rescue-list",
+   "err": null,
+   "code": "6430000",
+   "total": 407,
+   "keys": [
+    "desertionNo",
+    "happenDt",
+    "happenPlace",
+    "kindFullNm",
+    "upKindCd",
+    "upKindNm",
+    "kindCd",
+    "kindNm",
+    "colorCd",
+    "age",
+    "weight",
+    "noticeNo",
+    "noticeSdt",
+    "noticeEdt",
+    "popfile1",
+    "popfile2",
+    "processState",
+    "sexCd",
+    "neuterYn",
+    "specialMark",
+    "careRegNo",
+    "careNm",
+    "careTel",
+    "careAddr",
+    "careOwnerNm",
+    "orgNm",
+    "updTm"
+   ],
+   "sample": [
+    {
+     "desertionNo": "443447202600778",
+     "happenDt": "20261205",
+     "happenPlace": "맹동면 덕금로 371-42",
+     "kindFullNm": "[고양이] 한국 고양이",
+     "upKindCd": "422400",
+     "upKindNm": "고양이",
+     "kindCd": "000200",
+     "kindNm": "한국 고양이",
+     "colorCd": "기타(황토색)",
+     "age": "2026(60일미만)(년생)",
+     "weight": "0.6(Kg)",
+     "noticeNo": "충북-음성-2026-00470",
+     "noticeSdt": "20261205",
+     "noticeEdt": "20261215",
+     "popfile1": "http://openapi.animal.go.kr/openapi/service/rest/fileDownloadSrvc/files/shelter/2026/12/202612051112855.jpg",
+     "popfile2": "http://openapi.animal.go.kr/openapi/service/rest/fileDownloadSrvc/files/shelter/2026/12/20261205111288.jpg",
+     "processState": "보호중",
+     "sexCd": "M",
+     "neuterYn": "N",
+     "specialMark": "성격이 온순함(60일령)",
+     "careRegNo": "343447202600001",
+     "careNm": "음성군 동물보호센터",
+     "careTel": "043-877-3081",
+     "careAddr": "충청북도 음성군 삼성면 대금로 715-5  ",
+     "careOwnerNm": "음성군수",
+     "orgNm": "충청북도 음성군",
+     "updTm": "2026-12-05 11:33:59.0"
+    }
+   ]
+  },
   {
    "step": "rescue-img-https",
    "ok": 200,
