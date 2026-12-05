@@ -1,5 +1,5 @@
 {
- "time": "2026-12-05 13:56",
+ "time": "2026-12-05 14:04",
  "steps": [
   {
    "step": "rescue-img-https",
@@ -216,11 +216,65 @@
   {
    "step": "tour",
    "url": "https://apis.data.go.kr/B551011/KorPetTourService2/areaBasedList2",
-   "err": "ERR <urlopen error _ssl.c:994: The handshake operation timed out>",
-   "total": null,
-   "n": 0,
-   "keys": [],
-   "sample": []
+   "err": "0000 OK",
+   "total": 5,
+   "n": 5,
+   "keys": [
+    "addr1",
+    "addr2",
+    "areacode",
+    "cat1",
+    "cat2",
+    "cat3",
+    "contentid",
+    "contenttypeid",
+    "createdtime",
+    "firstimage",
+    "firstimage2",
+    "cpyrhtDivCd",
+    "mapx",
+    "mapy",
+    "mlevel",
+    "modifiedtime",
+    "sigungucode",
+    "tel",
+    "title",
+    "zipcode",
+    "lDongRegnCd",
+    "lDongSignguCd",
+    "lclsSystm1",
+    "lclsSystm2",
+    "lclsSystm3"
+   ],
+   "sample": [
+    {
+     "addr1": "충청북도 단양군 가곡면",
+     "addr2": "",
+     "areacode": "33",
+     "cat1": "A01",
+     "cat2": "A0101",
+     "cat3": "A01010500",
+     "contentid": "2676837",
+     "contenttypeid": "12",
+     "createdtime": "20201016195524",
+     "firstimage": "http://tong.visitkorea.or.kr/cms/resource/08/3536008_image2_1.jpg",
+     "firstimage2": "http://tong.visitkorea.or.kr/cms/resource/08/3536008_image3_1.jpg",
+     "cpyrhtDivCd": "Type1",
+     "mapx": "128.4730096702",
+     "mapy": "37.0357486420",
+     "mlevel": "6",
+     "modifiedtime": "20250912154313",
+     "sigungucode": "2",
+     "tel": "",
+     "title": "단양 보발재",
+     "zipcode": "27020",
+     "lDongRegnCd": "43",
+     "lDongSignguCd": "800",
+     "lclsSystm1": "NA",
+     "lclsSystm2": "NA04",
+     "lclsSystm3": "NA040500"
+    }
+   ]
   }
  ]
 }
