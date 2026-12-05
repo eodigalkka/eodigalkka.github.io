@@ -1,45 +1,8 @@
 {
- "updated": "2026-12-05 11:37",
+ "updated": "2026-12-05 11:57",
  "source": "대전공공도서관 통합 누리집 문화행사",
  "sourceUrl": "https://www.u-library.kr/event/list",
- "checked": 20,
- "count": 2,
- "items": [
-  {
-   "eid": "2080",
-   "lib": "한밭도서관",
-   "title": "미리메리크리스마스",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "place": "한밭도서관 1층 로비",
-   "id": "ul2080",
-   "info": {
-    "target": "대전시민 누구나 100여명",
-    "when": "2026. 12. 5.(토) 17:00~",
-    "how": "당일 16:40부터 선착순 착석",
-    "fee": ""
-   },
-   "time": "17:00",
-   "link": "https://www.u-library.kr/event/detail/2080",
-   "firstSeen": "2026-12-05"
-  },
-  {
-   "eid": "2071",
-   "lib": "안산도서관",
-   "title": "(안산도서관 12월 어린이 가족 공연) 도서관에 마술사가 산다!",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "place": "안산도서관",
-   "id": "ul2071",
-   "info": {
-    "target": "",
-    "when": "",
-    "how": "",
-    "fee": ""
-   },
-   "time": "",
-   "link": "https://www.u-library.kr/event/detail/2071",
-   "firstSeen": "2026-12-05"
-  }
- ]
+ "checked": 0,
+ "count": 0,
+ "items": []
 }
