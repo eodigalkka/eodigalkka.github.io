@@ -1,6 +1,30 @@
 {
 "items": [
 {
+"id": "443447202600778",
+"cj": false,
+"up": "고양이",
+"kind": "한국 고양이",
+"color": "기타(황토색)",
+"age": "2026(60일미만)(년생)",
+"kg": "0.6(Kg)",
+"sex": "M",
+"neu": "N",
+"mark": "성격이 온순함(60일령)",
+"place": "맹동면 덕금로 371-42",
+"date": "20261205",
+"ns": "20261205",
+"ne": "20261215",
+"state": "보호중",
+"img": "http://openapi.animal.go.kr/openapi/service/rest/fileDownloadSrvc/files/shelter/2026/12/202612051112855.jpg",
+"img2": "http://openapi.animal.go.kr/openapi/service/rest/fileDownloadSrvc/files/shelter/2026/12/20261205111288.jpg",
+"care": "음성군 동물보호센터",
+"tel": "043-877-3081",
+"caddr": "충청북도 음성군 삼성면 대금로 715-5",
+"org": "충청북도 음성군",
+"notice": "충북-음성-2026-00470"
+},
+{
 "id": "443571202602981",
 "cj": true,
 "up": "개",
@@ -5473,5 +5497,5 @@
 "notice": "충북-충주-2026-00219"
 }
 ],
-"updated": "2026-12-05 10:01"
+"updated": "2026-12-05 12:35"
 }
