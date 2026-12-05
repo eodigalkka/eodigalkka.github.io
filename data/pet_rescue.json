@@ -2881,54 +2881,6 @@
 "notice": "충북-증평-2026-00124"
 },
 {
-"id": "443447202600768",
-"cj": false,
-"up": "개",
-"kind": "믹스견",
-"color": "흰색",
-"age": "2026(60일미만)(년생)",
-"kg": "0.8(Kg)",
-"sex": "F",
-"neu": "N",
-"mark": "새끼강아지(40일 전후)",
-"place": "감곡면 주천리 517-5",
-"date": "20261123",
-"ns": "20261123",
-"ne": "20261203",
-"state": "보호중",
-"img": "http://openapi.animal.go.kr/openapi/service/rest/fileDownloadSrvc/files/shelter/2026/10/20261123151173[1].jpg",
-"img2": "http://openapi.animal.go.kr/openapi/service/rest/fileDownloadSrvc/files/shelter/2026/10/202611231511689.jpg",
-"care": "음성군 동물보호센터",
-"tel": "043-877-3081",
-"caddr": "충청북도 음성군 삼성면 대금로 715-5",
-"org": "충청북도 음성군",
-"notice": "충북-음성-2026-00460"
-},
-{
-"id": "443447202600767",
-"cj": false,
-"up": "개",
-"kind": "믹스견",
-"color": "갈색",
-"age": "2026(60일미만)(년생)",
-"kg": "0.8(Kg)",
-"sex": "F",
-"neu": "N",
-"mark": "새끼강아지(40일 전후)",
-"place": "감곡면 주천리 517-5",
-"date": "20261123",
-"ns": "20261123",
-"ne": "20261203",
-"state": "보호중",
-"img": "http://openapi.animal.go.kr/openapi/service/rest/fileDownloadSrvc/files/shelter/2026/10/202611231511784.jpg",
-"img2": "http://openapi.animal.go.kr/openapi/service/rest/fileDownloadSrvc/files/shelter/2026/10/20261123151194.jpg",
-"care": "음성군 동물보호센터",
-"tel": "043-877-3081",
-"caddr": "충청북도 음성군 삼성면 대금로 715-5",
-"org": "충청북도 음성군",
-"notice": "충북-음성-2026-00459"
-},
-{
 "id": "443447202600765",
 "cj": false,
 "up": "개",
@@ -5497,5 +5449,5 @@
 "notice": "충북-충주-2026-00219"
 }
 ],
-"updated": "2026-12-05 12:35"
+"updated": "2026-12-05 15:22"
 }
