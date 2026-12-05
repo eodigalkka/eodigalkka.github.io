@@ -1,6 +1,25 @@
 {
- "time": "2026-12-05 17:48",
+ "time": "2026-12-05 18:17",
  "steps": [
+  {
+   "step": "rescue-sido",
+   "err": null,
+   "n": 16,
+   "sample": [
+    {
+     "orgCd": "6110000",
+     "orgdownNm": "서울특별시"
+    }
+   ]
+  },
+  {
+   "step": "rescue-list",
+   "err": "ERR The read operation timed out",
+   "code": "6430000",
+   "total": null,
+   "keys": [],
+   "sample": []
+  },
   {
    "step": "rescue-img-https",
    "ok": 200,
